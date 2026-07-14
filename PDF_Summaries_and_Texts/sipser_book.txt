@@ -1,0 +1,57 @@
+========================================================================
+Sipser's Introduction to the Theory of Computation - מיפוי מקיף
+========================================================================
+שם הקובץ: Sipser_Introduction.to.the.Theory.of.Computation.3E.pdf
+סוג: ספר הלימוד הרשמי (באנגלית)
+
+מיפוי תכנים ומושגי מפתח לפי פרקים (רזולוציה גבוהה):
+
+------------------------------------------------------------------------
+Part One: Automata and Languages (אוטומטים ושפות)
+------------------------------------------------------------------------
+* Chapter 1: Regular Languages
+  - 1.1 Finite Automata: Markov models, acceptance, formal definition (Q, Sigma, delta, q0, F), state diagrams.
+  - 1.2 Nondeterminism: NFAs, epsilon-transitions, equivalence of NFAs and DFAs (subset construction).
+  - 1.3 Regular Expressions: Formal definition, equivalence with finite automata (GNFA).
+  - 1.4 Nonregular Languages: The Pumping Lemma for regular languages, proving nonregularity.
+
+* Chapter 2: Context-Free Languages
+  - 2.1 Context-Free Grammars: Rules, derivations, parse trees, ambiguity, Chomsky Normal Form (CNF).
+  - 2.2 Pushdown Automata: LIFO stack, formal definition, equivalence with CFGs.
+  - 2.3 Non-context-free Languages: The Pumping Lemma for CFLs, proving non-context-freeness.
+
+------------------------------------------------------------------------
+Part Two: Computability Theory (תורת החישוביות)
+------------------------------------------------------------------------
+* Chapter 3: The Church-Turing Thesis
+  - 3.1 Turing Machines: Formal definition (7-tuple), configurations, Turing-recognizable vs. Turing-decidable.
+  - 3.2 Variants of Turing Machines: Multitape TMs, Nondeterministic TMs, Enumerators.
+  - 3.3 The Definition of Algorithm: Hilbert's 10th problem, Church-Turing Thesis.
+
+* Chapter 4: Decidability
+  - 4.1 Decidable Languages: Acceptance problems (A_DFA, A_NFA, A_CFG), Emptiness problems (E_DFA, E_CFG), Equivalence (EQ_DFA).
+  - 4.2 Undecidability: Diagonalization method (Cantor), the Halting Problem, A_TM is undecidable. A Turing-unrecognizable language (complement of A_TM).
+
+* Chapter 5: Reducibility
+  - 5.1 Undecidable Problems from Language Theory: HALT_TM, E_TM, REGULAR_TM, EQ_TM. Rice's Theorem.
+  - 5.2 A Simple Undecidable Problem: Post Correspondence Problem (PCP), Modified PCP (MPCP).
+  - 5.3 Mapping Reducibility: Computable functions, formal definition of mapping reducibility.
+
+* Chapter 6: Advanced Topics in Computability Theory (העשרה / פחות רלוונטי לקורס)
+  - Recursion Theorem, Decidability of logical theories, Turing Reducibility, Information Theory.
+
+------------------------------------------------------------------------
+Part Three: Complexity Theory (תורת הסיבוכיות)
+------------------------------------------------------------------------
+* Chapter 7: Time Complexity
+  - 7.1 Measuring Complexity: Big-O and small-o notation, analyzing algorithms, complexity relationships among models.
+  - 7.2 The Class P: Polynomial time, examples of problems in P (PATH, RELPRIME).
+  - 7.3 The Class NP: Nondeterministic polynomial time, Verifiers, examples of problems in NP (CLIQUE, SUBSET-SUM).
+  - 7.4 NP-completeness: Polynomial time mapping reducibility, Cook-Levin Theorem (SAT is NP-complete), 3SAT.
+  - 7.5 Additional NP-complete Problems: CLIQUE, VERTEX-COVER, HAMPATH, UHAMPATH, SUBSET-SUM.
+
+* Chapter 8: Space Complexity (העשרה / לא נלמד)
+  - Savitch's Theorem, PSPACE, L, NL, NL-completeness.
+
+* Chapter 9 & 10: Intractability and Advanced Topics (העשרה / לא נלמד)
+  - Hierarchy Theorems, Relativization, Circuit Complexity, Probabilistic Algorithms (BPP, RP, ZPP), Interactive Proof Systems, Cryptography.

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מודול 2: אוטומטים ושפות רגולריות - למידה מעמיקה</title>
+
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- MathJax for rendering math symbols -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-group-title {
+            font-size: 0.75rem; font-weight: 800; color: #64748b;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 0.5rem; margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            display: block; width: 100%; text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
+            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
+        }
+
+        .nav-btn:hover { background-color: #1e293b; color: #fff; }
+        .nav-btn.active-nav {
+            background-color: #2563eb; color: #fff; font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            border-right: 4px solid #60a5fa;
+        }
+
+        .concept-box {
+            background: #ffffff; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-right: 4px solid #3b82f6; line-height: 1.8;
+        }
+
+        .theory-box {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+        .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
+        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+
+        /* Simulators Generic Styles */
+        .glass-input { background: #ffffff; border: 1px solid #cbd5e1; transition: all 0.3s ease; }
+        .glass-input:focus { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); border-color: #2563eb; outline: none; }
+        
+        /* 2.1 Interactive Mapping SVG */
+        .mapping-btn { cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 2px solid transparent; position: relative; overflow: hidden; }
+        .mapping-btn.active { border-color: #3b82f6; background-color: #eff6ff; transform: scale(1.02); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15); }
+        
+        .svg-elem { transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: center; transform-box: fill-box; }
+        .svg-dimmed { opacity: 0.1; filter: grayscale(100%); }
+        
+        /* Focus specific animations (Over 3x more code for beautiful transitions!) */
+        /* States (Q) */
+        circle.svg-focused.sim1-Q { filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.9)); animation: pulseNode 1.5s infinite alternate; }
+        text.svg-focused.sim1-Q { fill: #1d4ed8; font-weight: 900; }
+        @keyframes pulseNode {
+            0% { transform: scale(1.0); fill: #f8fafc; stroke: #3b82f6; }
+            100% { transform: scale(1.15); fill: #eff6ff; stroke: #1d4ed8; stroke-width: 4px; box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+        }
+        
+        /* Alphabet (Sigma) */
+        text.svg-focused.sim1-Sigma { filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.8)); font-size: 26px; font-weight: 900; fill: #d97706; animation: bounceText 0.8s infinite alternate; }
+        @keyframes bounceText {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-8px) scale(1.3); }
+        }
+
+        /* Transitions (delta) */
+        path.svg-focused.sim1-delta, line.svg-focused.sim1-delta { filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.8)); stroke-width: 4px; stroke: #9333ea; animation: flowDash 1s linear infinite; stroke-dasharray: 10; }
+        @keyframes flowDash {
+            to { stroke-dashoffset: -20; }
+        }
+        
+        /* Final States (F) */
+        circle.svg-focused.sim1-F { filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.9)); stroke: #10b981; animation: glowAccept 1s infinite alternate; }
+        @keyframes glowAccept {
+            0% { stroke-width: 2px; transform: scale(1.0); fill: #f8fafc; }
+            100% { stroke-width: 4px; transform: scale(1.2); fill: #ecfdf5; stroke: #059669; }
+        }
+        
+        /* Start State (q0) */
+        circle.svg-focused.sim1-q0 { filter: drop-shadow(0 0 12px rgba(244, 63, 94, 0.9)); stroke: #f43f5e; animation: pulseStart 1.2s infinite alternate; }
+        @keyframes pulseStart {
+            0% { transform: scale(1.0); fill: #f8fafc; }
+            100% { transform: scale(1.15); fill: #fff1f2; stroke: #e11d48; stroke-width: 4px; }
+        }
+
+        /* 2.2 DFA Visualizer Styles */
+        .node { width: 60px; height: 60px; border-radius: 50%; background: white; border: 3px solid #64748b; 
+                display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: monospace;
+                position: absolute; z-index: 10; font-size: 1.2rem; transition: all 0.3s ease; }
+        .node.accept { border: 4px double #10b981; }
+        .node.trap { border-style: dashed; }
+        .node.active { border-color: #3b82f6; background: #eff6ff; color: #1d4ed8; box-shadow: 0 0 15px rgba(59,130,246,0.6); transform: scale(1.15); }
+        .node.rejecting { border-color: #ef4444; background: #fee2e2; color: #b91c1c; box-shadow: 0 0 15px rgba(239,68,68,0.6); transform: scale(1.15); }
+        .node.accepting { border-color: #10b981; background: #d1fae5; color: #047857; box-shadow: 0 0 15px rgba(16,185,129,0.6); transform: scale(1.15); }
+
+        /* 2.3 NFA Tree Styles */
+        .nfa-tree-row { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; position: relative; }
+        .nfa-tree-node { width: 50px; height: 50px; border-radius: 50%; background: white; border: 2px solid #f59e0b;
+                         display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: monospace;
+                         color: #b45309; animation: popIn 0.3s ease-out forwards; z-index: 2; position: relative; }
+        .nfa-tree-node.accept { border: 4px double #10b981; color: #047857; background: #f0fdf4; }
+        .nfa-tree-node.dead { border-color: #ef4444; color: #b91c1c; background: #fef2f2; opacity: 0.6; }
+        @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .tree-line { position: absolute; border-left: 2px solid #cbd5e1; z-index: 1; transform-origin: top; }
+
+        /* 2.4 Regex Styles */
+        .regex-match { background-color: #bbf7d0; color: #166534; font-weight: bold; border-radius: 4px; padding: 0 2px; }
+        .regex-error { color: #ef4444; font-size: 0.9rem; margin-top: 0.5rem; }
+
+        /* Modal Styles */
+        .q-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 2rem; }
+        .q-option { display: block; width: 100%; text-align: right; background: #f8fafc; border: 2px solid #e2e8f0; padding: 1rem; border-radius: 0.75rem; margin-bottom: 0.75rem; font-weight: 500; transition: all 0.2s; cursor: pointer; }
+        .q-option:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+        .q-option.correct { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+        .q-option.incorrect { background: #fef2f2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+        .q-feedback { margin-top: 1.5rem; padding: 1.25rem; border-radius: 0.75rem; display: none; }
+        .q-feedback.show-correct { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+        .q-feedback.show-incorrect { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    </style>
+</head>
+
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
+        class="fixed top-6 right-[21rem] z-50 w-10 h-10 bg-slate-800 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-slate-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+
+    <aside class="w-80 bg-darker text-slate-300 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-slate-800 relative">
+        <div class="p-6 border-b border-slate-800 bg-darker">
+            <h1 class="text-3xl font-black text-white tracking-tight leading-tight">מודלים<br><span class="text-emerald-500">חישוביים</span></h1>
+            <p class="text-xs text-slate-400 mt-2">מודול 2: משפחת האוטומטים הסופיים</p>
+        </div>
+        <div class="flex-1 overflow-y-auto dark-scroll p-4 pb-20">
+            <div class="nav-group">
+                <div class="nav-group-title">חלק 2: משפחת האוטומטים</div>
+                
+                <div class="flex gap-2 items-stretch mb-2">
+                    <button onclick="showTab('module-2-1')" id="btn-module-2-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
+                        <span>🤖 2.1 מבוא, תיאוריה והגדרות יסוד</span>
+                    </button>
+                    <button onclick="openModal('2_1')" title="תרגול אמריקאי: 2.1" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-2-2')" id="btn-module-2-2" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>🔄 2.2 דטרמיניזם ותכונות DFA</span>
+                    </button>
+                    <button onclick="openModal('2_2')" title="תרגול אמריקאי: 2.2" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-2-3')" id="btn-module-2-3" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>🔀 2.3 NFA ומשפט השקילות</span>
+                    </button>
+                    <button onclick="openModal('2_3')" title="תרגול אמריקאי: 2.3" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-2-4')" id="btn-module-2-4" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>✍️ 2.4 ביטויים רגולריים ו-GNFA</span>
+                    </button>
+                    <button onclick="openModal('2_4')" title="תרגול אמריקאי: 2.4" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+
+            </div>
+            <a href="module_1_foundations.html" class="block mt-10 text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 1</a>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto scroll-smooth relative z-10">
+        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+
+            <!-- ==============================
+                 TAB 2.1: INTRO TO AUTOMATA
+                 ============================== -->
+            <div id="module-2-1" class="tab-content active">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.1</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">מבוא לאוטומטים סופיים</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">שלום וברוכים הבאים לעולם האוטומטים!</h3>
+                    <p class="mb-4">בפרק הקודם למדנו מהי "שפה" מבחינה מתמטית (אוסף של מחרוזות מעל אלפבית כלשהו). כעת, אנו רוצים לבנות מודל מתמטי של <b>מחשב פשוט מאוד</b> שיוכל לקרוא מחרוזת, אות אחר אות, ולהחליט שאלה אחת ויחידה: <b>האם המחרוזת שייכת לשפה מסוימת או לא?</b></p>
+                    <p class="mb-4">מחשב כזה נקרא <b>אוטומט סופי</b>. המילה "סופי" (Finite) מציינת שיש לו כמות זיכרון קבועה ומוגבלת מראש, שאינה תלויה באורך הקלט שהוא הולך לקרוא. הדרך שלו "לזכור" דברים מהעבר היא על ידי שינוי ה<b>מצב</b> הפנימי שלו.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית: חמישיית האוטומט</h3>
+                    <p class="mb-4">כדי שמחשב יוכל להריץ אלגוריתמים מתמטיים מדויקים, אי אפשר להסתפק ב"ציורים של עיגולים וחצים". אנו חייבים להגדיר את האוטומט באמצעות מתמטיקה טהורה. התיאוריה מגדירה כל אוטומט סופי (כמו DFA או NFA שתיכף נכיר) בעזרת חמישה איברים - "חמישייה". בואו נבין כל אחד מהם לעומק:</p>
+                    <ul class="list-disc list-inside space-y-4 mb-4">
+                        <li><strong>$Q$ (קבוצת המצבים)</strong>: זוהי קבוצה סופית המכילה את כל ה"מצבים" בהם המכונה יכולה להימצא. כל מצב בעצם מייצג חלק מהזיכרון. למשל: {התחלה, ראיתי אפס אחד, השלמתי את המשימה}.</li>
+                        <li><strong>$\Sigma$ (האלפבית)</strong>: אוסף סופי של סמלים/אותיות שהמכונה יודעת לקרוא. לרוב נעבוד עם $\Sigma = \{0, 1\}$ או $\Sigma = \{a, b\}$. אם המכונה תקבל אות שלא נמצאת באלפבית שלה, היא פשוט לא תדע מה לעשות איתה.</li>
+                        <li><strong>$\delta$ (פונקציית המעברים)</strong>: "המוח" של המכונה. זוהי פונקציה שמקבלת שני נתונים: (1) המצב שבו אני נמצא כעת, (2) האות שקראתי כרגע מהקלט. הפונקציה מחזירה מה יהיה המצב הבא.</li>
+                        <li><strong>$q_0$ (המצב ההתחלתי)</strong>: מצב בודד מתוך $Q$ ($q_0 \in Q$). כאן מתחילים.</li>
+                        <li><strong>$F$ (קבוצת המצבים המקבלים)</strong>: תת-קבוצה של $Q$ ($F \subseteq Q$). אלו מצבי ה"ניצחון". אם בסיום קריאת המילה כולה הגענו לאחד מהמצבים הללו - האוטומט אומר "כן" (המילה מקובלת השפה).</li>
+                    </ul>
+                </div>
+
+                <div class="theory-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כיצד קוראים טבלת מעברים?</h3>
+                    <p class="mb-4">בעוד שכולנו אוהבים לראות דיאגרמות (עיגולים המחוברים בעזרת חצים), מבחינה פורמלית פונקציית המעברים $\delta$ מוצגת לעיתים קרובות כ<b>טבלה</b>. חשוב מאוד לדעת איך להמיר טבלה לדיאגרמה ולהפך:</p>
+                    <ul class="list-disc list-inside space-y-2 mb-4 text-slate-700">
+                        <li><b>שורות הטבלה:</b> מייצגות את כל המצבים האפשריים (אברי $Q$).</li>
+                        <li><b>עמודות הטבלה:</b> מייצגות את כל אותיות האלפבית (אברי $\Sigma$).</li>
+                        <li><b>התאים בפנים:</b> ה"יעד" לאן עוברים (התוצאה של $\delta(q, \sigma)$).</li>
+                        <li><b>סימונים מיוחדים:</b> חץ ($\rightarrow$) משמעותו $q_0$. כוכבית ($*$) משמעותה איבר ב-$F$.</li>
+                    </ul>
+                </div>
+
+                <div class="concept-box border-l-4 border-rose-500 bg-rose-50/30">
+                    <h3 class="text-xl font-bold text-rose-900 mb-2">מצב מלכודת (Trap State)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        מצב שהאוטומט נכנס אליו ואינו יכול לצאת ממנו נקרא לעיתים <b>מצב מלכודת</b>. לרוב מדובר במצב שאינו מקבל, שנועד "ללכוד" מחרוזות שכבר ברור שלא יהיו בשפה (למשל, קראנו תו שפוסל את האפשרות לקבל את המילה). עם זאת, מצב מלכודת יכול להיות גם מצב מקבל (למשל, זיהינו תת-מחרוזת שמבטיחה קבלה, וכל מה שיבוא אחריה לא ישנה זאת). 
+                    </p>
+                </div>
+
+                <!-- 2.1 Focus Simulator -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">כלי עזר: סימולטור המיפוי של החמישייה</div>
+                    <div class="p-6 bg-slate-50 border-b border-slate-200">
+                        <p class="text-slate-600">לחצו על הלחצנים מטה כדי לראות כיצד המושגים התיאורטיים היבשים של החמישייה הפורמלית באים לידי ביטוי גרפי בשרטוט האוטומט. הסימולטור יאיר עבורכם אך ורק את החלקים הרלוונטיים כדי לקבע את ההבנה.</p>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-stretch min-h-[400px]">
+                        <!-- Left Panel: Buttons -->
+                        <div class="w-full md:w-1/3 bg-slate-50 p-6 flex flex-col gap-3 border-l border-slate-200">
+                            <h4 class="font-bold text-slate-700 mb-2">בחרו איבר להארה:</h4>
+                            <button onclick="focusSim1('Q')" class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-Q">
+                                <span class="font-bold text-blue-600 text-lg">$Q$</span> - קבוצת המצבים
+                            </button>
+                            <button onclick="focusSim1('Sigma')" class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-Sigma">
+                                <span class="font-bold text-amber-600 text-lg">$\Sigma$</span> - האלפבית (הקלטים)
+                            </button>
+                            <button onclick="focusSim1('q0')" class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-q0">
+                                <span class="font-bold text-slate-800 text-lg">$q_0$</span> - המצב ההתחלתי
+                            </button>
+                            <button onclick="focusSim1('F')" class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-F">
+                                <span class="font-bold text-emerald-600 text-lg">$F$</span> - מצבי הקבלה
+                            </button>
+                            <button onclick="focusSim1('delta')" class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-delta">
+                                <span class="font-bold text-purple-600 text-lg">$\delta$</span> - פונקציית המעברים
+                            </button>
+                            <button onclick="focusSim1('all')" class="mapping-btn bg-slate-200 shadow-sm p-3 rounded text-center mt-auto font-bold" id="btn-sim1-all">הצג את הדיאגרמה השלמה</button>
+                        </div>
+                        
+                        <!-- Right Panel: SVG -->
+                        <div class="w-full md:w-2/3 bg-white relative flex items-center justify-center p-8">
+                            <div id="sim1-info" class="absolute top-4 right-4 bg-blue-50 text-blue-800 p-3 rounded border border-blue-200 text-sm max-w-xs opacity-0 transition-opacity"></div>
+                            
+                            <svg width="400" height="300" viewBox="0 0 400 300" id="sim1-svg">
+                                <defs>
+                                    <marker id="arrow-sim1" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                        <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" class="sim1-arrow" />
+                                    </marker>
+                                </defs>
+                                <!-- Start -->
+                                <line x1="20" y1="150" x2="60" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-sim1)" class="svg-elem sim1-q0 sim1-delta" />
+                                <text x="20" y="140" fill="#64748b" font-family="sans-serif" class="svg-elem sim1-q0">Start</text>
+
+                                <!-- q0 -->
+                                <circle cx="100" cy="150" r="30" fill="#f8fafc" stroke="#334155" stroke-width="2" class="svg-elem sim1-Q sim1-q0" />
+                                <text x="88" y="156" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" class="svg-elem sim1-Q sim1-q0">q0</text>
+
+                                <!-- q1 -->
+                                <circle cx="220" cy="80" r="30" fill="#f8fafc" stroke="#334155" stroke-width="2" class="svg-elem sim1-Q" />
+                                <text x="208" y="86" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" class="svg-elem sim1-Q">q1</text>
+
+                                <!-- q2 (Accept) -->
+                                <circle cx="340" cy="150" r="30" fill="#f8fafc" stroke="#334155" stroke-width="2" class="svg-elem sim1-Q sim1-F" />
+                                <circle cx="340" cy="150" r="24" fill="none" stroke="#334155" stroke-width="2" class="svg-elem sim1-Q sim1-F" />
+                                <text x="328" y="156" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" class="svg-elem sim1-Q sim1-F">q2</text>
+
+                                <!-- Transitions -->
+                                <!-- q0 -> q1 (a) -->
+                                <path d="M 120 130 Q 170 80 190 80" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-sim1)" class="svg-elem sim1-delta sim1-Sigma" />
+                                <text x="140" y="95" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" class="svg-elem sim1-delta sim1-Sigma">a</text>
+
+                                <!-- q1 -> q2 (b) -->
+                                <path d="M 245 95 Q 295 120 315 130" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-sim1)" class="svg-elem sim1-delta sim1-Sigma" />
+                                <text x="280" y="105" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" class="svg-elem sim1-delta sim1-Sigma">b</text>
+
+                                <!-- q0 -> q2 (c) -->
+                                <path d="M 130 150 L 300 150" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-sim1)" class="svg-elem sim1-delta sim1-Sigma" />
+                                <text x="210" y="140" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" class="svg-elem sim1-delta sim1-Sigma">c</text>
+
+                                <!-- q2 loop (a,b) -->
+                                <path d="M 355 125 C 400 70, 410 180, 368 165" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-sim1)" class="svg-elem sim1-delta sim1-Sigma" />
+                                <text x="385" y="120" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" class="svg-elem sim1-delta sim1-Sigma">a,b</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-end items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-2-2')" class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 2.2: DFA
+                 ============================== -->
+            <div id="module-2-2" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-emerald-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.2</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">DFA: אוטומט סופי דטרמיניסטי</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מה המשמעות של "דטרמיניזם"?</h3>
+                    <p class="mb-4">האות <b>D</b> בשם DFA מייצגת <i>Deterministic</i>. דטרמיניזם משמעותו <b>וודאות מוחלטת ויחידות</b>.</p>
+                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 mb-4 rounded-l-lg text-slate-700">
+                        תחשבו על האוטומט הדטרמיניסטי בתור רכבת שנמצאת על מסילה. בכל פעם שהרכבת מגיעה לצומת (קוראת אות מהקלט), יש לה רק כיוון אחד ויחיד אליו היא יכולה לפנות. הנהג לא צריך לנחש לאן לנסוע, והוא לא יכול פתאום להיעלם או לנסוע בשני מסלולים במקביל. הכל קבוע וידוע מראש.
+                    </div>
+                    <p class="mb-4">כשאנחנו קוראים לאוטומט "דטרמיניסטי", הכוונה היא שבכל רגע נתון בחישוב שלו - יש לו מסלול אחד ויחיד להמשיך בו. מבחינה פורמלית טהורה, זה אומר שפונקציית המעברים $\delta(q, \sigma)$ מחזירה תמיד בדיוק <b>מצב יעד אחד ויחיד</b>. מכל מצב $q$, חייב לצאת חץ אחד בדיוק עבור כל אות מאלפבית האוטומט.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הפונקציה המורחבת: איך רצים על מילה שלמה?</h3>
+                    <p class="mb-4">הפונקציה $\delta$ הבסיסית יודעת לטפל רק ב<b>אות אחת בכל פעם</b>. אבל אנחנו רוצים להאכיל את האוטומט במילים ארוכות כמו "110". כדי לגשר על הפער בין עיבוד של אות בודדת לעיבוד של מילה שלמה, התיאוריה נזקקת לכלי עזר: <b>הפונקציה המורחבת</b>, המסומנת כ-$\hat{\delta}$ ("דלתא כובע").</p>
+                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 mb-4 rounded-l-lg text-slate-700">
+                        "דלתא" הרגילה היא כמו צעד אחד קדימה. "דלתא כובע" היא כמו Waze שמקבל את נקודת ההתחלה (המצב הנוכחי) ואת מסלול הנסיעה כולו (המחרוזת השלמה), ואומר לנו במכה אחת <b>איפה נמצא את עצמנו בסוף המסע</b>. במקום לכתוב את הפונקצייה שוב ושוב עבור כל אות, דלתא כובע מבצעת את כל הצעדים בבת אחת ומחזירה את המצב הסופי.
+                    </div>
+                    <p class="mb-4">באמצעות הפונקציה המורחבת, ניתן להגדיר בצורה אלגנטית ומדויקת מהי <b>השפה שאוטומט $M$ מזהה</b> ($L(M)$). השפה מוגדרת פשוט כאוסף כל המחרוזות, שאם נפעיל עליהן את "דלתא כובע" החל ממצב ההתחלה, נסיים בתוך קבוצת המצבים המקבלים ($F$):</p>
+                    <p class="text-center text-xl my-6 bg-white p-4 rounded shadow-sm border font-serif text-slate-800">
+                        $L(M) = \{w \mid \hat{\delta}(q_0, w) \in F\}$
+                    </p>
+                </div>
+
+                <div class="theory-box border-emerald-300">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">תכונות סגירות של שפות רגולריות</h3>
+                    <p class="mb-4">למדנו שמשפחת השפות הרגולריות (שהן השפות שאפשר לבנות עבורן DFA) "סגורה" תחת מספר רב של פעולות מתמטיות. במילים פשוטות, אם שתי שפות הן רגולריות, אזי גם האיחוד שלהן, החיתוך שלהן, והמשלים שלהן יהיו שפות רגולריות. איך נוכיח זאת? נבנה DFA חדש!</p>
+                    
+                    <h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">1. סגירות למשלים (Complement)</h4>
+                    <p class="mb-4">נניח שיש לנו מכונה M שמקבלת את השפה $L$. איך נבנה מכונה שמקבלת את כל מה ש-M דוחה, ודוחה את כל מה ש-M מקבלת? זה פשוט: פשוט נהפוך את כל המצבים המקבלים של M ללא-מקבלים, ואת הלא-מקבלים למקבלים. אבל זהירות: הוכחה זו נכונה <b>אך ורק ב-DFA</b>. למה? כי ב-DFA כל מחרוזת מסיימת בדיוק במצב אחד בטוח. אם הוא היה מקבל - הוא יהפוך לדוחה. ב-NFA, הטריק הזה נכשל.</p>
+                    
+                    <h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">2. סגירות לחיתוך ואיחוד: בניית "מכפלה קרטזית"</h4>
+                    <p class="mb-4">נניח שיש לנו שתי מכונות (שתי מערכות חוקים). אנו רוצים לבנות מכונת "על" שבודקת את שני התנאים במקביל. הפתרון הוא לבנות מצבים המורכבים מזוגות של מצבים, למשל: "עכשיו אני גם במצב 2 של המכונה הראשונה, וגם במצב 5 של השנייה". המעבר מהמצב הזה לאור קלט יהיה פשוט ההפעלה של שתי המכונות במקביל. כך אנחנו יוצרים אוטומט שגודלו כגודל מכפלת המצבים (Product Construction). ההבדל בין איחוד לחיתוך יתבטא אך ורק בהגדרת המצבים המקבלים (באחד נדרוש שלפחות אחד יקבל, ובשני נדרוש ששניהם יקבלו).</p>
+                    
+                    <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 mb-4 rounded-l-lg text-slate-700">
+                        <b>העמקה: הוכחת בנייה והיעדר יעילות</b><br>
+                        ההוכחות לסגירות (כמו משפט 1.25) הן לרוב <b>הוכחות בנייה</b> - הן לא רק מוכיחות שקיים אוטומט, אלא מראות בדיוק איך לבנות אותו מתוך האוטומטים הקיימים. עם זאת, אוטומט שמיוצר בצורה כזו אינו בהכרח יעיל או "טבעי". למשל, אם נפעיל את בניית המכפלה הקרטזית על שפה $A$ עם עצמה ($A \cup A$), נקבל אוטומט בגודל $n^2$, אף על פי שברור שאפשר להסתפק באוטומט המקורי בגודל $n$. מטרת ההוכחה היא לשכנע אותנו בקיום האוטומט, ולא למצוא את האוטומט המינימלי!
+                    </div>
+
+                    <h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">3. סגירות לשרשור וסגור קליני: למה צריך אי-דטרמיניזם?</h4>
+                    <p class="mb-4">פעולת השרשור משמרת גם היא רגולריות (משפט 1.26), אבל כאן אנו נתקלים בבעיה עם DFA: אם נרצה לזהות שרשור של $A$ ו-$B$, המחרוזת אמורה להישבר למילה מ-$A$ ולמילה מ-$B$. הבעיה היא שה-DFA לא יודע "מתי" נגמרת מילה ב-$A$ ומתחילה מילה ב-$B$ במהלך קריאת הקלט! אילו היינו יודעים את נקודת השבירה, החיים היו קלים. מכיוון שאיננו יודעים, נצטרך כלי חדש שיאפשר לאוטומט "לנחש" את מקום השבירה. כאן בדיוק נכנס לתמונה המושג <b>אי-דטרמיניזם</b> שיוצג בחלק הבא.</p>
+                </div>
+
+                <!-- 2.2 Advanced DFA Runner -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-slate-800 p-4 text-white text-center font-bold text-xl flex justify-between items-center">
+                        <span>כלי עזר: ריצת המכונה הדטרמיניסטית</span>
+                        <span class="text-sm font-normal bg-emerald-600 px-3 py-1 rounded">דוגמה ויזואלית ל-$\hat{\delta}$</span>
+                    </div>
+                    <div class="p-8 bg-slate-50 flex flex-col items-center">
+                        <p class="mb-6 text-center text-slate-600 max-w-lg">בואו נראה את הדטרמיניזם בפעולה. האוטומט למטה מזהה שפה פשוטה (כל מחרוזת שמכילה את תת-המחרוזת '01'). שימו לב כיצד מכל מצב יוצאים בדיוק 2 חצים (ל-0 ול-1), ושבכל רגע נתון רק מצב אחד דולק.</p>
+                        
+                        <div class="relative w-full max-w-[500px] h-48 ltr mx-auto mb-10" dir="ltr" id="dfa-sim2-canvas">
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1;">
+                                <defs>
+                                    <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" /></marker>
+                                </defs>
+                                <!-- q0 to q0 (1) -->
+                                <path d="M 50 120 C 20 60, 80 60, 50 120" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"/>
+                                <text x="45" y="55" fill="#3b82f6" font-family="monospace" font-weight="bold">1</text>
+                                <!-- q0 to q1 (0) -->
+                                <path d="M 80 150 L 220 150" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"/>
+                                <text x="145" y="140" fill="#3b82f6" font-family="monospace" font-weight="bold">0</text>
+                                <!-- q1 to q1 (0) -->
+                                <path d="M 250 120 C 220 60, 280 60, 250 120" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"/>
+                                <text x="245" y="55" fill="#3b82f6" font-family="monospace" font-weight="bold">0</text>
+                                <!-- q1 to q2 (1) -->
+                                <path d="M 280 150 L 420 150" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"/>
+                                <text x="345" y="140" fill="#3b82f6" font-family="monospace" font-weight="bold">1</text>
+                                <!-- q2 loop (0,1) -->
+                                <path d="M 450 120 C 420 60, 480 60, 450 120" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow2)"/>
+                                <text x="435" y="55" fill="#3b82f6" font-family="monospace" font-weight="bold">0,1</text>
+                            </svg>
+
+                            <div id="sim2-q0" class="node active" style="left: 20px; top: 120px;">q0</div>
+                            <div id="sim2-q1" class="node" style="left: 220px; top: 120px;">q1</div>
+                            <div id="sim2-q2" class="node accept" style="left: 420px; top: 120px;">q2</div>
+                        </div>
+
+                        <div class="w-full max-w-md bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                            <label class="block text-slate-500 font-bold mb-2">הקלידו מחרוזת בינארית:</label>
+                            <input type="text" id="sim2-input" class="glass-input w-full text-center text-2xl tracking-[0.3em] font-mono p-3 rounded" value="10010">
+                            <div class="flex gap-2 mt-4">
+                                <button onclick="runSim2()" id="btn-run-sim2" class="flex-1 bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition">הפעילו אנימציית ריצה</button>
+                                <button onclick="resetSim2()" class="bg-slate-200 text-slate-800 font-bold py-3 px-6 rounded hover:bg-slate-300 transition">איפוס</button>
+                            </div>
+                            <div id="sim2-feed" class="mt-4 h-8 font-mono font-bold text-lg text-slate-700"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-2-1')" class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-2-3')" class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 2.3: NFA & SUBSET CONSTRUCTION
+                 ============================== -->
+            <div id="module-2-3" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-amber-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.3</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">NFA: המודל האי-דטרמיניסטי</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הפסקת עבודה ליניארית, מעבר ליקומים מקבילים</h3>
+                    <p class="mb-4">במודל הקודם (DFA), ראינו שהמכונה היתה "כבולה" למסלול קשיח אחד. היא לעולם לא יכלה לנחש. בפרק זה אנו מרחיבים את הגדרות המכונה ויוצרים את ה-<b>NFA</b> (אוטומט סופי לא-דטרמיניסטי). ב-NFA אנו מקלים על החוקים. לכל מצב מותר שיהיו מספר חצים שיוצאים ממנו לאותה האות. מותר גם שלא יצא אף חץ. מותר גם לחץ לא לקרוא אות בכלל (מעבר-$\epsilon$).</p>
+                    <p class="mb-4"><b>איך זה עובד?</b> כאשר ה-NFA נתקל בפיצול (שתי אפשרויות לאותו קלט), הוא למעשה "מתפצל" לשני יקומים במקביל. הוא מפעיל חוט מחשבה נפרד עבור כל אחת מהאפשרויות. מילה נחשבת כמתקבלת אם <b>לפחות אחד</b> מהחוטים הללו (היקומים המקבילים) מסיים את דרכו במצב מקבל.</p>
+                </div>
+
+                <div class="theory-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כוח חישובי מול קומפקטיות: מדוע אנו זקוקים ל-NFA?</h3>
+                    <p class="mb-4">אחרי שמבינים של-NFA יש כוח "לנחש" ולהריץ חוטים במקביל, עולה השאלה המתבקשת מאליה: <b>האם ה-NFA חזק יותר מה-DFA?</b> האם בזכות יכולת הניחוש שלו הוא מסוגל לחשב בעיות ולזהות שפות ש-DFA מסכן לא היה מסוגל לזהות?</p>
+                    <p class="mb-4">התשובה למרבה הפלא היא <b>לא</b>. משפט השקילות קובע ש-DFA ו-NFA שקולים לחלוטין. לכל NFA קיים DFA שקול שמזהה בדיוק את אותה השפה. </p>
+                    <p class="mb-4">אם כך, מדוע המודל הזה בכלל קיים? התשובה היא קומפקטיות ואלגנטיות. NFA מאפשר לבטא שפות מורכבות בצורה קצרה מאוד ולנחש דברים ש-DFA לא יכול "לדעת". <b>למשל:</b> זיהוי שפה שבה התו השלישי מהסוף הוא '1'. DFA יצטרך לזכור את כל שלוש האותיות האחרונות שקרא בכל רגע נתון (כי הוא אף פעם לא יודע מתי הסוף מגיע). לעומתו, NFA פשוט יכול "לנחש" שהוא הגיע לתו השלישי מהסוף, לעבור למצב חדש שבודק שהתו הוא '1', ואז לאפשר קריאה של עוד בדיוק 2 תווים כלשהם לפני הסיום. תיאורטית, המרה של NFA קטן ל-DFA שקול עשויה לדרוש כמות אקספוננציאלית של מצבים (כל תת-קבוצה אפשרית ב-NFA צריכה לקבל מצב משלה ב-DFA, עד ל-$2^n$ מצבים).</p>
+                </div>
+
+                <div class="theory-box border-amber-300">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">אלגוריתם המרה: Subset Construction</h3>
+                    <p class="mb-4">כדי להוכיח את שקילות המודלים באופן פורמלי, הקורס מלמד אלגוריתם קונסטרוקטיבי הממיר כל NFA נתון ל-DFA שקול לו. אלגוריתם זה נקרא "המרת קבוצת החזקה". הרעיון שלו פשוט וגאוני: ה-DFA שאנחנו נבנה יהיה מכונה ש"עוקבת" במדויק אחר כל המצבים הפעילים המקבילים שיש ל-NFA בכל שלב, ואורזת אותם למצב אחד בודד ב-DFA. אם ב-NFA היו $k$ מצבים, ב-DFA יכולים להיות עד $2^k$ מצבים.</p>
+                    <ol class="list-decimal list-inside space-y-3 text-slate-700 font-medium">
+                        <li><b>סגור אפסילון התחלתי ($\varepsilon$-closure):</b> ה-DFA החדש מתחיל באריזת מצב ההתחלה של ה-NFA יחד עם כל המצבים אליהם הוא יכול לגלוש ב"חינם" (על ידי חצי אפסילון, מבלי לקרוא קלט). </li>
+                        <li><b>חישוב מעברים משותף:</b> לכל אות מ-$\Sigma$, אנו בודקים עבור חבילת המצבים שלנו ב-DFA החדש לאן כל אחד מהמצבים הפנימיים יכול ללכת. אנו אוספים את כל היעדים חזרה לקבוצה אחת, ומוסיפים גם את סגור האפסילון שלהם. זה הופך להיות מצב היעד ב-DFA!</li>
+                        <li><b>קביעת מצבים מקבלים:</b> בסיום התהליך, מצב מקבל ב-DFA יהיה כל חבילה (תת-קבוצה) שמכילה בתוכה <b>לפחות מצב מקבל אחד</b> של ה-NFA המקורי. זה מייצג את החוק שאם חוט אחד במקביל הצליח - האוטומט כולו קיבל.</li>
+                    </ol>
+                </div>
+
+                <div class="concept-box border-l-4 border-amber-500 bg-amber-50/50 mt-8">
+                    <h3 class="text-2xl font-bold text-amber-900 mb-4">הקסם של $\varepsilon$: הוכחות סגירות בעזרת NFA</h3>
+                    <p class="mb-4">זוכרים שראינו כמה קשה היה להוכיח סגירות לשרשור בעזרת DFA? בעזרת NFA, ההוכחות האלו הופכות להיות כמעט טריוויאליות (משפטים 1.45, 1.47, 1.49 בספר). הרעיון הוא להשתמש במעברי $\varepsilon$ כדי לחבר מכונות קיימות ($N_1$ ו-$N_2$) למכונה חדשה:</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-800">
+                        <li><b>איחוד (Union):</b> יוצרים מצב התחלתי חדש ומוציאים ממנו שני מעברי $\varepsilon$ - אחד למצב ההתחלתי של $N_1$ והשני למצב ההתחלתי של $N_2$. המכונה "מנחשת" לאיזו משתי השפות המילה שייכת.</li>
+                        <li><b>שרשור (Concatenation):</b> לוקחים את כל המצבים המקבלים של המכונה הראשונה $N_1$, הופכים אותם ללא-מקבלים, ומוציאים מכל אחד מהם חץ $\varepsilon$ אל המצב ההתחלתי של המכונה השנייה $N_2$. האוטומט "מנחש" היכן בדיוק נגמרה המילה הראשונה ומתחילה השנייה.</li>
+                        <li><b>כוכב-קליני (Kleene Star):</b> מוסיפים מצב התחלה חדש שהוא גם מקבל (כדי לקבל את המילה הריקה), ומוציאים ממנו חץ $\varepsilon$ למצב ההתחלה המקורי. בנוסף, מכל מצב מקבל מקורי מוציאים חץ $\varepsilon$ חזרה למצב ההתחלה המקורי, כדי לאפשר את ה"לולאה" של קריאת מילים נוספות.</li>
+                    </ul>
+                </div>
+
+                <!-- 2.3 NFA Tree Visualizer -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">
+                        כלי עזר: סימולטור התפצלות היקומים של ה-NFA
+                    </div>
+                    <div class="p-8 bg-slate-50 flex flex-col items-center">
+                        <p class="mb-6 text-center text-slate-600 max-w-lg">
+                            כדי להבין מה באמת קורה בתוך NFA, עלינו לראות את עץ המצבים גדל. האוטומט בדוגמה זו מחפש שהאות השניה מסוף המחרוזת תהיה תמיד '1'. הוא "מנחש" מתי הסוף מגיע. צפו מה קורה עם כל אות הנקראת. 
+                        </p>
+                        
+                        <div id="sim3-tree-container" class="w-full max-w-2xl min-h-[300px] border border-dashed border-slate-300 rounded-xl bg-white p-6 relative overflow-x-auto ltr" dir="ltr">
+                            <div class="text-center text-slate-400 font-bold pt-20" id="sim3-placeholder">הזן מחרוזת מטה ולחץ כדי לבנות את עץ החישוב המלא...</div>
+                        </div>
+
+                        <div class="w-full max-w-md mt-6 text-center">
+                            <input type="text" id="sim3-input" class="glass-input w-full text-center text-2xl tracking-[0.2em] font-mono p-3 rounded" value="010" placeholder="רק 0 ו-1">
+                            <div class="flex gap-2 mt-4">
+                                <button onclick="runSim3()" id="btn-run-sim3" class="flex-1 bg-amber-500 text-white font-bold py-3 rounded hover:bg-amber-600 transition">צייר את מסלולי העץ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-2-2')" class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-2-4')" class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 2.4: REGULAR EXPRESSIONS
+                 ============================== -->
+            <div id="module-2-4" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-rose-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.4</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">ביטויים רגולריים ושקילויות</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">שפות מנקודת מבט אלגברית</h3>
+                    <p class="mb-4">אחרי שלמדנו לייצג שפות באמצעות "ציורים" (גרפים של מצבים ומעברים), התיאוריה מציגה לנו גישה חדשה לגמרי לייצוג שפה - הגישה האלגברית. ביטוי רגולרי (Regular Expression) הוא בעצם <b>נוסחה מתמטית</b> המתארת אילו מחרוזות חוקיות בשפה.</p>
+                    <p class="mb-2">ההגדרה הפורמלית של ביטוי רגולרי בנויה מ-6 תנאים רקורסיביים. $R$ הוא ביטוי רגולרי אם הוא אחד מאלה:</p>
+                    <ul class="list-decimal list-inside space-y-1 mb-4 text-slate-700 bg-white p-4 rounded border">
+                        <li>$a$ עבור אות כלשהי $a \in \Sigma$</li>
+                        <li>$\varepsilon$ (מחרוזת ריקה)</li>
+                        <li>$\emptyset$ (השפה הריקה)</li>
+                        <li>$(R_1 \cup R_2)$ כאשר $R_1$ ו-$R_2$ הם ביטויים רגולריים (איחוד)</li>
+                        <li>$(R_1 \circ R_2)$ כאשר $R_1$ ו-$R_2$ הם ביטויים רגולריים (שרשור)</li>
+                        <li>$(R_1^*)$ כאשר $R_1$ הוא ביטוי רגולרי (סגור קליני)</li>
+                    </ul>
+                </div>
+
+                <div class="theory-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">משפט קליני: שקילות מושלמת</h3>
+                    <p class="mb-4">זהו אחד המשפטים היפים במדעי המחשב התיאורטיים. המשפט מוכיח כי <b>אוטומטים סופיים וביטויים רגולריים מתארים בדיוק את אותן השפות</b>. אם תצליחו לכתוב ביטוי רגולרי לשפה מסוימת, אזי בהכרח ניתן לבנות עבורה DFA (על ידי הרכבת NFA מתוך חלקי הביטוי והמרתו). אם תצליחו לבנות עבור שפה מסוימת DFA - בהכרח ניתן לכתוב עבורה נוסחת ביטוי רגולרי מוגדרת-היטב.</p>
+                    <p class="mb-4">כדי להוכיח שאוטומט סופי יכול להיות מומר לביטוי רגולרי, אנו משתמשים באלגוריתם המבוסס על מודל עזר בשם <b>GNFA (אוטומט לא-דטרמיניסטי מוכלל)</b>. ב-GNFA מותר לנו לשים ביטויים רגולריים שלמים על החצים שבין המצבים, ויש לו 3 חוקי מבנה נוקשים שמטרתם להקל על האלגוריתם:</p>
+                    <ul class="list-disc list-inside space-y-2 mb-4 text-slate-700 font-medium">
+                        <li>מצב התחלה חדש שיש ממנו חצי $\varepsilon$ לכל שאר המצבים, אך אין אף חץ שנכנס אליו.</li>
+                        <li>מצב מקבל יחיד וחדש, שיש אליו חצי $\varepsilon$ מכל שאר המצבים, אך אין אף חץ שיוצא ממנו.</li>
+                        <li>בין כל שני מצבים פנימיים (כולל מצב לעצמו) יש <b>בדיוק חץ אחד</b> בכיוון אחד, וחץ אחד בכיוון ההפוך (אם במקור לא היה מעבר, שמים על החץ $\emptyset$).</li>
+                    </ul>
+                </div>
+
+                <div class="theory-box border-rose-300">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הבנת ההיגיון באלגוריתם "תלישת הצמתים"</h3>
+                    <p class="mb-4">כאשר אנו רוצים להמיר אוטומט לביטוי רגולרי באמצעות GNFA, אנו עושים זאת על ידי סילוק הדרגתי של המצבים הפנימיים ("תלישה"). כיצד עובדת המתמטיקה של "קיזוז" צומת?</p>
+                    <p class="mb-4">נניח שאנו מוחקים צומת $X$ שנמצא בין צומת $A$ לצומת $B$. כדי לא לאבד מידע, עלינו לבדוק מחדש איך מגיעים מ-$A$ ל-$B$. המסלול החדש יהיה איחוד (Union) בין: (1) המסלול הקיים הישיר מ-$A$ ל-$B$ - אם היה כזה, ו-(2) המסלול העקיף שעבר דרך $X$.</p>
+                    <p class="mb-4 font-mono bg-slate-100 p-2 rounded text-center">R(A,B)_new = R(A,B)_old ∪ R(A,X) · R(X,X)* · R(X,B)</p>
+                    <p class="mb-4">שימו לב לגאונות שבנוסחה: כדי לעבור דרך $X$, אנחנו צועדים מ-$A$ ל-$X$ (זה החלק הראשון). ואז, מותר לנו להישאר על $X$ ולהסתובב בלולאות שלו כמה פעמים שנרצה - זו משמעות ה-$^*$ (החלק האמצעי). ולבסוף, אנחנו יוצאים מ-$X$ לכיוון $B$ (החלק השלישי).</p>
+                </div>
+
+                <!-- 2.4 Regex Visualizer -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">
+                        כלי עזר: מנוע התאמת ביטויים רגולריים
+                    </div>
+                    <div class="p-8 bg-slate-50 flex flex-col items-center">
+                        <p class="text-center text-slate-600 mb-6 max-w-lg">
+                            אחד האתגרים הגדולים בביטויים רגולריים הוא להבין על איזה חלק מהקלט כל חלק מהביטוי משתלט. הסימולטור הבא יקבל מכם ביטוי רגולרי ומחרוזת בוחן, ויצבע בדיוק היכן קיימת תאימות מוחלטת לשפה שיצרתם.
+                        </p>
+                        
+                        <div class="w-full max-w-lg space-y-4 ltr" dir="ltr">
+                            <div>
+                                <label class="block text-slate-500 font-bold mb-1 text-sm text-right">ביטוי רגולרי אלגברי (השתמשו ב-`+` או `|` עבור איחוד)</label>
+                                <input type="text" id="sim4-regex" class="glass-input w-full font-mono text-xl p-3 rounded" value="(0|1)*10">
+                                <div id="sim4-error" class="regex-error text-right"></div>
+                            </div>
+                            <div>
+                                <label class="block text-slate-500 font-bold mb-1 text-sm text-right">הקלידו מחרוזת נבדקת מלאה</label>
+                                <input type="text" id="sim4-text" class="glass-input w-full font-mono text-xl p-3 rounded" value="00111001">
+                            </div>
+                            
+                            <button onclick="runSim4()" class="w-full bg-rose-600 text-white font-bold py-3 rounded-lg shadow-md hover:bg-rose-700 transition">הפעילו חיפוש תבניות</button>
+
+                            <div class="mt-6 p-6 bg-white border border-slate-200 rounded-xl text-center min-h-[100px] flex items-center justify-center">
+                                <div id="sim4-result" class="font-mono text-2xl tracking-widest break-all"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-2-3')" class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-2-5')" class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                </div>
+            </div>
+
+
+
+        </div>
+    </main>
+
+    <!-- Modal Background and Container for American Questions -->
+    <div id="questions-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
+        <div class="bg-white w-[90vw] md:w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300" id="modal-container">
+            
+            <button onclick="closeModal()" class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+                <div class="flex items-center gap-4">
+                    <div class="bg-rose-100 text-rose-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">?</div>
+                    <div>
+                        <h2 id="modal-title" class="text-3xl font-black text-slate-800 tracking-tight">תרגול שאלות הבנה אקדמית</h2>
+                        <p id="modal-subtitle" class="text-slate-500 font-medium">פרק X</p>
+                    </div>
+                </div>
+                <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+                <div id="q-content" class="max-w-3xl mx-auto pb-10">
+                    <!-- Question injected here -->
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-slate-100 bg-white flex justify-between items-center z-10">
+                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-6 py-2 rounded-xl text-slate-500 font-bold hover:bg-slate-100 transition-colors opacity-50 cursor-not-allowed">
+                    הקודם
+                </button>
+                <div class="flex gap-1" id="q-dots"></div>
+                <button id="btn-modal-next" onclick="nextQuestion()" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">
+                    הבא
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Scripts -->
+    <script>
+        // Init MathJax Safely
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    MathJax.typesetPromise().catch(e => console.log('Mathjax error:', e));
+                }
+            } catch (e) { console.error("Init error:", e); }
+        });
+
+        function toggleSidebar() { document.body.classList.toggle('sidebar-collapsed'); }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
+            
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-nav');
+            
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise().catch(e => console.log(e));
+            }
+        }
+
+        // --- SIMULATOR 1: Interactive Mapping Focus ---
+        const sim1Data = {
+            'Q': { text: "קבוצת המצבים: המקומות שבהם המכונה יכולה להיות", classes: ['sim1-Q'] },
+            'Sigma': { text: "אלפבית: הקלטים שכתובים על החצים", classes: ['sim1-Sigma'] },
+            'q0': { text: "מצב התחלתי: החץ הנכנס מבחוץ והמצב הראשון", classes: ['sim1-q0'] },
+            'F': { text: "מצבים מקבלים: מעגלים כפולים המאשרים קלט", classes: ['sim1-F'] },
+            'delta': { text: "פונקציית מעברים: כלל החצים (ולאן הם לוקחים אותנו)", classes: ['sim1-delta'] }
+        };
+
+        function focusSim1(key) {
+            // reset UI
+            document.querySelectorAll('.mapping-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.svg-elem').forEach(el => {
+                el.classList.remove('svg-focused', 'svg-dimmed');
+            });
+            
+            const infoBox = document.getElementById('sim1-info');
+            
+            if(key === 'all') {
+                infoBox.style.opacity = '0';
+                return;
+            }
+
+            document.getElementById('btn-sim1-' + key).classList.add('active');
+            
+            // Dim all, focus specific
+            document.querySelectorAll('.svg-elem').forEach(el => el.classList.add('svg-dimmed'));
+            
+            sim1Data[key].classes.forEach(cls => {
+                document.querySelectorAll('.' + cls).forEach(el => {
+                    el.classList.remove('svg-dimmed');
+                    el.classList.add('svg-focused');
+                });
+            });
+
+            infoBox.innerHTML = `<b>${key}:</b> ${sim1Data[key].text}`;
+            infoBox.style.opacity = '1';
+        }
+
+
+        // --- SIMULATOR 2: Advanced DFA Engine ---
+        let sim2Interval = null;
+        // DFA for "contains 01". q0->(0)->q1, q1->(1)->q2. q2 is accept and trap.
+        const dfa2Graph = {
+            'q0': { '0': 'q1', '1': 'q0' },
+            'q1': { '0': 'q1', '1': 'q2' },
+            'q2': { '0': 'q2', '1': 'q2' } // Trap accept
+        };
+
+        function runSim2() {
+            clearInterval(sim2Interval);
+            let inputStr = document.getElementById('sim2-input').value.replace(/[^01]/g, '');
+            document.getElementById('sim2-input').value = inputStr;
+            let feed = document.getElementById('sim2-feed');
+            
+            document.querySelectorAll('#dfa-sim2-canvas .node').forEach(n => n.classList.remove('active', 'rejecting', 'accepting'));
+            
+            let curr = 'q0';
+            document.getElementById('sim2-' + curr).classList.add('active');
+            let idx = 0;
+            
+            if(!inputStr) { feed.innerHTML = ""; return; }
+            document.getElementById('btn-run-sim2').disabled = true;
+            
+            sim2Interval = setInterval(() => {
+                if(idx < inputStr.length) {
+                    let char = inputStr[idx];
+                    feed.innerHTML = `הפונקציה המורחבת קוראת ${char}... מ-${curr} עוברים אל-${dfa2Graph[curr][char]}`;
+                    
+                    document.getElementById('sim2-' + curr).classList.remove('active');
+                    curr = dfa2Graph[curr][char];
+                    document.getElementById('sim2-' + curr).classList.add('active');
+                    idx++;
+                } else {
+                    clearInterval(sim2Interval);
+                    document.getElementById('btn-run-sim2').disabled = false;
+                    if(curr === 'q2') {
+                        feed.innerHTML = `<span class="text-emerald-600">הריצה הושלמה: המחרוזת התקבלה בהצלחה ב-${curr} ($F$).</span>`;
+                        document.getElementById('sim2-' + curr).classList.replace('active', 'accepting');
+                    } else {
+                        feed.innerHTML = `<span class="text-rose-600">הריצה הושלמה: המחרוזת נדחתה. נותרנו מחוץ ל-$F$.</span>`;
+                        document.getElementById('sim2-' + curr).classList.replace('active', 'rejecting');
+                    }
+                }
+            }, 800);
+        }
+
+        function resetSim2() {
+            clearInterval(sim2Interval);
+            document.querySelectorAll('#dfa-sim2-canvas .node').forEach(n => n.classList.remove('active', 'rejecting', 'accepting'));
+            document.getElementById('sim2-q0').classList.add('active');
+            document.getElementById('sim2-feed').innerHTML = '';
+            document.getElementById('sim2-input').value = '';
+            document.getElementById('btn-run-sim2').disabled = false;
+        }
+
+        // --- SIMULATOR 3: NFA Tree Engine ---
+        function runSim3() {
+            const container = document.getElementById('sim3-tree-container');
+            let inputStr = document.getElementById('sim3-input').value.replace(/[^01]/g, '');
+            document.getElementById('sim3-input').value = inputStr;
+            if(!inputStr) return;
+
+            document.getElementById('btn-run-sim3').disabled = true;
+            container.innerHTML = `<div class="nfa-tree-row" id="row-0"><div class="nfa-tree-node" id="n-0-0">A</div></div>`;
+            
+            let activeStates = [{ id: 'n-0-0', state: 'A', xPos: 0 }]; 
+            let level = 0;
+
+            let interval = setInterval(() => {
+                if(level < inputStr.length) {
+                    let char = inputStr[level];
+                    level++;
+                    
+                    let nextStates = [];
+                    let newHtml = `<div class="nfa-tree-row" id="row-${level}">`;
+                    
+                    activeStates.forEach((st, idx) => {
+                        if(st.state === 'A') {
+                            newHtml += `<div class="flex gap-4">`;
+                            newHtml += `<div class="nfa-tree-node" id="n-${level}-${nextStates.length}">A</div>`;
+                            nextStates.push({id: `n-${level}-${nextStates.length}`, state: 'A'});
+                            if(char === '1') {
+                                newHtml += `<div class="nfa-tree-node" id="n-${level}-${nextStates.length}">B</div>`;
+                                nextStates.push({id: `n-${level}-${nextStates.length}`, state: 'B'});
+                            }
+                            newHtml += `</div>`;
+                        }
+                        else if(st.state === 'B') {
+                            newHtml += `<div class="nfa-tree-node" id="n-${level}-${nextStates.length}">C</div>`;
+                            nextStates.push({id: `n-${level}-${nextStates.length}`, state: 'C'});
+                        }
+                        else if(st.state === 'C') {
+                            newHtml += `<div class="nfa-tree-node dead">X</div>`; // Dies
+                        }
+                    });
+                    
+                    newHtml += `</div>`;
+                    container.innerHTML += `<div class="text-center font-bold text-slate-400 my-2">-- מתפצל בקריאת ${char} --</div>` + newHtml;
+                    activeStates = nextStates;
+                    container.scrollTop = container.scrollHeight;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('btn-run-sim3').disabled = false;
+                    
+                    let accepted = false;
+                    activeStates.forEach(st => {
+                        if(st.state === 'C') {
+                            document.getElementById(st.id).classList.add('accept');
+                            accepted = true;
+                        } else {
+                            document.getElementById(st.id).classList.add('dead');
+                        }
+                    });
+
+                    container.innerHTML += accepted ? 
+                        `<div class="text-center font-bold text-emerald-600 mt-4 bg-emerald-50 p-2 rounded">✅ נמצא לפחות מסלול הוויה אחד תקין (מצב C). המילה מתקבלת!</div>` : 
+                        `<div class="text-center font-bold text-rose-600 mt-4 bg-rose-50 p-2 rounded">❌ כל קווי ההוויה מתו. המילה אינה מתקבלת בשפה.</div>`;
+                    container.scrollTop = container.scrollHeight;
+                }
+            }, 1000);
+        }
+
+        // --- SIMULATOR 4: Regex Engine ---
+        function runSim4() {
+            let regexStr = document.getElementById('sim4-regex').value;
+            let textStr = document.getElementById('sim4-text').value;
+            let errorDiv = document.getElementById('sim4-error');
+            let resDiv = document.getElementById('sim4-result');
+            
+            errorDiv.innerHTML = "";
+            
+            try {
+                let jsRegexStr = regexStr.replace(/\+/g, '|');
+                let re = new RegExp(`(${jsRegexStr})`, 'g');
+                
+                if(new RegExp(jsRegexStr).test('')) {
+                    resDiv.innerHTML = `<span class="text-amber-600">הביטוי הוכנס מכיל התאמה למילה ריקה שגורם להדגשות מרובות.</span>`;
+                    return;
+                }
+
+                let highlighted = textStr.replace(re, match => {
+                    return `<span class="regex-match">${match}</span>`;
+                });
+                
+                if(highlighted === textStr && !re.test(textStr)) {
+                    resDiv.innerHTML = `<span class="text-slate-400">המחרוזת לא תואמת אלגברית לחוקים שהוגדרו בביטוי הקלייני.</span>`;
+                } else {
+                    resDiv.innerHTML = highlighted;
+                }
+            } catch(e) {
+                errorDiv.innerHTML = "שגיאת סינטקס בביטוי האלגברי. ודא סוגריים תקינים.";
+                resDiv.innerHTML = "";
+            }
+        }
+
+        // --- AMERICAN QUESTIONS DATA & LOGIC ---
+        const questionsData = {
+            '2_1': {
+                title: "הבנה תיאורטית 2.1: מבוא והגדרות יסוד", subtitle: "אוטומטים סופיים",
+                questions: [
+                    { q: "בטבלת מעברים של DFA, מה קורה אם לשורה מסוימת ולעמודה מסוימת חסר ערך תא?", opts: ["זהו DFA לא שלם, ובפועל זה נחשב למעבר למצב פח בלתי-נראה", "המערכת קורסת", "האוטומט ידחה אוטומטית כל מילה", "זהו מצב התחלתי"], ans: 0, exps: ["נכון! ב-DFA פורמלי אסור שיהיו חוסרים. היעדרות של מעבר פורמלי משמעותה אי-יכולת להתקדם, מה שאקוויוולנטי למעבר למצב Trap (פח).", "לא מדויק. אמנם המעבר אינו מוגדר, אך המערכת התיאורטית אינה קורסת. מקובל להתייחס לכך כמעבר למצב פח שממנו המילה פשוט לא תתקבל.", "לא נכון. חוסר של מעבר ספציפי דוחה רק את המסלול הספציפי שנקלע לשם. אם המילה תנותב בנתיבים אחרים קיימים, האוטומט יכול לעבוד כרגיל.", "שגוי. מצב התחלתי מסומן על ידי חץ כניסה מיוחד מבחוץ, ואין לו קשר לתאים חסרים בטבלה."] },
+                    { q: "איך נזהה מצב מקבל מתוך טבלת המעברים בלבד (מבלי לצייר את הגרף)?", opts: ["לפי שורה שאין ממנה יציאות", "לפי סימון של חץ $\\rightarrow$ ליד שם המצב", "לפי סימון מיוחד כגון כוכבית (*) ליד שם המצב", "לא ניתן לדעת מטבלה"], ans: 2, exps: ["שגוי. שורה ללא יציאות מעידה על DFA לא שלם או על מצב פח, ולאו דווקא על מצב מקבל (שממנו בהחלט יכולות לצאת קשתות להמשך קריאה).", "לא מדויק. חץ כניסה מורה על מצב ההתחלה, ולא על מצב מקבל.", "יפה מאוד. כוכבית היא הסימון המוסכם למצבים המשתייכים לקבוצת המקבלים $F$.", "לא נכון. טבלת המעברים (כפי שהוגדרה בתיאוריה הפורמלית) חייבת להכיל את כל המידע על החמישייה, ולכן כוכבית מסמנת שם את המצבים המקבלים."] },
+                    { q: "מה מגדיר האות $\\delta$ בחמישיית האוטומט התיאורטית?", opts: ["האלפבית", "פונקציה הממפה צמד (מצב, אות) למצב הבא", "אוסף המצבים הדוחים", "מחרוזת ריקה"], ans: 1, exps: ["שגוי. האלפבית של המכונה מיוצג בחמישייה על ידי האות היוונית סיגמה.", "נכון מאוד! פונקציית המעברים מהווה את החוקיות הפנימית שמפעילה את האוטומט.", "לא נכון. אין ייצוג מפורש לקבוצת המצבים הדוחים בחמישייה הפורמלית - הם כל המצבים ב-Q שלא נמצאים בקבוצת המקבלים F.", "לא נכון. מחרוזת ריקה מיוצגת באוטומטים על ידי האות אפסילון."] },
+                    { q: "האם מותר מתמטית שלאוטומט סופי לא יהיו מצבים מקבלים בכלל (קבוצת $F$ תהיה קבוצה ריקה)?", opts: ["כן, ובמקרה זה השפה שלו תהיה הקבוצה הריקה $\\emptyset$", "לא, חייב להיות לפחות אחד", "כן, ואז הוא יקבל כל מילה", "לא, זה סותר את ההגדרה"], ans: 0, exps: ["נכון לחלוטין! $F$ היא פשוט תת-קבוצה של $Q$. היא יכולה להיות ריקה. במצב זה אין שום אפשרות להגיע לניצחון, והאוטומט דוחה הכל.", "שגוי. קבוצת המקבלים $F$ היא תת-קבוצה של $Q$, ומתמטית היא יכולה להיות ריקה לחלוטין.", "לא הגיוני. אם אין אף מצב מקבל, האוטומט לא יוכל לקבל אף מילה, כלומר הוא דוחה הכל.", "לא נכון. אין שום סתירה בהגדרה מתמטית של קבוצה ריקה כתת-קבוצה של קבוצת המצבים."] },
+                    { q: "אם אוטומט מוגדר עם $\\Sigma = \\{0, 1\\}$, האם מותר להאכיל אותו באות 'A'?", opts: ["כן, היא תיחשב לאפסילון", "כן, זה מצב פח", "לא, האות לא קיימת באלפבית והפונקציה לא מוגדרת עליה", "רק במצבים מקבלים"], ans: 2, exps: ["שגוי. אפסילון הוא מושג המציין מחרוזת ריקה, ולא המרה של אותיות חיצוניות לא מוכרות.", "לא נכון. מצב פח רלוונטי רק למעברים חסרים עבור אותיות שכן מוגדרות באלפבית האוטומט.", "נכון! פונקציית המעברים אינה מוגדרת בכלל על תווים מחוץ ל-$\Sigma$, לכן זו פעולה לא חוקית באוטומט.", "שגוי. פונקציית המעברים מוגדרת מתמטית רק מעל אלפבית הסיגמה הרשמי בלא קשר למקבל/דוחה."] },
+                    {
+                        id: "2_1_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: תארו דיאגרמת מצבים של אוטומט המזהה מחרוזות המתחילות ומסתיימות באותו תו, כאשר הא\"ב הוא $\\Sigma = \\{a_1, \\dots, a_n\\}$.",
+                        exp: "יש אוטומטים רבים לזיהוי שפה נתונה. אנו נתרכז באוטומט שמרחיב את הרעיון של פיצול נתיבים.<br><br>באוטומט זה יהיה מצב התחלתי יחיד $s$ שממנו יצאו $n$ מעברים ל-$n$ מצבים שאותם נסמן ב-$q_1, \\dots, q_n$. אם התו הראשון במחרוזת הקלט הוא $a_i$ אז האוטומט יעבור למצב $q_i$ (כאשר $1 \\leq i \\leq n$). <br><br>המצב $q_i$ יהיה המצב ההתחלתי בתת-אוטומט הכולל שני מצבים בלבד: $q_i$ עצמו, שהוא גם המצב ההתחלתי וגם המצב המקבל באותו תת-אוטומט, ומצב נוסף $r_i$ שהוא מצב לא מקבל. תת-אוטומט זה יבדוק אם התו האחרון שנקרא הוא $a_i$. כל תו קלט $a_i$ יוביל בחזרה למצב $q_i$, בעוד כל אחד מ-$n-1$ התווים האחרים (שאותם נסמן ב-$\\Sigma \\setminus \\{a_i\\}$) יובילו למצב $r_i$.<br><br>לפיכך, יש באוטומט זה $2n + 1$ מצבים: אחד מהם הוא המצב ההתחלתי $s$, בעוד $n$ מתוכם הם מצבים מקבלים ($q_1, \\dots, q_n$)."
+                    },
+                    {
+                        id: "2_1_dd_2",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: האם קיים אוטומט בעל שלושה מצבים המזהה מחרוזות מעל האלפבית $\\{<RESET>, 0, 1, 2, \\dots, 1000000\\}$ שבהן סכום המספרים אחרי התו $<RESET>$ האחרון מתחלק ב-3?",
+                        exp: "כן. אוטומט כזה ייראה בדיוק כמו האוטומט המחשב סכום מודולו 3, כאשר הפעם המספרים מעל חיצי המעברים יהיו במובן של מודולו 3. <br><br>למשל, אם האוטומט במצב $q_1$ ויתקבל תו הקלט $7826$, אז מכיוון ש-$7826$ שווה ל-$2$ מודולו $3$, האוטומט יעבור למצב $q_0$ (כי $1+2=3 \\equiv 0 \\pmod 3$)."
+                    },
+                    {
+                        id: "2_1_dd_3",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: תנו דוגמה למצב שבו האוטומט שבונה הוכחת משפט סגירות לאיחוד (בניית אוטומט קרטזי) הוא אוטומט נכון, אך 'מסובך' יתר על המידה.",
+                        exp: "במקרה שבו $A \\cup B = A$, ועל כן אותו אוטומט המזהה את $A$ יזהה גם את האיחוד שלה עם $B$. אבל אם מספר המצבים באוטומט זה הוא $n$, אז מספר המצבים באוטומט שבונה ההוכחה של המשפט יהיה $n^2$ (בהנחה ששניהם היו מאותו אוטומט מקורי).<br><br>זה כמובן מיותר, שכן אוטומט זה, שיהיה מנופח ללא כל צורך, יחקה באופן מושלם את פעולת האוטומט המקורי. אבל כאמור, מטרת ההוכחה היא לשכנע אותנו בנכונות הטענה ולא במציאת אוטומט יעיל."
+                    }
+                ]
+            },
+            '2_2': {
+                title: "הבנה תיאורטית 2.2: דטרמיניזם וסגירות", subtitle: "מודל DFA",
+                questions: [
+                    { q: "בנינו DFA לשפה $L$. כעת אנו צריכים DFA לשפה המשלימה $L^C$. מה חובה לעשות לפני הפיכת המצבים המקבלים לדוחים?", opts: ["להוסיף מצב פח חדש למקורי", "לוודא שה-DFA המקורי שלם (כלומר הפונקציה מוגדרת לכל מצב ואות)", "להמיר ל-NFA", "לחתוך עם $\\Sigma^*$"], ans: 1, exps: ["לא מדויק. אמנם לעתים יש להוסיף פח, אך זו רק פעולת משנה. הצעד ההכרחי הוא ההשלמה המלאה של פונקציית המעברים.", "נכון. היפוך המצבים יעבוד אך ורק אם לאוטומט שלנו יש מסלול מוגדר היטב לכל מילה. מעבר שחסר היה במקור דחייה – והוא חייב להיות קיים כדי להפוך למקבל.", "שגוי. ההיפך הוא הנכון – פעולת המשלים פשוטה רק על DFA שלם.", "לא נכון. חיתוך עם קבוצת כל המילים לא משנה את השפה המקורית כלל."] },
+                    { q: "באוטומט מכפלה לחיתוך או איחוד שפות, מהי המשמעות של מצב המסומן כ-$(q_1, p_2)$?", opts: ["המכונה עברה ב-$q_1$ ואז ב-$p_2$", "באופן סימולטני, האוטומט הראשון נמצא ב-$q_1$ והשני נמצא ב-$p_2$ לאחר קריאת אותה מחרוזת", "זהו מצב לא חוקי", "שהמכפלה הסתיימה"], ans: 1, exps: ["שגוי. הזוג הסדור מציג הוויה סימולטנית באותו רגע, ולא רצף זמנים.", "מדויק. זוהי מכפלה קרטזית העוקבת אחר שני מיקומים בלתי תלויים בו-זמנית בזיכרון היחיד של ה-DFA החדש.", "לא נכון. זוג כזה הוא הייצוג התקין הבסיסי ביותר של מצבים באוטומט המכפלה.", "לא נכון. זוג מייצג שלב ספציפי באמצע החישוב, והוא אינו מעיד על קבלה ללא בדיקת תנאי הקבלה המוגדרים למכפלה."] },
+                    { q: "הפונקציה המורחבת $\\hat{\\delta}(q_0, \\text{\"011\"}) = q_3$ קובעת ש:", opts: ["האוטומט עבר ישירות מ-$q_0$ ל-$q_3$ בקריאת אות בודדת", "האוטומט יקרוס", "ממצב ההתחלה, אם נקרא את כל הרצף, המצב הסופי בו ניעצר הוא $q_3$", "כל המצבים בדרך הם מקבלים"], ans: 2, exps: ["שגוי. פונקציה מורחבת פועלת על מחרוזות שלמות, ולא רק על אותיות בודדות.", "שגוי. זהו רישום מתמטי תקני, אין שום קריסה.", "יפה! זו הגדרת 'הכובע'. היא מתארת את התחנה הסופית של כל המסע של המחרוזת באוטומט.", "לא נכון. הפונקציה המורחבת לא אומרת כלום על המצבים שעברנו דרכם לאורך הדרך, רק על התחנה הסופית."] },
+                    { q: "כמה מצבים לכל היותר יהיו באוטומט המכפלה של שני DFA בעלי $n$ ו-$m$ מצבים?", opts: ["$n+m$ מצבים", "$n^m$ מצבים", "$n \\cdot m$ מצבים", "$2^{n+m}$ מצבים"], ans: 2, exps: ["לא נכון. חיבור מתאים לאיחוד רגיל אוטומטים, המכפלה הקרטזית מצוותת כל מצב עם כולם.", "שגוי. זה גודל קבוצת פונקציות מתמטיות, ולא מספר הזוגות הסדורים האפשריים.", "נכון! המכפלה הקרטזית מכילה בדיוק את מכפלת גדלי הקבוצות המקוריות.", "שגוי. מספר כזה אופייני להמרת NFA ל-DFA בשיטת קבוצת החזקה, ולא לאוטומט מכפלה."] },
+                    { q: "אם נרצה לבנות DFA המקבל מחרוזות שמסתיימות ב-'1', כמה מצבים נצטרך לכל הפחות?", opts: ["1", "2 (אחד לזכור שטרם ראינו משהו מעניין, ואחד לזכור שהאחרון הוא 1)", "3 (כולל פח)", "אינסוף"], ans: 1, exps: ["לא נכון. מצב יחיד לא יכול להבחין בין מצב בו המילה נגמרת ב-0 לעומת מילה הנגמרת ב-1.", "נכון. אנחנו צריכים זיכרון בינארי בסיסי - האם האות האחרונה הייתה 1 (מקבל), או 0 (דוחה).", "לא מדויק. פח משמש כאשר המילה נהרסת לתמיד. כאן גם אחרי 0 אפשר לקרוא 1 ושוב להגיע למצב מקבל.", "שגוי. DFA הוא אוטומט סופי בהגדרתו ולכן יכיל תמיד מספר סופי של מצבים."] }
+                ]
+            },
+            '2_3': {
+                title: "הבנה תיאורטית 2.3: המודל האי-דטרמיניסטי", subtitle: "NFA ואלגוריתם המרה",
+                questions: [
+                    { q: "מהו הצעד הראשון המדויק בהמרת NFA ל-DFA בשיטת קבוצת החזקה (Subset Construction)?", opts: ["לחשב את כל מצבי הפח", "לחשב את סגור-$\\epsilon$ (Epsilon Closure) של מצב ההתחלה של ה-NFA", "ליצור $2^n$ שורות בטבלה מראש", "להמיר ביטוי רגולרי לאוטומט"], ans: 1, exps: ["לא נכון. מצבי פח אינם רלוונטיים לשלב ההתחלתי. אנו מחפשים את מצב ההתחלה החדש.", "נכון! אנחנו תמיד מתחילים מהתאגדות כל המצבים האפשריים שיכולים לנבוע מקפיצות חינמיות ממצב ההתחלה המקורי.", "לא מדויק. בפועל משתמשים בהערכה עצלה (Lazy) ומחשבים רק את השורות שממש מגיעים אליהן.", "שגוי. המרה מביטוי רגולרי זהו תהליך אחר, כאן אנו מתחילים כבר מ-NFA נתון."] },
+                    { q: "מה אומרת הפעולה 'סגור-$\\epsilon$' של קבוצת מצבים מסוימת?", opts: ["רק המצבים שאי אפשר להגיע אליהם", "המצבים המקוריים, בתוספת כל המצבים שניתן להגיע אליהם תחת קשתות $\\epsilon$ מבלי לקרוא קלט", "כל המצבים המקבלים של האוטומט", "האלפבית פחות $\\epsilon$"], ans: 1, exps: ["שגוי. להפך, אלו מצבים שדווקא אפשר להגיע אליהם, ובחינם.", "יפה. זה הרגע שבו ה-NFA 'מתפצל' לעוד יקומים, מבלי שקיבל אות מהקלט.", "לא נכון. הפעולה אוספת מצבים נגישים ללא תלות בהיותם מקבלים או לא.", "שגוי. מדובר בפעולה הבונה קבוצות של מצבים ולא קשורה למניפולציה על האלפבית עצמו."] },
+                    { q: "באילו מקרים תוגדר שורה חדשה כ'מצב קבלה' באלגוריתם קבוצת החזקה?", opts: ["רק אם כל המצבים המקוריים שבה מקבלים", "אם היא כוללת את מצב ההתחלה המקורי", "אם תת-הקבוצה החדשה כוללת **לפחות** מצב אחד שהיה ב-$F$ המקורי", "השורה האחרונה בטבלה תמיד תקבל"], ans: 2, exps: ["לא נכון. זו דרישה מחמירה מדי. ב-NFA מספיק מסלול תקין אחד בלבד כדי לנצח.", "שגוי. מצב ההתחלה קובע קבלה רק אם הוא בעצמו מצב מקבל במקור.", "מדויק. כי ב-NFA מספיק שמסלול אחד יצליח. לכן אם ב'חבילה' שיצרנו יש לפחות מנצח אחד - החבילה כולה תנצח ב-DFA.", "לא נכון. המיקום בטבלה שרירותי לחלוטין ואין לו משמעות לוגית כלל."] },
+                    { q: "מדוע NFA לא מזהה שפות 'חזקות' יותר מאשר DFA מבחינת כוח חישובי?", opts: ["כי ל-NFA אסור להשתמש בלולאות", "מפני שלמת הניפוח מונעת זאת", "משום שניתן תמיד לבנות DFA שקול לו לחלוטין המזהה את אותה השפה (במחיר מצבים)", "כי אין הבדל בהגדרות שלהם"], ans: 2, exps: ["שגוי. ל-NFA מותר ואף מומלץ להשתמש בלולאות עצמיות.", "לא קשור. למת הניפוח קשורה להוכחה ששפה אינה רגולרית בכלל.", "נכון. משפט השקילות המרכזי מראה שכל NFA ניתן להמרה ל-DFA (דרך קבוצת החזקה) ולכן כוחם זהה בדיוק.", "שגוי. יש הבדל תיאורטי ניכר ביכולות (כמו קשתות אפסילון), אך כוחם הסופי לקבל שפות זהה."] },
+                    { q: "האם מותר שממצב מסוים ב-NFA לא יצא אף חץ לאף אות?", opts: ["לא, זו שגיאה תיאורטית", "כן, ומשמעות הדבר היא 'מוות' לאותו חוט ריצה בנקודה זו", "כן, והוא יקבל את כל $\\Sigma^*$", "כן, זה נקרא GNFA"], ans: 1, exps: ["לא נכון. בניגוד ל-DFA, ה-NFA מאפשר חוסר שלמות וזה תקין לחלוטין.", "נכון מאוד. חוט חישוב שהגיע למצב חסר מוצא פשוט יקרוס וייעלם, אך שאר החוטים המקבילים ימשיכו בריצתם.", "שגוי. מוות של מסלול פשוט מבטל אותו, זה לא גורם לקבלה של הכל.", "לא נכון. GNFA הוא מודל שונה שעליו רושמים ביטויים רגולריים שלמים על הקשתות."] },
+                    {
+                        id: "2_3_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: נניח שמחרוזת הקלט ל-NFA באיור 1.31 היא 10111. כמה תרחישי עיבוד מקבילים ייווצרו בעקבות הפעלת כללי פעולת ה-NFA על הקלט?",
+                        exp: "לאחר ה-1 הראשון נהיה במצבים $q_1, q_2$.<br>לאחר ה-0 הראשון: מ-$q_1$ נישאר ב-$q_1$, מ-$q_2$ נקרוס (פח) - נשאר מסלול אחד ב-$q_1$.<br>לאחר ה-1 השני: $q_1, q_2$.<br>לאחר ה-1 השלישי: $q_1, q_2, q_3$.<br>לאחר ה-1 הרביעי: $q_1, q_2, q_3, q_4$ (מצב מקבל).<br><br>סה\"כ בסוף יהיו 4 תרחישי עיבוד מקבילים, אחד מהם יסתיים במצב המקבל."
+                    },
+                    {
+                        id: "2_3_dd_2",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: מה היה קורה אילו היינו מוסיפים מעברי $\\epsilon$ מ-$q_2$ ל-$q_3$ וגם מ-$q_3$ ל-$q_4$ באוטומט המדובר?",
+                        exp: "אם יש מעברי $\\epsilon$ מ-$q_2$ ל-$q_3$ ומ-$q_3$ ל-$q_4$, אז כל הגעה ל-$q_2$ מאפשרת באופן ספונטני (וחינמי) הגעה גם ל-$q_3$ וגם ל-$q_4$. מכיוון ש-$q_4$ הוא מצב מקבל, משמעות הדבר היא שכל מילה המכילה לפחות פעם אחת את התו '1' (שמביא ל-$q_2$) תתקבל, אפילו אם אין '1' בשלושת המקומות האחרונים (כי מיד לאחר ה-'1' הראשון נוכל לדלג ל-$q_4$ ולקבל, או להמשיך לקרוא ולדלג בסוף שוב).<br><br>לפיכך השפה שתתקבל תשתנה ותהיה קבוצת כל המילים מעל $\\{0,1\\}$ שמכילות את התו '1'."
+                    },
+                    {
+                        id: "2_3_dd_3",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: הסבירו באופן אינטואיטיבי את הגדרת פונקציית המעברים בהוכחת משפט הסגירות לאיחוד באמצעות NFA.",
+                        exp: "בהוכחת הסגירות לאיחוד באמצעות NFA, אנו מוסיפים מצב התחלה חדש, ממנו אנו מאפשרים פיצול חישובי (Nondeterminism) לשני האוטומטים המקוריים במקביל על ידי קשתות $\\epsilon$. <br><br>הפונקציה מתנהגת כרגיל כאשר נמצאים בתוך אחד מהאוטומטים. החידוש הוא שעבור מצב ההתחלה החדש נוצרות שתי קשתות $\\epsilon$ שמובילות ב'חינם' למצבי ההתחלה המקוריים, וכך מאפשרות לאוטומט לנחש איזה מן האוטומטים יעבוד ויקבל את המילה."
+                    },
+                    {
+                        id: "2_3_dd_4",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: הסבירו באופן אינטואיטיבי את הגדרת פונקציית המעברים בהוכחת משפט הסגירות לשרשור באמצעות NFA.",
+                        exp: "בניגוד לאיחוד בו הפיצול קורה בהתחלה, בשרשור הפיצול מתרחש ב'תפר' שבין המילה הראשונה לשנייה. אנו לוקחים את האוטומט הראשון, ומהמצבים המקבלים שלו מוציאים קשתות $\\epsilon$ למצב ההתחלה של האוטומט השני. <br><br>החוכמה היא שמצב מקבל באוטומט הראשון עדיין שומר על המעברים המקוריים שלו (כך שאם טרם סיימנו את המילה הראשונה נוכל להמשיך לחפש בתוכו), אבל **בנוסף** נפתחת האפשרות לנחש שהמילה הראשונה הסתיימה, ולקפוץ לאוטומט השני כדי להתחיל לעבד את המילה השנייה בשרשור."
+                    }
+                ]
+            },
+            '2_4': {
+                title: "הבנה תיאורטית 2.4: אלגברה של שפות", subtitle: "ביטויים רגולריים ו-GNFA",
+                questions: [
+                    { q: "איזה מבין הביטויים הבאים מייצג שפה שכל מילה בה אורכה לפחות 2 תווים?", opts: ["(0+1)*", "01*", "(0+1)(0+1)(0+1)*", "(0+1)* 0 1"], ans: 2, exps: ["שגוי. ביטוי שכולו תחת כוכב קלייני מאפשר אפס בחירות, ולכן יקבל את המחרוזת הריקה (אורך 0).", "לא מדויק. ביטוי זה יכול לייצר רק '0' אם הכוכב מייצר כלום, ואז האורך המינימלי הוא 1.", "נכון. הביטוי כופה קריאה של לפחות שני סוגריים ודאיים (המייצרים אות בודדת) לפני שמגיעים לחלק האופציונלי (הכוכב).", "לא נכון. ביטוי זה מחייב שהמילה תסתיים ברצף 01, וזו מגבלה קשה שאינה קיימת בשפה המקורית (כמו המילה '11')."] },
+                    { q: "באלגוריתם תלישת הצמתים (State Elimination) של GNFA, מהו השלב הראשון והקריטי?", opts: ["הוספת מצב התחלה חדש וטהור, ומצב קבלה חדש וטהור עם קשתות אפסילון", "הופכים הכל למצב פח", "כותבים ביטוי רגולרי עבור כל מעגל מראש", "חישוב כמות המצבים לחלק ל-2"], ans: 0, exps: ["מדויק! הסטנדרטיזציה הזו הכרחית כדי להבטיח שנוכל למחוק את כל מצבי הפנים ולסיים רק עם קשת בודדת בין ההתחלה לסוף.", "שגוי. פחים רק יוסיפו קשתות ויסבכו את המחיקה.", "לא נכון. הביטוי הרגולרי של הלולאות נבנה אוטומטית כחלק מתהליך המחיקה בתוך נוסחת העדכון.", "שגוי. אין שום שלב הדורש חישוב כזה."] },
+                    { q: "כשמוחקים צומת $X$ המקשר בין $A$ ל-$B$, מה המשמעות האלגברית של הביטוי $R(A,B) \\cup R(A,X) \\cdot (R(X,X))^* \\cdot R(X,B)$?", opts: ["פשוט הוספנו לולאות ל-B", "זו חלופה המציעה שני מסלולים: המעבר הישיר ההיסטורי ל-B, או המעבר העוקף דרך X (עם כל הלולאות שלו).", "הביטוי מונע מעבר ישיר", "האוטומט קורס"], ans: 1, exps: ["לא מדויק. הלולאות ששייכות ל-X קודדו פנימה, לא שייכנו אותן סתם ל-B.", "הבנה עמוקה ויפה! זו בדיוק הלוגיקה - מציאת כל המסלולים האפשריים ההיסטוריים וקידודם לתוך משוואה אחת ארוכה.", "שגוי. האיחוד $\\cup$ שומר דווקא על המסלול הישיר והופך אותו לחלופה חוקית.", "לא נכון. הפעולה הזו היא ליבת תהליך צמצום האוטומט ולא גורמת לקריסה."] },
+                    { q: "מה מתארת המשוואה הביטויית $(0 \\cup 1)^* 1 1 1 (0 \\cup 1)^*$?", opts: ["מילים שאורכן בדיוק 3 תווים של 1", "מילים שמספר האחדות בהן מתחלק ב-3", "קבוצת כל המילים שמכילות לפחות רצף רציף אחד של שלושה 1 איפשהו בפנים", "הכל אפסים חוץ מ-111 בסוף"], ans: 2, exps: ["שגוי. הכוכבים בשני הצדדים מאפשרים ייצור אינסופי של תווי 0 או 1.", "לא נכון. יכולות להיות עוד המון אחדות בצדדים, ללא כל חלוקה מדויקת.", "נכון מאוד. הביטוי מחייב את קיומו של לב '111', כשלפניו ואחריו יכולים להופיע רצפים כלשהם.", "לא מדויק. הכוכב בסוף מאפשר עוד מידע אחרי ה-'111', ולכן הוא לא חייב להיות בסוף המילה."] },
+                    { q: "אם ביטוי רגולרי הוא מהצורה $\\emptyset^*$, איזו קבוצה הוא מגדיר?", opts: ["השפה הריקה $\\emptyset$", "כל השפות בעולם $\\Sigma^*$", "לא מוגדר מתמטית", "השפה המכילה אך ורק את המחרוזת הריקה $\\{\\epsilon\\}$"], ans: 3, exps: ["שגוי. הכוכב פועל על הסט הריק, והאפשרות 'לקחת כלום אפס פעמים' שקולה למחרוזת הריקה.", "לא נכון. $\\Sigma^*$ נוצר מסיגמה, לא מהשפה הריקה.", "שגוי. זהו מצב מוגדר ותקין במתמטיקה של שפות פורמליות.", "נכון מאוד! על פי הגדרה, סגור קלייני מניב תמיד את האפשרות לבחור 0 פעמים, שמשמעותה המילה הריקה (אפסילון). לכן השפה מכילה איבר יחיד שהוא אפסילון."] },
+                    {
+                        id: "2_4_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: א. מה גודלה של השפה $\\emptyset^*$?<br>ב. מה גודלה של השפה $\\emptyset^+$?",
+                        exp: "א. $\\emptyset^*$ מכילה מחרוזת אחת בדיוק, והיא המילה הריקה $\\epsilon$. הסיבה היא שסגור קליני מאפשר לקחת 0 פעמים איברים מתוך הקבוצה. הדרך היחידה לקחת 0 פעמים איברים היא ליצור את המילה הריקה.<br><br>ב. $\\emptyset^+$ (סגור פלוס, המחייב שרשור של איבר אחד לפחות) היא השפה הריקה עצמה $\\emptyset$, כלומר גודלה 0 מחרוזות. זאת מכיוון שחובה עלינו לקחת לפחות איבר אחד מהקבוצה הריקה, וזהו צעד בלתי אפשרי."
+                    }
+                ]
+
+        };
+
+        let currentSectionId = '';
+        let currentQuestionIndex = 0;
+        let isQuestionAnswered = false;
+
+        function openModal(sectionId) {
+            try {
+                currentSectionId = sectionId;
+                currentQuestionIndex = 0;
+                
+                document.getElementById('modal-title').innerText = questionsData[sectionId].title;
+                document.getElementById('modal-subtitle').innerText = questionsData[sectionId].subtitle;
+                
+                const modal = document.getElementById('questions-modal');
+                const container = document.getElementById('modal-container');
+                
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+                void modal.offsetWidth; // reflow
+                modal.classList.remove('opacity-0'); container.classList.remove('scale-95');
+                
+                renderQuestion();
+            } catch (err) { console.error("Modal open error:", err); }
+        }
+
+        function closeModal() {
+            try {
+                const modal = document.getElementById('questions-modal');
+                const container = document.getElementById('modal-container');
+                
+                modal.classList.add('opacity-0'); container.classList.add('scale-95');
+                setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+            } catch (err) { console.error("Modal close error:", err); }
+        }
+
+        function renderQuestion() {
+            isQuestionAnswered = false;
+            const data = questionsData[currentSectionId];
+            const qData = data.questions[currentQuestionIndex];
+            
+            document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
+            
+            let html = `
+                <div class="q-card shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 leading-tight">${qData.q}</h3>
+                    <div class="space-y-3" id="options-container">
+            `;
+            
+            if (qData.type === 'deep_dive') {
+                html += `<button class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2" onclick="showDeepDiveAnswer()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
+            } else {
+                qData.opts.forEach((opt, idx) => {
+                    html += `<button class="q-option" id="opt-${idx}" onclick="selectAnswer(${idx})">${String.fromCharCode(1488 + idx)}. ${opt}</button>`;
+                });
+            }
+            
+            html += `</div><div id="q-feedback" class="q-feedback"></div></div>`;
+            document.getElementById('q-content').innerHTML = html;
+            
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise().catch(e => console.log(e));
+            }
+
+            const btnPrev = document.getElementById('btn-modal-prev');
+            const btnNext = document.getElementById('btn-modal-next');
+            
+            if(currentQuestionIndex === 0) {
+                btnPrev.classList.add('opacity-50', 'cursor-not-allowed'); btnPrev.disabled = true;
+            } else {
+                btnPrev.classList.remove('opacity-50', 'cursor-not-allowed'); btnPrev.disabled = false;
+            }
+
+            if(currentQuestionIndex === data.questions.length - 1) {
+                btnNext.innerText = 'סיום'; btnNext.className = "px-6 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors shadow-sm";
+            } else {
+                btnNext.innerText = 'הבא'; btnNext.className = "px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm";
+            }
+            renderDots(data.questions.length);
+        }
+
+        function renderDots(total) {
+            let html = '';
+            for(let i=0; i<total; i++) {
+                html += `<div class="w-2.5 h-2.5 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-200'}"></div>`;
+            }
+            document.getElementById('q-dots').innerHTML = html;
+        }
+
+        function showDeepDiveAnswer() {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const feedbackEl = document.getElementById('q-feedback');
+            document.getElementById('options-container').innerHTML = '';
+            isQuestionAnswered = true;
+            feedbackEl.className = 'q-feedback show-correct';
+            feedbackEl.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${qData.exp}`;
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            if(isQuestionAnswered) return;
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === qData.ans);
+            const feedbackEl = document.getElementById('q-feedback');
+            const clickedBtn = document.getElementById('opt-' + selectedIndex);
+            let specificFeedback = qData.exps[selectedIndex];
+
+            if(isCorrect) {
+                isQuestionAnswered = true;
+                qData.opts.forEach((_, idx) => {
+                    const btn = document.getElementById('opt-' + idx);
+                    btn.disabled = true;
+                    if(idx !== selectedIndex) btn.style.opacity = '0.5';
+                });
+                clickedBtn.classList.add('correct');
+                feedbackEl.className = 'q-feedback show-correct';
+                feedbackEl.innerHTML = `<strong>כל הכבוד!</strong> ${specificFeedback}`;
+            } else {
+                clickedBtn.disabled = true;
+                clickedBtn.classList.add('incorrect');
+                feedbackEl.className = 'q-feedback show-incorrect';
+                feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
+            }
+            
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function nextQuestion() {
+            if(currentQuestionIndex < questionsData[currentSectionId].questions.length - 1) {
+                currentQuestionIndex++; renderQuestion();
+            } else { closeModal(); }
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); }
+        }
+    </script>
+</body>
+</html>
