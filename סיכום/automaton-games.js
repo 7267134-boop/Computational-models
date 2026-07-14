@@ -14,165 +14,406 @@ const originalNodes = [
 
 const automatonGames = [];
 
-// Game 1: Ends with '1'
+// 1. Ends in '1'
 automatonGames.push({
-    language: "השפה: כל המחרוזות מעל {0,1} המסתיימות ב-'1'",
-    path: "Start ➔ q0 --1--> q1 (Accept)",
+    language: "רמה 1: כל המחרוזות המסתימות ב-'1'",
+    path: "L = { w | w ends with 1 }",
     nodes: [
-        { id: "q0", q: "q0", title: "ממתין ל-1", icon: "circle", desc: "מצב התחלתי", topics: [], pos: { x: 35, y: 55 }, isAccept: false },
-        { id: "q1", q: "q1", title: "הסתיים ב-1", icon: "check-circle", desc: "מצב מקבל", topics: [], pos: { x: 65, y: 55 }, isAccept: true }
+        { id: "q0", q: "q0", title: "התחלה / 0", icon: "cpu", desc: "אוטומט שממתין ל-1", topics: [], pos: {x: 35, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 1", icon: "cpu", desc: "מצב מקבל", topics: [], pos: {x: 65, y: 55}, isAccept: true, url: link_placeholder }
     ],
     connections: [
         { from: "q0", to: "q0", label: "0", curve: -50, dashed: false },
-        { from: "q0", to: "q1", label: "1", curve: 0, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -20, dashed: false },
         { from: "q1", to: "q1", label: "1", curve: -50, dashed: false },
-        { from: "q1", to: "q0", label: "0", curve: 50, dashed: false }
+        { from: "q1", to: "q0", label: "0", curve: -20, dashed: false }
     ]
 });
 
-// Game 2: Even number of '0's
+// 2. Even '0'
 automatonGames.push({
-    language: "השפה: כל המחרוזות מעל {0,1} בעלות מספר זוגי של '0'",
-    path: "Start ➔ q0 (Accept) --0--> q1 --0--> q0 (Accept)",
+    language: "רמה 2: מספר זוגי של '0'",
+    path: "L = { w | count(0) is even }",
     nodes: [
-        { id: "q0", q: "q0", title: "זוגי 0", icon: "check-circle", desc: "מצב מקבל", topics: [], pos: { x: 35, y: 55 }, isAccept: true },
-        { id: "q1", q: "q1", title: "אי-זוגי 0", icon: "circle", desc: "חסר 0", topics: [], pos: { x: 65, y: 55 }, isAccept: false }
+        { id: "q0", q: "q0", title: "זוגי 0", icon: "cpu", desc: "מצב התחלתי ומקבל", topics: [], pos: {x: 35, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "אי-זוגי 0", icon: "cpu", desc: "חסר עוד 0 אחד לזוגיות", topics: [], pos: {x: 65, y: 55}, isAccept: false, url: link_placeholder }
     ],
     connections: [
         { from: "q0", to: "q0", label: "1", curve: -50, dashed: false },
-        { from: "q0", to: "q1", label: "0", curve: -25, dashed: false },
+        { from: "q0", to: "q1", label: "0", curve: -20, dashed: false },
         { from: "q1", to: "q1", label: "1", curve: -50, dashed: false },
-        { from: "q1", to: "q0", label: "0", curve: -25, dashed: false }
+        { from: "q1", to: "q0", label: "0", curve: -20, dashed: false }
     ]
 });
 
-// Game 3: Contains '101'
+// 3. Contains '101'
 automatonGames.push({
-    language: "השפה: כל המחרוזות מעל {0,1} המכילות את התת-מחרוזת '101'",
-    path: "Start ➔ q0 --1--> q1 --0--> q2 --1--> q3 (Accept)",
+    language: "רמה 3: מכילות את הרצף '101'",
+    path: "L = { w | w contains '101' }",
     nodes: [
-        { id: "q0", q: "q0", title: "התחלה", icon: "circle", desc: "", topics: [], pos: { x: 20, y: 55 }, isAccept: false },
-        { id: "q1", q: "q1", title: "ראה 1", icon: "circle", desc: "", topics: [], pos: { x: 40, y: 55 }, isAccept: false },
-        { id: "q2", q: "q2", title: "ראה 10", icon: "circle", desc: "", topics: [], pos: { x: 60, y: 55 }, isAccept: false },
-        { id: "q3", q: "q3", title: "מכיל 101", icon: "check-circle", desc: "מצב מקבל", topics: [], pos: { x: 80, y: 55 }, isAccept: true }
+        { id: "q0", q: "q0", title: "התחלה", icon: "cpu", desc: "ממתין ל-1", topics: [], pos: {x: 20, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 1", icon: "cpu", desc: "מחכה ל-0", topics: [], pos: {x: 40, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "ראה 10", icon: "cpu", desc: "מחכה ל-1", topics: [], pos: {x: 60, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q3", q: "q3", title: "מכיל 101", icon: "cpu", desc: "מלכודת מקבלת", topics: [], pos: {x: 80, y: 55}, isAccept: true, url: link_placeholder }
     ],
     connections: [
         { from: "q0", to: "q0", label: "0", curve: -40, dashed: false },
-        { from: "q0", to: "q1", label: "1", curve: 0, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -15, dashed: false },
         { from: "q1", to: "q1", label: "1", curve: -40, dashed: false },
-        { from: "q1", to: "q2", label: "0", curve: 0, dashed: false },
-        { from: "q2", to: "q0", label: "0", curve: 60, dashed: false },
-        { from: "q2", to: "q3", label: "1", curve: 0, dashed: false },
-        { from: "q3", to: "q3", label: "0, 1", curve: -40, dashed: false }
+        { from: "q1", to: "q2", label: "0", curve: -15, dashed: false },
+        { from: "q2", to: "q0", label: "0", curve: 40, dashed: false },
+        { from: "q2", to: "q3", label: "1", curve: -15, dashed: false },
+        { from: "q3", to: "q3", label: "0,1", curve: -40, dashed: false }
     ]
 });
 
-// Build highly structured, neat DFAs for levels 4 to 20
-for (let level = 4; level <= 20; level++) {
-    // Number of nodes ranges smoothly up to 20
-    const num_nodes = Math.min(20, 5 + Math.floor((level - 3) * 0.9));
-    
-    let nodes = [];
-    let connections = [];
-    
-    // We will lay them out in a perfect "Snake" formation (S-curve) to avoid overlapping lines
-    // Max 5 nodes per row
-    const cols = 5;
-    const rows = Math.ceil(num_nodes / cols);
-    
-    for (let i = 0; i < num_nodes; i++) {
-        let r = Math.floor(i / cols);
-        let c = i % cols;
-        // Invert column direction for odd rows to create the snake pattern
-        if (r % 2 === 1) {
-            c = (cols - 1) - c;
-        }
-        
-        let x = 15 + c * (70 / (cols - 1));
-        let y = 25 + r * (60 / Math.max(1, rows - 1));
-        
-        let n_data = i < originalNodes.length ? originalNodes[i] : null;
-        
-        let node_obj = {
-            id: n_data ? n_data.id : `q${i}`,
-            q: n_data ? n_data.q : `q${i}`,
-            title: n_data ? n_data.title : `מצב מערכת ${i}`,
-            icon: n_data ? n_data.icon : "cpu",
-            desc: "מצב חדש ומבני באוטומט המורחב.",
-            topics: n_data ? n_data.topics : [],
-            pos: { x: Math.round(x), y: Math.round(y) },
-            // Make the last state accepting, plus a few random others
-            isAccept: (i === num_nodes - 1) || (i > 3 && Math.random() < 0.15),
-            url: n_data && n_data.url ? n_data.url : link_placeholder
-        };
-        if (n_data && n_data.color) node_obj.color = n_data.color;
-        
-        nodes.push(node_obj);
-    }
-    
-    // Create structured transitions
-    // "0" always goes to the next state (creating a long chain)
-    // "1" goes backwards (like a failure edge in KMP)
-    for (let i = 0; i < nodes.length; i++) {
-        // Forward edge
-        let target_0 = (i < num_nodes - 1) ? i + 1 : i; 
-        
-        // Backward edge
-        let target_1 = 0;
-        if (i === num_nodes - 1) {
-            target_1 = i; // Loop at end
-        } else if (i > 0) {
-            // Either go to start, or to previous row, or self loop
-            const rand = Math.random();
-            if (rand < 0.3) target_1 = i;
-            else if (rand < 0.6) target_1 = 0;
-            else target_1 = Math.max(0, i - Math.floor(Math.random() * 3) - 1);
-        }
-        
-        // Generate connection for '0'
-        let curve0 = 0; // Forward lines in snake are straight or slightly curved around corners
-        let r1 = Math.floor(i / cols);
-        let r2 = Math.floor(target_0 / cols);
-        if (r1 !== r2) {
-            // Going to next row, curve nicely
-            curve0 = (r1 % 2 === 0) ? 40 : -40;
-        } else if (target_0 === i) {
-            curve0 = -40;
-        }
+// 4. Does not contain '00'
+automatonGames.push({
+    language: "רמה 4: אינן מכילות את הרצף '00'",
+    path: "L = { w | '00' ∉ w }",
+    nodes: [
+        { id: "q0", q: "q0", title: "התחלה/ראה 1", icon: "cpu", desc: "חוקי", topics: [], pos: {x: 25, y: 45}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 0", icon: "cpu", desc: "סכנה אם יבוא 0", topics: [], pos: {x: 50, y: 45}, isAccept: true, url: link_placeholder },
+        { id: "q2", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "נראה פעמיים 0", topics: [], pos: {x: 75, y: 45}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "1", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "0", curve: -15, dashed: false },
+        { from: "q1", to: "q0", label: "1", curve: 30, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -15, dashed: false },
+        { from: "q2", to: "q2", label: "0,1", curve: -50, dashed: false }
+    ]
+});
 
-        connections.push({
-            from: nodes[i].id,
-            to: nodes[target_0].id,
-            label: '0',
-            curve: curve0,
-            dashed: false
-        });
+// 5. Starts with 1 and ends with 0
+automatonGames.push({
+    language: "רמה 5: מתחילות ב-'1' ומסתיימות ב-'0'",
+    path: "L = { 1w0 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "התחלה", icon: "cpu", desc: "ממתין לאות ראשונה", topics: [], pos: {x: 15, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "התחיל 1", icon: "cpu", desc: "כרגע מסתיים ב-1", topics: [], pos: {x: 40, y: 35}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "מסיים 0", icon: "cpu", desc: "התחיל ב-1 ומסתיים ב-0", topics: [], pos: {x: 70, y: 35}, isAccept: true, url: link_placeholder },
+        { id: "q3", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "התחיל ב-0 - נפסל!", topics: [], pos: {x: 40, y: 75}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q1", label: "1", curve: -20, dashed: false },
+        { from: "q0", to: "q3", label: "0", curve: 20, dashed: false },
+        { from: "q1", to: "q1", label: "1", curve: -50, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -20, dashed: false },
+        { from: "q2", to: "q2", label: "0", curve: -50, dashed: false },
+        { from: "q2", to: "q1", label: "1", curve: 20, dashed: false },
+        { from: "q3", to: "q3", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 6. Length even
+automatonGames.push({
+    language: "רמה 6: שפות שאורך המחרוזת הוא זוגי",
+    path: "L = { w | |w| mod 2 = 0 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "אורך זוגי", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 35, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "אורך אי-זוגי", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 65, y: 55}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q1", label: "0,1", curve: -20, dashed: false },
+        { from: "q1", to: "q0", label: "0,1", curve: -20, dashed: false }
+    ]
+});
+
+// 7. Length mod 3 = 0
+automatonGames.push({
+    language: "רמה 7: אורך המחרוזת מתחלק ב-3",
+    path: "L = { w | |w| mod 3 = 0 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "שארית 0", icon: "cpu", desc: "אורך מתחלק ב-3", topics: [], pos: {x: 25, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "שארית 1", icon: "cpu", desc: "", topics: [], pos: {x: 50, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "שארית 2", icon: "cpu", desc: "", topics: [], pos: {x: 75, y: 55}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q1", label: "0,1", curve: -20, dashed: false },
+        { from: "q1", to: "q2", label: "0,1", curve: -20, dashed: false },
+        { from: "q2", to: "q0", label: "0,1", curve: 40, dashed: false }
+    ]
+});
+
+// 8. Even 0 and Odd 1
+automatonGames.push({
+    language: "רמה 8: זוגי '0' ואי-זוגי '1'",
+    path: "אוטומט מכפלה (4 מצבים)",
+    nodes: [
+        { id: "q00", q: "q00", title: "זוגי 0, זוגי 1", icon: "cpu", desc: "Start", topics: [], pos: {x: 35, y: 35}, isAccept: false, url: link_placeholder },
+        { id: "q01", q: "q01", title: "זוגי 0, אי-זוגי 1", icon: "cpu", desc: "Accept", topics: [], pos: {x: 65, y: 35}, isAccept: true, color: "#34d399", url: link_placeholder },
+        { id: "q10", q: "q10", title: "אי-זוגי 0, זוגי 1", icon: "cpu", desc: "Reject", topics: [], pos: {x: 35, y: 65}, isAccept: false, url: link_placeholder },
+        { id: "q11", q: "q11", title: "אי-זוגי 0, אי-זוגי 1", icon: "cpu", desc: "Reject", topics: [], pos: {x: 65, y: 65}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q00", to: "q10", label: "0", curve: 10, dashed: false },
+        { from: "q10", to: "q00", label: "0", curve: 10, dashed: false },
+        { from: "q01", to: "q11", label: "0", curve: 10, dashed: false },
+        { from: "q11", to: "q01", label: "0", curve: 10, dashed: false },
         
-        // Generate connection for '1'
-        let curve1 = -50 - Math.random() * 30; // Big curve for back-edges so they fly over the graph
-        if (target_1 === i) {
-            curve1 = 50; // loop below
-        }
-        
-        // Make sure we don't duplicate the exact edge (e.g. at the end node where both go to self)
-        if (target_0 === target_1 && i === num_nodes - 1) {
-            // Combine labels
-            connections[connections.length - 1].label = '0, 1';
-        } else {
-            connections.push({
-                from: nodes[i].id,
-                to: nodes[target_1].id,
-                label: '1',
-                curve: curve1,
-                dashed: false
-            });
-        }
-    }
-    
-    automatonGames.push({
-        language: `רמה ${level}: אוטומט מובנה נקי - ${num_nodes} מצבים!`,
-        path: `Start ➔ q0 --0--> ... --0--> ${nodes[nodes.length-1].q} (Accept)`,
-        nodes: nodes,
-        connections: connections
-    });
-}
+        { from: "q00", to: "q01", label: "1", curve: -10, dashed: false },
+        { from: "q01", to: "q00", label: "1", curve: -10, dashed: false },
+        { from: "q10", to: "q11", label: "1", curve: -10, dashed: false },
+        { from: "q11", to: "q10", label: "1", curve: -10, dashed: false }
+    ]
+});
+
+// 9. Every 0 is immediately followed by 1
+automatonGames.push({
+    language: "רמה 9: כל מופע של '0' מלווה מיד ב-'1'",
+    path: "L = { w | no 00 and not ending in 0 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "חוקי", icon: "cpu", desc: "התחלה", topics: [], pos: {x: 25, y: 45}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 0", icon: "cpu", desc: "חייב 1 מיד", topics: [], pos: {x: 50, y: 45}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "נראה 00 - נפסל", topics: [], pos: {x: 75, y: 45}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "1", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "0", curve: -20, dashed: false },
+        { from: "q1", to: "q0", label: "1", curve: 20, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -20, dashed: false },
+        { from: "q2", to: "q2", label: "0,1", curve: -50, dashed: false }
+    ]
+});
+
+// 10. Contains exactly one '10'
+automatonGames.push({
+    language: "רמה 10: מכילה בדיוק פעם אחת את הרצף '10'",
+    path: "מעקב אחר מופעי 10 - מצב מקבל אם נצפה 10 אחד בלבד",
+    nodes: [
+        { id: "q0", q: "q0", title: "0 פעמים", icon: "cpu", desc: "התחלה", topics: [], pos: {x: 20, y: 35}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 1 (לפני 10)", icon: "cpu", desc: "פוטנציאל ל-10", topics: [], pos: {x: 50, y: 35}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "1 פעם", icon: "cpu", desc: "הופיע 10", topics: [], pos: {x: 80, y: 35}, isAccept: true, url: link_placeholder },
+        { id: "q3", q: "q3", title: "ראה 1 (אחרי 10)", icon: "cpu", desc: "סכנה לעוד 10", topics: [], pos: {x: 65, y: 65}, isAccept: true, url: link_placeholder },
+        { id: "q4", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "יותר מ-10 אחד", topics: [], pos: {x: 35, y: 65}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "0", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -15, dashed: false },
+        { from: "q1", to: "q1", label: "1", curve: -50, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -15, dashed: false },
+        { from: "q2", to: "q2", label: "0", curve: -50, dashed: false },
+        { from: "q2", to: "q3", label: "1", curve: -15, dashed: false },
+        { from: "q3", to: "q3", label: "1", curve: 50, dashed: false },
+        { from: "q3", to: "q4", label: "0", curve: -15, dashed: false },
+        { from: "q4", to: "q4", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 11. Number of 1s divisible by 4
+automatonGames.push({
+    language: "רמה 11: מספר מופעי '1' מתחלק ב-4",
+    path: "אוטומט מעגלי (Ring)",
+    nodes: [
+        { id: "q0", q: "q0", title: "שארית 0", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 50, y: 20}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "שארית 1", icon: "cpu", desc: "אחד", topics: [], pos: {x: 70, y: 50}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "שארית 2", icon: "cpu", desc: "שתיים", topics: [], pos: {x: 50, y: 80}, isAccept: false, url: link_placeholder },
+        { id: "q3", q: "q3", title: "שארית 3", icon: "cpu", desc: "שלוש", topics: [], pos: {x: 30, y: 50}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "0", curve: -50, dashed: false },
+        { from: "q1", to: "q1", label: "0", curve: -50, dashed: false },
+        { from: "q2", to: "q2", label: "0", curve: 50, dashed: false },
+        { from: "q3", to: "q3", label: "0", curve: 50, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -10, dashed: false },
+        { from: "q1", to: "q2", label: "1", curve: -10, dashed: false },
+        { from: "q2", to: "q3", label: "1", curve: -10, dashed: false },
+        { from: "q3", to: "q0", label: "1", curve: -10, dashed: false }
+    ]
+});
+
+// 12. Binary number divisible by 3
+automatonGames.push({
+    language: "רמה 12: ייצוג בינארי של מספר המתחלק ב-3",
+    path: "L = { w | val(w) mod 3 = 0 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "שארית 0", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 20, y: 50}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "שארית 1", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 50, y: 50}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "שארית 2", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 80, y: 50}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "0", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -20, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -20, dashed: false },
+        { from: "q1", to: "q0", label: "1", curve: 20, dashed: false },
+        { from: "q2", to: "q1", label: "0", curve: 20, dashed: false },
+        { from: "q2", to: "q2", label: "1", curve: -50, dashed: false }
+    ]
+});
+
+// 13. Does not contain '110'
+automatonGames.push({
+    language: "רמה 13: כל המחרוזות שאינן מכילות '110'",
+    path: "L = { w | '110' ∉ w }",
+    nodes: [
+        { id: "q0", q: "q0", title: "התחלה", icon: "cpu", desc: "חוקי", topics: [], pos: {x: 20, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 1", icon: "cpu", desc: "חוקי", topics: [], pos: {x: 45, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q2", q: "q2", title: "ראה 11", icon: "cpu", desc: "חוקי", topics: [], pos: {x: 70, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q3", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "נראה 110", topics: [], pos: {x: 70, y: 85}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "0", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "1", curve: -20, dashed: false },
+        { from: "q1", to: "q0", label: "0", curve: 30, dashed: false },
+        { from: "q1", to: "q2", label: "1", curve: -20, dashed: false },
+        { from: "q2", to: "q2", label: "1", curve: -50, dashed: false },
+        { from: "q2", to: "q3", label: "0", curve: -20, dashed: false },
+        { from: "q3", to: "q3", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 14. Length at least 4
+automatonGames.push({
+    language: "רמה 14: אורך המחרוזת הוא לפחות 4",
+    path: "L = { w | |w| >= 4 }",
+    nodes: [
+        { id: "q0", q: "q0", title: "0 תווים", icon: "cpu", desc: "", topics: [], pos: {x: 10, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "1 תווים", icon: "cpu", desc: "", topics: [], pos: {x: 30, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "2 תווים", icon: "cpu", desc: "", topics: [], pos: {x: 50, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q3", q: "q3", title: "3 תווים", icon: "cpu", desc: "", topics: [], pos: {x: 70, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q4", q: "q4", title: "4+ תווים", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 90, y: 55}, isAccept: true, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q1", label: "0,1", curve: -20, dashed: false },
+        { from: "q1", to: "q2", label: "0,1", curve: -20, dashed: false },
+        { from: "q2", to: "q3", label: "0,1", curve: -20, dashed: false },
+        { from: "q3", to: "q4", label: "0,1", curve: -20, dashed: false },
+        { from: "q4", to: "q4", label: "0,1", curve: -50, dashed: false }
+    ]
+});
+
+// 15. At most two '0's
+automatonGames.push({
+    language: "רמה 15: המחרוזת מכילה לכל היותר פעמיים '0'",
+    path: "סופר את מופעי 0 עד שנופל למלכודת",
+    nodes: [
+        { id: "q0", q: "q0", title: "0 פעמים '0'", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 20, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "פעם אחת '0'", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 45, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q2", q: "q2", title: "פעמיים '0'", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 70, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q3", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "3 פעמים '0'", topics: [], pos: {x: 70, y: 85}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "1", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "0", curve: -20, dashed: false },
+        { from: "q1", to: "q1", label: "1", curve: -50, dashed: false },
+        { from: "q1", to: "q2", label: "0", curve: -20, dashed: false },
+        { from: "q2", to: "q2", label: "1", curve: -50, dashed: false },
+        { from: "q2", to: "q3", label: "0", curve: -20, dashed: false },
+        { from: "q3", to: "q3", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 16. Second letter from end is 1
+automatonGames.push({
+    language: "רמה 16: האות השנייה מהסוף היא '1'",
+    path: "מעקב אחרי 2 האותיות האחרונות",
+    nodes: [
+        { id: "q00", q: "q00", title: "00", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 35, y: 30}, isAccept: false, url: link_placeholder },
+        { id: "q01", q: "q01", title: "01", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 65, y: 30}, isAccept: false, url: link_placeholder },
+        { id: "q10", q: "q10", title: "10", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 35, y: 70}, isAccept: true, url: link_placeholder },
+        { id: "q11", q: "q11", title: "11", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 65, y: 70}, isAccept: true, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q00", to: "q00", label: "0", curve: -50, dashed: false },
+        { from: "q00", to: "q01", label: "1", curve: -20, dashed: false },
+        { from: "q01", to: "q10", label: "0", curve: -10, dashed: false },
+        { from: "q01", to: "q11", label: "1", curve: -20, dashed: false },
+        { from: "q10", to: "q00", label: "0", curve: 20, dashed: false },
+        { from: "q10", to: "q01", label: "1", curve: -10, dashed: false },
+        { from: "q11", to: "q10", label: "0", curve: 20, dashed: false },
+        { from: "q11", to: "q11", label: "1", curve: 50, dashed: false }
+    ]
+});
+
+// 17. Every block of 0s has an even length
+automatonGames.push({
+    language: "רמה 17: כל רצף של '0' הוא באורך זוגי",
+    path: "L = { w | 0^n in w => n is even }",
+    nodes: [
+        { id: "q0", q: "q0", title: "זוגי 0 / 1", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 30, y: 55}, isAccept: true, url: link_placeholder },
+        { id: "q1", q: "q1", title: "אי-זוגי 0", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 65, y: 55}, isAccept: false, url: link_placeholder },
+        { id: "q_trap", q: "q_trap", title: "מלכודת", icon: "cpu", desc: "נקטע ע\"י 1", topics: [], pos: {x: 65, y: 85}, isAccept: false, color: "#ef4444", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q0", label: "1", curve: -50, dashed: false },
+        { from: "q0", to: "q1", label: "0", curve: -20, dashed: false },
+        { from: "q1", to: "q0", label: "0", curve: 30, dashed: false },
+        { from: "q1", to: "q_trap", label: "1", curve: -20, dashed: false },
+        { from: "q_trap", to: "q_trap", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 18. Starts and ends with the same letter
+automatonGames.push({
+    language: "רמה 18: מתחילה ומסתיימת באותה האות",
+    path: "פיצול בתחילת המחרוזת ומעקב אחרי האות האחרונה",
+    nodes: [
+        { id: "qS", q: "qS", title: "התחלה", icon: "cpu", desc: "", topics: [], pos: {x: 20, y: 50}, isAccept: false, url: link_placeholder },
+        { id: "q00", q: "q00", title: "מתחיל 0, מסיים 0", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 50, y: 20}, isAccept: true, url: link_placeholder },
+        { id: "q01", q: "q01", title: "מתחיל 0, מסיים 1", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 80, y: 20}, isAccept: false, url: link_placeholder },
+        { id: "q11", q: "q11", title: "מתחיל 1, מסיים 1", icon: "cpu", desc: "מקבל", topics: [], pos: {x: 50, y: 80}, isAccept: true, url: link_placeholder },
+        { id: "q10", q: "q10", title: "מתחיל 1, מסיים 0", icon: "cpu", desc: "לא מקבל", topics: [], pos: {x: 80, y: 80}, isAccept: false, url: link_placeholder }
+    ],
+    connections: [
+        { from: "qS", to: "q00", label: "0", curve: -10, dashed: false },
+        { from: "qS", to: "q11", label: "1", curve: 10, dashed: false },
+        { from: "q00", to: "q00", label: "0", curve: -50, dashed: false },
+        { from: "q00", to: "q01", label: "1", curve: -20, dashed: false },
+        { from: "q01", to: "q00", label: "0", curve: 30, dashed: false },
+        { from: "q01", to: "q01", label: "1", curve: -50, dashed: false },
+        { from: "q11", to: "q11", label: "1", curve: 50, dashed: false },
+        { from: "q11", to: "q10", label: "0", curve: -20, dashed: false },
+        { from: "q10", to: "q11", label: "1", curve: 30, dashed: false },
+        { from: "q10", to: "q10", label: "0", curve: 50, dashed: false }
+    ]
+});
+
+// 19. Contains '00' OR '11'
+automatonGames.push({
+    language: "רמה 19: מכילה לפחות פעם אחת '00' או '11'",
+    path: "איחוד שפות (NFA מומר ל-DFA)",
+    nodes: [
+        { id: "q0", q: "q0", title: "התחלה", icon: "cpu", desc: "", topics: [], pos: {x: 20, y: 50}, isAccept: false, url: link_placeholder },
+        { id: "q1", q: "q1", title: "ראה 0", icon: "cpu", desc: "", topics: [], pos: {x: 45, y: 25}, isAccept: false, url: link_placeholder },
+        { id: "q2", q: "q2", title: "ראה 1", icon: "cpu", desc: "", topics: [], pos: {x: 45, y: 75}, isAccept: false, url: link_placeholder },
+        { id: "q3", q: "q3", title: "מכיל 00/11", icon: "cpu", desc: "מלכודת מקבלת!", topics: [], pos: {x: 80, y: 50}, isAccept: true, url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0", to: "q1", label: "0", curve: -10, dashed: false },
+        { from: "q0", to: "q2", label: "1", curve: 10, dashed: false },
+        { from: "q1", to: "q2", label: "1", curve: -10, dashed: false },
+        { from: "q1", to: "q3", label: "0", curve: -10, dashed: false },
+        { from: "q2", to: "q1", label: "0", curve: -10, dashed: false },
+        { from: "q2", to: "q3", label: "1", curve: 10, dashed: false },
+        { from: "q3", to: "q3", label: "0,1", curve: 50, dashed: false }
+    ]
+});
+
+// 20. The Ultimate Boss
+automatonGames.push({
+    language: "רמה 20: מכילה '00' וגם מספר אי-זוגי של '1'",
+    path: "אוטומט מכפלה משולב: חיפוש '00' במקביל לזוגיות",
+    nodes: [
+        { id: "q0_E", q: "q0_E", title: "חוקי, זוגי 1", icon: "cpu", desc: "", topics: [], pos: {x: 20, y: 20}, isAccept: false, url: link_placeholder },
+        { id: "q0_O", q: "q0_O", title: "חוקי, אי-זוגי 1", icon: "cpu", desc: "", topics: [], pos: {x: 20, y: 80}, isAccept: false, url: link_placeholder },
+        { id: "q1_E", q: "q1_E", title: "ראה 0, זוגי 1", icon: "cpu", desc: "", topics: [], pos: {x: 50, y: 20}, isAccept: false, url: link_placeholder },
+        { id: "q1_O", q: "q1_O", title: "ראה 0, אי-זוגי 1", icon: "cpu", desc: "", topics: [], pos: {x: 50, y: 80}, isAccept: false, url: link_placeholder },
+        { id: "qT_E", q: "qT_E", title: "מלכודת 00, זוגי", icon: "cpu", desc: "יש 00 אבל הזוגיות לא מתאימה", topics: [], pos: {x: 80, y: 20}, isAccept: false, url: link_placeholder },
+        { id: "qT_O", q: "qT_O", title: "מלכודת 00, אי-זוגי", icon: "cpu", desc: "המצב המקבל היחיד!", topics: [], pos: {x: 80, y: 80}, isAccept: true, color: "#10b981", url: link_placeholder }
+    ],
+    connections: [
+        { from: "q0_E", to: "q1_E", label: "0", curve: -20, dashed: false },
+        { from: "q0_E", to: "q0_O", label: "1", curve: -10, dashed: false },
+        { from: "q0_O", to: "q1_O", label: "0", curve: 20, dashed: false },
+        { from: "q0_O", to: "q0_E", label: "1", curve: -10, dashed: false },
+        { from: "q1_E", to: "qT_E", label: "0", curve: -20, dashed: false },
+        { from: "q1_E", to: "q0_O", label: "1", curve: -10, dashed: false },
+        { from: "q1_O", to: "qT_O", label: "0", curve: 20, dashed: false },
+        { from: "q1_O", to: "q0_E", label: "1", curve: -10, dashed: false },
+        { from: "qT_E", to: "qT_E", label: "0", curve: -50, dashed: false },
+        { from: "qT_E", to: "qT_O", label: "1", curve: -10, dashed: false },
+        { from: "qT_O", to: "qT_O", label: "0", curve: 50, dashed: false },
+        { from: "qT_O", to: "qT_E", label: "1", curve: -10, dashed: false }
+    ]
+});
