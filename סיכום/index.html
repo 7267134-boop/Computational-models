@@ -180,7 +180,7 @@
             inset: 0;
             border-radius: 50%;
             padding: 3px;
-            background: conic-gradient(from 0deg, #ff0000, #ff8000, #ffff00, #00ff00, #0000ff, #8000ff, #ff0000);
+            background: conic-gradient(from 0deg, #fecdd3, #fed7aa, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff, #fecdd3);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
@@ -188,18 +188,57 @@
             pointer-events: none;
             z-index: 0;
         }
+        .prep-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #fef08a, #4ade80, #3b82f6, #4ade80, #fef08a);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-rainbow 3s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sum-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #e2e8f0, #a5b4fc, #c084fc, #a5b4fc, #e2e8f0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-rainbow 3.5s linear infinite reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
 
     </style>
+    <script src="theme-manager.js"></script>
 </head>
 
 <body class="antialiased min-h-screen flex flex-col selection:bg-primary/20 text-slate-800 overflow-x-hidden">
+
+    <!-- Floating Theme Toggle Button -->
+    <button
+        id="theme-toggle-btn"
+        onclick="toggleTheme()"
+        title="Toggle Theme"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100] w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg transition-all duration-300 hover:scale-110 border border-slate-300/60 bg-white/50 backdrop-blur-md text-slate-800"
+        style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);"
+    >
+        ☀️
+    </button>
 
     <!-- Soft Ambient Backgrounds -->
         <div class="pointer-events-none absolute inset-0 grid-dots z-0"></div>
 
     <!-- Top Left Glass Button for Other Courses -->
     <a href="https://all-the-courses.pages.dev/"
-        class="absolute top-4 left-4 sm:top-6 sm:left-6 z-50 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-2xl hover:shadow-sky-300/30 hover:-translate-y-1 hover:scale-105 w-32 h-32 sm:w-40 sm:h-40 overflow-hidden">
+        class="absolute top-4 left-4 sm:top-6 sm:left-6 z-50 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-2xl hover:shadow-sky-300/30 hover:-translate-y-1 hover:scale-105 w-32 h-32 sm:w-36 sm:h-36 overflow-hidden">
 
         <!-- Spinning Rainbow Border -->
         <div class="rainbow-spin-bg"></div>
@@ -208,15 +247,15 @@
             <!-- Silver waves animation layer -->
             <div class="absolute inset-0 silver-waves-bg pointer-events-none z-0"></div>
 
-            <div class="w-12 h-12 sm:w-14 sm:h-14 mb-2 rounded-full bg-white/30 flex items-center justify-center text-sky-700 group-hover:bg-gradient-to-br group-hover:from-sky-400 group-hover:to-indigo-500 group-hover:text-white transition-all duration-500 shadow-inner relative z-20">
-                <i data-lucide="library" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+            <div class="w-12 h-12 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 rounded-full bg-white/30 flex items-center justify-center text-sky-700 group-hover:bg-gradient-to-br group-hover:from-sky-400 group-hover:to-indigo-500 group-hover:text-white transition-all duration-500 shadow-inner relative z-20">
+                <i data-lucide="library" class="w-6 h-6 sm:w-7 sm:h-7"></i>
             </div>
-            <span class="text-sm sm:text-base font-bold text-slate-700 group-hover:text-sky-800 transition-colors leading-tight relative z-20">לקורסים<br>נוספים</span>
+            <span class="text-sm sm:text-[15px] font-bold text-slate-700 group-hover:text-sky-800 transition-colors leading-tight relative z-20">לקורסים<br>נוספים</span>
         </div>
     </a>
 
     <!-- Hero Section -->
-    <section class="relative w-full flex flex-col items-center justify-center overflow-hidden z-30 pt-16 pb-12" style="min-height: 60vh;">
+    <section class="relative w-full flex flex-col items-center justify-center overflow-hidden z-30 pt-10 pb-4">
         <div class="relative z-10 text-center px-4 w-full flex flex-col items-center max-w-4xl">
             <!-- Main Title Glass Bubble -->
             <div class="bg-white/45 backdrop-blur-xl rounded-3xl shadow-xl px-6 md:px-12 py-8 md:py-10 w-full border border-white/50 mb-8 transition-all duration-300 hover:shadow-2xl">
@@ -249,10 +288,6 @@
                 </div>
             </div>
 
-            <!-- Down Arrow Indicator -->
-            <div class="mt-8 animate-bounce">
-                <i data-lucide="chevron-down" class="w-8 h-8 text-slate-500"></i>
-            </div>
         </div>
     </section>
 
@@ -290,6 +325,18 @@
                 רחפו מעל הצמתים כדי לגלות את היחידה, ולחצו לכניסה
             </div>
 
+            <!-- Language Description (Hidden by default) -->
+            <div id="game-info" class="fixed top-2 md:top-4 left-1/2 -translate-x-1/2 z-[200] hidden flex-col items-center gap-2 w-[90%] md:w-auto">
+                <div class="rounded-2xl border border-indigo-200 bg-white/95 backdrop-blur-md px-6 py-4 shadow-xl text-center">
+                    <h3 class="text-lg md:text-xl font-bold text-indigo-700 mb-1" dir="rtl">שפת האוטומט</h3>
+                    <p id="game-lang-desc" class="text-slate-600 font-medium text-sm md:text-base mb-3" dir="rtl"></p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-lg border border-indigo-100 text-sm font-mono font-bold text-slate-700" dir="ltr">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+                        <span id="game-lang-path"></span>
+                    </div>
+                </div>
+            </div>
+
             <!-- SVG Canvas for Automaton Edges & Particles -->
             <svg id="edges-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]" dir="ltr">
                 <defs>
@@ -311,6 +358,18 @@
             <!-- HTML Nodes Container -->
             <div id="nodes-container" class="absolute inset-0 z-[2]">
                 <!-- Nodes injected here -->
+            </div>
+
+            <!-- Graph Controls -->
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3">
+                <button onclick="randomizeAutomaton()" class="rounded-full border border-indigo-200 bg-white/80 px-6 py-3 text-sm font-bold text-indigo-600 backdrop-blur-md flex items-center gap-2 shadow-lg hover:shadow-xl hover:bg-indigo-50 hover:-translate-y-1 transition-all">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    שחק באוטומט 😉
+                </button>
+                <button id="reset-automaton-btn" onclick="resetAutomaton()" class="hidden rounded-full border border-slate-200 bg-white/80 px-4 py-3 text-sm font-bold text-slate-600 backdrop-blur-md flex items-center gap-2 shadow-lg hover:shadow-xl hover:bg-slate-50 hover:-translate-y-1 transition-all">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    איפוס
+                </button>
             </div>
 
         </div>
@@ -376,26 +435,27 @@
         </div>
     </aside>
 
+    <script src="automaton-games.js"></script>
     <script>
         // Initialize Icons
         lucide.createIcons();
 
         // Data for Computational Models
         // Positions mapped for an S-curve winding loop starting from LEFT.
-        const autoNodes = [
-            { id: "q0", q: "q0", title: "מבוא ומושגי יסוד", icon: "book-open", desc: "התחנה הראשונה. נלמד מהי שפה פורמלית, נכיר את האלפבית Σ ואת פונקציית המעבר הבסיסית. כאן מניחים את היסודות לכל מה שיבוא בהמשך.", topics: ["אלפבית ומחרוזות", "שפות פורמליות", "הקדמה לאוטומטים"], pos: { x: 12, y: 30 } },
-            { id: "q1", q: "q1", title: "אוטומט דטרמיניסטי (DFA)", icon: "circle-dot", desc: "המכונה הפשוטה ביותר. קוראת את הקלט תו יחיד בכל פעם וזזה ממצב למצב ללא היסוס, החלטה חד משמעית לכל צעד.", topics: ["פונקציית מעבר δ", "מצבים מקבלים", "שפות רגולריות"], pos: { x: 30, y: 20 } },
-            { id: "q2", q: "q2", title: "אי-דטרמיניזם (NFA)", icon: "git-commit", desc: "הוספת אי-ודאות ומעברי ε (אפסילון). מכונה שיכולה 'לנחש' את הדרך הנכונה. נגלה באופן מפתיע שכוחה זהה לזה של DFA.", topics: ["אי-דטרמיניזם", "מעברי ε (Epsilon)", "אלגוריתם המרת NFA ל-DFA"], pos: { x: 50, y: 25 } },
-            { id: "q3", q: "q3", title: "ביטויים רגולריים", icon: "regex", desc: "שפה אלגברית לייצוג תבניות במחרוזות. דרך אלגנטית, קומפקטית ויפה לתאר בדיוק את אותן השפות שאוטומט סופי מזהה.", topics: ["פעולות כוכב, שרשור ואיחוד", "משפט קליני", "יצירת ביטוי מאוטומט"], pos: { x: 70, y: 35 } },
-            { id: "q4", q: "q4", title: "למת הניפוח", icon: "expand", desc: "היחידה שבה אנו לומדים את גבולות הכוח. נשתמש בעקרון שובך היונים כדי להוכיח ששפות מסוימות לעולם לא יוכרו על ידי אוטומט סופי.", topics: ["עקרון שובך היונים", "משחק השד והמנפח", "הוכחות אי-רגולריות"], pos: { x: 88, y: 55 } },
-            { id: "q5", q: "q5", title: "דקדוקים חופשי הקשר", icon: "layers", desc: "עולים מדרגה: מוסיפים זיכרון למכונה בצורת מחסנית (LIFO). עכשיו המכונה יכולה לספור ולהתאים סוגריים, מעבר ליכולות ה-DFA.", topics: ["דקדוק חסר הקשר (CFG)", "עצי גזירה (Parse Trees)", "אוטומט מחסנית (PDA)"], pos: { x: 70, y: 80 } },
-            { id: "q6", q: "q6", title: "מכונות טיורינג", icon: "cpu", desc: "המודל החישובי האולטימטיבי! סרט אינסופי עם ראש קורא/כותב. כל מה שמחשב מודרני יכול לעשות - מכונת טיורינג מסוגלת לעשות.", topics: ["אדריכלות המכונה", "תזת צ'רץ'-טיורינג", "שפות כריעות וניתנות למניה"], pos: { x: 45, y: 85 } },
-            { id: "q_prep", q: "הכנה למבחן", title: "הכנה למבחן", icon: "pen-tool", desc: "תרגול מסכם, פתרון מבחנים משנים קודמות ואסטרטגיות פתרון.", topics: ["פתרון מבחנים"], pos: { x: 22, y: 65 }, color: "#fde047" },
-            { id: "q_sum", q: "סיכום", title: "סיכום הקורס", icon: "award", desc: "חזרה על הנושאים המרכזיים בקורס, תמונת המצב המלאה של היררכיית חומסקי ומחלקות הסיבוכיות.", topics: ["סיכום והיררכיית חומסקי"], pos: { x: 22, y: 82 }, color: "#cbd5e1" },
+        let autoNodes = [
+            { id: "q0", q: "q0", title: "מבוא ומושגי יסוד", icon: "book-open", desc: "היכרות עם מושגי הבסיס: אלפבית, מחרוזות, שפות פורמליות ופעולות יסודיות כמו שרשור וסגור קליני.", topics: ["אלפבית ומחרוזות", "שפות פורמליות", "הקדמה לאוטומטים"], pos: { x: 12, y: 30 }, url: "module_1_foundations.html" },
+            { id: "q1", q: "q1", title: "אוטומט דטרמיניסטי (DFA)", icon: "circle-dot", desc: "המכונה הבסיסית ביותר. נלמד על פונקציית מעברים, מצבים מקבלים ותכונות הסגירות של שפות רגולריות.", topics: ["פונקציית מעבר δ", "מצבים מקבלים", "שפות רגולריות"], pos: { x: 30, y: 20 }, url: "module_2_automata.html" },
+            { id: "q2", q: "q2", title: "אי-דטרמיניזם (NFA)", icon: "git-commit", desc: "אוטומט בעל יכולת 'לנחש' מעברים חופשיים (ε). נלמד את בניית אוטומט החזקה ונוכיח ששקול לחלוטין ל-DFA.", topics: ["אי-דטרמיניזם", "מעברי ε (Epsilon)", "אלגוריתם המרת NFA ל-DFA"], pos: { x: 50, y: 25 }, url: "module_3_context_free.html" },
+            { id: "q3", q: "q3", title: "ביטויים רגולריים", icon: "regex", desc: "ייצוג אלגברי של שפות פורמליות. נלמד על מודל ה-GNFA, ונוכיח את שקילותם לאוטומטים בעזרת משפט קליני.", topics: ["פעולות כוכב, שרשור ואיחוד", "משפט קליני", "יצירת ביטוי מאוטומט"], pos: { x: 70, y: 35 }, url: "module_4_turing.html" },
+            { id: "q4", q: "q4", title: "גבולות הכוח ולמת הניפוח", icon: "expand", desc: "שימוש בלמת הניפוח כדי להוכיח ששפה אינה רגולרית, ויחס מייהיל-נרוד למציאת אוטומט סופי מינימלי.", topics: ["עקרון שובך היונים", "משחק השד והמנפח", "הוכחות אי-רגולריות"], pos: { x: 88, y: 55 }, url: "module_5_decidability.html" },
+            { id: "q5", q: "q5", title: "אוטומט מחסנית (PDA) ו-CFG", icon: "layers", desc: "הוספת זיכרון LIFO למכונה! נלמד על דקדוקים חופשי הקשר, עצי גזירה, ולמת הניפוח לשפות חופשיות הקשר.", topics: ["דקדוק חסר הקשר (CFG)", "עצי גזירה (Parse Trees)", "אוטומט מחסנית (PDA)"], pos: { x: 70, y: 80 }, url: "module_6_reductions.html" },
+            { id: "q6", q: "q6", title: "מכונות טיורינג וסיבוכיות", icon: "cpu", desc: "המודל האולטימטיבי. כריעות, בעיית העצירה, משפט רייס, הגדרת מחלקות הסיבוכיות P ו-NP ורדוקציות ל-NPC.", topics: ["אדריכלות המכונה", "תזת צ'רץ'-טיורינג", "שפות כריעות וניתנות למניה"], pos: { x: 45, y: 85 }, url: "module_7_complexity.html" },
+            { id: "q_prep", q: "הכנה למבחן", title: "הכנה למבחן", icon: "pen-tool", desc: "פתרון מבחנים, אסטרטגיות פתרון, טיפים לרדוקציות בגרפים, והתמודדות עם שאלות הוכחה מתקדמות למבחן.", topics: ["פתרון מבחנים"], pos: { x: 23, y: 55 }, color: "#fde047", url: "module_8_epilogue.html" },
+            { id: "q_sum", q: "סיכום", title: "סיכום הקורס", icon: "award", desc: "תמונת המצב המלאה של הקורס. אינטגרציה של כל המודלים אל היררכיית חומסקי, וטבלאות סגירות מלאות.", topics: ["סיכום והיררכיית חומסקי"], pos: { x: 23, y: 88 }, color: "#cbd5e1", url: "module_8_epilogue.html" },
         ];
 
         // Define edges (Transitions)
-        const connections = [
+        let connections = [
             { from: "q0", to: "q1", label: "0, 1", curve: -30 },
             { from: "q1", to: "q2", label: "ε", curve: 20 },
             { from: "q2", to: "q3", label: "a, b", curve: -20 },
@@ -408,6 +468,85 @@
             { from: "q4", to: "q2", label: "Pop", curve: -120, dashed: true },
             { from: "q6", to: "q5", label: "Loop", curve: -50, dashed: true }
         ];
+
+        // Save originals for resetting
+        const originalAutoNodes = JSON.parse(JSON.stringify(autoNodes));
+        const originalConnections = JSON.parse(JSON.stringify(connections));
+
+        let currentGameIndex = -1;
+        let isGameMode = false;
+        let maxGameImageCount = 0;
+
+        // Auto-detect how many images are in game_images folder
+        function detectGameImages() {
+            let index = 1;
+            function checkNext() {
+                let img = new Image();
+                img.onload = function() {
+                    maxGameImageCount = index;
+                    index++;
+                    checkNext();
+                };
+                img.onerror = function() {
+                    // Stop when an image fails to load
+                };
+                let suffix = index === 1 ? "_" : index + "_";
+                img.src = `game_images/Gemini_Generated_Image${suffix}.png`;
+            }
+            checkNext();
+        }
+        
+        // Start detecting as soon as the script runs
+        detectGameImages();
+
+        function handleNodeClick(url) {
+            if (isGameMode) {
+                if (maxGameImageCount === 0) {
+                    alert("לא מצאנו תמונות מתאימות בתיקיית game_images.");
+                    return;
+                }
+                // Pick a random image between 1 and maxGameImageCount
+                const randomImgIndex = Math.floor(Math.random() * maxGameImageCount) + 1;
+                let suffix = randomImgIndex === 1 ? "_" : randomImgIndex + "_";
+                window.open(`game_images/Gemini_Generated_Image${suffix}.png`, '_blank');
+            } else {
+                window.location.href = url;
+            }
+        }
+
+        function randomizeAutomaton() {
+            isGameMode = true;
+            document.getElementById('reset-automaton-btn').classList.remove('hidden');
+            const gameInfo = document.getElementById('game-info');
+            gameInfo.classList.remove('hidden');
+            gameInfo.classList.add('flex');
+
+            currentGameIndex = (currentGameIndex + 1) % automatonGames.length;
+            const game = automatonGames[currentGameIndex];
+
+            document.getElementById('game-lang-desc').textContent = game.language;
+            document.getElementById('game-lang-path').textContent = game.path;
+
+            autoNodes = JSON.parse(JSON.stringify(game.nodes));
+            connections = JSON.parse(JSON.stringify(game.connections));
+            
+            renderGraph();
+            // Re-initialize lucide icons for the new nodes
+            setTimeout(() => { lucide.createIcons(); }, 10);
+        }
+
+        function resetAutomaton() {
+            isGameMode = false;
+            document.getElementById('reset-automaton-btn').classList.add('hidden');
+            const gameInfo = document.getElementById('game-info');
+            gameInfo.classList.add('hidden');
+            gameInfo.classList.remove('flex');
+            
+            autoNodes = JSON.parse(JSON.stringify(originalAutoNodes));
+            connections = JSON.parse(JSON.stringify(originalConnections));
+            renderGraph();
+            setTimeout(() => { lucide.createIcons(); }, 10);
+        }
 
         let activeUnitId = null;
 
@@ -520,7 +659,7 @@
                 const { cx, cy, tx, ty } = calcCurve(c1, c2, conn.curve);
                 const pathData = `M ${c1.x} ${c1.y} Q ${cx} ${cy} ${c2.x} ${c2.y}`;
                 const pathId = `edge-${index}`;
-                const isAcceptEdge = conn.to === 'q_sum' || conn.to === 'q_prep';
+                const isAcceptEdge = nodeTo && (nodeTo.id === 'q_sum' || nodeTo.id === 'q_prep' || nodeTo.isAccept);
 
                 // Background hit area / wipe line
                 const bgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -596,13 +735,11 @@
 
             // 2. Draw HTML Nodes
             autoNodes.forEach((node, index) => {
-                const isAccept = node.id === 'q_sum' || node.id === 'q_prep';
+                const isAccept = node.id === 'q_sum' || node.id === 'q_prep' || node.isAccept;
                 const nodeEl = document.createElement('div');
                 
                 // Outer container for positioning
-                const floatClasses = ['float-slow', 'float-medium', 'float-fast'];
-                const floatClass = floatClasses[index % floatClasses.length];
-                nodeEl.className = `node-container absolute flex flex-col items-center justify-center outline-none group cursor-pointer ${floatClass}`;
+                nodeEl.className = "node-container absolute flex flex-col items-center justify-center outline-none group cursor-pointer";
                 nodeEl.style.left = `${node.pos.x}%`;
                 nodeEl.style.top = `${node.pos.y}%`;
                 nodeEl.style.transform = 'translate(-50%, -50%)';
@@ -615,17 +752,23 @@
                 
                 // Larger sizes for the accept states (q_prep and q_sum)
                 const sizeClasses = isAccept 
-                    ? 'w-20 h-20 md:w-24 md:h-24 group-hover:w-48 group-hover:h-48 md:group-hover:w-56 md:group-hover:h-56'
-                    : 'w-16 h-16 md:w-20 md:h-20 group-hover:w-40 group-hover:h-40 md:group-hover:w-48 md:group-hover:h-48';
+                    ? 'w-20 h-20 md:w-24 md:h-24 group-hover:w-64 group-hover:h-64 md:group-hover:w-72 md:group-hover:h-72'
+                    : 'w-16 h-16 md:w-20 md:h-20 group-hover:w-56 group-hover:h-56 md:group-hover:w-64 md:group-hover:h-64';
+                
+                const floatClasses = ['float-slow', 'float-medium', 'float-fast'];
+                const floatClass = floatClasses[index % floatClasses.length];
 
                 let circleHTML = `
                     <div class="relative flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm transition-all duration-500
-                                ${sizeClasses}
+                                ${sizeClasses} ${floatClass}
                                 shadow-[0_6px_25px_rgba(0,0,0,0.1)] group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)]
-                                overflow-hidden z-10" onclick="window.location.href='${node.id}.html'">
+                                overflow-hidden z-10" onclick="handleNodeClick('${node.url || node.id + '.html'}')">
                         
-                        <!-- Flowing animated border exactly matching the connecting lines -->
-                        <div class="absolute inset-0 rounded-full border-[3.5px] pointer-events-none flowing-border z-50" style="border-color: ${nodeColor}; ${node.color ? 'animation: none;' : ''}"></div>
+                        <!-- Border Logic -->
+                        ${isAccept 
+                            ? `<div class="${node.id === 'q_prep' ? 'prep-spin-bg' : 'sum-spin-bg'} transition-all duration-500 group-hover:scale-[1.03]"></div>` 
+                            : `<div class="absolute inset-0 rounded-full border-[3.5px] pointer-events-none flowing-border z-50" style="border-color: ${nodeColor};"></div>`
+                        }
                         
                         ${isAccept ? '<span class="absolute inset-[5px] rounded-full border-2 border-emerald-100 pointer-events-none transition-all duration-500 group-hover:inset-[8px]"></span>' : ''}
                         
@@ -740,5 +883,78 @@
             resizeTimeout = setTimeout(renderGraph, 150);
         });
     </script>
+
+    <!-- Footer Section -->
+    <footer class="relative z-30 mt-20 w-full pb-12 pt-8">
+        <style>
+            @keyframes fadeInUp {
+                0% { opacity: 0; transform: translateY(20px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+        </style>
+        <div class="max-w-5xl mx-auto px-4 flex flex-col items-center text-center">
+
+            <h4 class="text-center text-slate-600 font-extrabold text-sm uppercase tracking-widest mb-5 mt-4">
+                קישורים מהירים</h4>
+
+            <!-- רשתות חברתיות ויצירת קשר (Glassmorphism Buttons) -->
+            <div class="flex justify-center items-center gap-6 mt-6 mb-8 opacity-0 animate-[fadeInUp_0.6s_ease-out_forwards]" style="animation-delay: 600ms;">
+                <!-- לינקדאין -->
+                <a href="https://linkedin.com/in/yair-kurtzman-382417247" target="_blank" title="LinkedIn"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-sky-400 hover:bg-sky-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-sky-600 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd"
+                            d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-1.61 1.61h-.022A1.61 1.61 0 0 1 3.96 6.106a1.61 1.61 0 1 1 3.24 0ZM7.18 19.5H4V8.796h3.18V19.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- גיטהב -->
+                <a href="https://github.com/7267134-boop/Computational-models.git" target="_blank"
+                    title="GitHub"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-slate-800 hover:bg-slate-800/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-slate-800 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd"
+                            d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.995.076 1.52 1.05 1.52 1.05a2.12 2.12 0 0 0 2.895.845 2.146 2.146 0 0 1 .637-1.378c-2.22-.26-4.554-1.144-4.554-5.06a3.94 3.94 0 0 1 1.04-2.72 3.73 3.73 0 0 1 .1-2.68s.84-.277 2.75 1.05a9.42 9.42 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05a3.73 3.73 0 0 1 .1 2.68 3.94 3.94 0 0 1 1.04 2.72c0 3.926-2.338 4.8-4.564 5.05.334.298.63.882.63 1.776 0 1.282-.012 2.316-.012 2.632 0 .274.177.595.688.491a10.046 10.046 0 0 0 5.394-4.42A10.48 10.48 0 0 0 22 10.606a10.318 10.318 0 0 0-3.4-6.166A9.845 9.845 0 0 0 12.006 2Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- וואטסאפ -->
+                <a href="https://wa.me/972586736525" target="_blank" title="WhatsApp"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-green-400 hover:bg-green-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-green-500 transition-colors" fill="currentColor"
+                        viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                    </svg>
+                </a>
+
+                <!-- עיגול רביעי (MEGA) -->
+                <a href="https://mega.nz/folder/Ibl2CSIY#em77k1KkiqhFsQKXZkHdGw/folder/MHFFlb5J" target="_blank"
+                    title="MEGA"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-indigo-400 hover:bg-indigo-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-indigo-500 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="bg-white/30 backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/40 shadow-sm opacity-0 animate-[fadeInUp_0.6s_ease-out_forwards]" style="animation-delay: 800ms;">
+                <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3">למידה מהנה ובהצלחה!</h3>
+                <p class="text-sm md:text-base text-slate-800 mb-6 font-medium max-w-4xl mx-auto leading-relaxed">
+                    התוכן של האתר נערך ונסקר מכל הכיוונים על ידי, אבל עדיין האתר נבנה בעזרת בינה מלאכותית ולכן יתכנו טעויות, אשמח לעדכון אם מצאתם על מנת שאוכל לתקן.
+                </p>
+                <p class="text-[13px] md:text-sm text-slate-600 font-medium max-w-3xl mx-auto leading-relaxed">
+                    &copy; כל הזכויות על המבחנים וחומרי הלמידה שמורות לאוניברסיטה הפתוחה. האתר מיועד לתלמידי האוניברסיטה הפתוחה בלבד ואין לעשות אף שימוש חיצוני בתכנים.
+                </p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
