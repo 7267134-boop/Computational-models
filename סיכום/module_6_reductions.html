@@ -240,6 +240,33 @@
                     </div>
                 </div>
 
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית רדוקציות מיפוי (ממ"ן 06)</h3>
+                    <p class="mb-4 text-slate-700">במטלות יבקשו מכם לבנות רדוקציות מיפוי משפות מפורסמות אל השפה הנבדקת (למשל $A_{TM} \le_m CF_{TM}$). הנה השלד שתמיד חוזר על עצמו:</p>
+                    
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold text-indigo-800 mb-2">טריק 1: רדוקציה המבוססת על התעלמות מקלט</h4>
+                        <p class="text-sm text-indigo-900 mb-2">המטרה ברדוקציה מ-$HALT_{TM}$ או $A_{TM}$ היא לקחת קלט $\langle M, w \rangle$ ולייצר מכונה <b>חדשה</b> $M'$. המבנה הנפוץ ביותר ל-$M'$ על קלט משלה $x$:</p>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                            <li>"התעלם מהקלט $x$".</li>
+                            <li>"הרץ את $M$ המקורית על $w$ המקורי".</li>
+                            <li>"אם $M$ מקבלת (או עוצרת), <b>קבל</b>. אחרת, <b>דחה</b>".</li>
+                        </ul>
+                        <p class="text-sm text-indigo-900 mt-2"><b>ניתוח השפה ש-$M'$ מקבלת:</b> אם $M$ קיבלה את $w$, אז $M'$ תקבל <b>כל קלט $x$</b>. לכן $L(M') = \Sigma^*$. אם $M$ לא קיבלה, $M'$ תדחה <b>כל קלט $x$</b> (או תיתקע בלולאה). לכן $L(M') = \emptyset$. בעזרת הטריק הזה אפשר להוכיח רדוקציות ל-$E_{TM}$, $ALL_{TM}$, ועוד.</p>
+                    </div>
+
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 mb-2">טריק 2: יצירת תכונה לפי תנאי (משפחות של שפות)</h4>
+                        <p class="text-sm text-indigo-900 mb-2">בשאלות כמו שאלה 6 בממ"ן 06 (על השפה $CF_{TM}$), אנו רוצים ש-$L(M')$ תהיה CFL אם $M$ מקבלת, ולא-CFL אם לא (או להיפך). השלד ישתנה קצת:</p>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                            <li>"אם $x$ שייך לשפה שהיא תמיד CFL (למשל $0^n1^n$), <b>קבל</b>."</li>
+                            <li>"אחרת (אם $x$ שייך למשפחה הלא-CFL, כמו $a^nb^nc^n$), הרץ את $M$ על $w$."</li>
+                            <li>"אם $M$ מקבלת, <b>קבל</b>. אחרת, <b>דחה</b>."</li>
+                        </ul>
+                        <p class="text-sm text-indigo-900 mt-2 font-bold">התוצאה: אם $M$ מקבלת, $L(M')$ תהיה איחוד של שתי השפות. אם שתיהן מתלכדות לשפה רגולרית/CFL (למשל $\Sigma^*$), השגנו את המטרה. אם $M$ דוחה, $M'$ תקבל רק את המילים שעברו את השלב הראשון ($0^n1^n$), שהיא שפה שהיא CFL (או ההיפך בתלות בניסוח). שחקו עם הסדר ועם השפות בשלבים 1-2 כדי לקבל את המקרים הרצויים!</p>
+                    </div>
+                </div>
+
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button onclick="window.location.href='module_5_decidability.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
@@ -312,6 +339,25 @@
                             <p>מכיוון שהתכונה מתייחסת ל<b>שפה (פונקציונליות)</b> והיא <b>לא טריוויאלית</b> (יש מי שמקיים ויש מי שלא), משפט רייס קובע מיד שהבעיה <b>אינה כריעה</b>. חסכת לעצמך רדוקציה ארוכה במבחן!</p>
                             <button onclick="riceReset()" class="mt-6 px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-500">נסה שוב</button>
                         </div>
+                    </div>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: איך להוכיח בעזרת משפט רייס (ממ"ן 06)</h3>
+                    <p class="mb-4 text-slate-700">השימוש במשפט רייס מקצר דרך להוכיח ששפות כמו $CF_{TM}$ אינן כריעות. הנה השלבים הפורמליים שאתם <b>חייבים</b> לכתוב בתשובה (ראו שאלה 6 סעיף א'):</p>
+                    
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
+                            <li><b>הגדרת התכונה $P$:</b> הגדירו במדויק את התכונה. "התכונה $P$ היא להיות שפה חסרת-הקשר (CFL)."</li>
+                            <li><b>הוכחה שהתכונה מתייחסת רק לשפה:</b> ציינו במפורש ש"התכונה $P$ היא תכונה של השפה $L(M)$ המזוהה על ידי המכונה, ולא תלויה באופן המימוש של המכונה עצמה". למשל: אם $L(M_1) = L(M_2)$, הרי ששתיהן שפות חסרות הקשר או ששתיהן לא.</li>
+                            <li><b>הוכחת אי-טריוויאליות (חובה להביא 2 דוגמאות):</b>
+                                <ul class="list-disc list-inside ml-6 mt-1 space-y-1">
+                                    <li><b>מכונה המקיימת את התכונה ($T_{yes}$):</b> בנו מכונה פשוטה $M_{yes}$ (למשל, מכונה שדוחה כל קלט). השפה שלה היא $\emptyset$. מכיוון ש-$\emptyset$ היא שפה רגולרית (ולכן CFL), התכונה מתקיימת! הקבוצה אינה ריקה.</li>
+                                    <li><b>מכונה שאינה מקיימת את התכונה ($T_{no}$):</b> בנו מכונה פשוטה $M_{no}$ (למשל, מכונה המזהה את השפה $a^nb^nc^n$). זו אינה שפה חסרת-הקשר! לכן התכונה <b>לא</b> מתקיימת כאן. הקבוצה אינה $RE$.</li>
+                                </ul>
+                            </li>
+                            <li><b>מסקנה:</b> מכיוון שזו תכונה לא טריוויאלית של שפות ב-$RE$, לפי משפט רייס, השפה $CF_{TM}$ המגדירה אותה אינה כריעה. מש"ל.</li>
+                        </ol>
                     </div>
                 </div>
 
@@ -442,6 +488,25 @@
                             <p class="text-sm text-slate-700 mb-2">בפרק 5 למדנו ש-$E_{CFG}$ (האם דקדוק יוצר שפה ריקה) היא בעיה <b>כריעה</b>. ניתן היה לחשוב שגם שאלת ה"האם הדקדוק יוצר את <b>כל</b> המחרוזות האפשריות" ($ALL_{CFG}$) כריעה. אך מתברר ש-$ALL_{CFG}$ <b>איננה כריעה!</b></p>
                             <p class="text-sm text-slate-700"><b>הרדוקציה מ-$A_{TM}$:</b> במקום לבנות דקדוק שיוצר את היסטוריית החישוב המקבלת (שזה בלתי אפשרי לדקדוק חופשי הקשר לבדוק שוויון לאורך כל הקונפיגורציות בלי יכולת חצייה חופשית), אנו בונים דקדוק שיוצר את <b>כל המחרוזות שאינן היסטוריית חישוב חוקית מקבלת</b> של $M$ על $w$. הדקדוק הזה יכסה את $\Sigma^*$ <b>אם ורק אם</b> $M$ <b>לא</b> קיבלה את $w$!</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: כריעות במודלים שווי-ערך ל-LBA (ממ"ן 06)</h3>
+                    <p class="mb-4 text-slate-700">בשאלה 5 בממ"ן 06 אתם נדרשים להראות שבעיית הריקנות ($E_{ANFA}$) עבור מודל חדש (ANFA - אוטומט סופי פשוט עם שתי רגליים על הקלט) אינה כריעה. הדרך הקלה ביותר לגשת לבעיות אלו היא למצוא שקילות למודל קיים.</p>
+                    
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 mb-2">אבחון כוח חישובי (שקילות ל-LBA)</h4>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                            <li>אוטומט עם שני ראשים שקוראים את הקלט ויכולים לנוע ימינה ושמאלה, הוא חזק משמעותית מ-DFA רגיל.</li>
+                            <li>למעשה, שני ראשים הקוראים קלט סופי יכולים לסמלץ סרט זיכרון באורך הקלט (יכולת לשמור אינדקסים, לבדוק שוויון תוויות בקצות מחרוזת, וכו'). המודל הזה <b>שקול לחלוטין בכוחו ל-LBA</b>.</li>
+                            <li>ברגע שהבנתם שמודל מתנהג כמו LBA:
+                                <ul class="list-circle list-inside ml-6 mt-1 space-y-1 text-slate-700">
+                                    <li>בעיית הקבלה שלו (האם המודל מקבל מחרוזת ספציפית) תהיה <b>כריעה</b> בדיוק מאותה סיבה (סימולציה וזיהוי לולאות, כי מספר הקונפיגורציות חסום).</li>
+                                    <li>בעיית הריקנות שלו ($E$) או האוניברסליות שלו ($ALL$) תהיה <b>לא כריעה</b>, בעזרת אותה רדוקציה בדיוק כמו זו שעשינו מ-$A_{TM}$ ל-$E_{LBA}$ המבוססת על היסטוריות חישוב! פשוט טוענים "מכיוון שהמודל שקול ל-LBA, ניתן להשתמש בו לאימות היסטוריית חישוב חוקית של $M$ על $w$ ממש כמו ב-LBA".</li>
+                                </ul>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 

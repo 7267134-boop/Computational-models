@@ -656,8 +656,21 @@
                 const c1 = getPx(nodeFrom.pos);
                 const c2 = getPx(nodeTo.pos);
 
-                const { cx, cy, tx, ty } = calcCurve(c1, c2, conn.curve);
-                const pathData = `M ${c1.x} ${c1.y} Q ${cx} ${cy} ${c2.x} ${c2.y}`;
+                let pathData, tx, ty;
+                if (conn.from === conn.to) {
+                    const sign = conn.curve < 0 ? -1 : 1;
+                    const h = Math.abs(conn.curve) * 1.5 || 60;
+                    // Cubic bezier for self loops
+                    pathData = `M ${c1.x - 15} ${c1.y + sign*15} C ${c1.x - 50} ${c1.y + sign*h}, ${c1.x + 50} ${c1.y + sign*h}, ${c1.x + 15} ${c1.y + sign*15}`;
+                    tx = c1.x;
+                    ty = c1.y + sign * (h * 0.85);
+                } else {
+                    const curveData = calcCurve(c1, c2, conn.curve);
+                    pathData = `M ${c1.x} ${c1.y} Q ${curveData.cx} ${curveData.cy} ${c2.x} ${c2.y}`;
+                    tx = curveData.tx;
+                    ty = curveData.ty;
+                }
+
                 const pathId = `edge-${index}`;
                 const isAcceptEdge = nodeTo && (nodeTo.id === 'q_sum' || nodeTo.id === 'q_prep' || nodeTo.isAccept);
 

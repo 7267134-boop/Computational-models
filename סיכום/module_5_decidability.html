@@ -195,6 +195,22 @@
                     </div>
                 </div>
 
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: שפות כריעות באוטומטים עם אורך מוגבל</h3>
+                    <p class="mb-4 text-slate-700">במבחנים ובממ"נים (כמו ממ"ן 06, שאלה 1), נפוץ מאוד לבקש להוכיח כריעות של שפות שמערבות DFA והגבלות על אורך המילים. לדוגמה: שפת כל ה-DFA-ים שמקבלים "את כל המילים שאורכן קטן או שווה ל-$n$". הנה הכלל הפשוט ביותר לפתרון בעיות אלו:</p>
+                    
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 mb-2">טריק הסימולציה המוגבלת (Brute Force)</h4>
+                        <p class="text-sm text-indigo-900 mb-2">כאשר התכונה הנדרשת מה-DFA מוגבלת לאורך כלשהו $n$ נתון מראש (למשל, מועבר כפרמטר בקלט $ \langle A, n \rangle $), אין צורך באלגוריתמים מסובכים על גרפים. מספיק להבין שקבוצת כל המילים מעל אלפבית סופי $\Sigma$ שאורכן עד $n$ היא <b>קבוצה סופית</b>.</p>
+                        <ul class="list-disc list-inside space-y-2 mt-2 text-sm text-indigo-900">
+                            <li><b>איך בונים מכריע?</b> מתארים מכונת טיורינג $M$ שמייצרת באופן סדרתי (למשל סדר מילוני) את כל המחרוזות ב-$\Sigma^*$ שאורכן $\le n$.</li>
+                            <li>עבור כל מחרוזת שיוצרה, $M$ מסמלצת את ריצת ה-DFA על המחרוזת הזו (פעולה שכמובן מסתיימת לאחר מספר צעדים שווה לאורך המחרוזת).</li>
+                            <li>אם ה-DFA לא מתנהג כמצופה (למשל אמור לקבל ודוחה, או ההיפך) - המכריע עוצר ודוחה מיד!</li>
+                            <li>אם הלולאה סיימה לבדוק את <b>כל</b> המילים האפשריות (שהן סופיות במספרן), המכריע עוצר ומקבל. מובטח עצירה תמיד, ולכן זוהי שפה כריעה.</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button onclick="window.location.href='module_4_turing.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
@@ -313,6 +329,34 @@
                         כאשר $D$ מקבלת קוד של מכונה $M$, היא שואלת את $H$ מה $M$ עושה על עצמה, ועושה <b>בדיוק את ההיפך!</b>
                         ומה יקרה כשנריץ את $D$ על הקוד של עצמה? סתירה מוחלטת ("אני אקבל אם ורק אם אני אדחה"). הסתירה מוכיחה ש-$H$ פשוט אינו יכול להיות קיים. הבעיה בלתי כריעה!
                     </p>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: שינויים בשיטת האלכסון (ממ"ן 06)</h3>
+                    <p class="mb-4 text-slate-700">שאלות רבות בוחנות את ההבנה שלכם את משפט 4.11 (אי כריעות של $A_{TM}$). לרוב הן עושות זאת על ידי שינוי האופן שבו המכונה $D$ קוראת למכריע המדומה $H$.</p>
+                    
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold text-indigo-800 mb-2">טריק 1: שינוי הקלט ל-$H$ (שאלה 2)</h4>
+                        <p class="text-sm text-indigo-900 mb-2">נניח ש-$D$ מריצה את $H$ על קלט מוזר במקום $\langle M, \langle M \rangle \rangle$. למשל: $\langle M, \langle M \rangle^R \rangle$ (המחרוזת ההפוכה). האם ההוכחה עדיין עובדת?</p>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                            <li>כדי שההוכחה תעבוד, אנו <b>חייבים</b> שכשנריץ את $D(\langle D \rangle)$, המכונה $D$ תשאל את $H$ את השאלה המדויקת הבאה: "האם המכונה $D$ עוצרת/מקבלת את הקלט $\langle D \rangle$?".</li>
+                            <li>אם $D$ הופכת את המחרוזת השנייה, היא שואלת את $H$: "האם $M$ מקבלת את $\langle M \rangle^R$?".</li>
+                            <li>נציב במקום $M$ את $D$ בעצמה. $D$ תשאל את $H$: "האם $D$ מקבלת את $\langle D \rangle^R$?".</li>
+                            <li><b>הבעיה:</b> אם $D$ שואלת את $H$ מה היא עצמה תעשה על קלט <b>אחר</b> ($\langle D \rangle^R$), אין כאן שום פרדוקס! אם התשובה היא כן, אז $D$ דוחה את $\langle D \rangle$. אבל זה לא סותר את זה ש-$D$ מקבלת את $\langle D \rangle^R$. כדי שייווצר פרדוקס, הרישא והסיפא חייבים להיות בדיוק על אותו קלט. לכן ההוכחה <b>נופלת</b>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 mb-2">טריק 2: הוכחת אי-כריעות ישירות באמצעות האלכסון (שאלה 3)</h4>
+                        <p class="text-sm text-indigo-900 mb-2">אם מבקשים מכם להוכיח ששפה אינה כריעה <b>ללא</b> רדוקציה אלא באמצעות שיטת האלכסון (למשל, לשפה $SELF-HALT$), הנה המתכון:</p>
+                        <ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
+                            <li>מניחים בשלילה שהשפה כריעה, ולכן קיים מכריע $H$ עבורה. (למשל, $H$ מקבלת $\langle M \rangle$ אם $M$ עוצרת על $\langle M \rangle$, ודוחה אחרת).</li>
+                            <li>בונים מכונה חדשה $D$. $D$ מקבלת קלט $\langle M \rangle$, ומריצה את $H$ על $\langle M \rangle$.</li>
+                            <li>אם $H$ קיבלה, $D$ נכנסת ללולאה אינסופית. אם $H$ דחתה, $D$ עוצרת. (הופכים את התוצאות ביחס ל<b>תכונה הנבדקת</b> - אם התכונה היא "עוצרת", $D$ עושה את ההיפך ולא תעצור!).</li>
+                            <li>מריצים את $D$ על $\langle D \rangle$. שואלים: מה קורה במצב כזה?</li>
+                            <li>מגיעים מיד לסתירה: $D$ עוצרת על $\langle D \rangle$ $\iff$ $H$ דוחה את $\langle D \rangle$ $\iff$ $D$ לא עוצרת על $\langle D \rangle$. הסתירה מוכיחה ש-$H$ לא קיים, ולכן השפה לא כריעה.</li>
+                        </ol>
+                    </div>
                 </div>
 
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">

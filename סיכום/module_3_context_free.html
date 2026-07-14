@@ -222,6 +222,24 @@
                     </div>
                 </div>
 
+                <div class="theory-box border-slate-300 mt-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: שילוב שפות רגולריות ולא-רגולריות (פעולות מעורבות)</h3>
+                    <p class="mb-4 text-slate-700">במבחנים מופיעות לעיתים קרובות שאלות מבלבלות על תכונות סגירות של שפות. עליכם למצוא דוגמאות מופרכות לכאורה שמפריכות סגירות בין משפחות. הנה טריק מחשבתי חזק:</p>
+                    <ul class="list-disc list-inside space-y-3 text-slate-700 font-medium mb-4">
+                        <li><b>סגירות קיימת רק בתוך המשפחה:</b> חיתוך, איחוד או הפרש של שתי שפות <b>רגולריות</b> תמיד ייתן שפה <b>רגולרית</b>.</li>
+                        <li><b>הטריק של פעולה מעורבת:</b> נניח שיש להמציא מצב שבו $L_1$ היא רגולרית, ההפרש $L_2 \setminus L_1$ הוא רגולרי, <b>אבל</b> $L_2$ עצמה <b>אינה</b> רגולרית. איך זה ייתכן שיצרנו משהו רגולרי משפה לא רגולרית?</li>
+                        <li>התשובה טמונה ב<b>העלמת החלק הבעייתי</b>! אם נחסר מהשפה הלא רגולרית את עצמה (או שפה גדולה ממנה), נישאר עם קבוצה ריקה, שהיא כידוע שפה רגולרית!</li>
+                    </ul>
+                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg mt-2 text-slate-700">
+                        <strong>בניית דוגמה מנצחת:</strong> עלינו לספק דוגמה קונקרטית לתנאי מעלה.
+                        <br>1. נבחר את $L_2$ להיות השפה הלא-רגולרית הכי מפורסמת שלנו: $L_2 = \{a^n b^n \mid n \ge 0\}$.
+                        <br>2. נבחר את $L_1$ להיות השפה הרגולרית הכי גדולה שאפשר: $L_1 = \Sigma^*$. (שפת כל המילים).
+                        <br>3. נחשב את ההפרש $L_2 \setminus L_1$: מתוך שפת $a^n b^n$ נחסר את כל המילים האפשריות. מה נשאר? <b>קבוצה ריקה $\emptyset$</b>.
+                        <br>4. הקבוצה הריקה היא תמיד שפה <b>רגולרית</b> (האוטומט שלה הוא חסר מצבים מקבלים). 
+                        <br><b>הראינו בהצלחה ש-$L_1$ רגולרית, $L_2 \setminus L_1$ רגולרית, אך $L_2$ אינה רגולרית!</b> חפשו תמיד איך למחוק את ה"אינסוף הלא חסום" באמצעות חיתוך עם קבוצה ריקה או חיסור השפה כולה.
+                    </div>
+                </div>
+
                 <div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
                     <div class="absolute bottom-0 left-0 w-40 h-40 bg-teal-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
@@ -334,6 +352,31 @@
                     </div>
                 </div>
 
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית דקדוקים (CFG) לשפות מורכבות</h3>
+                    <p class="mb-4 text-slate-700">במבחנים תתבקשו לעיתים קרובות להמציא דקדוק לשפה מסובכת. אי אפשר פשוט "לנחש" – ישנן תבניות חשיבה שחוזרות על עצמן. הנה השימושיות שבהן:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                            <h4 class="font-bold text-indigo-800 mb-2">1. טריק "פירוק המעריכים" (חזקות מחוברות)</h4>
+                            <p class="text-sm text-indigo-900 mb-2">כאשר יש חזקה שהיא סכום של שתי חזקות או יותר, למשל $L = \{a^i b^{i+j} c^j\}$. אי אפשר לספור $i$ ואז $j$ ביחד אל תוך ה-$b$ בפעם אחת. הפתרון הוא <b>לפרק את החזקה המחוברת לכפל</b>: $b^{i+j} = b^i \cdot b^j$.</p>
+                            <p class="text-sm text-indigo-900">כעת השפה היא $a^i b^i \cdot b^j c^j$. זה פשוט שרשור של שתי שפות שקל לספור! נבנה דקדוק שיגזור $S \to X Y$, כאשר $X$ דואג ל-$a^i b^i$ (בעזרת $X \to aXb | \epsilon$) ו-$Y$ דואג ל-$b^j c^j$ (בעזרת $Y \to bYc | \epsilon$). אם המבנה דורש הכלה פנימית, למשל $a^i b^k c^i$ (כאשר $b$ באמצע), נבנה מבנה "בצל": $S \to aSc | B$, ובפנים $B \to bB | \epsilon$.</p>
+                        </div>
+
+                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-800 mb-2">2. הפרדת מקרים (תנאי OR)</h4>
+                            <p class="text-sm text-blue-900 mb-2">כאשר השפה מוגדרת עם תנאי "או", למשל $L = \{a^n b^m \mid n=m \text{ OR } n \le m\}$. אל תנסו לבנות חוק אחד שיעשה את שני הדברים! <b>דקדוק הוא אי-דטרמיניסטי מטבעו</b> ויכול "לנחש" איזה מסלול לבחור.</p>
+                            <p class="text-sm text-blue-900">פשוט הגדירו משתנה לכל מקרה: $S \to S_1 \mid S_2$. המשתנה $S_1$ יטפל במקרה הראשון (שוויון) ו-$S_2$ יטפל במקרה השני (קטן-שווה).</p>
+                        </div>
+
+                        <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
+                            <h4 class="font-bold text-emerald-800 mb-2">3. פלינדרומים ותת-מחרוזות הפוכות ($v^R$)</h4>
+                            <p class="text-sm text-emerald-900 mb-2">אם השפה דורשת שמחרוזת תופיע איפשהו בצד ימין, ושתמונת המראה שלה ($v^R$) תופיע בצד שמאל, זהו בעצם פלינדרום מפוצל. המבנה הקלאסי לפלינדרום הוא $P \to \sigma P \sigma \mid \epsilon$.</p>
+                            <p class="text-sm text-emerald-900">כדי לאפשר עוד "זבל" מסביב לפלינדרום או ביניהם (כלומר, $v$ הוא רק <i>תת-מחרוזת</i> בתוך $u$), נוסיף משתנים שגוזרים את $\Sigma^*$ בסוף או בהתחלה. לדוגמה לחוק שמייצר פלינדרום שבמרכזו "זבל" $C$: ייראה כמו $P \to aPa \mid bPb \mid C$, כאשר $C \to aC \mid bC \mid \epsilon$.</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="theory-box relative overflow-hidden">
                     <h3 class="text-2xl font-bold text-slate-800 mb-4">הצורה התקנית של חומסקי (Chomsky Normal Form)</h3>
                     <p class="mb-4">כדי לעבוד עם דקדוקים בצורה אלגוריתמית נוחה, פרופ' נועם חומסקי הגדיר צורה "סטנדרטית" ומסודרת שאליה ניתן להמיר <b>כל</b> דקדוק חסר-הקשר. בדקדוק CNF, כל חוקי הגזירה חייבים להיות באחת משתי הצורות הבאות:</p>
@@ -359,6 +402,26 @@
                         <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
                             <b class="text-blue-600">5. סילוק טרמינלים מעורבים:</b> בכלל כמו $A \rightarrow bC$, מחליפים את $b$ במשתנה חדש $U_b \rightarrow b$ ולכן $A \rightarrow U_b C$.
                         </div>
+                    </div>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: פישוט דקדוקים ודו-משמעיות</h3>
+                    <p class="mb-4 text-slate-700">בנוסף להמרה לצורת חומסקי (CNF), עלינו לדעת כיצד לנקות דקדוקים מ"זבל" שאינו תורם דבר, ולהוכיח אם הם דו-משמעיים או לא.</p>
+                    
+                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg mb-4 text-amber-900">
+                        <h4 class="font-bold text-amber-800 mb-2">1. סילוק סימנים מיותרים (Useless Variables)</h4>
+                        <p class="text-sm mb-2">משתנה הוא "מיותר" אם אי אפשר להגיע אליו ממשתנה ההתחלה, או שהוא מעגלי/תקוע ולעולם לא יסיים לגזור טרמינלים סופיים. חובה לבצע את שני השלבים הבאים <b>בסדר הזה בדיוק</b>:</p>
+                        <ol class="list-decimal list-inside space-y-1 text-sm font-medium">
+                            <li><b>שלב א: מציאת משתנים יצרניים (Generating):</b> עובדים מלמטה למעלה. מסמנים כל משתנה שגוזר ישירות טרמינלים (או $\epsilon$). לאחר מכן, מסמנים כל משתנה שיודע לגזור רצף של משתנים שכבר סומנו כיצרניים. מוחקים את כל החוקים והמשתנים <b>שלא</b> סומנו (כי הם "תקועים" ולא יולידו מילה לעולם).</li>
+                            <li><b>שלב ב: מציאת משתנים ישיגים (Reachable):</b> עובדים מלמעלה למטה. מתחילים ממשתנה $S$ ומסמנים אותו. אז מסמנים כל משתנה שמופיע בצד ימין של כלל גזירה ממשתנה שכבר סומן. מוחקים את המשתנים (והחוקים) <b>שלא סומנו</b> (אלו ענפים מתים שאין אליהם גישה).</li>
+                        </ol>
+                        <p class="text-xs text-red-700 mt-2 font-bold">* אזהרה: אם תהפכו את הסדר ותבדקו קודם ישיגות, ייתכן שתמצאו שמשתנה כלשהו ישיג, אבל אחרי סילוק המשתנים הלא-יצרניים בשלב הבא, תנתקו את הדרך אליו! תמיד קודם יצרניים, ואז ישיגים.</p>
+                    </div>
+
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg text-indigo-900">
+                        <h4 class="font-bold text-indigo-800 mb-2">2. הוכחת דו-משמעיות (Ambiguity)</h4>
+                        <p class="text-sm mb-2">כדי להוכיח שדקדוק הוא <b>דו-משמעי</b>, אין טעם להראות חוקים שנראים כפולים. עליכם להביא <b>הוכחה ניצחת</b>: מצאו <b>מילה אחת ספציפית</b> השייכת לשפה, והראו עבורה שני עצי גזירה שונים לחלוטין. מומלץ לחפש מילה קצרה מאוד (למשל מילה באורך 2 או 3) ולצייר לה את שני העצים (או לכתוב שתי גזירות שמאליות leftmost שונות שמובילות לאותה מילה).</p>
                     </div>
                 </div>
 
@@ -454,6 +517,31 @@
                         <li><strong>דחיפה - Push (c):</strong> איזו אות אני דוחף כעת לראש המחסנית במקום מה שהוצאתי?</li>
                     </ul>
                     <p class="mt-4 text-sm text-slate-500">הערה: ניתן להשתמש ב-$\epsilon$ בכל אחד מהשלבים. למשל $a, \epsilon \rightarrow c$ אומר: קרא a, אל תשלוף כלום, ותדחוף c.</p>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית אוטומט מחסנית (PDA) לשפות מורכבות</h3>
+                    <p class="mb-4 text-slate-700">במבחנים, בניית PDA מצריכה חשיבה יצירתית ושימוש נכון בזיכרון המחסנית. הנה שתי שיטות חובה:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                            <h4 class="font-bold text-indigo-800 mb-2">1. טריק "מעבר הפאזה" ותחתית המחסנית (\$)</h4>
+                            <p class="text-sm text-indigo-900 mb-2">הקלט מסודר, ואנחנו צריכים לספור מספר תנאים מצטברים, למשל $a^{i-j} b^i c^j$. זה אומר שמספר ה-$b$-ים שווה למספר ה-$a$-ים ועוד מספר ה-$c$-ים. איך עושים את זה כשה-$b$ באמצע?</p>
+                            <p class="text-sm text-indigo-900">הטריק הוא לבצע "מעבר פאזה" ברגע שמחסנית מתרוקנת עד לתחתית שלה (\$):</p>
+                            <ul class="list-disc list-inside text-sm text-indigo-900 mt-1">
+                                <li>שלב א': קוראים $a$, ודוחפים אות $X$ למחסנית.</li>
+                                <li>שלב ב': מתחילים לקרוא $b$. על כל $b$ שקוראים, <b>שולפים</b> $X$. כך אנו מאזנים את החלק הראשון של המשוואה ($a^{i-j}$).</li>
+                                <li>שלב ג': <b>רגע האמת:</b> כשהמחסנית מגיעה ל-\$ (כלומר ה-$X$-ים נגמרו, קראנו בדיוק $i-j$ פעמים $b$), אנחנו משנים פאזה! כעת, על כל $b$ נוסף שנקרא, <b>נדחוף</b> $Y$ למחסנית. אלו יהיו $j$ פעמים.</li>
+                                <li>שלב ד': מתחילים לקרוא $c$, ועל כל $c$ <b>שולפים</b> $Y$.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
+                            <h4 class="font-bold text-rose-800 mb-2">2. טריק "נחש את הטעות" (עבור שפת ההשלמה)</h4>
+                            <p class="text-sm text-rose-900 mb-2">שאלה קלאסית במבחן מבקשת לבנות PDA לשפה של מילים ש<b>אינן</b> בצורה מסוימת (למשל מילים שאינן $ww$ או אינן $(a^n b)^n$). ברור שהשפה המקורית (ללא השלילה) לא חסרת-הקשר, אבל המשלימה שלה כן!</p>
+                            <p class="text-sm text-rose-900">כיצד PDA "מוכיח" שהמילה פגומה? בזכות האי-דטרמיניזם. אם המילה אמורה להיות מורכבת מבלוקים שווים, האוטומט יכול "לנחש" (בלחיצת קסם של $\epsilon$-מעבר) איזה בלוק הוא זה שיהרוס את הסדרה, לספור את גודלו, ואז להשוות מול הבלוק הבא כדי להוכיח שהם לא שווים. אם הניחוש היה נכון – המילה מתקבלת (כי הוכחנו שהיא פגומה!).</p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
@@ -578,6 +666,19 @@
                             <li>$|vxy| \le p$ (אזור הניפוח קרוב מספיק זה לזה בתחתית העץ)</li>
                             <li>$\forall i \ge 0 : u \cdot v^i \cdot x \cdot y^i \cdot z \in L$ (הניפוח קורה תמיד בשני המקומות $v$ ו-$y$ במקביל ובאותו מספר פעמים!)</li>
                         </ol>
+                    </div>
+                </div>
+
+                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: למת הניפוח לשפות חסרות הקשר - מקרי קיצון</h3>
+                    <p class="mb-4 text-slate-700">במבחנים, השפות שנדרש להפריך בעזרת למת הניפוח הן לרוב מורכבות ומכילות אי-שוויונות וקשרים משולשים. הנה הכלל המנצח:</p>
+                    
+                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg">
+                        <h4 class="font-bold text-amber-800 mb-2">טריק חובה: בחירת מילה על "גבול" התנאי</h4>
+                        <p class="text-sm text-amber-900 mb-2">נניח שעליכם להפריך את השפה: $L = \{a^k b^l c^{l-k} \mid l \ge k \ge 0, l-k \ge k\}$.</p>
+                        <p class="text-sm text-amber-900 mb-2">שימו לב לתנאי האחרון: $l-k \ge k$, שזה בעצם אומר $l \ge 2k$. אם תבחרו מילה סתמית שמקיימת את התנאי (למשל $k=p, l=4p$), הניפוח עלול להשאיר את המילה בתוך השפה כי יש "מרווח" גדול מדי.</p>
+                        <p class="text-sm text-amber-900 font-bold">הסוד: תמיד לבחור מילה שמקיימת את התנאי על הקשקש (שוויון במקום אי-שוויון)!</p>
+                        <p class="text-sm text-amber-900 mt-2">במקרה זה, נבחר $l = 2k$. נציב $k=p$ ונקבל $l=2p$. המילה הנבחרת תהיה $s = a^p b^{2p} c^p$. כעת, <b>כל שינוי קטן</b> שיעשה הניפוח יפר את האיזון העדין: אם ננפח $a$ או $b$, נהרוס את $l \ge 2k$. אם ננפח $b$ ו-$c$, נהרוס את הקשר ההדוק של אורכי הבלוקים. בזכות הבחירה בגבול, הסתירה הופכת למיידית לכל חלוקה אפשרית (כיוון ש-$vxy$ באורך המוגבל ב-$p$ לא יכול לגעת גם ב-$a$ וגם ב-$c$).</p>
                     </div>
                 </div>
 
