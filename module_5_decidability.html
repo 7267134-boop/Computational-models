@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מודול 5: כריעות, זיהוי וגבולות החישוב - למידה מעמיקה</title>
+
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- MathJax for rendering math symbols -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-group-title {
+            font-size: 0.75rem; font-weight: 800; color: #64748b;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 0.5rem; margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            display: block; width: 100%; text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
+            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
+        }
+
+        .nav-btn:hover { background-color: #1e293b; color: #fff; }
+        .nav-btn.active-nav {
+            background-color: #2563eb; color: #fff; font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            border-right: 4px solid #60a5fa;
+        }
+
+        .concept-box {
+            background: #ffffff; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-right: 4px solid #3b82f6; line-height: 1.8;
+        }
+
+        .theory-box {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+        .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
+        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+
+        /* Simulator Styles */
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
+        .diag-cell { transition: all 0.5s ease; cursor: pointer; border: 1px solid #cbd5e1; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; font-weight: bold; }
+        .diag-highlight { background-color: #fef08a !important; color: #b45309 !important; border-color: #f59e0b !important; transform: scale(1.1); z-index: 10; border-radius: 0.25rem;}
+        .diag-flipped { background-color: #fca5a5 !important; color: #7f1d1d !important; border-color: #ef4444 !important; transform: scale(1.1) rotate(180deg); }
+
+        /* Modals */
+        .q-option { display: block; width: 100%; text-align: right; padding: 1rem; margin-bottom: 0.75rem; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; font-weight: 500; color: #334155; }
+        .q-option:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
+        .q-option.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .q-option.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
+        .show-correct { display: block; background: #d1fae5; color: #065f46; }
+        .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+    <button id="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" class="absolute top-4 right-[21rem] z-50 bg-slate-800 text-white p-2 rounded-full shadow-lg hover:bg-slate-700 focus:outline-none flex items-center justify-center w-10 h-10">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <aside class="w-80 bg-slate-900 text-slate-300 flex-shrink-0 h-full overflow-y-auto relative z-40 shadow-2xl">
+        <div class="p-6">
+            <h1 class="text-2xl font-black text-white mb-2 tracking-tight">מודלים חישוביים</h1>
+            <p class="text-sm text-slate-400 mb-8 font-medium">למידה אינטראקטיבית</p>
+
+            <div class="space-y-1">
+                <div class="nav-group-title">חלק 5: כריעות וגבולות החישוב</div>
+                
+                <div class="flex gap-2 items-stretch mb-2">
+                    <button onclick="showTab('module-5-1')" id="btn-module-5-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
+                        <span>✅ 5.1 בעיות כריעות באוטומטים</span>
+                    </button>
+                    <button onclick="openModal('5_1')" title="תרגול אמריקאי: 5.1" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-5-2')" id="btn-module-5-2" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>🌳 5.2 כריעות בשפות CFG</span>
+                    </button>
+                    <button onclick="openModal('5_2')" title="תרגול אמריקאי: 5.2" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-5-3')" id="btn-module-5-3" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>📉 5.3 שיטת האלכסון ובעיית העצירה</span>
+                    </button>
+                    <button onclick="openModal('5_3')" title="תרגול אמריקאי: 5.3" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('module-5-4')" id="btn-module-5-4" class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>☯️ 5.4 שפות משלימות (co-RE)</span>
+                    </button>
+                    <button onclick="openModal('5_4')" title="תרגול אמריקאי: 5.4" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
+                </div>
+            </div>
+            
+            <div class="mt-10 space-y-2">
+                <a href="module_4_turing.html" class="block text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 4 (תזת צ'רץ'-טיורינג)</a>
+                <a href="module_6_reductions.html" class="block text-center text-sm text-blue-400 hover:text-blue-300 underline font-bold mt-2">המשך למודול 6 (רדוקציות)</a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto relative">
+        <div class="max-w-5xl mx-auto p-12 pb-32">
+            
+            <!-- ==============================
+                 TAB 5.1: Automata Decidability
+                 ============================== -->
+            <div id="module-5-1" class="tab-content active">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.1</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">בעיות כריעות באוטומטים</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מתי אנחנו תמיד נעצור?</h3>
+                    <p class="mb-4">בפרק הקודם הגדרנו את ההבדל בין מכונת טיורינג שרק "מזהה" שפה (ועלולה לרוץ לנצח על קלט שגוי) לבין "מכריע" (Decider) שתמיד עוצרת לכל קלט אפשרי. כעת אנו רוצים לחקור לאילו בעיות אלגוריתמיות במדעי המחשב קיים מכריע.</p>
+                    <p class="mb-4">נתחיל מהמודלים הפשוטים ביותר – אוטומטים סופיים דטרמיניסטיים (DFA). מתברר שלבעיות רבות הנוגעות ל-DFA יש אלגוריתם הכרעה ודאי שעוצר תמיד.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg">
+                            <h4 class="font-bold text-blue-900 mb-1">בעיית הקבלה ($A_{DFA}$)</h4>
+                            <p class="text-sm text-blue-800">האם האוטומט $B$ מקבל את המחרוזת $w$? כריעה! פשוט נסמלץ את ריצת האוטומט על הקלט. מכיוון שהקלט סופי ואוטומט סופי מתקדם אות בכל צעד, הסימולציה מובטחת לעצור.</p>
+                        </div>
+                        <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-l-lg">
+                            <h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{DFA}$)</h4>
+                            <p class="text-sm text-teal-800">האם השפה של האוטומט ריקה ($L(A)=\emptyset$)? כריעה! הופכים את הבעיה לחיפוש גרפים (BFS) – האם קיים מסלול מהמצב ההתחלתי למצב מקבל כלשהו. אם אין מסלול, השפה ריקה.</p>
+                        </div>
+                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-l-lg col-span-1 md:col-span-2">
+                            <h4 class="font-bold text-indigo-900 mb-1">בעיית השקילות ($EQ_{DFA}$)</h4>
+                            <p class="text-sm text-indigo-800 mb-2">האם שני אוטומטים מסכימים בדיוק על אותן מילים? כריעה!</p>
+                            <p class="text-sm text-indigo-700 bg-white/50 p-2 rounded font-mono text-left" dir="ltr">
+                                L(C) = (L(A) ∩ L(B)^c) ∪ (L(A)^c ∩ L(B))
+                            </p>
+                            <p class="text-sm text-indigo-800 mt-2">אנו בונים אוטומט חדש $C$ שמקבל בדיוק את ההפרש הסימטרי. שני האוטומטים שקולים אם ורק אם $L(C)$ ריקה. כבר הראינו קודם שניתן להכריע ריקנות, ולכן הבעיה כולה כריעה!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="window.location.href='module_4_turing.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-5-2')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 5.2: CFG Decidability
+                 ============================== -->
+            <div id="module-5-2" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.2</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">כריעות בשפות חסרות הקשר (CFG)</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האתגר עם מחסנית ודקדוקים</h3>
+                    <p class="mb-4">בעוד שב-DFA קל לוודא עצירה, באוטומט מחסנית הדבר טריקי יותר – ייתכנו תנועות מעבר ללא קריאת קלט (אפסילון מעברים) שעלולות לייצר לולאות אינסופיות של PUSH ו-POP בתוך המחסנית.</p>
+                    <p class="mb-4">כדי להכריע את בעיית הקבלה של דקדוק ($A_{CFG}$), אנו עוברים דרך כלי מתמטי אלגנטי שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>.</p>
+                    
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+                        <span class="text-xl mr-2">💡</span>
+                        <strong class="text-amber-800">איך מכריעים $A_{CFG}$? (קלאסיקה של ממ"ן)</strong>
+                        <p class="text-amber-900 mt-2">אנו יודעים שאם דקדוק מומר ל-CNF, כל גזירה של מחרוזת באורך $n$ דורשת <b>בדיוק $2n - 1$ צעדים</b>. האלגוריתם המכריע פשוט ממיר את הדקדוק ל-CNF, ואז עובר (באופן שיטתי וסופי) על כל גזירה אפשרית בעלת אורך מוגבל זה. אין כאן סכנה של לולאות אינסופיות! ולכן הבעיה תמיד עוצרת וכריעה.</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm mt-6">
+                        <h4 class="font-bold text-lg text-rose-700 flex items-center gap-2 mb-2">
+                            <span>⚠️</span> בעיות בלתי כריעות ב-CFG
+                        </h4>
+                        <p class="text-slate-700">בניגוד ל-DFA, ברגע שאנו מגיעים לדקדוקים, <b>בעיית השקילות ($EQ_{CFG}$) אינה כריעה!</b>. זאת מכיוון שמשפחת השפות חסרות הקשר אינה סגורה תחת חיתוך ומשלים, ולכן טריק ההפרש הסימטרי (שהשתמשנו בו ב-DFA) כבר לא עובד. בפרק הבא נלמד איך להוכיח שהבעיות האלו באמת בלתי אפשריות לפתרון על ידי מחשב.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-5-1')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-5-3')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 5.3: Diagonalization & Halting
+                 ============================== -->
+            <div id="module-5-3" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.3</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">שיטת האלכסון ובעיית העצירה</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האם יש דברים שאי אפשר לחשב?</h3>
+                    <p class="mb-4">המתמטיקאי גיאורג קנטור הוכיח שקיימים אינסופים "גדולים יותר" מאינסופים אחרים. הוא עשה זאת באמצעות <b>שיטת האלכסון</b>, שבה הוא הראה שקבוצת המספרים הממשיים גדולה יותר מקבוצת הטבעיים, ולכן אי אפשר למנות אותם (Uncountable).</p>
+                    <p class="mb-4">במדעי המחשב, משמעות הדבר היא רעידת אדמה: קבוצת כל מכונות הטיורינג האפשריות היא קבוצה בת-מנייה (אפשר לקודד כל מכונה למחרוזת טקסט סופית). מנגד, קבוצת כל השפות האפשריות (קבוצת החזקה של כל המחרוזות) אינה בת-מנייה. המסקנה המיידית: <b>יש הרבה יותר שפות מאשר מחשבים בעולם!</b> ולכן, חייבות להיות שפות (בעיות) שאף מכונת טיורינג לא מסוגלת אפילו לזהות.</p>
+                </div>
+
+                <!-- Diagonalization Simulator -->
+                <div class="theory-box relative overflow-hidden bg-slate-900 text-white border-none shadow-2xl p-8 rounded-2xl mb-8">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-rose-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2 relative z-10">סימולטור: טבלת האלכסון של קנטור / טיורינג</h3>
+                    <p class="text-slate-400 mb-6 relative z-10">בטבלה מוצגת התנהגות מכונות הטיורינג ($M_1, M_2...$) על כל קלט אפישרי ($w_1, w_2...$). לחץ על כפתור "הפעל אלכסון" כדי לראות כיצד טיורינג בנה מכונה $D$ שתמיד שונה מכל מכונה אחרת ברשימה, ולכן לא יכולה להיות ברשימה!</p>
+                    
+                    <div class="glass-panel p-6 rounded-xl relative z-10 mb-6 max-w-xl mx-auto overflow-x-auto">
+                        <table class="w-full text-center border-collapse">
+                            <thead>
+                                <tr>
+                                    <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300"></th>
+                                    <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_1$</th>
+                                    <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_2$</th>
+                                    <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_3$</th>
+                                    <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_4$</th>
+                                </tr>
+                            </thead>
+                            <tbody id="diag-table-body" class="font-mono text-lg bg-slate-50 text-slate-800">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="flex justify-center gap-4">
+                        <button onclick="runDiagonalization()" id="btn-diag" class="px-6 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-all transform hover:scale-105 font-bold shadow-lg shadow-rose-500/30">1. חשוף אלכסון (ההתנהגות של M על עצמה)</button>
+                        <button onclick="flipDiagonalization()" id="btn-flip" disabled class="px-6 py-3 rounded-lg bg-slate-600 text-slate-300 cursor-not-allowed transition-all font-bold opacity-50">2. בנה מכונה הפוכה (D)</button>
+                        <button onclick="resetDiagonalization()" id="btn-reset" class="px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-all font-bold">אפס טבלה</button>
+                    </div>
+
+                    <div id="diag-feedback" class="mt-6 text-center text-rose-300 font-bold hidden opacity-0 transition-opacity duration-500">
+                        הידד! יצרנו התנהגות ששונה מכל שורה אחרת בטבלה. המכונה החדשה עושה בדיוק ההיפך ממה שכל מכונה אחרת עושה על הקלט של עצמה. זהו הבסיס לפרדוקס בעיית העצירה!
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-4">
+                    <h4 class="font-bold text-xl text-indigo-900 mb-3">בעיית העצירה ($A_{TM}$)</h4>
+                    <p class="text-indigo-800 mb-3">בעיית העצירה שואלת: <b>בהינתן קוד של מכונה $M$ וקלט $w$, האם $M$ תקבל את $w$?</b></p>
+                    <p class="text-indigo-800">
+                        באמצעות שיטת האלכסון, מניחים בשלילה שקיים מכריע לבעיה זו, וקוראים לו $H$. כעת, בונים מכונה פרדוקסלית $D$, שנעזרת ב-$H$.
+                        כאשר $D$ מקבלת קוד של מכונה $M$, היא שואלת את $H$ מה $M$ עושה על עצמה, ועושה <b>בדיוק את ההיפך!</b>
+                        ומה יקרה כשנריץ את $D$ על הקוד של עצמה? סתירה מוחלטת ("אני אקבל אם ורק אם אני אדחה"). הסתירה מוכיחה ש-$H$ פשוט אינו יכול להיות קיים. הבעיה בלתי כריעה!
+                    </p>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-5-2')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="showTab('module-5-4')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==============================
+                 TAB 5.4: Complement Languages & co-RE
+                 ============================== -->
+            <div id="module-5-4" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.4</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">שפות משלימות ($co\text{-}RE$)</h2>
+                </header>
+
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">המשפט החשוב ביותר להוכחת "אפילו לא ניתן לזיהוי"</h3>
+                    <p class="mb-4">הבנו ש-$A_{TM}$ (בעיית הקבלה) אינה כריעה. יחד עם זאת, <b>היא כן ניתנת לזיהוי</b>. למה? כי אם מכונה פשוט תסמלץ ריצה (מכונת טיורינג אוניברסלית), ואם הקלט מקובל, הסימולציה מתישהו תעצור ותקבל.</p>
+                    <p class="mb-4">אבל מה לגבי השפה המשלימה, $\overline{A_{TM}}$? האם היא מזוהה?</p>
+                    
+                    <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6">
+                        <span class="text-3xl font-black text-blue-700 tracking-wider">משפט מפתח 4.22</span>
+                        <p class="text-xl mt-4 font-mono dir-ltr">$A \text{ is decidable} \iff A \text{ is Turing-recognizable} \land \overline{A} \text{ is Turing-recognizable}$</p>
+                    </div>
+
+                    <p class="mb-4">אם השפה גם מזוהה וגם השלילה שלה מזוהה - פשוט נריץ את שתי המכונות במקביל (בשיטת Dovetailing, צעד פה צעד שם). בוודאות אחת מהן תעצור ותחזיר תשובה. ולכן השפה כריעה!</p>
+                    
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+                        <span class="text-xl mr-2">💡</span>
+                        <strong class="text-amber-800">היישום במבחן לממ"ן 14:</strong>
+                        <p class="text-amber-900 mt-2">מכיוון שאנו יודעים ש-$A_{TM}$ ניתנת לזיהוי אך <b>לא</b> כריעה, נובע מיד ממשפט זה שהשפה המשלימה $\overline{A_{TM}}$ <b>אינה ניתנת לזיהוי כלל!</b> כל הוכחה שמבקשת מכם להוכיח ששפה אינה מזוהה-טיורינג, לרוב תדרוש מכם להראות שהמשלימה שלה אינה כריעה אך כן מזוהה, ולכן היא נדחית אל מחוץ למעגל הזיהוי.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('module-5-3')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button onclick="window.location.href='module_6_reductions.html'" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal for American Questions -->
+    <div id="questions-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
+        <div id="modal-container" class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300">
+            <!-- Modal Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+                <div>
+                    <div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
+                    <h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Content (Scrollable) -->
+            <div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+                        <div class="flex-1 flex gap-2" id="q-dots">
+                            <!-- Dots injected by JS -->
+                        </div>
+                    </div>
+
+                    <div id="q-content" class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                        <!-- Question and options injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors">הקודם</button>
+                <button id="btn-modal-next" onclick="nextQuestion()" class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">הבא</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Tab Management
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active-nav');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-nav');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Questions Data
+        const questionsData = {
+            "5_1": {
+                title: "בעיות כריעות באוטומטים", subtitle: "פרק 5.1",
+                questions: [
+                    {
+                        id: "5_1_1", q: "כיצד מוכיחים שבעיית השקילות של אוטומטים ($EQ_{DFA}$) היא כריעה?",
+                        opts: [
+                            "משתמשים במשפט חומסקי והופכים אותם לדקדוק.",
+                            "בונים אוטומט חדש המזהה את ההפרש הסימטרי בין השפות, ובודקים אם השפה שלו ריקה.",
+                            "הבעיה אינה כריעה כלל, רק $A_{DFA}$ כריעה.",
+                            "מריצים את שני האוטומטים על כל המילים באורך עד כמות המצבים שלהם."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "נכון! השפות הרגולריות סגורות לחיתוך, איחוד ומשלים. לכן ניתן לבנות אוטומט להפרש הסימטרי. אם האוטומטים שקולים, ההפרש הסימטרי יקבל שפה ריקה. את זה אנחנו יודעים להכריע ($E_{DFA}$).",
+                            "שגוי. $EQ_{DFA}$ בהחלט כריעה.",
+                            "שגוי. מילים ספציפיות לא מספיקות להוכחת שקילות אינסופית ב-DFA, הגישה המקובלת וההוכחה הנלמדת מתבססות על ההפרש הסימטרי."
+                        ]
+                    },
+                    {
+                        id: "5_1_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: מדוע קל לנו כל כך להכריע שאלות לגבי אוטומטים סופיים (כמו בעיות ריקות $E_{DFA}$ או חיתוך), אך כה קשה להכריע שאלות דומות על מכונות טיורינג?",
+                        exp: "אוטומטים סופיים הם בעלי כמות סופית וידועה מראש של מצבים ואין להם זיכרון עזר חיצוני (מחסנית/סרט). המשמעות היא שניתן לייצג את כל החישובים האפשריים שלהם כגרף מכוון סופי. שאלות כמו 'האם האוטומט מקבל איזושהי מילה?' מצטמצמות לבעיית חיפוש בסיסית ופשוטה בגרפים (כמו אלגוריתמי BFS/DFS שמתחילים מ-$q_0$ ומחפשים מסלול למצבי ה-Accept). במכונת טיורינג, לעומת זאת, כמות הקונפיגורציות האפשריות היא אינסופית בגלל הסרט, ולכן אלגוריתמי גרפים פשוטים ייכנסו לחיפוש בעץ אינסופי, מה שמוביל לבעיות בלתי כריעות."
+                    }
+                ]
+            },
+            "5_2": {
+                title: "בעיות בדקדוקים חסרי הקשר", subtitle: "פרק 5.2",
+                questions: [
+                    {
+                        id: "5_2_1", q: "הבעיה האם דקדוק חסר-הקשר יצר את המחרוזת $w$ (כלומר $A_{CFG}$) היא:",
+                        opts: [
+                            "בלתי כריעה לחלוטין, בגלל האפשרות ללולאות של אפסילון מעברים.",
+                            "כריעה באמצעות המרת הדקדוק לצורת חומסקי (CNF).",
+                            "כריעה רק אם הדקדוק אינו מכיל את האות 'S'.",
+                            "ניתנת לזיהוי בלבד אך לא להכרעה."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. היא כריעה. ניתן להימנע מלולאות אלו.",
+                            "נכון מאוד! אם נמיר לצורת CNF, נדע שמחרוזת באורך $n$ תיווצר בבדיוק $2n-1$ שלבים. המכריע שלנו פשוט יעבור על כל הגזירות האפשריות באורך זה ויעצור תמיד.",
+                            "שגוי. אין קשר לשם המשתנה.",
+                            "שגוי. כאמור, היא ניתנת להכרעה מוחלטת."
+                        ]
+                    },
+                    {
+                        id: "5_2_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: למדנו שבעיית ההשתייכות $A_{CFG}$ (האם מילה מסוימת נגזרת מהדקדוק) היא כריעה. האם בעיית השקילות $EQ_{CFG}$ (האם שני דקדוקים מגדירים בדיוק את אותה שפה) היא כריעה גם כן?",
+                        exp: "לא! בעיית השקילות עבור דקדוקים חסרי הקשר $EQ_{CFG}$ היא בלתי כריעה לחלוטין. בניגוד לאוטומטים סופיים ($EQ_{DFA}$), שבהם השתמשנו בסגירות של שפות רגולריות לחיתוך ולמשלים כדי לבנות אוטומט 'הפרש סימטרי' המורכב משני האוטומטים, משפחת השפות חסרות ההקשר **אינה** סגורה לחיתוך ואינה סגורה למשלים. לכן, טכניקת ההפרש הסימטרי נכשלת כאן, ולמעשה אי אפשר לבנות תוכנית כללית שתוודא ששני דקדוקים כלליים מייצרים תמיד את אותן מילים."
+                    }
+                ]
+            },
+            "5_3": {
+                title: "שיטת האלכסון", subtitle: "פרק 5.3",
+                questions: [
+                    {
+                        id: "5_3_1", q: "מה תוצאת הליבה של הוכחת בעיית העצירה באמצעות שיטת האלכסון?",
+                        opts: [
+                            "קבוצת כל המכונות גדולה מקבוצת כל השפות.",
+                            "מוכח כי למכונה הפרדוקסלית $D$ פשוט לוקח הרבה זמן לרוץ.",
+                            "מוכח כי לא ייתכן קיומו של אלגוריתם (מכריע) $H$ המזהה תמיד האם מכונה $M$ אחרת עוצרת.",
+                            "מוכח שקבוצת המספרים הרציונליים אינה בת-מנייה."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. ההיפך הוא הנכון: קבוצת השפות (כוח החזקה) גדולה בהרבה מקבוצת המכונות.",
+                            "נכון! אנו מניחים בשלילה את קיומו של $H$, ובאמצעותו בונים את $D$. כאשר נריץ את $D$ על עצמה נקבל סתירה. זה מוכיח שמכריע חכם כזה לעולם לא יכול להיות מתוכנת.",
+                            "שגוי. קבוצת הרציונליים היא בת-מנייה. הממשיים אינם."
+                        ]
+                    },
+                    {
+                        id: "5_3_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: כיצד שיטת האלכסון קשורה מבחינה רעיונית לפרדוקס הספר של ברטרנד ראסל?",
+                        exp: "הקשר הוא עמוק וישיר. פרדוקס הספר שואל על 'הספר שסופר את כל מי שלא מסתפר בעצמו - האם הוא מסתפר בעצמו?'. אם כן, אסור לו לספר את עצמו על פי ההגדרה. אם לא, הוא חייב לספר את עצמו. שיטת האלכסון (כמו בהוכחת משפט קנטור ובעיית העצירה) מתבססת בדיוק על אותו מנגנון של בניית גוף מכוון (המכונה הפנימית D) שעושה 'דווקא' ההיפך ממה שאומרים לו שהוא עושה (המכריע H). כששואלים את הגוף המהופך לגבי עצמו, נוצרת סתירה מעגלית זהה לזו של הספר - מצב לוגי בלתי אפשרי שמוכיח שהנחת היסוד שלנו (קיום המכריע הכל-יכול H) הייתה שגויה מיסודה."
+                    }
+                ]
+            },
+            "5_4": {
+                title: "שפות משלימות וזיהוי", subtitle: "פרק 5.4",
+                questions: [
+                    {
+                        id: "5_4_1", q: "אם הוכחנו שהשפה $L$ ניתנת לזיהוי, וגם שהשפה המשלים שלה $\\overline{L}$ ניתנת לזיהוי, מה המסקנה?",
+                        opts: [
+                            "שתיהן ניתנות לזיהוי אך לא כריעות.",
+                            "השפה $L$ חייבת להיות כריעה (Decidable)!",
+                            "השפה $L$ שייכת למחלקה P של זמן פולינומיאלי.",
+                            "יש סתירה במערכת, תרחיש כזה בלתי אפשרי."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "נכון מאוד! זהו אחד המשפטים החשובים בקורס: אם המכונה המזהה את $L$ והמכונה המזהה את $\\overline{L}$ רצות במקביל צעד-אחר-צעד, בוודאות אחת מהן תעצור מתישהו עם התשובה 'כן' לגבי הקלט. זה יוצר מכריע!",
+                            "שגוי. אין התחייבות לזמן פולינומיאלי, רק שהן יעצרו (חישוביות לעומת סיבוכיות).",
+                            "שגוי. זה תרחיש טבעי לחלוטין לכל שפה שהיא כריעה (למשל השפות הרגולריות)."
+                        ]
+                    },
+                    {
+                        id: "5_4_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: מהי התובנה הפיזיקלית/מעשית של המשפט האומר שאם $L$ וגם $\\overline{L}$ ניתנות לזיהוי, אז $L$ כריעה?",
+                        exp: "בפועל, 'ניתנת לזיהוי' אומר שיש לי מכונה שיום אחד בוודאות תצעק 'כן!' אם התשובה חיובית למחרוזת מסוימת, אבל אם התשובה לאותה מחרוזת היא שלילית היא עלולה לחשב לנצח בשקט מבלי להודיע. אם יש לי שתי מכונות כאלו - אחת שצועקת 'כן' כשהתשובה היא כן ($M_1$), ואחת שצועקת 'כן' כשהתשובה היא לא ($M_2$) - אני פשוט יכול לשים אותן בשני חדרים סמוכים ולהריץ אותן במקביל (קליק פה, קליק שם). מכיוון שכל מחרוזת בעולם נמצאת או ב-$L$ או ב-$\\overline{L}$, אחת המכונות בהכרח חייבת לעצור בסוף ולצעוק 'כן'! ברגע שהיא עוצרת, אני יודע את התשובה הסופית, מה שהופך את המערכת המשולבת כולה ל'מכריע' דטרמיניסטי שעוצר תמיד."
+                    }
+                ]
+            }
+        };
+
+        // Modal Logic
+        let currentSectionId = null;
+        let currentQuestionIndex = 0;
+        let isQuestionAnswered = false;
+
+        function openModal(sectionId) {
+            currentSectionId = sectionId;
+            currentQuestionIndex = 0;
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            void modal.offsetWidth; // force reflow
+            modal.classList.remove('opacity-0');
+            container.classList.remove('scale-95');
+
+            renderQuestion();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.add('opacity-0');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function renderQuestion() {
+            isQuestionAnswered = false;
+            const data = questionsData[currentSectionId];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-subtitle').innerText = data.subtitle;
+
+            document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
+            
+            const dotsContainer = document.getElementById('q-dots');
+            dotsContainer.innerHTML = '';
+            for(let i = 0; i < data.questions.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-300'}`;
+                dotsContainer.appendChild(dot);
+            }
+
+            const qData = data.questions[currentQuestionIndex];
+            const content = document.getElementById('q-content');
+            
+            let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${qData.q}</h3><div class="space-y-3" id="options-container">`;
+            
+            if (qData.type === 'deep_dive') {
+                html += `<button class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2" onclick="showDeepDiveAnswer()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
+            } else {
+                qData.opts.forEach((opt, idx) => {
+                    html += `<button id="opt-${idx}" onclick="selectAnswer(${idx})" class="q-option flex items-start gap-3">
+                        <span class="font-bold text-blue-600 w-6 text-center shrink-0 border border-blue-200 rounded bg-blue-50">${String.fromCharCode(1488 + idx)}</span>
+                        <span class="text-right">${opt}</span>
+                    </button>`;
+                });
+            }
+            html += `</div><div id="q-feedback" class="q-feedback"></div>`;
+            
+            content.innerHTML = html;
+
+            document.getElementById('btn-modal-prev').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+            const nextBtn = document.getElementById('btn-modal-next');
+            if (currentQuestionIndex === data.questions.length - 1) {
+                nextBtn.innerText = 'סיים חזרה';
+                nextBtn.classList.replace('bg-blue-600', 'bg-emerald-600');
+                nextBtn.classList.replace('hover:bg-blue-700', 'hover:bg-emerald-700');
+            } else {
+                nextBtn.innerText = 'הבא';
+                nextBtn.classList.replace('bg-emerald-600', 'bg-blue-600');
+                nextBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-blue-700');
+            }
+
+            if(window.MathJax) {
+                MathJax.typesetPromise([content]).catch(e => console.log(e));
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            if(isQuestionAnswered) return;
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === qData.ans);
+            const feedbackEl = document.getElementById('q-feedback');
+            const clickedBtn = document.getElementById('opt-' + selectedIndex);
+            let specificFeedback = qData.exps[selectedIndex];
+
+            if(isCorrect) {
+                isQuestionAnswered = true;
+                qData.opts.forEach((_, idx) => {
+                    const btn = document.getElementById('opt-' + idx);
+                    btn.disabled = true;
+                    btn.classList.add('cursor-not-allowed');
+                    if(idx !== selectedIndex) btn.style.opacity = '0.5';
+                });
+                clickedBtn.classList.add('correct');
+                clickedBtn.classList.remove('incorrect');
+                feedbackEl.className = 'q-feedback show-correct';
+                feedbackEl.innerHTML = `<strong>כל הכבוד!</strong> ${specificFeedback}`;
+            } else {
+                clickedBtn.disabled = true;
+                clickedBtn.classList.add('incorrect', 'cursor-not-allowed');
+                feedbackEl.className = 'q-feedback show-incorrect';
+                feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
+            }
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function showDeepDiveAnswer() {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const feedbackEl = document.getElementById('q-feedback');
+            document.getElementById('options-container').innerHTML = '';
+            isQuestionAnswered = true;
+            feedbackEl.className = 'q-feedback show-correct';
+            feedbackEl.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${qData.exp}`;
+            if(window.MathJax) {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function nextQuestion() {
+            const data = questionsData[currentSectionId];
+            if(currentQuestionIndex < data.questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                closeModal();
+            }
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // ==========================================
+        // Diagonalization Simulator
+        // ==========================================
+        const diagData = [
+            ['M1', 'Accept', 'Reject', 'Accept', 'Reject'],
+            ['M2', 'Accept', 'Accept', 'Reject', 'Accept'],
+            ['M3', 'Reject', 'Reject', 'Reject', 'Accept'],
+            ['M4', 'Accept', 'Reject', 'Accept', 'Accept']
+        ];
+        
+        function renderDiagTable() {
+            const body = document.getElementById('diag-table-body');
+            body.innerHTML = '';
+            diagData.forEach((row, rIdx) => {
+                let tr = document.createElement('tr');
+                let th = document.createElement('th');
+                th.className = 'p-2 border border-slate-300 bg-slate-100 font-bold';
+                th.innerText = row[0];
+                tr.appendChild(th);
+                
+                for(let cIdx=1; cIdx<=4; cIdx++) {
+                    let td = document.createElement('td');
+                    td.className = 'p-2 border border-slate-300 relative';
+                    
+                    let span = document.createElement('span');
+                    span.className = 'diag-cell rounded';
+                    span.id = `cell-${rIdx}-${cIdx-1}`;
+                    span.innerText = row[cIdx] === 'Accept' ? 'A' : 'R';
+                    
+                    if(row[cIdx] === 'Accept') {
+                        span.classList.add('text-emerald-700', 'bg-emerald-50');
+                    } else {
+                        span.classList.add('text-rose-700', 'bg-rose-50');
+                    }
+                    
+                    td.appendChild(span);
+                    tr.appendChild(td);
+                }
+                body.appendChild(tr);
+            });
+        }
+        
+        function runDiagonalization() {
+            // highlight diagonal elements
+            for(let i=0; i<4; i++) {
+                setTimeout(() => {
+                    const cell = document.getElementById(`cell-${i}-${i}`);
+                    cell.classList.add('diag-highlight');
+                    if(i===3) {
+                        document.getElementById('btn-flip').disabled = false;
+                        document.getElementById('btn-flip').classList.remove('cursor-not-allowed', 'opacity-50');
+                        document.getElementById('btn-flip').classList.add('bg-indigo-600', 'hover:bg-indigo-500', 'text-white');
+                    }
+                }, i * 400);
+            }
+        }
+        
+        function flipDiagonalization() {
+            for(let i=0; i<4; i++) {
+                setTimeout(() => {
+                    const cell = document.getElementById(`cell-${i}-${i}`);
+                    cell.classList.remove('diag-highlight');
+                    cell.classList.add('diag-flipped');
+                    
+                    // flip text
+                    if(cell.innerText === 'A') cell.innerText = 'R';
+                    else cell.innerText = 'A';
+                    
+                    if(i===3) {
+                        const feedback = document.getElementById('diag-feedback');
+                        feedback.classList.remove('hidden');
+                        setTimeout(() => {
+                            feedback.classList.remove('opacity-0');
+                        }, 50);
+                    }
+                }, i * 400);
+            }
+        }
+        
+        function resetDiagonalization() {
+            renderDiagTable();
+            document.getElementById('btn-flip').disabled = true;
+            document.getElementById('btn-flip').className = "px-6 py-3 rounded-lg bg-slate-600 text-slate-300 cursor-not-allowed transition-all font-bold opacity-50";
+            
+            const feedback = document.getElementById('diag-feedback');
+            feedback.classList.add('opacity-0');
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 500);
+        }
+
+        // Init everything
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDiagTable();
+        });
+    </script>
+</body>
+</html>

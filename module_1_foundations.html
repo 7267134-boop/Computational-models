@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מודול 1: תשתית מתמטית - מודלים חישוביים</title>
+
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        racket: '#9e0000',
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        codebg: '#1e293b',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- MathJax for rendering math symbols -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        pre {
+            direction: ltr;
+            text-align: left;
+            background-color: #f8fafc;
+            color: #334155;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: 'Consolas', monospace;
+        }
+
+        .nav-group {
+            margin-top: 1.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border-radius: 0.5rem;
+            color: #cbd5e1;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        .nav-btn.active-nav {
+            background-color: #2563eb;
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            border-right: 4px solid #60a5fa;
+        }
+
+        /* Improved Concept Box */
+        .concept-box {
+            background: #ffffff;
+            border-right: 4px solid #22c55e;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark-scroll::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        .dark-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+
+        /* Sidebar collapse transition & styles */
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .sidebar-collapsed aside {
+            width: 0 !important;
+            min-width: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        #sidebar-toggle-btn {
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 21rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 1rem;
+        }
+
+        .nav-btn-prev,
+        .nav-btn-next {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-btn-prev:hover {
+            transform: translateX(2px);
+        }
+
+        .nav-btn-next:hover {
+            transform: translateX(-2px);
+        }
+
+        /* Simulator Styles & Animations */
+        .glass-input {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .word-tile {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-family: 'Consolas', monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0.3rem;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            direction: ltr;
+        }
+
+        .word-tile:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.15);
+        }
+
+        .word-tile.epsilon {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+
+        .letter-tile {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            font-family: 'Consolas', monospace;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            margin: 0 0.15rem;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.9);
+            animation: dropIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+            direction: ltr;
+        }
+
+        @keyframes dropIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .math-symbol-huge {
+            font-family: 'Consolas', monospace;
+            font-size: 2rem;
+            color: #334155;
+            margin: 0 0.5rem;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+            transition: transform 0.1s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 3px;
+        }
+
+        /* Modal Styles */
+        .modal-enter {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+
+        .modal-exit {
+            animation: modalFadeOut 0.2s ease-in forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes modalFadeOut {
+            from {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+        }
+
+        /* OS Course Question Styles */
+        .q-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .q-option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: #334155;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .q-option:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateX(-4px);
+        }
+
+        .q-option.correct {
+            background: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            transform: none !important;
+            box-shadow: inset 4px 0 0 #10b981;
+        }
+
+        .q-option.incorrect {
+            background: #fef2f2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+            transform: none !important;
+            box-shadow: inset 4px 0 0 #ef4444;
+        }
+
+        .q-feedback {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .q-feedback.show-correct {
+            display: block;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .q-feedback.show-incorrect {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+    </style>
+    <!-- Theme Manager will be injected from index, but included for completeness -->
+    <script src="../example/theme-manager.js"></script>
+</head>
+
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar Toggle Button -->
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
+        class="fixed top-6 right-[21rem] z-50 w-10 h-10 bg-slate-800 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-slate-700 hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-slate-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside
+        class="w-80 bg-darker text-slate-300 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-slate-800">
+        <div class="p-6 border-b border-slate-800 bg-darker">
+            <h1 class="text-3xl font-black text-white tracking-tight leading-tight">מודלים<br><span
+                    class="text-blue-500">חישוביים</span></h1>
+            <p class="text-xs text-slate-400 mt-2">מודול 1: תשתית מתמטית</p>
+        </div>
+
+        <div class="flex-1 overflow-y-auto dark-scroll p-4 pb-20">
+            <div class="nav-group">
+                <div class="nav-group-title">חלק 1: יסודות והגדרות</div>
+
+                <!-- 1.1 Item -->
+                <div class="flex gap-2 items-stretch mb-2">
+                    <button onclick="showTab('models-basics')" id="btn-models-basics"
+                        class="nav-btn active-nav flex-1 !mb-0 !pr-4">
+                        <span>🔤 1.1 אלפבית, מחרוזות</span>
+                    </button>
+                    <button onclick="openModal('1_1', '1.1 אלפבית, מחרוזות ושפות')" title="תרגול: פרק 1.1"
+                        class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex-shrink-0 flex items-center justify-center transition-colors text-rose-500 font-bold text-xl shadow-inner border border-slate-600/50">
+                        ?
+                    </button>
+                </div>
+
+                <!-- 1.2 Item -->
+                <div class="flex gap-2 items-stretch mb-2 mt-4">
+                    <button onclick="showTab('models-operations')" id="btn-models-operations"
+                        class="nav-btn flex-1 !mb-0 !pr-4">
+                        <span>⚙️ 1.2 פעולות מתמטיות</span>
+                    </button>
+                    <button onclick="openModal('1_2', '1.2 פעולות מתמטיות על שפות')" title="תרגול: פרק 1.2"
+                        class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex-shrink-0 flex items-center justify-center transition-colors text-rose-500 font-bold text-xl shadow-inner border border-slate-600/50">
+                        ?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto scroll-smooth bg-transparent relative">
+        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+
+            <!-- ==========================================
+                 PART 1.1: BASICS
+            =========================================== -->
+            <div id="models-basics" class="tab-content active">
+                <header class="mb-12 border-b pb-6">
+                    <div
+                        class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
+                        חלק 1.1
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מושגי יסוד: אלפבית, מחרוזות ושפות
+                    </h2>
+                    <p class="text-xl text-slate-600 leading-relaxed">
+                        כדי להבין מה מחשבים מסוגלים לפתור, עלינו קודם כל להגדיר בצורה מתמטית וקפדנית את השפה שבה אנו
+                        "מדברים" איתם. יחידה זו מניחה את היסודות לכל הקורס, ולהבנתן חשיבות קריטית בפתרון ממ"נים והוכחות
+                        בהמשך.
+                    </p>
+                </header>
+
+                <div class="bg-blue-50 border-r-4 border-blue-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+                    <strong class="text-blue-800 font-black text-lg block mb-2">בונים שפה מאפס</strong>
+                    תחשבו על שפות תכנות, או אפילו על השפה העברית. הכל מתחיל מאבני בניין בסיסיות שאנחנו קוראים להן "אותיות" (האלפבית). כשאנחנו מחברים כמה אותיות יחד, אנחנו יוצרים "מילה" (מחרוזת). וכשאנחנו אוספים הרבה מילים חוקיות לתוך מילון אחד, אנחנו בעצם מגדירים את ה"שפה" עצמה. המושגים הפורמליים שלמטה הם בדיוק זה – רק בייצוג מתמטי שמאפשר למחשב להבין אותם בצורה מושלמת ובלי מקום לבלבול.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-4">
+                    <div class="concept-box border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">אלפבית ($\Sigma$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            קבוצה סופית ובלתי ריקה של סמלים (תווים). מתוך האלפבית אנו מרכיבים את כל שאר המושגים.
+                            <br><br><span
+                                class="font-mono bg-blue-50 px-2 py-1 rounded border border-blue-100 text-blue-800 text-base">דוגמה:
+                                $\Sigma = \{0, 1\}$ או $\Sigma = \{a, b, c\}$</span>
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">מחרוזת / מילה ($w$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            סדרה סופית של סמלים הלקוחים מתוך האלפבית $\Sigma$. אורך המחרוזת $w$ מוגדר כמספר התווים שבה,
+                            ומסומן כ-$|w|$.
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">המחרוזת הריקה ($\epsilon$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            מחרוזת מיוחדת שאין בה אף תו. אורכה הוא אפס: $|\epsilon| = 0$. היא משמשת כאיבר ניטרלי בפעולת
+                            השרשור (כמו 0 בחיבור או 1 בכפל). לעולם לא רושמים $\epsilon$ כאיבר ב-$\Sigma$.
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-blue-500">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">שפה פורמלית ($L$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            כל אוסף (קבוצה) של מחרוזות. קבוצת כל המחרוזות האפשריות מכל אורך אפשרי מעל אלפבית $\Sigma$
+                            מסומנת כ-$\Sigma^*$. שפה היא פשוט תת-קבוצה $L \subseteq \Sigma^*$.
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-blue-500 col-span-1 md:col-span-2">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">חלקי מחרוזת: רישא, סיפא ותת-מילה</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            אם $w = rs$ אז $r$ היא <b>רישא (תחילית / prefix)</b> ו-$s$ היא <b>סיפא (סופית / suffix)</b> של $w$. שימו לב שלכל מילה $w$ יש בדיוק $|w|+1$ אופנים לחלוקה לרישא וסיפא (כולל המקרה שבו הרישא או הסיפא הן המחרוזת הריקה $\varepsilon$).
+                        </p>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            אם $w = rts$ אז $t$ היא <b>תת-מילה (substring)</b> של $w$. למשל, "בני" היא תת-מילה של "אבטיח". 
+                            <br><br>
+                            <b>העמקה:</b> אם $|w| = n$ וכל התווים ב-$w$ שונים זה מזה, כמה תת-מילים יש ל-$w$?
+                            נחלק לשלושה סוגים:
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>תת-מילים באורך 0: רק אחת (המחרוזת הריקה $\varepsilon$).</li>
+                                <li>תת-מילים באורך 1: בדיוק $n$ (כל האותיות הבודדות).</li>
+                                <li>תת-מילים באורך 2 ומעלה: כל תת-מילה כזו מאופיינת בתו ההתחלתי ובתו הסופי שלה (שני אינדקסים שונים מתוך $n$). יש $\binom{n}{2}$ בחירות כאלה.</li>
+                            </ul>
+                            בסך הכל נקבל: $\binom{n}{2} + n + 1$ תת-מילים!
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="col-span-1 md:col-span-2 bg-amber-50 border border-amber-200 p-5 rounded-xl mb-10 text-amber-900 leading-relaxed shadow-sm">
+                    <strong>💡 נקודה שחשוב לזכור:</strong>
+                    סטודנטים רבים מתבלבלים בין <b>קבוצה ריקה</b> $\emptyset$ (שפה ללא מילים כלל, גודלה 0) לבין השפה
+                    <b>$\{\epsilon\}$</b> (שפה המכילה מילה אחת והיא המילה הריקה, גודלה 1). אלו דברים שונים לחלוטין!
+                    ההבדל ביניהם מהותי במיוחד כשעוסקים בפעולות שרשור (נראה זאת בחלק 1.2).
+                </div>
+
+                <!-- Simulator 1.1 -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+                    <div class="p-8 bg-slate-50 flex flex-col transition-all duration-500">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                            <!-- Left: Alphabet & Constraints -->
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">1. הגדר אלפבית $\Sigma$
+                                        (תווים מופרדים בפסיק):</label>
+                                    <input type="text" id="sim1-sigma" value="a, b, c"
+                                        class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm"
+                                        oninput="updateSim1()">
+                                    <div class="mt-4 text-center text-indigo-700 font-mono text-2xl bg-indigo-50/50 p-4 border border-indigo-100 rounded-xl shadow-sm"
+                                        id="sim1-sigma-display">
+                                        $\Sigma = \{ a, b, c \}$
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">2. אורך המחרוזת הרצויה
+                                        ($|w|$):</label>
+                                    <div
+                                        class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                        <input type="range" id="sim1-len" min="0" max="10" value="5"
+                                            oninput="document.getElementById('len-val').innerText = this.value">
+                                        <span id="len-val"
+                                            class="font-mono font-black text-2xl w-8 text-center text-indigo-600">5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Generation Controls & Visual Result -->
+                            <div class="flex flex-col">
+                                <label class="block text-sm font-bold text-slate-700 mb-2">3. יצירת מילים מתוך
+                                    האלפבית:</label>
+                                <div class="flex gap-3 mb-4">
+                                    <button onclick="generateWordVisual()"
+                                        class="bg-indigo-600 hover:bg-indigo-700 text-white flex-1 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                            fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        יצירה אוטומטית
+                                    </button>
+                                    <button onclick="generateEpsilonVisual()"
+                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center text-xl font-mono"
+                                        title="צור מחרוזת ריקה">
+                                        ε
+                                    </button>
+                                </div>
+
+                                <div class="sim-result flex-1 flex flex-col items-center justify-center text-center overflow-hidden relative"
+                                    id="sim1-word-area">
+                                    <div class="text-slate-400 font-medium text-sm mb-2">המחרוזת $w$ תופיע כאן</div>
+                                    <div id="sim1-tiles-container"
+                                        class="flex flex-wrap justify-center min-h-[60px] ltr items-center pb-2"></div>
+                                    <div id="sim1-math-result"
+                                        class="mt-4 text-indigo-600 font-bold opacity-0 transition-opacity duration-300 h-8">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-slate-200 my-8">
+
+                        <!-- Language Builder -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-4">4. בניית שפה חלקה ($L$) מעל
+                                האלפבית שבחרת:</label>
+                            <div class="flex gap-4 items-center">
+                                <button onclick="generateLanguageVisual()"
+                                    class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg">
+                                    הצג את השפה $\Sigma^2$
+                                </button>
+                                <div class="text-sm text-slate-500">מציג את כל המילים באורך 2 המורכבות מהתווים שהזנת
+                                    למעלה.</div>
+                            </div>
+
+                            <div class="mt-6 bg-white border border-slate-200 p-6 rounded-xl shadow-sm min-h-[100px] flex flex-wrap gap-2 justify-center items-center"
+                                id="sim1-lang-result">
+                                <span class="text-slate-400">השפה השלמה תופיע כאן...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-end items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('models-operations')"
+                        class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 PART 1.2: OPERATIONS
+            =========================================== -->
+            <div id="models-operations" class="tab-content">
+                <header class="mb-12 border-b pb-6">
+                    <div
+                        class="inline-block px-4 py-1 bg-purple-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
+                        חלק 1.2
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">פעולות מתמטיות על שפות
+                    </h2>
+                    <p class="text-xl text-slate-600 leading-relaxed">
+                        ממש כפי שאריתמטיקה משתמשת בחיבור וכפל על מספרים, בתורת השפות אנו מבצעים פעולות על קבוצות של
+                        מחרוזות. השליטה בפעולות אלו (חיתוך, איחוד, שרשור, סגורים והיפוך) היא קריטית לפתרון ממ"נים
+                        והוכחות בהמשך.
+                    </p>
+                </header>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2">פעולות
+                    בסיסיות (תורת הקבוצות)</h3>
+
+                <div class="bg-purple-50 border-r-4 border-purple-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+                    <strong class="text-purple-800 font-black text-lg block mb-2">חיבור מילונים</strong>
+                    "שפה" במודלים חישוביים היא בסך הכל קבוצה (אוסף) של מילים. לכן, הפעולות הכי טבעיות שאפשר לעשות על שפות הן פעולות של "תורת הקבוצות" הבסיסית. במקום לעבוד עם קבוצות של מספרים, אנחנו עובדים עם קבוצות של מילים. "איחוד" פירושו לקחת שני מילונים ולשפוך אותם לספר אחד ענק. "חיתוך" פירושו למצוא אילו מילים בדיוק מופיעות במקביל בשני המילונים. פשוט וקל!
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">איחוד שפות ($L_1 \cup L_2$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            שפה המכילה כל מילה שנמצאת ב-$L_1$ <b>או</b> ב-$L_2$ (או בשתיהן).
+                            <br><br>
+                            $L_1 \cup L_2 = \{ w \mid w \in L_1 \text{ or } w \in L_2 \}$
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">חיתוך שפות ($L_1 \cap L_2$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            שפה המכילה <b>רק</b> את המילים שנמצאות בו-זמנית גם ב-$L_1$ וגם ב-$L_2$. אם אין מילים
+                            משותפות, נקבל קבוצה ריקה ($\emptyset$).
+                            <br><br>
+                            $L_1 \cap L_2 = \{ w \mid w \in L_1 \text{ and } w \in L_2 \}$
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">הפרש שפות ($L_1 \setminus L_2$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            שפה המכילה את כל המילים שנמצאות ב-$L_1$ <b>אך לא</b> נמצאות ב-$L_2$.
+                            <br><br>
+                            $L_1 \setminus L_2 = \{ w \mid w \in L_1 \text{ and } w \notin L_2 \}$
+                        </p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2 mt-4">
+                    פעולות ייחודיות לשפות פורמליות</h3>
+
+                <div class="bg-purple-50 border-r-4 border-purple-600 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+                    <strong class="text-purple-800 font-black text-lg block mb-2">כפל והדבקה של מילים</strong>
+                    אם עד עכשיו עבדנו רק ברמת ה"מילונים", הפעולות הבאות נכנסות ממש <b>לתוך המילים עצמן</b>. שרשור (Concatenation) זו פעולת ה"הדבקה" – אנחנו לוקחים מילה מהמילון הראשון, ומדביקים לה לזנב מילה מהמילון השני כדי לייצר מילה חדשה לחלוטין וארוכה יותר. ומכאן, "סגור קליני" (הכוכב המפורסם) הוא פשוט שרשור של שפה לעצמה שוב ושוב, כמה פעמים שרק נרצה (כולל 0 פעמים, מה שיוצר את המילה הריקה $\epsilon$).
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">שרשור (Concatenation) - $L_1 \circ L_2$</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            מייצר שפה חדשה, בה כל מילה מורכבת מחיבור (הדבקה) של מילה מ-$L_1$ עם מילה מ-$L_2$. שימו לב
+                            שסדר השרשור משנה! ($L_1 \circ L_2 \neq L_2 \circ L_1$).
+                            <br><br>
+                            $L_1 \circ L_2 = \{ w_1 w_2 \mid w_1 \in L_1, w_2 \in L_2 \}$
+                        </p>
+                        <div class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm">
+                            <ul class="list-disc list-inside text-sm text-purple-800 font-medium">
+                                <li>$L \circ \{\epsilon\} = L$ (איבר ניטרלי)</li>
+                                <li>$L \circ \emptyset = \emptyset$ (איפוס)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">היפוך שפה (Reversal) - $L^R$</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            השפה המתקבלת מלקיחת כל מילה בשפה המקורית $L$, והפיכת סדר האותיות שבה.
+                            <br><br>
+                            $L^R = \{ w^R \mid w \in L \}$
+                        </p>
+                        <div
+                            class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm text-sm text-slate-600">
+                            לדוגמה: אם $L = \{ab, baa\}$, אז $L^R = \{ba, aab\}$.
+                        </div>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">סגור קליני ($L^*$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            איחוד כל חזקות השרשור של השפה מ-0 ועד אינסוף.
+                            <br>
+                            $L^* = L^0 \cup L^1 \cup L^2 \dots$<br><br>
+                            הסגור הקליני <b>תמיד יכיל את $\epsilon$</b> מכיוון ש-$L^0 = \{\epsilon\}$. גם אם נפעיל אותו
+                            על שפה ריקה: $\emptyset^* = \{\epsilon\}$.
+                        </p>
+                    </div>
+
+                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+                        <h3 class="text-xl font-bold text-purple-900 mb-2">סגור חיובי ($L^+$)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            איחוד כל החזקות <b>החל מ-1</b> (ללא חזקת אפס).<br>
+                            $L^+ = L^1 \cup L^2 \cup L^3 \dots$<br><br>
+                            הסגור החיובי יכיל את $\epsilon$ <b>רק אם</b> היא כבר הייתה קיימת בשפת המקור. מתקיים הקשר:
+                            $L^* = L^+ \cup \{\epsilon\}$.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulator 1.2 -->
+                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="p-8 bg-white transition-all duration-500">
+                        <div
+                            class="bg-blue-50 border border-blue-100 text-blue-800 text-sm p-4 rounded-xl mb-8 flex items-start gap-3">
+                            <span class="text-xl">💡</span>
+                            <p>הזן מילים מופרדות בפסיק. השתמש באות <b>e</b> (או <b>ε</b>) עבור המילה הריקה. השתמש
+                                ב-<b>0</b> לשפה ריקה $\emptyset$. שימו לב לתוצאות המשתנות, במיוחד בפעולות חיתוך ושרשור
+                                מול קבוצה ריקה - אלו דקויות תיאורטיות חשובות להבנת מודלים חישוביים.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
+                                <label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                    <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 1</span>
+                                    $L_1 =$
+                                </label>
+                                <input type="text" id="sim2-l1" value="ab, baa"
+                                    class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-indigo-700">
+                            </div>
+                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
+                                <label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                    <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 2</span>
+                                    $L_2 =$
+                                </label>
+                                <input type="text" id="sim2-l2" value="a, ab, e"
+                                    class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-purple-700">
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-slate-100 rounded-2xl p-2 mb-8 inline-flex flex-wrap gap-2 justify-center w-full shadow-sm border border-slate-200">
+                            <button onclick="calcOpVisual('union')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+                                \cup L_2$</button>
+                            <button onclick="calcOpVisual('intersect')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+                                \cap L_2$</button>
+                            <button onclick="calcOpVisual('diff')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+                                \setminus L_2$</button>
+                            <button onclick="calcOpVisual('concat')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+                                \circ L_2$</button>
+                            <button onclick="calcOpVisual('reverse')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-pink-50 text-slate-700 hover:text-pink-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^R$</button>
+                            <button onclick="calcOpVisual('power2')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^2$</button>
+                            <button onclick="calcOpVisual('star')"
+                                class="flex-1 min-w-[120px] bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^*$</button>
+                        </div>
+
+                        <!-- Result Display Panel -->
+                        <div
+                            class="relative bg-slate-800 rounded-2xl p-6 min-h-[160px] shadow-lg border border-slate-700 flex flex-col justify-center items-center overflow-hidden">
+                            <div class="absolute inset-0 opacity-10 pointer-events-none"
+                                style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
+                            </div>
+
+                            <div id="sim2-op-label" class="text-slate-400 font-mono text-sm mb-4 absolute top-4 left-4">
+                                ממתין לפעולה...</div>
+
+                            <div id="sim2-result-tiles"
+                                class="flex flex-wrap justify-center items-center gap-3 z-10 w-full">
+                                <span class="text-slate-500 font-medium text-lg">בחר פעולה מהתפריט למעלה כדי לראות את
+                                    שפת התוצאה</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button onclick="showTab('models-basics')"
+                        class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+
+                    <a href="module_2_automata.html"
+                        class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
+                        <span>הבא למודול 2</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Questions Modal -->
+    <div id="questions-modal"
+        class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
+        <div class="bg-white w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform"
+            id="modal-container">
+            <!-- Close Button -->
+            <button onclick="closeModal()"
+                class="absolute top-6 left-6 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 w-10 h-10 rounded-full flex items-center justify-center transition-colors z-20 shadow-sm border border-slate-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="bg-slate-50 p-8 border-b border-slate-200 sticky top-0 z-10">
+                <div class="flex items-center gap-3 mb-2">
+                    <div
+                        class="w-10 h-10 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center font-bold text-xl shadow-sm border border-rose-200">
+                        ?</div>
+                    <h2 id="modal-title" class="text-3xl font-black text-slate-800">תרגול שאלות הבנה</h2>
+                </div>
+                <p id="modal-subtitle" class="text-slate-500 font-medium text-lg pr-14">בחן את עצמך</p>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div id="modal-content" class="p-8 overflow-y-auto flex-1 dark-scroll bg-slate-50/50">
+                <!-- Questions injected here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Navigation ---
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active-nav');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.MathJax) { MathJax.typesetPromise(); }
+        }
+
+        // --- Sidebar ---
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+
+        // --- Questions Data ---
+        const questionsData = {
+            '1_1': {
+                title: "תרגול שאלות הבנה: חלק 1.1",
+                subtitle: "אלפבית, מחרוזות ושפות",
+                questions: [
+                    {
+                        id: "1_1_1",
+                        q: "1. מה ההבדל בין שפה ריקה $\\emptyset$ לבין המילה הריקה $\\epsilon$?",
+                        opts: [
+                            "אין הבדל. שתיהן לא מכילות תווים.",
+                            "הגודל של $\\emptyset$ הוא 0, והגודל של $\\{\\epsilon\\}$ הוא 1.",
+                            "ב-$\\emptyset$ יש אותיות אבל אין מילים.",
+                            "$\\emptyset$ מכילה מילים באורך 0 בלבד."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. קבוצה ריקה היא אוסף ללא איברים כלל, בעוד שהשפה $\\{\\epsilon\\}$ מכילה איבר אחד - המילה הריקה. לכן הגדלים שלהן שונים.",
+                            "קבוצה ריקה אינה מכילה איברים כלל, לכן גודלה 0. לעומתה, $\\{\\epsilon\\}$ מכילה בדיוק איבר אחד (המילה הריקה), ולכן גודלה 1.",
+                            "שגוי. קבוצה ריקה פשוט לא מכילה כלום, לא אותיות ולא מילים.",
+                            "שגוי. $\\emptyset$ לא מכילה אף מילה, אפילו לא מילה באורך 0. השפה שמכילה מילים באורך 0 היא $\\{\\epsilon\\}$."
+                        ]
+                    },
+                    {
+                        id: "1_1_2",
+                        q: "2. נתון אלפבית ריק $\\Sigma = \\emptyset$. כמה מילים שונות קיימות בשפה $\\Sigma^*$ (הסגור הקליני של האלפבית)?",
+                        opts: [
+                            "0 מילים. אם אין אותיות, אי אפשר לייצר מילים.",
+                            "מילה אחת בלבד.",
+                            "אינסוף מילים (כי סגור קליני תמיד מכיל אינסוף מילים).",
+                            "הפעולה אינה מוגדרת מתמטית על קבוצה ריקה."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. סגור קליני בהגדרתו מורכב מכל חזקות השרשור, החל מ-$L^0$. החזקה ה-0 של כל שפה (גם אלפבית) היא תמיד $\\{\\epsilon\\}$.",
+                            "$\\Sigma^*$ תמיד מכיל לפחות את המחרוזת הריקה $\\epsilon$. במקרה של אלפבית ריק, לא ניתן לייצר אף מחרוזת אחרת, לכן יש בדיוק מילה אחת בשפה.",
+                            "שגוי. הסגור הקליני אינסופי רק כאשר האלפבית מכיל לפחות אות אחת. במקרה של אלפבית ריק, הוא מכיל רק את $\\epsilon$.",
+                            "שגוי. הסגור הקליני מוגדר היטב על קבוצה ריקה (התוצאה היא $\\{\\epsilon\\}$)."
+                        ]
+                    },
+                    {
+                        id: "1_1_3",
+                        q: "3. מהו אורכה של המחרוזת $w = \\epsilon\\epsilon\\epsilon$?",
+                        opts: [
+                            "3",
+                            "אינו מוגדר",
+                            "0",
+                            "1"
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. $\\epsilon$ מציינת היעדר תווים. שרשור של 3 'היעדרויות' עדיין משאיר אותנו עם 0 תווים.",
+                            "שגוי. אורך של כל מחרוזת חוקית תמיד מוגדר ומהווה מספר שלם אי-שלילי.",
+                            "שרשור של המילה הריקה לעצמה לא מוסיף שום תו. לכן $w = \\epsilon$, והאורך של $\\epsilon$ הוא תמיד 0.",
+                            "שגוי. המילה הריקה לא תופסת מקום של אות, לכן אורכה אינו 1 אלא 0."
+                        ]
+                    },
+                    {
+                        id: "1_1_4",
+                        q: "4. אם האלפבית הוא $\\Sigma = \\{ab, c\\}$ ואנו מרכיבים את המילה $w=abc$, מהו אורכה של המילה $w$?",
+                        opts: [
+                            "3 (כי יש 3 אותיות באנגלית)",
+                            "2 (כי יש 2 איברים מהאלפבית)",
+                            "1",
+                            "אי אפשר להרכיב את המילה הזו מהאלפבית הנתון."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. האורך לא נמדד לפי מספר האותיות באנגלית, אלא לפי מספר היחידות הבסיסיות של האלפבית שמרכיבות את המילה.",
+                            "האלפבית מכיל את הסימן 'ab' כיחידה אחת, ואת הסימן 'c' כיחידה שנייה. לכן המילה $w = (ab)(c)$ מורכבת מ-2 תווים מתוך האלפבית, ואורכה 2.",
+                            "שגוי. המילה $abc$ לא מופיעה כאיבר בודד באלפבית, ולכן לא יכולה להיחשב לתו בודד.",
+                            "שגוי. ניתן להרכיב אותה פשוט על ידי שרשור התו 'ab' עם התו 'c'."
+                        ]
+                    },
+                    {
+                        id: "1_1_5",
+                        q: "5. האם יכולה להיות שפה שבה אורך כל המחרוזות הוא 0?",
+                        opts: [
+                            "כן, רק השפה הריקה $\\emptyset$.",
+                            "כן, רק השפה המכילה את המילה הריקה $\\{\\epsilon\\}$.",
+                            "כן, שתי השפות $\\emptyset$ ו-$\\{\\epsilon\\}$ מקיימות תנאי זה.",
+                            "לא. מחרוזת מוגדרת כסדרה של לפחות תו אחד."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. אמנם בשפה הריקה אין מחרוזות ארוכות יותר (באופן ריק), אך יש עוד שפה כזו.",
+                            "שגוי. זו דוגמה נכונה (כל המחרוזות בה באורך 0), אך גם השפה הריקה מקיימת את התנאי באופן ריק.",
+                            "בשפה הריקה $\\emptyset$ אין מילים בכלל, ולכן התנאי 'כל המחרוזות הן באורך 0' מתקיים עליה באופן ריק. בשפה $\\{\\epsilon\\}$ יש מילה אחת ואורכה 0. לכן שתי השפות מקיימות את התנאי.",
+                            "שגוי. מחרוזת יכולה להיות ריקה ($\\epsilon$), ואורכה 0."
+                        ]
+                    }
+                ]
+            },
+            '1_2': {
+                title: "תרגול שאלות הבנה: חלק 1.2",
+                subtitle: "פעולות מתמטיות על שפות",
+                questions: [
+                    {
+                        id: "1_2_1",
+                        q: "1. נתונה השפה $L = \\{ab, c\\}$. מה תהיה התוצאה של השרשור $L \\circ \\emptyset$?",
+                        opts: [
+                            "$\\{ab, c\\}$",
+                            "$\\{\\epsilon\\}$",
+                            "$\\emptyset$",
+                            "הפעולה אינה מוגדרת."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. זה היה נכון לו היינו משרשרים עם המילה הריקה ($\\epsilon$), שמשמשת כאיבר ניטרלי. $\\emptyset$ מאפס את השרשור.",
+                            "שגוי. שרשור לא מייצר לפתע מחרוזות ריקות אם אין דרך להרכיב אותן מהאיברים הקיימים.",
+                            "שרשור דורש לקחת מילה מ-$L$ ומילה מ-$\\emptyset$. כיוון שאין אף מילה ב-$\\emptyset$, לא ניתן להרכיב אף זוג. לכן התוצאה ריקה.",
+                            "שגוי. הפעולה מוגדרת היטב לכל שתי שפות."
+                        ]
+                    },
+                    {
+                        id: "1_2_2",
+                        q: "2. מהי שפת ההפרש $L_1 \\setminus L_2$ אם $L_1 = \\{a, b\\}$ ו-$L_2 = \\{\\epsilon\\}$?",
+                        opts: [
+                            "$\\emptyset$",
+                            "$\\{a, b\\}$",
+                            "$\\{a, b, \\epsilon\\}$",
+                            "$\\{ab\\}$"
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. לא הפחתנו אף איבר שהיה קיים ב-$L_1$.",
+                            "שפת ההפרש מכילה את כל המילים שב-$L_1$ ולא קיימות ב-$L_2$. מכיוון ש-$\\epsilon$ ממילא לא הייתה קיימת ב-$L_1$, ההפרש משאיר את $L_1$ בדיוק כפי שהיא.",
+                            "שגוי. פעולת הפרש לא יכולה להוסיף איברים חדשים לקבוצה המקורית $L_1$.",
+                            "שגוי. לא התבקשנו לשרשר, אלא לבצע הפרש של קבוצות."
+                        ]
+                    },
+                    {
+                        id: "1_2_3",
+                        q: "3. נתונה השפה הרקורסיבית הבאה: מחשבים את $L \\cap \\emptyset$. מהי התוצאה תמיד?",
+                        opts: [
+                            "$\\emptyset$",
+                            "$L$",
+                            "$\\{\\epsilon\\}$",
+                            "תלוי בערכה של השפה $L$."
+                        ],
+                        ans: 0,
+                        exps: [
+                            "חיתוך מחפש מילים משותפות לשתי השפות. כיוון שב-$\\emptyset$ אין מילים, לא ייתכנו מילים משותפות, והתוצאה היא תמיד קבוצה ריקה.",
+                            "שגוי. התוצאה הייתה $L$ לו היינו מבצעים איחוד (Union).",
+                            "שגוי. חיתוך עם קבוצה ריקה לא מייצר את המילה הריקה.",
+                            "שגוי. החיתוך תמיד יניב קבוצה ריקה ללא תלות ב-$L$."
+                        ]
+                    },
+                    {
+                        id: "1_2_4",
+                        q: "4. האם הסגור הקליני של שפה ($L^*$) הוא תמיד אינסופי?",
+                        opts: [
+                            "כן, כי אנו מעלים בחזקות עד אינסוף.",
+                            "כן, פרט למקרה שבו $L = \\emptyset$.",
+                            "לא. אם השפה מכילה מילים ריקות בלבד או ריקה לחלוטין, הסגור סופי.",
+                            "לא, תלוי בגודל האלפבית."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. אם השפה ריקה או מכילה רק את $\\epsilon$, העלאה בחזקות לא תייצר איברים חדשים.",
+                            "שגוי. מקרה נוסף שבו הסגור סופי הוא כאשר $L = \\{\\epsilon\\}$.",
+                            "אם $L = \\emptyset$ או $L = \\{\\epsilon\\}$, אז הסגור הקליני יהיה פשוט $\\{\\epsilon\\}$, שהיא שפה סופית בגודל 1. לכל שפה אחרת שמכילה לפחות מילה אחת באורך 1 או יותר - הסגור יהיה אינסופי.",
+                            "שגוי. הדבר תמיד תלוי בתוכן השפה עצמה, ולא באלפבית."
+                        ]
+                    },
+                    {
+                        id: "1_2_5",
+                        q: "5. היפוך שפה: נתונה השפה $L = \\{01, 110\\}$. מהי $L^R$?",
+                        opts: [
+                            "$\\{10, 011\\}$",
+                            "$\\{110, 01\\}$",
+                            "$\\{0, 1\\}$",
+                            "$\\{01, 110\\}$"
+                        ],
+                        ans: 0,
+                        exps: [
+                            "היפוך שפה מוגדר על ידי היפוך כל מחרוזת בנפרד. המחרוזת $01$ הופכת ל-$10$, והמחרוזת $110$ הופכת ל-$011$.",
+                            "שגוי. הפיכת סדר המילים בתוך הקבוצה חסרת משמעות, שכן קבוצה אינה שומרת על סדר איבריה. יש להפוך את תוכן המחרוזות עצמן.",
+                            "שגוי. היפוך לא מפרק את המילים לאותיות בודדות.",
+                            "שגוי. היפוך על שפה פירושו היפוך כל אחת ואחת מהמחרוזות שבתוכה."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // --- Modal Logic ---
+        function openModal(sectionId, title) {
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+            const data = questionsData[sectionId];
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-subtitle').innerText = data.subtitle;
+
+            const content = document.getElementById('modal-content');
+            content.innerHTML = ''; // clear
+
+            data.questions.forEach((q, qIndex) => {
+                const qCard = document.createElement('div');
+                qCard.className = 'q-card';
+                qCard.id = `q-${q.id}`;
+
+                let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${q.q}</h3><div class="space-y-3">`;
+
+                if (q.type === 'deep_dive') {
+                    const cleanExp = q.exp.replace(/'/g, "\\'");
+                    html += `<button onclick="answerDeepDive('q-${q.id}', '${cleanExp}')" class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
+                } else {
+                    q.opts.forEach((opt, optIndex) => {
+                        const isCorrect = (optIndex === q.ans);
+                        const cleanExp = q.exps[optIndex].replace(/'/g, "\\'");
+                        html += `<button onclick="answerModalQuestion('q-${q.id}', ${optIndex}, ${isCorrect}, '${cleanExp}')" class="q-option">`;
+                        html += String.fromCharCode(1488 + optIndex) + ') ' + opt;
+                        html += `</button>`;
+                    });
+                }
+
+                html += `</div><div class="q-feedback"></div>`;
+                qCard.innerHTML = html;
+                content.appendChild(qCard);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Trigger reflow for transition
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            container.classList.remove('scale-95');
+
+            if (window.MathJax) { MathJax.typesetPromise([content, document.getElementById('modal-title')]); }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+
+            modal.classList.add('opacity-0');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300); // match duration
+        }
+
+        function answerModalQuestion(cardId, optionIndex, isCorrect, explanation) {
+            const container = document.getElementById(cardId);
+            const options = container.querySelectorAll('.q-option');
+            const feedback = container.querySelector('.q-feedback');
+
+            if (isCorrect) {
+                // Correct answer: disable all, highlight correct
+                options.forEach((opt, idx) => {
+                    opt.disabled = true;
+                    if (idx === optionIndex) {
+                        opt.classList.remove('incorrect');
+                        opt.classList.add('correct');
+                    }
+                });
+                feedback.className = 'q-feedback show-correct';
+                feedback.innerHTML = `<strong>נכון מאוד!</strong><br>${explanation}`;
+            } else {
+                // Incorrect answer: mark this one as incorrect, leave others enabled
+                const selectedOpt = options[optionIndex];
+                selectedOpt.disabled = true;
+                selectedOpt.classList.add('incorrect');
+
+                feedback.className = 'q-feedback show-incorrect';
+                feedback.innerHTML = `<strong>תשובה שגויה.</strong><br>${explanation}`;
+            }
+
+            if (window.MathJax) { MathJax.typesetPromise([feedback]); }
+        }
+
+        function answerDeepDive(cardId, explanation) {
+            const container = document.getElementById(cardId);
+            const btn = container.querySelector('button');
+            const feedback = container.querySelector('.q-feedback');
+
+            btn.style.display = 'none';
+            feedback.className = 'q-feedback show-correct';
+            feedback.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${explanation}`;
+
+            if (window.MathJax) { MathJax.typesetPromise([feedback]); }
+        }
+
+
+        // --- Helpers for Tiles ---
+        function createWordTile(word, customClass = '') {
+            if (word === 'ε' || word === 'e') {
+                return `<span class="word-tile epsilon ${customClass}">ε</span>`;
+            }
+            return `<span class="word-tile ${customClass}">${word}</span>`;
+        }
+
+        // --- SIMULATOR 1 (Basics Visual) ---
+        function getSigma() {
+            const val = document.getElementById('sim1-sigma').value;
+            return val.split(',').map(s => s.trim()).filter(s => s !== '');
+        }
+
+        function updateSim1() {
+            const sigma = getSigma();
+            const display = document.getElementById('sim1-sigma-display');
+            if (sigma.length === 0) {
+                display.innerHTML = `$\\Sigma = \\emptyset$`;
+            } else {
+                display.innerHTML = `$\\Sigma = \\{ ${sigma.join(', ')} \\}$`;
+            }
+            if (window.MathJax) { MathJax.typesetPromise([display]); }
+        }
+
+        function generateEpsilonVisual() {
+            document.getElementById('sim1-len').value = 0;
+            document.getElementById('len-val').innerText = 0;
+
+            const container = document.getElementById('sim1-tiles-container');
+            const mathRes = document.getElementById('sim1-math-result');
+
+            container.innerHTML = `<span class="letter-tile" style="background:#64748b; animation-delay: 0s;">ε</span>`;
+            mathRes.innerHTML = `$w = \\epsilon, \\quad |w| = 0$`;
+            mathRes.classList.remove('opacity-0');
+            if (window.MathJax) { MathJax.typesetPromise([mathRes]); }
+        }
+
+        async function generateWordVisual() {
+            const sigma = getSigma();
+            const container = document.getElementById('sim1-tiles-container');
+            const mathRes = document.getElementById('sim1-math-result');
+
+            if (sigma.length === 0) {
+                container.innerHTML = `<span class="text-red-500 font-bold">אלפבית ריק! אי אפשר ליצור מילים (מלבד $\\epsilon$).</span>`;
+                mathRes.classList.add('opacity-0');
+                if (window.MathJax) { MathJax.typesetPromise([container]); }
+                return;
+            }
+
+            const len = parseInt(document.getElementById('sim1-len').value);
+            if (len === 0) {
+                generateEpsilonVisual();
+                return;
+            }
+
+            container.innerHTML = '';
+            mathRes.classList.add('opacity-0');
+
+            let wordStr = '';
+            for (let i = 0; i < len; i++) {
+                const char = sigma[Math.floor(Math.random() * sigma.length)];
+                wordStr += char;
+
+                const span = document.createElement('span');
+                span.className = 'letter-tile';
+                span.innerText = char;
+                span.style.animationDelay = `${i * 0.1}s`;
+
+                container.appendChild(span);
+            }
+
+            setTimeout(() => {
+                mathRes.innerHTML = `$w = \\text{"}${wordStr}\\text{"}, \\quad |w| = ${len}$`;
+                mathRes.classList.remove('opacity-0');
+                if (window.MathJax) { MathJax.typesetPromise([mathRes]); }
+            }, len * 100 + 400);
+        }
+
+        function generateLanguageVisual() {
+            const sigma = getSigma();
+            const res = document.getElementById('sim1-lang-result');
+
+            if (sigma.length === 0) {
+                res.innerHTML = `<span class="text-xl text-slate-600 font-bold">$\\emptyset$ (שפה ריקה)</span>`;
+                if (window.MathJax) { MathJax.typesetPromise([res]); }
+                return;
+            }
+
+            let words = [];
+            for (let i = 0; i < sigma.length; i++) {
+                for (let j = 0; j < sigma.length; j++) {
+                    words.push(sigma[i] + sigma[j]);
+                }
+            }
+
+            res.innerHTML = '';
+            let html = '';
+
+            const maxToShow = 20;
+            const displayWords = words.slice(0, maxToShow);
+
+            html += `<span class="math-symbol-huge">{</span>`;
+            displayWords.forEach((w, idx) => {
+                html += createWordTile(w);
+            });
+
+            if (words.length > maxToShow) {
+                html += `<span class="word-tile epsilon border-none bg-transparent shadow-none text-slate-400">... ועוד ${words.length - maxToShow} מילים</span>`;
+            }
+            html += `<span class="math-symbol-huge">}</span>`;
+
+            html += `<div class="w-full text-center mt-4 text-sm text-indigo-600 font-bold bg-indigo-50 py-2 rounded-lg">גודל השפה $\\Sigma^2$: ${words.length} מילים</div>`;
+
+            res.innerHTML = html;
+            if (window.MathJax) { MathJax.typesetPromise([res]); }
+        }
+
+        // --- SIMULATOR 2 (Operations Visual) ---
+        function parseLang(id) {
+            const val = document.getElementById(id).value.trim();
+            if (val === '0' || val === '∅' || val === '{}') return null;
+            if (val === '') return null;
+            return val.split(',').map(s => s.trim()).filter(s => s !== '').map(s => (s === 'e' || s === 'E' || s === 'ε') ? 'ε' : s);
+        }
+
+        function calcUnion(L1, L2) {
+            if (L1 === null) return L2 === null ? null : [...L2];
+            if (L2 === null) return [...L1];
+            return [...new Set([...L1, ...L2])];
+        }
+
+        function calcIntersect(L1, L2) {
+            if (L1 === null || L2 === null) return null;
+            const res = L1.filter(x => L2.includes(x));
+            return res.length > 0 ? res : null;
+        }
+
+        function calcDiff(L1, L2) {
+            if (L1 === null) return null;
+            if (L2 === null) return [...L1];
+            const res = L1.filter(x => !L2.includes(x));
+            return res.length > 0 ? res : null;
+        }
+
+        function calcReverse(L1) {
+            if (L1 === null) return null;
+            return L1.map(w => w === 'ε' ? 'ε' : w.split('').reverse().join(''));
+        }
+
+        function calcConcat(L1, L2) {
+            if (L1 === null || L2 === null) return null;
+            const res = new Set();
+            for (let w1 of L1) {
+                for (let w2 of L2) {
+                    let s1 = w1 === 'ε' ? '' : w1;
+                    let s2 = w2 === 'ε' ? '' : w2;
+                    let comb = s1 + s2;
+                    res.add(comb === '' ? 'ε' : comb);
+                }
+            }
+            return [...res];
+        }
+
+        function calcOpVisual(op) {
+            const L1 = parseLang('sim2-l1');
+            const L2 = parseLang('sim2-l2');
+            const resDiv = document.getElementById('sim2-result-tiles');
+            const labelDiv = document.getElementById('sim2-op-label');
+
+            let resultArr = [];
+            let prefix = '';
+
+            try {
+                if (op === 'union') {
+                    resultArr = calcUnion(L1, L2);
+                    prefix = `L_1 \\cup L_2`;
+                } else if (op === 'intersect') {
+                    resultArr = calcIntersect(L1, L2);
+                    prefix = `L_1 \\cap L_2`;
+                } else if (op === 'diff') {
+                    resultArr = calcDiff(L1, L2);
+                    prefix = `L_1 \\setminus L_2`;
+                } else if (op === 'reverse') {
+                    resultArr = calcReverse(L1);
+                    prefix = `L_1^R`;
+                } else if (op === 'concat') {
+                    resultArr = calcConcat(L1, L2);
+                    prefix = `L_1 \\circ L_2`;
+                } else if (op === 'power2') {
+                    resultArr = calcConcat(L1, L1);
+                    prefix = `L_1^2`;
+                } else if (op === 'star') {
+                    if (L1 === null) {
+                        resultArr = ['ε'];
+                    } else {
+                        let current = ['ε'];
+                        let accumulated = new Set(['ε']);
+                        for (let i = 0; i < 3; i++) {
+                            current = calcConcat(current, L1);
+                            if (current) current.forEach(x => accumulated.add(x));
+                        }
+                        resultArr = [...accumulated];
+                        resultArr.push('dots');
+                    }
+                    prefix = `L_1^* \\text{ (עד 3 שרשורים)}`;
+                }
+
+                labelDiv.innerHTML = `$${prefix}$`;
+                resDiv.innerHTML = '';
+
+                if (resultArr === null) {
+                    resDiv.innerHTML = `<span class="text-3xl text-slate-500 font-bold bg-slate-800/50 px-6 py-3 rounded-xl border border-slate-600">$\\emptyset$</span>`;
+                } else {
+                    let html = `<span class="math-symbol-huge text-slate-400">{</span>`;
+                    resultArr.forEach(w => {
+                        if (w === 'dots') {
+                            html += `<span class="word-tile epsilon border-none !bg-slate-700/50 !text-slate-300">... ועוד</span>`;
+                        } else {
+                            html += createWordTile(w);
+                        }
+                    });
+                    html += `<span class="math-symbol-huge text-slate-400">}</span>`;
+                    resDiv.innerHTML = html;
+                }
+            } catch (e) {
+                resDiv.innerHTML = `<span class="text-red-400 font-bold">שגיאה בחישוב השפה</span>`;
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([labelDiv, resDiv]);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSim1();
+        });
+    </script>
+</body>
+
+</html>
