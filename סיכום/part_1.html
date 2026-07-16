@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סיכום קורס: מודלים חישוביים</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            font-family: 'Assistant', sans-serif;
+            color: #1e293b;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* פס שוליים אדום כמו במחברת שורות קלאסית */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 60px;
+            bottom: 0;
+            width: 2px;
+            background-color: rgba(220, 38, 38, 0.35);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .notebook-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 65px;
+            bottom: 0;
+            width: 1px;
+            background-color: rgba(220, 38, 38, 0.15);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* עיצוב המיכל הראשי */
+        .notebook-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 80px 60px 80px;
+            background-color: rgba(253, 251, 247, 0.95);
+            position: relative;
+        }
+
+        .title-teal {
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            border-bottom: 3px solid rgba(15, 118, 110, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .hand-drawn-box {
+            border: 2px solid #334155;
+            border-radius: 4px 255px 5px 25px / 255px 7px 225px 5px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 4px 4px 0px #94a3b8;
+        }
+
+        .warning-box {
+            border: 2px solid #dc2626;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            background: rgba(254, 226, 226, 0.45);
+            color: #7f1d1d;
+        }
+
+        .note-box-blue {
+            border: 2px solid #2563eb;
+            border-radius: 20px 15px 30px 10px / 10px 25px 12px 20px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(239, 246, 255, 0.5);
+            color: #1e3a8a;
+        }
+        
+        .note-box-green {
+            border: 2px solid #16a34a;
+            border-radius: 15px 25px 10px 30px / 20px 10px 25px 12px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(240, 253, 250, 0.5);
+            color: #14532d;
+        }
+
+        .note-box-purple {
+            border: 2px solid #9333ea;
+            border-radius: 18px 22px 15px 25px / 15px 12px 22px 18px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(250, 245, 255, 0.5);
+            color: #581c87;
+        }
+
+        /* מרקרים מציאותיים */
+        .marker-yellow {
+            background: linear-gradient(104deg, rgba(253, 224, 71, 0) 0.9%, rgba(253, 224, 71, 0.65) 2.4%, rgba(253, 224, 71, 0.55) 5.8%, rgba(253, 224, 71, 0.35) 93%, rgba(253, 224, 71, 0.75) 96%, rgba(253, 224, 71, 0) 98%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .marker-orange {
+            background: linear-gradient(104deg, rgba(253, 186, 116, 0) 0.9%, rgba(253, 186, 116, 0.6) 2.4%, rgba(253, 186, 116, 0.4) 5.8%, rgba(253, 186, 116, 0.45) 50%, rgba(253, 186, 116, 0.3) 93%, rgba(253, 186, 116, 0.5) 96%, rgba(253, 186, 116, 0) 98%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #0f172a;
+            font-weight: 700;
+            background-color: rgba(15, 23, 42, 0.06);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .list-bullet {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .list-bullet::before {
+            content: '■';
+            position: absolute;
+            right: 0;
+            font-size: 0.8em;
+            top: 0.25em;
+        }
+
+        .list-bullet-blue::before { color: #1d4ed8; }
+        .list-bullet-red::before { color: #b91c1c; }
+        .list-bullet-teal::before { color: #0f766e; }
+        .list-bullet-purple::before { color: #6d28d9; }
+        .list-bullet-green::before { color: #15803d; }
+        
+        .sidebar-nav {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+        }
+        .sidebar-nav::-webkit-scrollbar { width: 6px; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+
+<body class="bg-blue-50/20 min-h-screen text-slate-800 font-sans relative antialiased flex">
+
+    <!-- כפתור פתיחת תפריט ניווט במובייל -->
+    <button id="toggle-sidebar-open"
+        class="fixed right-4 top-4 z-30 bg-[#fdfbf7] text-slate-700 hover:text-blue-700 hover:bg-blue-50 border border-blue-200 shadow-lg rounded-full p-3 transition duration-300 ease-in-out hidden lg:hidden"
+        title="הצג תפריט ניווט">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- רקע כהה לתפריט הצידי במובייל -->
+    <div id="sidebar-backdrop"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-10 transition-opacity duration-300 hidden lg:hidden">
+    </div>
+
+    <!-- תפריט צד (תוכן עניינים) -->
+    <aside id="sidebar"
+        class="w-80 max-w-[85vw] bg-[#fdfbf7] text-slate-800 fixed right-0 top-0 bottom-0 z-25 flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.05)] border-l border-slate-200/80 transition-transform duration-300 ease-in-out transform translate-x-0">
+        <div class="py-5 pr-5 pl-12 border-b border-slate-200/80 relative flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold font-heading text-slate-900 flex items-center gap-2">
+                    <span>📖</span> תוכן העניינים
+                </h2>
+                <p class="text-xs text-slate-500 mt-1 leading-snug">מודלים חישוביים</p>
+            </div>
+            <button id="toggle-sidebar-close"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition lg:hidden"
+                title="הסתר תפריט">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="flex-1 p-6 space-y-6 overflow-y-auto sidebar-nav">
+            <div class="mb-4">
+                <ul class="space-y-1 text-sm list-none pr-2">
+                    <li><a href="#intro" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">מבוא: אונטולוגיה ותורת החישוביות</a></li>
+                    <li><a href="#chap1" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 1: התשתית המתמטית ואלגברה של מחרוזות</a></li>
+                    <li><a href="#chap2" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 2: אוטומטים סופיים דטרמיניסטיים (DFA)</a></li>
+                    <li><a href="#chap3" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 3: אוטומטים לא-דטרמיניסטיים (NFA)</a></li>
+                    <li><a href="#chap4" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 4: ביטויים רגולריים ו-GNFA</a></li>
+                    <li><a href="#chap5" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 5: גבולות הרגולריות ולמת הניפוח</a></li>
+                    <li><a href="#chap6" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 6: שפות חסרות הקשר ודקדוקים (CFG)</a></li>
+                    <li><a href="#chap7" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 7: אוטומטי מחסנית (PDA)</a></li>
+                    <li><a href="#chap8" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">פרק 8: גבולות חסרות ההקשר והיררכיית חומסקי</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- אזור התוכן הראשי (מחברת) -->
+    <main id="main-content" class="flex-1 notebook-container relative transition-all duration-300 ease-in-out lg:mr-80 pb-12">
+        <div class="notebook-page min-h-screen">
+
+            <div class="mb-12 text-center">
+                <h1 class="text-3xl md:text-5xl font-black text-slate-800 tracking-tight mb-2 font-heading">מודלים חישוביים</h1>
+                <p class="text-slate-500 font-medium">ניתוח מקיף של תורת האוטומטים והשפות הפורמליות</p>
+            </div>
+
+            <!-- מבוא -->
+            <section id="intro" class="mb-12 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-8 mb-4 font-heading"><span class="title-teal">מבוא אונטולוגי לתורת החישוביות</span></h3>
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">
+                        מדעי המחשב התיאורטיים מושתתים על חקירה יסודית של גבולות היכולת האנושית והמכנית לעבד מידע. הדיון אינו טכנולוגי באופיו, אלא מתמטי ופילוסופי, וסובב סביב שלוש שאלות אונטולוגיות כבדות משקל: מהו מחשב מנקודת מבט אבסטרקטית וחסרת תלות בחומרה, אילו פונקציות מתמטיות או בעיות לוגיות ניתנות לחישוב או לפתרון, ומה מתוך אותן בעיות פתירות ניתן להכרעה באופן יעיל במסגרת משאבי זמן וזיכרון מעשיים. קורס הליבה "מודלים חישוביים" פורס את התשתית התיאורטית המלאה למענה על שאלות אלו.
+                    </p>
+                    <p class="mb-4">
+                        החלק הראשון של מסגרת תיאורטית זו מוקדש למודלים חישוביים בסיסיים ומוגבלים המכונים <strong class="marker-yellow">"אוטומטים"</strong>. אלו הן מכונות מופשטות בעלות זיכרון קשיח או מוגבל-מבנית, אשר יכולתן החישובית תחומה למחלקות ספציפיות של שפות פורמליות. מתוך הבנת המגבלות של מודלים אלו (החל מהאוטומט הסופי הדטרמיניסטי, דרך האוטומט הלא-דטרמיניסטי וכלה באוטומט המחסנית), נסללת הדרך האנליטית להבנת המודל החישובי האולטימטיבי: <strong>מכונת טיורינג</strong>, המהווה את הבסיס לתזת צ'רץ'-טיורינג ומייצגת את המחשב המודרני.
+                    </p>
+                </div>
+            </section>
+
+            <!-- פרק 1 -->
+            <div class="border-b-4 border-blue-400 pb-4 mb-8 mt-12" id="chap1">
+                <h2 class="text-2xl font-black text-blue-800 font-heading">פרק 1: התשתית המתמטית ואלגברה של מחרוזות</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">טרם הדיון במכונות ובמודלים דינאמיים, נדרשת הגדרה קפדנית של הסביבה המתמטית שבה מודלים אלו פועלים. המעבר ממשוואות אלגבריות קלאסיות של מספרים לעבודה עם טקסט, תווים ומחרוזות, מחייב פורמליזציה של תורת הקבוצות במרחב בדיד.</p>
+
+                    <div class="note-box-blue">
+                        <strong class="marker-orange block w-fit mb-2">📌 קופסת מושג: אלפבית, מחרוזות ושפות פורמליות</strong>
+                        <ul class="list-disc list-inside space-y-2 mt-2">
+                            <li><strong>אלפבית ($\Sigma$):</strong> קבוצה סופית ובלתי ריקה של תווים או סמלים בלתי פריקים (למשל $\Sigma = \{0, 1\}$).</li>
+                            <li><strong>מחרוזות (Strings):</strong> סדרה סופית של תווים מהאלפבית. אורך מחרוזת $w$ מסומן כ-$\vert w \vert$. אוסף כל המחרוזות האפשריות מכל אורך מסומן ב-$\Sigma^*$.</li>
+                            <li><strong>שפה פורמלית:</strong> כל תת-קבוצה של $\Sigma^*$. יכולה להיות ריקה, סופית או אינסופית.</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong class="marker-yellow block w-fit mb-2">⚠️ אזהרת מכשול: האנטומיה של המחרוזת הריקה</strong>
+                        <p class="mb-2">המחרוזת הריקה $\epsilon$ (אפסילון) אינה מכילה אף תו ואורכה אפס. חובה להבחין בינה לבין השפה הריקה:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>השפה הריקה ($\emptyset$):</strong> קבוצה שאין בה איברים כלל. גודלה 0. שרשור: $L \emptyset = \emptyset$.</li>
+                            <li><strong>השפה $\{\epsilon\}$:</strong> קבוצה שיש בה בדיוק איבר אחד (המחרוזת הריקה). גודלה 1. שרשור: $L \{\epsilon\} = L$.</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-lg font-bold mt-6 mb-3 text-blue-800">אלגברה של מחרוזות ופעולות על שפות</h3>
+                    <div class="overflow-x-auto my-4">
+                        <table class="min-w-full bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden">
+                            <thead class="bg-slate-100 text-slate-800 text-right">
+                                <tr>
+                                    <th class="py-2 px-4 border-b">פעולה</th>
+                                    <th class="py-2 px-4 border-b">סימון</th>
+                                    <th class="py-2 px-4 border-b">משמעות</th>
+                                    <th class="py-2 px-4 border-b">הערות קריטיות</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">איחוד</td>
+                                    <td class="py-2 px-4 font-mono">$L_1 \cup L_2$</td>
+                                    <td class="py-2 px-4">מחרוזות השייכות ל-$L_1$ או ל-$L_2$</td>
+                                    <td class="py-2 px-4">פעולה קומוטטיבית ואסוציאטיבית</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">חיתוך</td>
+                                    <td class="py-2 px-4 font-mono">$L_1 \cap L_2$</td>
+                                    <td class="py-2 px-4">מחרוזות השייכות ל-$L_1$ וגם ל-$L_2$</td>
+                                    <td class="py-2 px-4">פעולה קומוטטיבית ואסוציאטיבית</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">שרשור</td>
+                                    <td class="py-2 px-4 font-mono">$L_1 L_2$</td>
+                                    <td class="py-2 px-4">רצפים שראשיתם ב-$L_1$ וסופם ב-$L_2$</td>
+                                    <td class="py-2 px-4 text-red-600 font-bold">אינה קומוטטיבית ($L_1 L_2 \neq L_2 L_1$)</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">סגור קליני</td>
+                                    <td class="py-2 px-4 font-mono">$L^*$</td>
+                                    <td class="py-2 px-4">איחוד אינסופי של כל חזקות $L$</td>
+                                    <td class="py-2 px-4 font-bold">תמיד מכיל את $\epsilon$, ללא קשר לתוכן $L$</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">סגור חיובי</td>
+                                    <td class="py-2 px-4 font-mono">$L^+$</td>
+                                    <td class="py-2 px-4">איחוד אינסופי ללא חזקת אפס</td>
+                                    <td class="py-2 px-4">$L^* = L^+ \cup \{\epsilon\}$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="text-lg font-bold mt-6 mb-3 text-blue-800">עקרון שובך היונים וקבוצת החזקה</h3>
+                    <p class="mb-2"><strong>קבוצת החזקה (Power Set):</strong> קבוצת כל תתי-הקבוצות $P(A)$ או $2^A$. עבור קבוצה בגודל $n$, גודלה הוא $2^n$. תספק את החסם העליון בעת המרת NFA ל-DFA.</p>
+                    <p><strong>עקרון שובך היונים:</strong> אם מחלקים $n$ עצמים ל-$m$ תאים ו-$n > m$, בהכרח תא אחד יכיל יותר מעצם אחד. במודלים, משמעות הדבר היא שמכונה עם מספר סופי של מצבים שתעבד קלט ארוך ממספר המצבים, <strong>חייבת לחזור על מצב (Loop)</strong>.</p>
+                </div>
+            </section>
+
+            <!-- פרק 2 -->
+            <div class="border-b-4 border-teal-400 pb-4 mb-8 mt-12" id="chap2">
+                <h2 class="text-2xl font-black text-teal-800 font-heading">פרק 2: אוטומטים סופיים דטרמיניסטיים (DFA)</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">האוטומט הסופי הדטרמיניסטי (DFA) הוא המודל החישובי הפשוט והמוגבל ביותר. אין לו יכולת לשמור מידע הולך וגדל. כל פיסת היסטוריה חייבת להיות מקודדת מראש למצב ספציפי.</p>
+
+                    <div class="hand-drawn-box">
+                        <strong class="marker-orange block w-fit mb-2">💡 צלילת עומק: ההגדרה הפורמלית של ה-DFA</strong>
+                        <p class="mb-2">DFA מוגדר מתמטית באמצעות חמישייה סדורה $(Q, \Sigma, \delta, q_0, F)$:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>$Q$ (קבוצת המצבים):</strong> קבוצה סופית של מצבי זיכרון.</li>
+                            <li><strong>$\Sigma$ (אלפבית קלט):</strong> תווים המותרים להזנה.</li>
+                            <li><strong>$\delta$ (פונקציית מעברים):</strong> העתקה מהמכפלה הקרטזית $Q \times \Sigma$ אל תוך $Q$. לכל מצב ותו קיים מעבר יחיד.</li>
+                            <li><strong>$q_0$ (מצב התחלתי):</strong> איבר יחיד ב-$Q$.</li>
+                            <li><strong>$F$ (קבוצת מצבים מקבלים):</strong> תת-קבוצה של $Q$. סיום באחד ממצבים אלו אומר שהמחרוזת מתקבלת.</li>
+                        </ul>
+                    </div>
+
+                    <p class="mb-4 mt-6"><strong>מצב מלכודת (Trap State):</strong> מצב שכל הקשתות היוצאות ממנו מצביעות אליו חזרה. משמש לרוב כ"פח אשפה" למחרוזות שהפרו חוקיות.</p>
+
+                    <h3 class="text-lg font-bold mt-6 mb-3 text-teal-800">משפטי הסגירות ואוטומט המכפלה</h3>
+                    <p class="mb-2">שפות רגולריות סגורות תחת חיתוך ואיחוד. ההוכחה דורשת בניית <strong>אוטומט מכפלה</strong> המריץ שתי מכונות במקביל.</p>
+                    <ul class="list-bullet list-bullet-teal space-y-2">
+                        <li class="pl-2">קבוצת המצבים החדשה היא $Q_1 \times Q_2$ (זוגות סדורים).</li>
+                        <li class="pl-2"><strong>עבור איחוד:</strong> מצב מוגדר כמקבל אם לפחות אחד מהרכיבים מקבל ($q_a \in F_1 \lor q_b \in F_2$).</li>
+                        <li class="pl-2"><strong>עבור חיתוך:</strong> מצב מוגדר כמקבל רק אם שני הרכיבים מקבלים יחד ($q_a \in F_1 \land q_b \in F_2$).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- פרק 3 -->
+            <div class="border-b-4 border-purple-400 pb-4 mb-8 mt-12" id="chap3">
+                <h2 class="text-2xl font-black text-purple-800 font-heading">פרק 3: אוטומטים לא-דטרמיניסטיים (NFA)</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">האי-דטרמיניזם שובר את החוקים הנוקשים של DFA ומאפשר פיצול חישוב מקבילי ויכולת "לנחש" את המסלול הנכון.</p>
+                    
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-purple-800">מהות האי-דטרמיניזם:</h3>
+                    <ul class="list-disc list-inside space-y-2 mb-6">
+                        <li><strong>ריבוי אפשרויות:</strong> ממצב נתון ובקריאת תו, ניתן לעבור למספר מצבים בו-זמנית ($\delta$ מחזירה תת-קבוצה $P(Q)$).</li>
+                        <li><strong>חוסר שלמות:</strong> ייתכן שאין מעבר מוגדר, ואז ענף החישוב הנוכחי "מת".</li>
+                        <li><strong>מעברי אפסילון (מעברי $\epsilon$):</strong> יכולת דילוג ספונטני למצב אחר מבלי לקרוא תו קלט.</li>
+                    </ul>
+
+                    <div class="note-box-purple">
+                        <strong class="marker-yellow block w-fit mb-2">משפט השקילות העמוק (Subset Construction)</strong>
+                        <p class="mb-2">לכל NFA קיים DFA שקול המזהה אותה שפה. אי-דטרמיניזם לא מוסיף כוח חישובי, רק נוחות תכנונית. ההוכחה מתבצעת על ידי בניית ה-DFA:</p>
+                        <ol class="list-decimal list-inside space-y-1">
+                            <li>כל מצב ב-DFA מוגדר כקבוצת מצבים מה-NFA (סך הכל לכל היותר $2^n$ מצבים).</li>
+                            <li>מצב ההתחלה כולל את סגור האפסילון ($\epsilon$-closure) של מצב ההתחלה המקורי.</li>
+                            <li>מעבר דטרמיניסטי מחשב את יעדי כל המצבים בקבוצה ומאגד אותם לקבוצה חדשה.</li>
+                            <li>מצב קבוצתי מקבל אם הוא מכיל לפחות מצב מקבל אחד של ה-NFA המקורי.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- פרק 4 -->
+            <div class="border-b-4 border-rose-400 pb-4 mb-8 mt-12" id="chap4">
+                <h2 class="text-2xl font-black text-rose-800 font-heading">פרק 4: ביטויים רגולריים ו-GNFA</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">ביטויים רגולריים מהווים גישה דקלרטיבית (הצהרתית) להגדרת שפה. <strong>משפט קליני</strong> קובע שביטויים אלו שקולים בדיוק לכוחם של אוטומטים סופיים.</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-rose-800">אלגוריתם קריעת מצבים (GNFA)</h3>
+                    <p class="mb-2">כדי להמיר DFA לביטוי רגולרי, משתמשים במודל GNFA שבו הקשתות מכילות ביטויים רגולריים שלמים. תהליך ההמרה ההרסני מתבצע כך:</p>
+                    <ul class="list-bullet list-bullet-rose space-y-2 mb-4">
+                        <li class="pl-2">הוספת מצב כניסה חדש (המחובר ב-$\epsilon$) ומצב יציאה חדש (אליו מצביעים ב-$\epsilon$ כל המקבלים).</li>
+                        <li class="pl-2"><strong>קריעת מצבים:</strong> בכל שלב מסלקים מצב פנימי $q_{rip}$. מעדכנים את הקשת מ-$q_i$ ל-$q_j$ באמצעות הנוסחה: <br><span class="font-mono bg-slate-100 px-2 py-1 rounded inline-block mt-1">$(R_1)(R_2)^*(R_3) \cup (R_4)$</span></li>
+                        <li class="pl-2">התהליך נמשך עד שנותרים רק שני מצבי הקצה. הביטוי על הקשת היחידה שנותרה הוא התשובה.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- פרק 5 -->
+            <div class="border-b-4 border-orange-400 pb-4 mb-8 mt-12" id="chap5">
+                <h2 class="text-2xl font-black text-orange-800 font-heading">פרק 5: גבולות הרגולריות ולמת הניפוח</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">אוטומט סופי קורס כאשר נדרשת השוואה כמותית שאינה חסומה מראש (למשל ספירה אינסופית בשפה $\{0^n 1^n\}$).</p>
+
+                    <div class="note-box-orange">
+                        <strong class="marker-yellow block w-fit mb-2">למת הניפוח (Pumping Lemma)</strong>
+                        <p class="mb-2">אם שפה היא רגולרית, קיים לה קבוע ניפוח $p$. כל מחרוזת $s$ שאורכה $\ge p$ ניתנת לפיצול ל-$xyz$ כך ש:</p>
+                        <ul class="list-disc list-inside mb-2">
+                            <li>$\vert xy \vert \le p$ (הלולאה מופיעה בתחילת העיבוד)</li>
+                            <li>$\vert y \vert > 0$ (הלולאה אינה ריקה)</li>
+                            <li>לכל $i \ge 0$, המחרוזת $xy^iz$ גם שייכת לשפה!</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-lg font-bold mt-6 mb-2 text-orange-800">הוכחה מול מתנגד וירטואלי</h3>
+                    <p class="mb-2">כדי להוכיח ששפה אינה רגולרית, מנהלים משחק:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li>הנחת שלילה שהשפה רגולרית (המתנגד נותן $p$).</li>
+                        <li><strong>אנו בוחרים מילה חכמה</strong> באורך $\ge p$ מהשפה (למשל $0^p 1^p$).</li>
+                        <li>המתנגד מפרק ל-$xyz$. בזכות המילה שבחרנו, אנו יודעים ש-$y$ מכיל רק אפסים.</li>
+                        <li>אנו מנפחים או שואבים (למשל מציבים $i=2$), שוברים את כמות האפסים ביחס לאחדות, ומקבלים מילה שאינה בשפה (סתירה).</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- פרק 6 -->
+            <div class="border-b-4 border-green-400 pb-4 mb-8 mt-12" id="chap6">
+                <h2 class="text-2xl font-black text-green-800 font-heading">פרק 6: שפות חסרות הקשר ודקדוקים (CFG)</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">מעבר ממודלים ש"מזהים" למודלים ש"מייצרים". דקדוק (CFG) מוגדר כ-$(V, \Sigma, R, S)$ ומורכב ממשתנים, טרמינלים וכללי גזירה חסרי תלות בסביבה.</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-green-800">רב משמעיות (Ambiguity)</h3>
+                    <p class="mb-4">דקדוק הוא רב-משמעי אם קיימת מילה אחת עם יותר מעץ גזירה <strong>מבני</strong> אחד (סדר גזירה ימני/שמאלי שונה אינו נחשב רב-משמעיות אם העץ הסופי זהה).</p>
+
+                    <div class="note-box-green">
+                        <strong class="marker-yellow block w-fit mb-2">הצורה הנורמלית של חומסקי (CNF)</strong>
+                        <p class="mb-2">תקן אלגוריתמי שבו כל כלל הוא בצורה $A \to BC$ או $A \to a$. המרה מתבצעת ב-4 שלבים:</p>
+                        <ol class="list-decimal list-inside space-y-1">
+                            <li>הוספת משתנה התחלה מבודד ($S_0 \to S$).</li>
+                            <li>סילוק מעברי $\epsilon$ ופיצוי בכללים הנגזרים.</li>
+                            <li>סילוק כללי יחידה ($A \to B$).</li>
+                            <li>שבירת כללים ארוכים לבינאריים בעזרת משתני ביניים.</li>
+                        </ol>
+                        <p class="mt-2 text-sm"><strong>חוק ברזל:</strong> בדקדוק CNF, מילה באורך $n$ תדרוש בדיוק $2n-1$ צעדי גזירה.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- פרק 7 -->
+            <div class="border-b-4 border-indigo-400 pb-4 mb-8 mt-12" id="chap7">
+                <h2 class="text-2xl font-black text-indigo-800 font-heading">פרק 7: אוטומטי מחסנית (PDA)</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">מודל מזהה המקביל בכוחו ל-CFG. כולל זיכרון אינסופי בצורת מחסנית (LIFO - נכנס אחרון, יוצא ראשון). המכונה קוראת את הקלט ומשנה מצבים תוך דחיפה או שליפה מהמחסנית.</p>
+
+                    <div class="hand-drawn-box">
+                        <strong class="marker-orange block w-fit mb-2">אי-דטרמיניזם כהכרח קיומי</strong>
+                        <p>בניגוד לאוטומט סופי (שבו DFA שקול ל-NFA), בעולם המחסניות יש הבדל תהומי! <strong>אוטומט מחסנית דטרמיניסטי חלש יותר</strong> מלא-דטרמיניסטי. שפות כמו פלינדרומים ללא סימון אמצע דורשות כוח "ניחוש" כדי לדעת מתי להתחיל לרוקן את המחסנית לשם השוואה.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- פרק 8 -->
+            <div class="border-b-4 border-red-400 pb-4 mb-8 mt-12" id="chap8">
+                <h2 class="text-2xl font-black text-red-800 font-heading">פרק 8: גבולות חסרות ההקשר והיררכיית חומסקי</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">שפות כמו $a^n b^n c^n$ (כמויות משולשות) אינן חסרות-הקשר כי המחסנית "שוכחת" את הספירה הראשונה ברגע שמרוקנים אותה.</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-red-800">למת הניפוח ל-CFL ומשפטי סגירות</h3>
+                    <ul class="list-bullet list-bullet-red space-y-2 mb-6">
+                        <li class="pl-2">הלמה מחלקת את המילה ל-5 חלקים: $uvxyz$. מנפחים במקביל שני קטעים ($v, y$) בעץ הגזירה תוך שמירה על $|vxy| \le p$.</li>
+                        <li class="pl-2"><strong>סגירות:</strong> שפות חסרות הקשר סגורות תחת איחוד ושרשור, אך <strong>אינן סגורות תחת חיתוך ומשלים!</strong> ניתן להוכיח ששפה אינה CFL פשוט על ידי חיתוכה עם שפה רגולרית.</li>
+                    </ul>
+
+                    <div class="note-box-blue bg-slate-800 text-slate-100 border-none">
+                        <strong class="text-sky-300 block w-fit mb-2 text-lg">היררכיית חומסקי - סיכום המסע</strong>
+                        <ol class="list-decimal list-inside space-y-2 mt-2">
+                            <li><strong>שפות רגולריות:</strong> זיכרון סופי, ביטויים רגולריים, DFA/NFA.</li>
+                            <li><strong>שפות חסרות הקשר דטרמיניסטיות (DPDA):</strong> מוגבלות במבנה, הבסיס לקומפיילרים.</li>
+                            <li><strong>שפות חסרות הקשר כלליות (PDA/CFG):</strong> מוסיפות כוח ניחוש ואי-דטרמיניזם.</li>
+                        </ol>
+                        <p class="mt-4 text-sm text-slate-400">מעבר לכך נמצאות מכונות טיורינג המייצגות חישוב מלא, אך מביאות עמן את קללת אי-הכריעות (Undecidability).</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('toggle-sidebar-open');
+            const closeBtn = document.getElementById('toggle-sidebar-close');
+            const backdrop = document.getElementById('sidebar-backdrop');
+
+            function getVisibleSection() {
+                const sections = document.querySelectorAll('section[id], div[id^="chap"]');
+                let closest = null;
+                let minDistance = Infinity;
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    const distance = Math.abs(rect.top);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closest = sec;
+                    }
+                });
+                return closest;
+            }
+
+            function restoreScroll(el) {
+                if (!el) return;
+                el.scrollIntoView({ block: 'start', behavior: 'auto' });
+                setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'auto' }), 100);
+            }
+
+            function showSidebar() {
+                const activeEl = getVisibleSection();
+                sidebar.classList.remove('translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                if (window.innerWidth >= 1024) { 
+                    mainContent.classList.remove('lg:mr-0');
+                    mainContent.classList.add('lg:mr-80');
+                } else {
+                    backdrop.classList.remove('hidden');
+                    backdrop.classList.add('opacity-100');
+                }
+                openBtn.classList.add('hidden');
+                restoreScroll(activeEl);
+            }
+
+            function hideSidebar() {
+                const activeEl = getVisibleSection();
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('translate-x-full');
+                if (window.innerWidth >= 1024) { 
+                    mainContent.classList.remove('lg:mr-80');
+                    mainContent.classList.add('lg:mr-0');
+                } else {
+                    backdrop.classList.remove('opacity-100');
+                    backdrop.classList.add('hidden');
+                }
+                openBtn.classList.remove('hidden');
+                restoreScroll(activeEl);
+            }
+
+            openBtn.addEventListener('click', showSidebar);
+            closeBtn.addEventListener('click', hideSidebar);
+            backdrop.addEventListener('click', hideSidebar);
+
+            window.addEventListener('resize', () => {
+                const isHidden = sidebar.classList.contains('translate-x-full');
+                const activeEl = getVisibleSection();
+                if (window.innerWidth >= 1024) {
+                    backdrop.classList.remove('opacity-100');
+                    backdrop.classList.add('hidden');
+                    if (isHidden) {
+                        mainContent.classList.remove('lg:mr-80');
+                        mainContent.classList.add('lg:mr-0');
+                    } else {
+                        mainContent.classList.remove('lg:mr-0');
+                        mainContent.classList.add('lg:mr-80');
+                    }
+                } else {
+                    mainContent.classList.remove('lg:mr-80', 'lg:mr-0');
+                    if (!isHidden) {
+                        backdrop.classList.remove('hidden');
+                        backdrop.classList.add('opacity-100');
+                    }
+                }
+                restoreScroll(activeEl);
+            });
+
+            if (window.innerWidth < 1024) {
+                hideSidebar();
+            } else {
+                showSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

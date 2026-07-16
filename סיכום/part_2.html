@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סיכום קורס: חישוביות וסיבוכיות (מודלים חישוביים חלק ב')</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            font-family: 'Assistant', sans-serif;
+            color: #1e293b;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* פס שוליים אדום כמו במחברת שורות קלאסית */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 60px;
+            bottom: 0;
+            width: 2px;
+            background-color: rgba(220, 38, 38, 0.35);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .notebook-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 65px;
+            bottom: 0;
+            width: 1px;
+            background-color: rgba(220, 38, 38, 0.15);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* עיצוב המיכל הראשי */
+        .notebook-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 80px 60px 80px;
+            background-color: rgba(253, 251, 247, 0.95);
+            position: relative;
+        }
+
+        .title-teal { color: #0f766e; font-weight: 700; font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; display: inline-block; border-bottom: 3px solid rgba(15, 118, 110, 0.2); padding-bottom: 2px; }
+        .title-blue { color: #1d4ed8; font-weight: 700; font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; display: inline-block; border-bottom: 3px solid rgba(29, 78, 216, 0.2); padding-bottom: 2px; }
+        .title-purple { color: #6d28d9; font-weight: 700; font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; display: inline-block; border-bottom: 3px solid rgba(109, 40, 217, 0.2); padding-bottom: 2px; }
+        .title-rose { color: #e11d48; font-weight: 700; font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; display: inline-block; border-bottom: 3px solid rgba(225, 29, 72, 0.2); padding-bottom: 2px; }
+        .title-orange { color: #c2410c; font-weight: 700; font-size: 1.6rem; margin-top: 2rem; margin-bottom: 1rem; display: inline-block; border-bottom: 3px solid rgba(194, 65, 12, 0.2); padding-bottom: 2px; }
+
+        .hand-drawn-box {
+            border: 2px solid #334155;
+            border-radius: 4px 255px 5px 25px / 255px 7px 225px 5px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 4px 4px 0px #94a3b8;
+        }
+
+        .warning-box {
+            border: 2px solid #dc2626;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            background: rgba(254, 226, 226, 0.45);
+            color: #7f1d1d;
+        }
+
+        .note-box-blue {
+            border: 2px solid #2563eb;
+            border-radius: 20px 15px 30px 10px / 10px 25px 12px 20px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(239, 246, 255, 0.5);
+            color: #1e3a8a;
+        }
+        
+        .note-box-green {
+            border: 2px solid #16a34a;
+            border-radius: 15px 25px 10px 30px / 20px 10px 25px 12px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(240, 253, 250, 0.5);
+            color: #14532d;
+        }
+
+        .note-box-purple {
+            border: 2px solid #9333ea;
+            border-radius: 18px 22px 15px 25px / 15px 12px 22px 18px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            background: rgba(250, 245, 255, 0.5);
+            color: #581c87;
+        }
+
+        /* מרקרים מציאותיים */
+        .marker-yellow {
+            background: linear-gradient(104deg, rgba(253, 224, 71, 0) 0.9%, rgba(253, 224, 71, 0.65) 2.4%, rgba(253, 224, 71, 0.55) 5.8%, rgba(253, 224, 71, 0.35) 93%, rgba(253, 224, 71, 0.75) 96%, rgba(253, 224, 71, 0) 98%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .marker-orange {
+            background: linear-gradient(104deg, rgba(253, 186, 116, 0) 0.9%, rgba(253, 186, 116, 0.6) 2.4%, rgba(253, 186, 116, 0.4) 5.8%, rgba(253, 186, 116, 0.45) 50%, rgba(253, 186, 116, 0.3) 93%, rgba(253, 186, 116, 0.5) 96%, rgba(253, 186, 116, 0) 98%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #0f172a;
+            font-weight: 700;
+            background-color: rgba(15, 23, 42, 0.06);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .list-bullet {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .list-bullet::before {
+            content: '■';
+            position: absolute;
+            right: 0;
+            font-size: 0.8em;
+            top: 0.25em;
+        }
+
+        .list-bullet-blue::before { color: #1d4ed8; }
+        .list-bullet-teal::before { color: #0f766e; }
+        .list-bullet-purple::before { color: #6d28d9; }
+        .list-bullet-rose::before { color: #e11d48; }
+        .list-bullet-orange::before { color: #c2410c; }
+        
+        .sidebar-nav {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+        }
+        .sidebar-nav::-webkit-scrollbar { width: 6px; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+    </style>
+</head>
+
+<body class="bg-slate-50/50 min-h-screen text-slate-800 font-sans relative antialiased flex">
+
+    <!-- כפתור פתיחת תפריט ניווט במובייל -->
+    <button id="toggle-sidebar-open"
+        class="fixed right-4 top-4 z-30 bg-[#fdfbf7] text-slate-700 hover:text-blue-700 hover:bg-blue-50 border border-blue-200 shadow-lg rounded-full p-3 transition duration-300 ease-in-out hidden lg:hidden"
+        title="הצג תפריט ניווט">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- רקע כהה לתפריט הצידי במובייל -->
+    <div id="sidebar-backdrop"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-10 transition-opacity duration-300 hidden lg:hidden">
+    </div>
+
+    <!-- תפריט צד (תוכן עניינים) -->
+    <aside id="sidebar"
+        class="w-80 max-w-[85vw] bg-[#fdfbf7] text-slate-800 fixed right-0 top-0 bottom-0 z-25 flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.05)] border-l border-slate-200/80 transition-transform duration-300 ease-in-out transform translate-x-0">
+        <div class="py-5 pr-5 pl-12 border-b border-slate-200/80 relative flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold font-heading text-slate-900 flex items-center gap-2">
+                    <span>📖</span> תוכן העניינים
+                </h2>
+                <p class="text-xs text-slate-500 mt-1 leading-snug">חישוביות וסיבוכיות</p>
+            </div>
+            <button id="toggle-sidebar-close"
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition lg:hidden"
+                title="הסתר תפריט">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="flex-1 p-6 space-y-6 overflow-y-auto sidebar-nav">
+            <div class="mb-4">
+                <ul class="space-y-1 text-sm list-none pr-2">
+                    <li><a href="#intro" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">מבוא והמעבר למודלים אוניברסליים</a></li>
+                    <li><a href="#turing" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">מודל מכונת טיורינג ותזת צ'רץ'-טיורינג</a></li>
+                    <li><a href="#classes" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">מחלקות חישוביות: כריעות ואי-כריעות</a></li>
+                    <li><a href="#halting" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">בעיית העצירה ושיטת האלכסון</a></li>
+                    <li><a href="#reductions" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">רדוקציות מיפוי ומשפט רייס</a></li>
+                    <li><a href="#complexity" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">תורת הסיבוכיות ומדידת יעילות</a></li>
+                    <li><a href="#p-np" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">ארכיטקטורת המחלקות: P, NP ו-coNP</a></li>
+                    <li><a href="#p-vs-np" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">שאלת המיליון דולר: P נגד NP</a></li>
+                    <li><a href="#poly-reductions" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">רדוקציות פולינומיאליות ותופעת ה-NP-שלמות</a></li>
+                    <li><a href="#cook-levin" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">משפט קוק-לוין (SAT)</a></li>
+                    <li><a href="#np-zoo" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">גן החיות של ה-NP-שלמות (NP-Complete Zoo)</a>
+                        <ul class="space-y-1 text-xs list-none pr-4 mt-1">
+                            <li><a href="#zoo-1" class="text-slate-600 hover:text-blue-600 block rounded px-2 py-1 transition">1. בעיות גרפים (Vertex Cover, Clique)</a></li>
+                            <li><a href="#zoo-2" class="text-slate-600 hover:text-blue-600 block rounded px-2 py-1 transition">2. בעיות ניתוב (Hampath)</a></li>
+                            <li><a href="#zoo-3" class="text-slate-600 hover:text-blue-600 block rounded px-2 py-1 transition">3. בעיות אריזה (Subset-Sum)</a></li>
+                            <li><a href="#zoo-4" class="text-slate-600 hover:text-blue-600 block rounded px-2 py-1 transition">4. צביעת גרפים (3-Coloring)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#conclusion" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">סוף דבר ואסטרטגיות מודרניות</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- אזור התוכן הראשי (מחברת) -->
+    <main id="main-content" class="flex-1 notebook-container relative transition-all duration-300 ease-in-out lg:mr-80 pb-12">
+        <div class="notebook-page min-h-screen">
+
+            <div class="mb-12 text-center">
+                <h1 class="text-3xl md:text-5xl font-black text-slate-800 tracking-tight mb-2 font-heading">דוח מחקר: תורת החישוביות והסיבוכיות</h1>
+                <p class="text-slate-500 font-medium">תאוריה, גבולות החישוב וסיווג בעיות אלגוריתמיות</p>
+            </div>
+
+            <!-- מבוא -->
+            <section id="intro" class="mb-12 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-8 mb-4 font-heading"><span class="title-teal">יסודות תורת החישוביות והמעבר למודלים אוניברסליים</span></h3>
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">
+                        התפתחותה של התאוריה של מדעי המחשב שזורה באופן הדוק בחקר היכולות, המגבלות והעוצמה של מכונות חישוב תאורטיות. בעוד שחלקם הראשון של מודלים חישוביים מתמקד במערכות בעלות זיכרון מוגבל – כגון אוטומטים סופיים דטרמיניסטיים (DFA), אוטומטים לא-דטרמיניסטיים (NFA) המזהים שפות רגולריות, ואוטומטי מחסנית (PDA) המזהים שפות חופשיות הקשר באמצעות דקדוקים פורמליים  – עיקר המשקל התאורטי וההשלכות המעשיות העמוקות ביותר מצויים בחקר מודלים בעלי קבולת זיכרון בלתי מוגבלת. דקדוק פורמלי מוגדר מתמטית כרביעייה הכוללת משתנים, אלפבית של טרמינלים, כללי גזירה ומשתנה התחלה, ומאפשר יצירת מחרוזות מורכבות על ידי הפעלת כללי גזירה. עם זאת, כדי ללכוד את מהות החישוב האנושי והמכני השלם, התאוריה נדרשת למודל חזק יותר: מכונת טיורינג.
+                    </p>
+                    <p class="mb-4">
+                        הדוח הנוכחי מנתח באופן ממצה את היסודות התאורטיים של החלקים המתקדמים של מודלים חישוביים: תורת החישוביות ותורת הסיבוכיות. ניתוח מקיף זה בוחן שלוש שאלות פילוסופיות-מתמטיות יסודיות המהוות את עמוד השדרה של התחום כולו: מהו למעשה מחשב מבחינה אונטולוגית ומתמטית, אילו בעיות ניתנות לפתרון באמצעות חישוב (גבולות הכריעות ואי-הכריעות), ואילו בעיות ניתנות לפתרון באופן יעיל במגבלות משאבי זמן וזיכרון (גבולות הסיבוכיות והיעילות החישובית).
+                    </p>
+                </div>
+            </section>
+
+            <!-- מכונת טיורינג -->
+            <div class="border-b-4 border-blue-400 pb-4 mb-8 mt-12" id="turing">
+                <h2 class="text-2xl font-black text-blue-800 font-heading">מודל מכונת טיורינג, תזת צ'רץ'-טיורינג ואפיסטמולוגיה של חישוב</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">
+                        <strong class="marker-yellow">מכונת טיורינג (Turing Machine)</strong> מהווה את המודל המתמטי המקובל ביותר והנפוץ ביותר למחשב המודרני, ומאפשרת לנסח באופן פורמלי ומדויק אלגוריתמים. בניגוד לאוטומט סופי המוגבל במצבים, או אוטומט מחסנית המוגבל למבנה של נכנס-אחרון-יוצא-ראשון (LIFO), מכונת טיורינג מצוידת בסרט עבודה המשתרע לאינסוף ומאפשר קריאה וכתיבה ללא הגבלה, יחד עם ראש קורא/כותב היכול לנוע באופן דו-כיווני, ימינה ושמאלה.
+                    </p>
+                    <p class="mb-4">
+                        עוצמה ארכיטקטונית זו מאפשרת למכונת טיורינג לבצע כל תהליך של מניפולציית סמלים. בחינת כוחה של מכונת טיורינג כוללת תכנון מכונות אלגוריתמיות לשפות מורכבות הדורשות זיכרון בלתי מוגבל וגישה אקראית, כגון השפה המזהה כפילויות מילוליות $A=\{w\#w \mid w \in \{0,1\}^*\}$. פתרון לבעיות מעין אלו דורש הדרכה ושימוש בטכניקות אלגוריתמיות מתקדמות ברמת החומרה התאורטית, לרבות שימוש במסמני מקום (Placeholders) על גבי סרט האלפבית, ותנועות ראש מתואמות במטרה להשוות בין שני חלקי המחרוזת על ידי מחיקה וסימון הדרגתי.
+                    </p>
+                    <div class="note-box-blue">
+                        <strong class="text-blue-800 block mb-2 text-lg">תזת צ'רץ'-טיורינג</strong>
+                        <p>ניתן להוכיח כי באמצעות מודל זה ניתן לסמלץ כל חישוב שניתן לתיאור מילולי. התובנה כי כל הליך אלגוריתמי הניתן לביצוע בטבע, מבוסס על שרשרת פעולות בדידות שניתן לייצג במכונת טיורינג, הובילה לניסוח התזה. משמעות התזה היא שמכונת טיורינג אינה אך ורק מודל אחד מיני רבים העומד לבחירה, אלא היא אבן הבוחן המוחלטת המגדירה את גבולות החישוב האפשריים בעולם הפיזי והלוגי כאחד.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- מחלקות חישוביות -->
+            <div class="border-b-4 border-purple-400 pb-4 mb-8 mt-12" id="classes">
+                <h2 class="text-2xl font-black text-purple-800 font-heading">מחלקות חישוביות: כריעות, אי-כריעות וגבולות המענה האלגוריתמי</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">תורת החישוביות הקלאסית מסווגת את אוסף כל השפות (והבעיות הניצבות בבסיסן) לשלוש מחלקות עיקריות, בהתבסס על יכולתן של מכונות טיורינג להתמודד עמן. חלוקה זו חיונית להבנת הפער שבין שאלות קלות טכנית לבין שאלות שהמתמטיקה עצמה מוכיחה כי לעולם לא ייפתרו.</p>
+
+                    <ul class="list-bullet list-bullet-purple space-y-4 mb-6">
+                        <li class="pl-2">
+                            <strong class="marker-yellow">שפות כריעות (Decidable Languages / Recursive):</strong> מחלקה זו מאגדת שפות שעבורן קיימת מכונת טיורינג המתחייבת לעצור <strong>בכל</strong> מסלולי החישוב. עבור קלט השייך לשפה, המכונה תעצור במצב מקבל, ועבור קלט שאינו שייך לשפה, המכונה תעצור במצב דוחה. במילים אחרות, לבעיות אלו קיים אלגוריתם דטרמיניסטי המספק תשובה סופית של "כן" או "לא" בזמן סופי כלשהו.
+                        </li>
+                        <li class="pl-2">
+                            <strong class="marker-orange">שפות כריעות למחצה (Turing-Recognizable / Recursively Enumerable - RE):</strong> שפות שעבורן קיימת מכונת טיורינג המזהה אותן, דהיינו: אם מחרוזת שייכת לשפה, המכונה תעצור מתישהו ותקבל אותה. מנגד, אם המחרוזת <strong>אינה</strong> שייכת לשפה, המכונה עשויה לדחות אותה או לחלופין להיכנס ללולאה אינסופית (Infinite Loop) ולעולם לא להחזיר תשובה. במקרים אלו, הצופה במכונה לעולם אינו יודע האם המכונה עדיין חושבת ודורשת זמן עיבוד נוסף, או שמא נקלעה ללולאה נצחית. בדומה, מוגדרת מחלקת המשלים <strong>coRE</strong> כקבוצת השפות שהמשלים שלהן ניתן למניה רקורסיבית.
+                        </li>
+                        <li class="pl-2">
+                            <strong class="text-red-600 font-bold">שפות בלתי ניתנות לזיהוי:</strong> אלו שפות (בעיות) הנמצאות הרחק מחוץ לגבולות ההשגה של כל אלגוריתם קיים. מדובר בשפות שאינן שייכות למחלקה RE ואינן שייכות למחלקה coRE, כלומר לא ניתן אפילו לזהות את איבריהן באקראי.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- בעיית העצירה -->
+            <div class="border-b-4 border-rose-400 pb-4 mb-8 mt-12" id="halting">
+                <h2 class="text-2xl font-black text-rose-800 font-heading">בעיית העצירה ושיטת האלכסון של קנטור</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">אבן הפינה ההיסטורית והתאורטית של אי-הכריעות מתגבשת סביב <strong>בעיית העצירה</strong> המפורסמת ($HALT_{TM}$), השואלת שאלה רפלקסיבית: האם, בהינתן קידוד של מכונת טיורינג שרירותית $M$ ומחרוזת קלט מסוימת $w$, ניתן לכתוב תוכנית-על שתקבע בוודאות אם המכונה $M$ תעצור בסופו של דבר על הקלט $w$ או שתרוץ לנצח?</p>
+
+                    <div class="warning-box">
+                        <strong class="block w-fit mb-2 text-lg">שיטת האלכסון של קנטור (Cantor's Diagonalization) והפרדוקס הלוגי</strong>
+                        <p class="mb-2">ההוכחה האלגנטית לאי-הכריעות של שפה זו מתבססת על וריאציה של שיטת האלכסון. בניית ההוכחה מניחה בשלילה כי קיימת מכונת טיורינג אוניברסלית $H$ המכריעה את בעיית העצירה.</p>
+                        <p class="mb-2">לו הייתה כזו בנמצא, יכולנו לתכנן מכונה "אלכסונית" מתחכמת בשם $D$. המכונה $D$ מקבלת כקלט קידוד של מכונה כלשהי $\langle M \rangle$, משתמשת ב-$H$ כדי לברר מה תעשה $M$ כאשר תוזן בקידוד של עצמה ($\langle M \rangle$), ולאחר מכן $D$ פועלת <strong>בכוונה תחילה באופן הפוך לחלוטין</strong> מהתוצאה של $H$. כך, אם $H$ קובעת ש-$M$ תעצור, $D$ תיכנס ללולאה אינסופית; ואם $H$ קובעת ש-$M$ תרוץ לנצח, $D$ תעצור מיד ותקבל.</p>
+                        <p class="font-bold text-red-800 mt-4">הפרדוקס מתפוצץ כאשר אנו מזינים את המכונה $D$ בקידוד של עצמה, $\langle D \rangle$:</p>
+                        <ul class="list-disc list-inside mb-2 text-red-800 font-medium">
+                            <li>אם $D$ עוצרת $\rightarrow$ הגדרתה מחייבת שהיא תרוץ לנצח.</li>
+                            <li>אם $D$ רצה לנצח $\rightarrow$ הגדרתה מחייבת שהיא תעצור.</li>
+                        </ul>
+                        <p>הסתירה העמוקה הזו מוכיחה באופן בלתי ניתן לערעור כי ההנחה הראשונית – קיומה של המכונה המכריעה $H$ – היא בגדר נמנע לוגי. בכך מתקבעת המסקנה שבעיית העצירה אינה כריעה.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- רדוקציות ומשפט רייס -->
+            <div class="border-b-4 border-orange-400 pb-4 mb-8 mt-12" id="reductions">
+                <h2 class="text-2xl font-black text-orange-800 font-heading">רדוקציות מיפוי ומשפט רייס בהוכחות אי-כריעות</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">בעוד שבעיית העצירה ניצבת כבעיה הלא כריעה הבסיסית, חוקרים נזקקו לשיטה מסודרת כדי להוכיח כי בעיות מורכבות אחרות אינן כריעות גם הן. המנגנון לכך הוא <strong class="marker-yellow">רדוקציית מיפוי (Mapping Reduction)</strong>.</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-orange-800">מהותה של רדוקציית המיפוי</h3>
+                    <p class="mb-4">רדוקציית מיפוי משפה $A$ לשפה $B$ מוגדרת פורמלית כפונקציה הניתנת לחישוב $f: \Sigma^* \to \Sigma^*$ (המחושבת על ידי מכונת טיורינג שעוצרת תמיד), המקיימת התניה דו-כיוונית נוקשה: לכל קלט $w$, מתקיים ש-$w \in A$ אם ורק אם $f(w) \in B$. ההיגיון המנחה המובהק הוא "המרת קלט מבלי להריץ פקודות" (Compile vs Run). המכונה המבצעת את הרדוקציה למעשה מייצרת קוד מקור (קידוד) של מכונת טיורינג חדשה לחלוטין, המשלבת בתוכה את הקלט המקורי, וכך מעתיקה באופן מבני שאלה קשה מבעיה $A$ לשאלה על איבר מבעיה $B$.</p>
+                    
+                    <p class="mb-4">המסקנה המרכזית הנגזרת ממושג זה היא: <strong>אם קיימת רדוקציית מיפוי $A \le_m B$ וידוע עובדתית כי $A$ אינה כריעה, אזי ניתן לפסוק בוודאות שגם $B$ אינה כריעה.</strong> יחס הרדוקציה מאופיין באי-סימטריות מובהקת; למשל, לא ניתן לבצע רדוקציית מיפוי מאלפבית פשוט $\Sigma^*$ לבעיית העצירה, משום שבעיית העצירה מכילה אלמנטים שהם בלתי ניתנים להכרעה.</p>
+
+                    <div class="note-box-purple mt-6">
+                        <strong class="text-purple-800 block mb-2 text-lg">משפט רייס (Rice's Theorem)</strong>
+                        <p class="mb-2">עבור פתרון שאלות סבוכות הדורשות הוכחת אי-כריעות של קבוצות ושפות הקשורות לתוכניות מחשב, משפט רייס מספק חסם עליון גורף על היתכנות הניתוח האוטומטי של תוכניות וקובע אפריורית כי <strong>כל תכונה סמנטית לא טריוויאלית של שפות המזוהות על ידי מכונות טיורינג אינה ניתנת להכרעה.</strong></p>
+                        <p class="mb-2 font-bold">כדי לעשות שימוש מושכל במשפט רייס, יש להגדיר במדויק שני תנאים מצטברים:</p>
+                        <ol class="list-decimal list-inside space-y-2 mb-2">
+                            <li><strong>התכונה היא סמנטית:</strong> התכונה מתייחסת אך ורק לשפה האבסטרקטית שמתקבלת על ידי המכונה $L(M)$, ולא לדרך שבה המכונה מגיעה לקבלה או לאופן כתיבת הקוד עצמו. (אם $L(M_1) = L(M_2)$ הרי שהן חולקות בהכרח את אותה תכונה סמנטית).</li>
+                            <li><strong>התכונה היא לא טריוויאלית:</strong> קיימת לפחות מכונת טיורינג אחת ששפתה <strong>כן</strong> מקיימת את התכונה, וקיימת לפחות אחת ששפתה <strong>אינה</strong> מקיימת את התכונה.</li>
+                        </ol>
+                        <p class="text-sm mt-2">יישומי משפט רייס מאפשרים להוכיח מיידית אי-כריעות של שאלות מסובכות (כמו האם $L(M)$ היא שפה ריקה, האם היא מזהה פלינדרומים, האם היא סופית), ללא צורך ביצירת רדוקציות פרטניות מורכבות.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- תורת הסיבוכיות -->
+            <div class="border-b-4 border-teal-400 pb-4 mb-8 mt-12" id="complexity">
+                <h2 class="text-2xl font-black text-teal-800 font-heading">תורת הסיבוכיות ומדידת יעילות חישובית</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">בעוד תורת החישוביות עוסקת בשאלה הבינארית של אפשרות הביצוע ("האם קיימת פרוצדורה מתמטית?"), תורת הסיבוכיות עוסקת בשאלה הפרקטית: "האם ניתן לפתור את הבעיה באופן יעיל במסגרת משאבים אנושיים סבירים?". שאלת היעילות נמדדת בסיבוכיות מקום (Space Complexity) וסיבוכיות זמן (Time Complexity).</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-teal-800">פרדיגמות מרכזיות למדידת סיבוכיות זמן:</h3>
+                    <ul class="list-bullet list-bullet-teal space-y-2 mb-6">
+                        <li class="pl-2"><strong>סיבוכיות במקרה הטוב ביותר (Best-case):</strong> בחינת הקלט האופטימלי ביותר. אופטימית מדי וחסרת יכולת לנבא ביצועים בעומס אמיתי.</li>
+                        <li class="pl-2"><strong>סיבוכיות במקרה הממוצע (Average-case):</strong> בחינת התוחלת ההסתברותית של הריצה. קשה ליישום משום שהיא דורשת ידע מוקדם על התפלגות הקלטים.</li>
+                        <li class="pl-2"><strong>סיבוכיות במקרה הגרוע ביותר (Worst-case):</strong> מציבה חסם עליון מובטח לפעולת האלגוריתם. זוהי הפרדיגמה השלטת והמקובלת ביותר, מסומנת נפוצות בכתיב $O$ (Big O notation), כגון $O(n^k)$.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- מחלקות הזמן -->
+            <div class="border-b-4 border-indigo-400 pb-4 mb-8 mt-12" id="p-np">
+                <h2 class="text-2xl font-black text-indigo-800 font-heading">ארכיטקטורת מחלקות הזמן: המחלקות P ו-NP</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">המחלקה P (Polynomial Time)</h3>
+                        <p>אוסף כל השפות הניתנות <strong>להכרעה</strong> על ידי מכונת טיורינג דטרמיניסטית (DTM) בזמן שחסום על ידי פולינום ביחס לאורך הקלט ($O(n^k)$). מחלקה זו מגלמת את אבן היסוד של הבעיות הנחשבות "פתירות ביעילות". אלגוריתמים המשתייכים למחלקה זו כוללים מיוני מידע, מציאת מסלול אוילר בגרף, בדיקת קשירות ועוד.</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">המחלקה NP (Non-Deterministic Polynomial Time)</h3>
+                        <p class="mb-2">למושג ה-NP קיימות שתי הגדרות מקבילות ושקולות לחלוטין:</p>
+                        <ol class="list-decimal list-inside space-y-2 mb-2">
+                            <li><strong>פרספקטיבת האימות (The Verification Model):</strong> המחלקה NP מוגדרת כמחלקת הבעיות שעבורן ניתן לבצע <strong>הליך אימות (Verification) בזמן פולינומיאלי</strong> באמצעות מכונה דטרמיניסטית. אם התשובה היא "כן", קיים מידע מסייע ("אישור" - Certificate/Witness) שאורכו חסום בפולינום, כך שאלגוריתם בודק יוכל להשתכנע בנכונות הפתרון במהירות. (הרבה יותר קל לוודא פתרון מאשר למצוא אותו מאפס).</li>
+                            <li><strong>פרספקטיבת האי-דטרמיניזם:</strong> אוסף כל השפות הניתנות להכרעה בזמן פולינומיאלי על ידי <strong>מכונת טיורינג לא-דטרמיניסטית (NTM)</strong>, היכולה "לנחש" בהצלחה את מסלול הפתרון מתוך אינספור אפשרויות מקבילות.</li>
+                        </ol>
+                        <p class="font-bold bg-indigo-50 p-2 rounded inline-block">מכאן נובע בבירור כי $P \subseteq NP$.</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">המחלקה coNP</h3>
+                        <p>מחלקה המכילה את כל השפות שקבוצת המשלים שלהן שייכת ל-NP. מייצגת בעיות שקל לאמת בהן דווקא את תשובת ה"לא" (למשל, הוכחה שנוסחה אינה טאוטולוגיה על ידי מתן השמה מפריכה אחת המשמשת כאישור פולינומי). ההשערה הרווחת כיום היא ש-$NP \neq coNP$.</p>
+                    </div>
+
+                    <h3 class="text-lg font-bold mt-8 mb-4 text-slate-800">השוואת מחלקות סיבוכיות</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden text-sm">
+                            <thead class="bg-slate-100 text-slate-800 text-right">
+                                <tr>
+                                    <th class="py-2 px-4 border-b">מאפיין מרכזי</th>
+                                    <th class="py-2 px-4 border-b">המחלקה P</th>
+                                    <th class="py-2 px-4 border-b">המחלקה NP</th>
+                                    <th class="py-2 px-4 border-b">המחלקה coNP</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700">
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">הגדרה מבוססת מודל</td>
+                                    <td class="py-2 px-4">פתירה ביעילות פולינומיאלית (DTM)</td>
+                                    <td class="py-2 px-4">פתירה ביעילות על ידי מכונת ניחוש (NTM)</td>
+                                    <td class="py-2 px-4">שפת המשלים מזוהה ביעילות ב-NTM</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">מודל האימות (Verification)</td>
+                                    <td class="py-2 px-4">אימות ופתרון ללא מידע נוסף</td>
+                                    <td class="py-2 px-4">דורשת <strong>אישור (Certificate)</strong> פולינומי כדי לאשר תשובת "כן"</td>
+                                    <td class="py-2 px-4">דורשת אישור פולינומי כדי להוכיח תשובת "לא"</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">יחס הכלה הדדי</td>
+                                    <td class="py-2 px-4 font-mono">$P \subseteq NP \cap coNP$</td>
+                                    <td class="py-2 px-4">מכילה את P, ולרוב סבורים שאינה שווה ל-coNP</td>
+                                    <td class="py-2 px-4">מכילה את P, משלימה חלוקת מרחב החיפוש</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">דוגמאות טיפוסיות</td>
+                                    <td class="py-2 px-4">מסלול אוילרי, אלגוריתם דייקסטרה לניתוב</td>
+                                    <td class="py-2 px-4">ספיקות נוסחאות, מסלול המילטוני</td>
+                                    <td class="py-2 px-4">בדיקת טאוטולוגיה בוליאנית</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">תכונות סגירות</td>
+                                    <td class="py-2 px-4">סגורה תחת חיתוך, איחוד ופעולת משלים</td>
+                                    <td class="py-2 px-4">סגורה תחת איחוד ושרשור</td>
+                                    <td class="py-2 px-4">סגורה תחת חיתוך, סגירות למשלים שנויה במחלוקת</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- שאלת המיליון דולר -->
+            <div class="border-b-4 border-red-400 pb-4 mb-8 mt-12" id="p-vs-np">
+                <h2 class="text-2xl font-black text-red-800 font-heading">שאלת המיליון דולר: P נגד NP והשלכותיה</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">השאלה "האם $P = NP$?" היא השאלה הקונצנזואלית המרכזית במדעי המחשב כיום. פילוסופית היא שואלת: <strong>האם הפעולה של הערכה ווידוא של תוצר מוגמר, הינה מהותית קלה יותר מזו של יצירתו מלכתחילה?</strong></p>
+                    <p class="mb-4">ההנחה הרווחת היא כי $P \neq NP$. במידה ויתגלה כי המחלקות שוות ($P = NP$), התוצאה תגרום לרעידת אדמה טכנולוגית: בעיות אופטימיזציה גלובלית הקשורות לפענוח צופן, למידת מכונה, וכלכלה ייפתרו בנקל, ומערכי קריפטוגרפיה מסורתיים כמו הצפנת RSA יקרסו אל תוך עצמם.</p>
+                </div>
+            </section>
+
+            <!-- רדוקציות ו-NP-שלמות -->
+            <div class="border-b-4 border-green-400 pb-4 mb-8 mt-12" id="poly-reductions">
+                <h2 class="text-2xl font-black text-green-800 font-heading">רדוקציות פולינומיאליות ותופעת ה-NP-שלמות</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">כדי להשוות קושי בין בעיות בתוך NP, אנו משתמשים ב<strong class="marker-yellow">רדוקציה בזמן פולינומיאלי (Polynomial Time Mapping Reduction)</strong>, המסומנת כ-$\le_p$. ההמרה של הקלט מבעיית המקור לבעיית המטרה חייבת לדרוש זמן פולינומיאלי לכל היותר.</p>
+
+                    <h3 class="text-lg font-bold mt-4 mb-2 text-green-800">הגדרת NP-שלמות (NP-Complete)</h3>
+                    <p class="mb-2">על מנת ששפה $B$ תוכתר באופן פורמלי כ-NP-שלמה, חייבים להתקיים שני תנאים במקביל:</p>
+                    <ol class="list-decimal list-inside space-y-2 mb-4">
+                        <li><strong>הבעיה שייכת ל-NP:</strong> ניתן לאמת אותה בזמן פולינומי.</li>
+                        <li><strong>הבעיה היא NP-קשה (NP-Hard):</strong> לכל שפה שרירותית $A$ הנמצאת במחלקה NP באשר היא, קיימת פונקציה המאפשרת רדוקציה בזמן פולינומיאלי אליה, כך ש- $A \le_p B$.</li>
+                    </ol>
+                    <div class="note-box-green">
+                        <strong class="block mb-2 text-lg">אפקט הדומינו</strong>
+                        <p>אם יימצא ולו פעם אחת בהיסטוריה אלגוריתם פולינומיאלי יעיל (ב-P) עבור בעיה NP-שלמה בודדת אחת, תוכיח טרנזיטיביות הרדוקציות כי כל שפה אפשרית ב-NP ניתנת להמרה אל בעיה זו ביעילות, ומכאן שהיא כולה פתירה ביעילות. במקרה זה יתרחש אפקט דומינו מוחלט ויתקיים השוויון המונומנטלי $P = NP$.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- משפט קוק-לוין -->
+            <div class="border-b-4 border-orange-400 pb-4 mb-8 mt-12" id="cook-levin">
+                <h2 class="text-2xl font-black text-orange-800 font-heading">משפט קוק-לוין והולדת ה-NP-שלמות</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">האתגר היה להוכיח את הבעיה ה-NP-שלמה הראשונה ללא שימוש ברדוקציה מבעיה קודמת. משפט קוק-לוין (1971) עשה זאת והוכיח כי בעיית ספיקות הנוסחאות הבוליאניות – <strong>SAT</strong> (ולאחריה 3SAT) – היא הבעיה ה-NP-שלמה הראשונה והבסיסית ביותר.</p>
+
+                    <div class="hand-drawn-box">
+                        <strong class="marker-orange block mb-2 text-lg">בניית הטבלה (Tableau) של קוק-לוין</strong>
+                        <p class="mb-2">ההוכחה מבוססת על קידוד היסטוריית החישוב של כל מכונת טיורינג לא-דטרמיניסטית NTM שפועלת בזמן פולינומי $O(n^k)$ לתוך רשת אימתנית בגודל $n^k \times n^k$. כל שורה ברשת מתארת קונפיגורציה של המכונה ברגע נתון.</p>
+                        <p class="mb-2">הנוסחה הבוליאנית השלמה $\phi$ נבנית מחיבור של ארבע פסוקיות (AND) המוודאות מעברים חוקיים:</p>
+                        <ul class="list-disc list-inside space-y-2 mb-2 ml-2">
+                            <li><strong>$\phi_{cell}$ (חוקי תא יחיד):</strong> כל מיקום בטבלה מכיל בדיוק סמל אחד (אין כפילויות).</li>
+                            <li><strong>$\phi_{start}$ (הגדרות התחלה תקינות):</strong> השורה הראשונה תואמת במדויק לקונפיגורציית ההתחלה של המכונה עם קלט $w$.</li>
+                            <li><strong>$\phi_{move}$ (חוקיות המעבר):</strong> "חלונות הילוכים" בגודל 2x3 מוודאים שכל מעבר בין שורות תואם לפונקציית המעברים $\delta$ של המכונה, ושתווים מחוץ לראש הקורא נשארים ללא שינוי.</li>
+                            <li><strong>$\phi_{accept}$ (תנאי קבלה מוחלטים):</strong> מוודאת כי באחת השורות מופיע המצב המקבל $q_{accept}$.</li>
+                        </ul>
+                        <p class="text-sm mt-2">הרדוקציה ממירה כל שאלת NTM לשאלת "האם הנוסחה הבוליאנית הזו ניתנת לסיפוק?", וכך מבססת את SAT כבעיית העל של המחלקה.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The NP-Complete Zoo -->
+            <div class="border-b-4 border-indigo-400 pb-4 mb-8 mt-12" id="np-zoo">
+                <h2 class="text-2xl font-black text-indigo-800 font-heading">ארכיטקטורת הבעיות ה-NP-שלמות: מיפוי יער הרדוקציות המוכרות (The NP-Complete Zoo)</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-6">מרגע שספיקות נוסחאות הוכחה כמקרה יסוד, התפתחה שרשרת ענפה של רדוקציות המוכיחות NP-שלמות של בעיות רבות המחולקות למשפחות מבניות.</p>
+
+                    <!-- בעיות גרפים -->
+                    <div id="zoo-1" class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">1. בעיות גרפים מרחביות (Graph Geometry)</h3>
+                        <ul class="list-bullet list-bullet-indigo space-y-3">
+                            <li class="pl-2"><strong>VERTEX-COVER (כיסוי קודקודים):</strong> האם ניתן לבחור $k$ צמתים בגרף שייגעו בכל הקשתות? הוכחה על ידי רדוקציה מ-3SAT באמצעות יצירת "משולש צמתים" עבור כל פסוקית, המאלץ לבחור לפחות 2 צמתים פנימיים ומשאיר צומת אחד פנוי לכסות את קשת הליטרל "אמת".</li>
+                            <li class="pl-2"><strong>CLIQUE (קליקה):</strong> האם קיים תת-גרף מלא בגודל $k$? מוכח בקלות על ידי רדוקציה מ-VERTEX-COVER. אם נדרש כיסוי של $k$ צמתים בגרף $G$ מתוך $n$, אזי בגרף המשלים $\bar{G}$ (היכן שיש קשת מוחקים, והיכן שאין מחברים) תמצא <strong>קליקה בגודל $n-k$</strong> מאותם צמתים בדיוק. משפחה זו כוללת גם את בעיית ה-INDEPENDENT-SET (קבוצה בלתי תלויה).</li>
+                        </ul>
+                    </div>
+
+                    <!-- ניתוב -->
+                    <div id="zoo-2" class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">2. בעיות מסלולים, ניתוב ומעגלים (Routing and Paths)</h3>
+                        <ul class="list-bullet list-bullet-indigo space-y-3">
+                            <li class="pl-2"><strong>HAMPATH (מסלול המילטוני מכוון):</strong> מציאת מסלול העובר בכל צמתי הגרף בדיוק פעם אחת. מוכח מ-3SAT בעזרת "יהלומים" (Diamonds Gadgets). כל משתנה מיוצג כיהלום שמסלול בתוכו מימין לשמאל או להפך מסמן True/False. פסוקיות הן סטיות מהמסלול המרכזי המחייבות איסוף קודקודי פסוקית כדי להשלים את המסלול במלואו.</li>
+                            <li class="pl-2"><strong>UHAMPATH (מסלול המילטוני לא-מכוון):</strong> הרדוקציה מבצעת "פיצול תא" לכל קודקוד $v$ בגרף המכוון לשלישיית קודקודים: $v_{in}, v_{mid}, v_{out}$. מבנה זה מחייב כניסה ויציאה מסודרת (בגלל ש-$mid$ תלוי רק בהם), ובכך מדמה התנהגות כיוונית בתוך גרף נטול כיוון.</li>
+                        </ul>
+                    </div>
+
+                    <!-- אריתמטיקה -->
+                    <div id="zoo-3" class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">3. אריתמטיקה של תת-קבוצות ובעיות אריזה (Subset and Packing)</h3>
+                        <ul class="list-bullet list-bullet-indigo space-y-3">
+                            <li class="pl-2"><strong>SUBSET-SUM (סכום תת-קבוצה):</strong> האם קיימת תת-קבוצה של מספרים שסכומה מגיע במדויק ליעד נתון? הרדוקציה מ-3SAT בונה מספרים ענקיים בבסיס 10 כדי למנוע גלישה (Carry). הספרות השמאליות מייצגות משתנים, הימניות מייצגות פסוקיות. סכום המטרה דורש "1" בעמודות המשתנים ו-"3" בעמודות הפסוקיות (בעזרת <strong>משתני סרק / Slack Variables</strong> כדי להשלים פערים מפסוקיות חלקיות אמת).</li>
+                        </ul>
+                    </div>
+
+                    <!-- צביעה -->
+                    <div id="zoo-4" class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-2">4. אקרובאטיקה גיאומטרית בצביעת גרפים (Graph Coloring)</h3>
+                        <ul class="list-bullet list-bullet-indigo space-y-3">
+                            <li class="pl-2"><strong>3-COLORING (3-צביעה):</strong> צביעת גרף ב-3 צבעים ללא שכנים בעלי צבע זהה. הרדוקציה מ-3SAT בונה "פלטת צבעי יסוד" בדמות משולש (T, F, B). כל משתנה מקושר כקודקוד נגדי לצבע הבסיס (B) כדי להכריח אותו להפוך ל-True או False בלבד. "גאדג'ט הפסוקית" (OR-Gadget) נבנה כמשולשים מצולבים המחוברים לליטרלים; הם יצליחו להיצבע רק אם לפחות ליטרל אחד יהיה בצבע של True (ירוק).</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-lg font-bold mt-8 mb-4 text-slate-800">טבלת סיכום רדוקציות מרכזיות</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-slate-200 shadow-sm rounded-lg overflow-hidden text-sm">
+                            <thead class="bg-slate-100 text-slate-800 text-right">
+                                <tr>
+                                    <th class="py-2 px-4 border-b">בעיית המקור ההתחלתית</th>
+                                    <th class="py-2 px-4 border-b">בעיית המטרה (יעד הרדוקציה)</th>
+                                    <th class="py-2 px-4 border-b">טכניקת ההוכחה המרכזית ומנגנוני מיפוי עמוקים</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-700">
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">NTM כללית ב-NP</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">ספיקות נוסחאות (SAT/3SAT)</td>
+                                    <td class="py-2 px-4">בניית משפט קוק-לוין, יצירת טבלת חישוב מסיבית $n^k \times n^k$, חוקי 2X3 למעבר.</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">3SAT (נוסחה בוליאנית)</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">כיסוי צמתים (VERTEX-COVER)</td>
+                                    <td class="py-2 px-4">משולשי צמתים לכל פסוקית ואילוץ בחירת 2 מתוך 3 לכיסוי הקשתות.</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">כיסוי צמתים (VERTEX-COVER)</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">קליקה מרחבית (CLIQUE)</td>
+                                    <td class="py-2 px-4">יצירת הגרף המשלים הכולל איתור מדוקדק של "קבוצות בלתי תלויות" בגודל החסר $n-k$.</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">3SAT (נוסחה בוליאנית)</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">סכום תת-קבוצה (SUBSET-SUM)</td>
+                                    <td class="py-2 px-4">קידוד משוואות עשרוניות, הוספת משתני סרק למניעת גלישה (No-Carry).</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">3SAT (נוסחה בוליאנית)</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">מסלול המילטוני (HAMPATH)</td>
+                                    <td class="py-2 px-4">יצירת גאדג'ט מסלול משתנה בדמות "יהלום" לאפיון כיוון של True/False.</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">מסלול המילטוני מכוון</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">מסלול המילטוני לא-מכוון</td>
+                                    <td class="py-2 px-4">דריסת כיווניות קשתות באמצעות פיצול כל צומת לשלישיות מאלצות ($v_{in}, v_{mid}, v_{out}$).</td>
+                                </tr>
+                                <tr class="border-b hover:bg-slate-50">
+                                    <td class="py-2 px-4 font-bold">3SAT (נוסחה בוליאנית)</td>
+                                    <td class="py-2 px-4 font-bold text-rose-700">צביעת גרף (3-COLORING)</td>
+                                    <td class="py-2 px-4">ארכיטקטורה של "פלטת צבעי יסוד" T, F, B, ושילוב שערי לוגיקה OR-Gadgets הפוסלים שקר.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- סוף דבר -->
+            <div class="border-b-4 border-slate-400 pb-4 mb-8 mt-12" id="conclusion">
+                <h2 class="text-2xl font-black text-slate-800 font-heading">סוף דבר: אסטרטגיות מודרניות מול מגבלות פילוסופיות-חישוביות</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-4">הזיהוי המידי ששייך בעיה אקראית כלשהי לקבוצת ה-NP-שלמות – משנה מן היסוד באופן דרמטי את הפרספקטיבה של חוקר מדע המחשב בהתמודדות עימה. במקום להשקיע מאמצים עקרים וחסרי פשרות בניסיון לאתר אלגוריתם שפועל במקרה הגרוע (Worst Case) בזמן פולינומיאלי מושלם, ובהנחה המחמירה ש-$P \neq NP$, המערך עובר לאסטרטגיות "עוקפות מחסום":</p>
+                    
+                    <ul class="list-bullet list-bullet-blue space-y-2 mb-6">
+                        <li class="pl-2"><strong>אלגוריתמי קירוב מבוקרים (Approximation Algorithms):</strong> הבטחת החזרת פתרונות "קרובים מספיק" הסוטים בשיעור מוגבל מהאופטימום תוך זמן פולינומי.</li>
+                        <li class="pl-2"><strong>היוריסטיקות ורשתות עצביות (Deep Learning / Heuristics):</strong> התמודדות מעשית וסטטיסטית עם רוב מוחלט של קלטי מבחן ממוצעים, גם ללא הבטחת שלמות ל-Worst Case.</li>
+                        <li class="pl-2"><strong>תתי-קבוצות מקומיות:</strong> פתרון בעיות קשות תחת חסות ה"הקפאה" ודרישות מגבילות (למשל, 2SAT פתירה בזמן פולינומי למרות ש-3SAT אינה כזו).</li>
+                    </ul>
+
+                    <div class="note-box-green mt-6">
+                        <strong class="text-green-800 block mb-2 text-lg">פילוסופיית הסיבוכיות בראי מדע המחשב</strong>
+                        <p class="mb-2">שאלות היסוד של תורת החישוביות והסיבוכיות מסרבות להיוותר אך ורק בגדרי המתמטיקה האקדמית המופשטת. מיפוי שפות רבות ומסובכות מוכיח באופן קטגורי אבסולוטי שיש מרחב של שאלות שהן נצחיות – בעיות שטבע החישוב הקוסמי לא יאפשר לעולם לפתור ביעילות מושלמת.</p>
+                        <p>במקביל, יצירתו של משפט קוק-לוין מעניקה לסביבת החישוב איחוד מושגי ואופרטיבי עוצמתי. תופעות ממיפוי גרפים, לוגיקה תיאורטית ואריתמטיקה אינסופית כולן מתמזגות לשורש מהותי מתמטי וסמנטי זהה. היכולת לזהות קושי היא תנאי ראשון לחשיבה כיצד לעקוף אותו במיומנות.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('toggle-sidebar-open');
+            const closeBtn = document.getElementById('toggle-sidebar-close');
+            const backdrop = document.getElementById('sidebar-backdrop');
+
+            function getVisibleSection() {
+                const sections = document.querySelectorAll('section[id], div[id^="turing"], div[id^="classes"], div[id^="halting"], div[id^="reductions"], div[id^="complexity"], div[id^="p-np"], div[id^="p-vs-np"], div[id^="poly-reductions"], div[id^="cook-levin"], div[id^="np-zoo"], div[id^="conclusion"], div[id^="zoo-"]');
+                let closest = null;
+                let minDistance = Infinity;
+                sections.forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    const distance = Math.abs(rect.top);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closest = sec;
+                    }
+                });
+                return closest;
+            }
+
+            function restoreScroll(el) {
+                if (!el) return;
+                el.scrollIntoView({ block: 'start', behavior: 'auto' });
+                setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'auto' }), 100);
+            }
+
+            function showSidebar() {
+                const activeEl = getVisibleSection();
+                sidebar.classList.remove('translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                if (window.innerWidth >= 1024) { 
+                    mainContent.classList.remove('lg:mr-0');
+                    mainContent.classList.add('lg:mr-80');
+                } else {
+                    backdrop.classList.remove('hidden');
+                    backdrop.classList.add('opacity-100');
+                }
+                openBtn.classList.add('hidden');
+                restoreScroll(activeEl);
+            }
+
+            function hideSidebar() {
+                const activeEl = getVisibleSection();
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('translate-x-full');
+                if (window.innerWidth >= 1024) { 
+                    mainContent.classList.remove('lg:mr-80');
+                    mainContent.classList.add('lg:mr-0');
+                } else {
+                    backdrop.classList.remove('opacity-100');
+                    backdrop.classList.add('hidden');
+                }
+                openBtn.classList.remove('hidden');
+                restoreScroll(activeEl);
+            }
+
+            openBtn.addEventListener('click', showSidebar);
+            closeBtn.addEventListener('click', hideSidebar);
+            backdrop.addEventListener('click', hideSidebar);
+
+            window.addEventListener('resize', () => {
+                const isHidden = sidebar.classList.contains('translate-x-full');
+                const activeEl = getVisibleSection();
+                if (window.innerWidth >= 1024) {
+                    backdrop.classList.remove('opacity-100');
+                    backdrop.classList.add('hidden');
+                    if (isHidden) {
+                        mainContent.classList.remove('lg:mr-80');
+                        mainContent.classList.add('lg:mr-0');
+                    } else {
+                        mainContent.classList.remove('lg:mr-0');
+                        mainContent.classList.add('lg:mr-80');
+                    }
+                } else {
+                    mainContent.classList.remove('lg:mr-80', 'lg:mr-0');
+                    if (!isHidden) {
+                        backdrop.classList.remove('hidden');
+                        backdrop.classList.add('opacity-100');
+                    }
+                }
+                restoreScroll(activeEl);
+            });
+
+            if (window.innerWidth < 1024) {
+                hideSidebar();
+            } else {
+                showSidebar();
+            }
+        });
+    </script>
+</body>
+</html>
