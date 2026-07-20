@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מודול 7: סיבוכיות זמן - מ-P ל-NP שלמות - למידה מעמיקה</title>
-
-    <!-- Google Fonts Heebo -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 7: סיבוכיות זמן - מ-P ל-NP שלמות - למידה מעמיקה</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -28,14 +27,12 @@
             }
         }
     </script>
-
-    <!-- MathJax for rendering math symbols -->
-    <script>
+<!-- MathJax for rendering math symbols -->
+<script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-    <style>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -46,24 +43,12 @@
         .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .nav-group-title {
-            font-size: 0.75rem; font-weight: 800; color: #64748b;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            margin-bottom: 0.5rem; margin-top: 1.5rem;
-        }
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
 
-        .nav-btn {
-            display: block; width: 100%; text-align: right;
-            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
-            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
-        }
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
 
-        .nav-btn:hover { background-color: #1e293b; color: #fff; }
-        .nav-btn.active-nav {
-            background-color: #2563eb; color: #fff; font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            border-right: 4px solid #60a5fa;
-        }
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
 
         .concept-box {
             background: #ffffff; padding: 2rem; border-radius: 1rem;
@@ -84,9 +69,48 @@
 
         aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
         .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
-        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
-        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
 
         /* Simulator Styles */
         .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
@@ -108,480 +132,404 @@
         .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
         .show-correct { display: block; background: #d1fae5; color: #065f46; }
         .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
-    </style>
-    <script src="theme-manager.js"></script>
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
 </head>
-
 <body class="flex h-screen overflow-hidden text-slate-800">
-
-    <button id="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" class="absolute top-4 right-[21rem] z-50 bg-slate-800 text-white p-2 rounded-full shadow-lg hover:bg-slate-700 focus:outline-none flex items-center justify-center w-10 h-10">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-    </button>
-
-    <aside class="w-80 bg-slate-900 text-slate-300 flex-shrink-0 h-full overflow-y-auto relative z-40 shadow-2xl">
-        <div class="p-6">
-            <h1 class="text-2xl font-black text-white mb-2 tracking-tight">מודלים חישוביים</h1>
-            <p class="text-sm text-slate-400 mb-8 font-medium">למידה אינטראקטיבית</p>
-
-            <div class="space-y-1">
-                <div class="nav-group-title">חלק 7: סיבוכיות ו-NP שלמות</div>
-                
-                <div class="flex gap-2 items-stretch mb-2">
-                    <button onclick="showTab('module-7-1')" id="btn-module-7-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
-                        <span>⏱️ 7.1 המחלקה P</span>
-                    </button>
-                    <button onclick="openModal('7_1')" title="תרגול אמריקאי: 7.1" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-7-2')" id="btn-module-7-2" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🔮 7.2 המחלקה NP ומוודאים</span>
-                    </button>
-                    <button onclick="openModal('7_2')" title="תרגול אמריקאי: 7.2" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-7-3')" id="btn-module-7-3" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🥇 7.3 משפט קוק-לוין (SAT)</span>
-                    </button>
-                    <button onclick="openModal('7_3')" title="תרגול אמריקאי: 7.3" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-7-4')" id="btn-module-7-4" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🕸️ 7.4 ספריית ה-NPC</span>
-                    </button>
-                    <button onclick="openModal('7_4')" title="תרגול אמריקאי: 7.4" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-7-5')" id="btn-module-7-5" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🌌 7.5 סיבוכיות מקום ומשפט סביץ'</span>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="mt-10 space-y-2">
-                <a href="module_6_reductions.html" class="block text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 6 (רדוקציות)</a>
-                <a href="module_8_epilogue.html" class="block text-center text-sm text-blue-400 hover:text-blue-300 underline font-bold mt-2">המשך לאפילוג</a>
-            </div>
-        </div>
-    </aside>
-
-    <main class="flex-1 overflow-y-auto relative">
-        <div class="max-w-5xl mx-auto p-12 pb-32">
-            
-            <!-- ==============================
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 7: סיבוכיות זמן (P ו-NP)</strong>
+<span class="text-[0.8rem] leading-tight block">לא מספיק לדעת אם בעיה פתירה, השאלה היא מתי! נגדיר את מחלקות הסיבוכיות P ו-NP, בעיות שלמות ב-NP, ורדוקציות פולינומיות לשאלות חישוביות עכשוויות.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="space-y-1">
+<div class="nav-group-title">חלק 7: סיבוכיות ו-NP שלמות</div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-1" onclick="showTab('module-7-1')" style="border: 0 !important; border-radius: 0 !important;">
+<span>⏱️ 7.1 המחלקה P</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-2" onclick="showTab('module-7-2')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🔮 7.2 המחלקה NP ומוודאים</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-3" onclick="showTab('module-7-3')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🥇 7.3 משפט קוק-לוין (SAT)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-4" onclick="showTab('module-7-4')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🕸️ 7.4 ספריית ה-NPC</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex gap-2 items-stretch mb-2 mt-4">
+<button class="nav-btn flex-1 !mb-0 !pr-4" id="btn-module-7-5" onclick="showTab('module-7-5')">
+<span>🌌 7.5 סיבוכיות מקום ומשפט סביץ'</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_6_reductions.html">
+<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>ליחידה הקודמת</span>
+</a>
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_8_epilogue.html">
+<span>ליחידה הבאה</span>
+<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div></aside>
+<main class="flex-1 overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-12 pb-32">
+<!-- ==============================
                  TAB 7.1: Class P
                  ============================== -->
-            <div id="module-7-1" class="tab-content active">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות זמן והמחלקה P</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מדידת זמן ריצה של אלגוריתם (סיבוכיות)</h3>
-                    <p class="mb-4">כדי לדעת עד כמה אלגוריתם יעיל, אנו מודדים את הזמן שלוקח לו לרוץ (מספר הצעדים) כפונקציה של אורך הקלט $n$. אנו משתמשים ב<b>סימון האסימפטוטי</b> $O$ ("או גדול") כדי לתאר את החסם העליון במקרה הגרוע ביותר (Worst-Case), תוך התעלמות מקבועים כפליים ואיברים מסדר נמוך.</p>
-                    
-                    <div class="bg-slate-50 border-r-4 border-slate-500 p-4 rounded-lg mb-6">
-                        <h4 class="font-bold text-slate-800 mb-2">דוגמה קלאסית: איך מכונת טיורינג מזהה $A = \{0^k 1^k \mid k \ge 0\}$?</h4>
-                        <ul class="list-decimal list-inside space-y-3 text-slate-700 text-sm">
-                            <li><b>הגישה הבסיסית ($M_1$):</b> המכונה רצה הלוך ושוב, ומוחקת אפס אחד ואז אחד אחד. מספר המחיקות חסום ב-$n/2$, וכל סריקה לוקחת $O(n)$ צעדים. סה"כ זמן ריצה: $O(n^2)$.</li>
-                            <li><b>הגישה המהירה ($M_2$):</b> המכונה מוחקת בכל סריקה את <b>כל</b> האפסים והאחדים במיקומים הזוגיים (כלומר חצי מהם). מספר הסריקות הוא כעת רק $\log_2 n$. סה"כ זמן ריצה: $O(n \log n)$.</li>
-                            <li><b>הגישה עם שני סרטים ($M_3$):</b> אם יש לנו שני סרטים, פשוט מעתיקים את כל האפסים לסרט השני בסריקה אחת ימינה, ואז עוברים על האחדים בסרט הראשון ועל האפסים בשני במקביל כדי לוודא התאמה. סה"כ זמן ריצה: $O(n)$!</li>
-                        </ul>
-                        <p class="mt-3 text-sm text-slate-600 font-bold">המסקנה: זמן הריצה תלוי מאוד <b>במודל החישובי</b> (סרט אחד לעומת כמה סרטים), אך ההבדל ביניהם הוא תמיד בגדר <b>פולינום</b>.</p>
-                    </div>
-
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-6">
-                        <h4 class="font-bold text-indigo-800 mb-2">יחסי סיבוכיות בין מודלים שונים</h4>
-                        <p class="text-sm text-slate-700 mb-2">כאשר אנו מדברים על מודלים שונים של מכונות טיורינג, המעבר ביניהם גובה "קנס" של זמן ריצה. עם זאת, נשים לב להבדל העצום בין מעבר ממודל דטרמיניסטי אחד לאחר, למעבר ממודל אי-דטרמיניסטי:</p>
-                        <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
-                            <li><b>מכונה מרובת סרטים למכונה בעלת סרט יחיד (משפט 7.8):</b> אם מכונה מרובת סרטים רצה בזמן $t(n)$, ניתן לסמלץ אותה בעזרת מכונה בעלת סרט יחיד שתרוץ בזמן $O(t^2(n))$. הקנס הוא <b>פולינומי (העלאה בריבוע)</b>.</li>
-                            <li><b>מכונה אי-דטרמיניסטית למכונה דטרמיניסטית (משפט 7.11):</b> אם NTM רצה בזמן $t(n)$, הסימולציה הדטרמיניסטית שלה (באמצעות סריקת BFS של עץ החישוב) תרוץ בזמן $2^{O(t(n))}$. הקנס כאן הוא <b>מעריכי (אקספוננציאלי)</b>!</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-6 rounded-l-lg mb-6 text-blue-900">
-                        <strong class="text-xl">המחלקה P (Polynomial Time):</strong><br>
-                        <p class="mt-2">זוהי קבוצת כל השפות שיש להן מכריע (מכונת טיורינג דטרמיניסטית) שזמן הריצה שלו חסום על ידי פולינום באורך הקלט: $O(n^k)$ עבור איזשהו קבוע $k$.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm">
-                            <h4 class="font-bold text-slate-700">✅ דוגמאות לבעיות ב-P:</h4>
-                            <ul class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-1">
-                                <li>$PATH$ - האם יש מסלול בגרף מכוון מצומת $s$ ל-$t$ (BFS פשוט).</li>
-                                <li>$RELPRIME$ - האם שני מספרים זרים (אלגוריתם אוקלידס).</li>
-                                <li>$CFG_{EMPTY}$ - האם שפה של דקדוק חסרת הקשר ריקה.</li>
-                            </ul>
-                        </div>
-                        <div class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm">
-                            <h4 class="font-bold text-slate-700">❌ דוגמאות לבעיות שכנראה אינן ב-P:</h4>
-                            <ul class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-1">
-                                <li>$HAMPATH$ - האם קיים מסלול בגרף שעובר בכל צומת בדיוק פעם אחת.</li>
-                                <li>$CLIQUE$ - האם בגרף קיימת תת-קבוצה שבה כולם מחוברים לכולם בגודל $k$.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: הוכחת שייכות ל-P (ממ"ן 07)</h3>
-                    <p class="mb-4 text-slate-700">בשאלה 2 תתבקשו להראות ששפות שונות שייכות למחלקה P. הטריק המרכזי הוא לתאר אלגוריתם שעושה חיפוש או בדיקה בצורה יעילה (ללא ניחושים אי-דטרמיניסטים), ולהוכיח שמספר הפעולות חסום פולינומית.</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-indigo-800 mb-2">אוטומטים ושפות (למשל $EVEN_{DFA}$)</h4>
-                            <p class="text-sm text-indigo-900 mb-2">כאשר מבקשים לבדוק אם אוטומט מקיים תכונה כמו "כל מילה המתקבלת היא באורך זוגי", הדרך היעילה היא בעזרת <b>חיפוש גרפים</b>.</p>
-                            <ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
-                                <li>אפשר להכפיל את המצבים: מצבי "הגענו באורך זוגי" ($Q_{even}$) ומצבי "הגענו באורך אי-זוגי" ($Q_{odd}$).</li>
-                                <li>הרצת אלגוריתם $BFS$ או $DFS$ מ-$q_0$ ה"זוגי", כדי לבדוק האם קיים מסלול למצב מקבל כלשהו שהוא "אי-זוגי".</li>
-                                <li>זמן הריצה של חיפוש בגרף הוא תמיד פולינומי ($O(|V|+|E|)$), וכיוון שהכפלנו את המצבים פי 2, זה נשאר ליניארי ביחס לגודל האוטומט. מצאנו בעיה? נדחה. לא מצאנו? נקבל. לכן השפה ב-P.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-teal-800 mb-2">גרפים חסומים (למשל דרגה חסומה)</h4>
-                            <p class="text-sm text-teal-900 mb-2">מציאת קליקה בגודל $k$ בגרף כללי נראית כמו בעיה שדורשת $O(n^k)$ זמן. אם $k$ תלוי ב-$n$, זה חסם מעריכי!</p>
-                            <ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
-                                <li>אבל אם יש <b>חסם על הדרגה</b> (למשל דרגה מקסימלית 5), כל קודקוד יכול להיות מקושר לכל היותר ל-5 קודקודים אחרים.</li>
-                                <li>כדי למצוא קליקה בגודל $k$, עלינו רק לבחור צומת התחלתי (יש $n$ אפשרויות), ואז לבדוק תתי-קבוצות בגודל $k-1$ <b>מתוך השכנים שלו בלבד</b>. בגרף בעל דרגה מירבית 5, יש לכל היותר $\binom{5}{k-1}$ אפשרויות לבדוק!</li>
-                                <li>המספר $\binom{5}{k-1}$ הוא <b>קבוע חסום</b>. מכאן שזמן הריצה הכולל הוא $n$ כפול קבוע, כלומר $O(n)$, וזו סיבוכיות פולינומית!</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="window.location.href='module_6_reductions.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-7-2')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content active" id="module-7-1">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות זמן והמחלקה P</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">מדידת זמן ריצה של אלגוריתם (סיבוכיות)</h3>
+<p class="mb-4">כדי לדעת עד כמה אלגוריתם יעיל, אנו מודדים את הזמן שלוקח לו לרוץ (מספר הצעדים) כפונקציה של אורך הקלט $n$. אנו משתמשים ב<b>סימון האסימפטוטי</b> $O$ ("או גדול") כדי לתאר את החסם העליון במקרה הגרוע ביותר (Worst-Case), תוך התעלמות מקבועים כפליים ואיברים מסדר נמוך.</p>
+<div class="bg-slate-50 border-r-4 border-slate-500 p-4 rounded-lg mb-6">
+<h4 class="font-bold text-slate-800 mb-2">דוגמה קלאסית: איך מכונת טיורינג מזהה $A = \{0^k 1^k \mid k \ge 0\}$?</h4>
+<ul class="list-decimal list-inside space-y-3 text-slate-700 text-sm">
+<li><b>הגישה הבסיסית ($M_1$):</b> המכונה רצה הלוך ושוב, ומוחקת אפס אחד ואז אחד אחד. מספר המחיקות חסום ב-$n/2$, וכל סריקה לוקחת $O(n)$ צעדים. סה"כ זמן ריצה: $O(n^2)$.</li>
+<li><b>הגישה המהירה ($M_2$):</b> המכונה מוחקת בכל סריקה את <b>כל</b> האפסים והאחדים במיקומים הזוגיים (כלומר חצי מהם). מספר הסריקות הוא כעת רק $\log_2 n$. סה"כ זמן ריצה: $O(n \log n)$.</li>
+<li><b>הגישה עם שני סרטים ($M_3$):</b> אם יש לנו שני סרטים, פשוט מעתיקים את כל האפסים לסרט השני בסריקה אחת ימינה, ואז עוברים על האחדים בסרט הראשון ועל האפסים בשני במקביל כדי לוודא התאמה. סה"כ זמן ריצה: $O(n)$!</li>
+</ul>
+<p class="mt-3 text-sm text-slate-600 font-bold">המסקנה: זמן הריצה תלוי מאוד <b>במודל החישובי</b> (סרט אחד לעומת כמה סרטים), אך ההבדל ביניהם הוא תמיד בגדר <b>פולינום</b>.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-6">
+<h4 class="font-bold text-indigo-800 mb-2">יחסי סיבוכיות בין מודלים שונים</h4>
+<p class="text-sm text-slate-700 mb-2">כאשר אנו מדברים על מודלים שונים של מכונות טיורינג, המעבר ביניהם גובה "קנס" של זמן ריצה. עם זאת, נשים לב להבדל העצום בין מעבר ממודל דטרמיניסטי אחד לאחר, למעבר ממודל אי-דטרמיניסטי:</p>
+<ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
+<li><b>מכונה מרובת סרטים למכונה בעלת סרט יחיד (משפט 7.8):</b> אם מכונה מרובת סרטים רצה בזמן $t(n)$, ניתן לסמלץ אותה בעזרת מכונה בעלת סרט יחיד שתרוץ בזמן $O(t^2(n))$. הקנס הוא <b>פולינומי (העלאה בריבוע)</b>.</li>
+<li><b>מכונה אי-דטרמיניסטית למכונה דטרמיניסטית (משפט 7.11):</b> אם NTM רצה בזמן $t(n)$, הסימולציה הדטרמיניסטית שלה (באמצעות סריקת BFS של עץ החישוב) תרוץ בזמן $2^{O(t(n))}$. הקנס כאן הוא <b>מעריכי (אקספוננציאלי)</b>!</li>
+</ul>
+</div>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-6 rounded-l-lg mb-6 text-blue-900">
+<strong class="text-xl">המחלקה P (Polynomial Time):</strong><br/>
+<p class="mt-2">זוהי קבוצת כל השפות שיש להן מכריע (מכונת טיורינג דטרמיניסטית) שזמן הריצה שלו חסום על ידי פולינום באורך הקלט: $O(n^k)$ עבור איזשהו קבוע $k$.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm">
+<h4 class="font-bold text-slate-700">✅ דוגמאות לבעיות ב-P:</h4>
+<ul class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-1">
+<li>$PATH$ - האם יש מסלול בגרף מכוון מצומת $s$ ל-$t$ (BFS פשוט).</li>
+<li>$RELPRIME$ - האם שני מספרים זרים (אלגוריתם אוקלידס).</li>
+<li>$CFG_{EMPTY}$ - האם שפה של דקדוק חסרת הקשר ריקה.</li>
+</ul>
+</div>
+<div class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm">
+<h4 class="font-bold text-slate-700">❌ דוגמאות לבעיות שכנראה אינן ב-P:</h4>
+<ul class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-1">
+<li>$HAMPATH$ - האם קיים מסלול בגרף שעובר בכל צומת בדיוק פעם אחת.</li>
+<li>$CLIQUE$ - האם בגרף קיימת תת-קבוצה שבה כולם מחוברים לכולם בגודל $k$.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="concept-box border-l-4 border-emerald-500 bg-emerald-50/30 mt-8">
+<h3 class="text-xl font-bold text-emerald-900 mb-3">תכונות סגירות של $P$</h3>
+<p class="text-sm text-slate-700 mb-3">המחלקה $P$ סגורה תחת <b>כל הפעולות הסטנדרטיות</b>: איחוד, חיתוך, משלים, שרשור וכוכב-קליני. הסיבה פשוטה:</p>
+<ul class="list-disc list-inside text-sm text-slate-700 space-y-1 mb-3">
+<li><b>משלים:</b> מכריע ב-P פשוט הופכים את התשובה (קבלה ↔ דחייה). הזמן לא משתנה.</li>
+<li><b>איחוד/חיתוך:</b> מריצים שני מכריעים פולינומיים ברצף — פולינום + פולינום = פולינום.</li>
+<li><b>שרשור/כוכב:</b> ניתן לבדוק כל חלוקה אפשרית של המילה. מספר החלוקות פולינומי כשמשתמשים בתכנות דינמי.</li>
+</ul>
+<p class="text-sm text-slate-600"><b>לעומת זאת,</b> לגבי $NP$: ידוע שסגורה תחת איחוד, חיתוך, שרשור וכוכב — אך <b>לא ידוע אם סגורה למשלים</b>. אם $NP$ הייתה סגורה למשלים, אז $NP = coNP$, מה שהוא שאלה פתוחה.</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_6_reductions.html'">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-2')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 7.2: Class NP
                  ============================== -->
-            <div id="module-7-2" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">המחלקה NP: ניחוש מוצלח או אימות מהיר?</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">קשה לפתור, קל לבדוק</h3>
-                    <p class="mb-4">הרבה מהבעיות שאנו מנסים לפתור במציאות (כמו תכנון מסלול שליחויות אופטימלי, סידור מערכת שעות ללא התנגשויות) נראות קשות מאוד. אם אין לנו מושג איך למצוא פתרון יעיל, אנו שואלים שאלה חלופית: <b>בהינתן פתרון מוצע ("עדות" או Certificate), האם לפחות קל לנו לבדוק שהוא נכון?</b></p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                        <div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl text-center">
-                            <div class="text-4xl mb-4">🔮</div>
-                            <h4 class="font-bold text-lg text-indigo-900 mb-2">ההגדרה האי-דטרמיניסטית</h4>
-                            <p class="text-sm text-indigo-800">NP היא מחלקת השפות הניתנות להכרעה על ידי מכונת טיורינג <b>אי-דטרמיניסטית (NTM)</b> בזמן פולינומיאלי (Nondeterministic Polynomial time).</p>
-                        </div>
-                        <div class="bg-teal-50 border border-teal-200 p-6 rounded-xl text-center">
-                            <div class="text-4xl mb-4">🕵️‍♂️</div>
-                            <h4 class="font-bold text-lg text-teal-900 mb-2">ההגדרה של "מוודא" (Verifier)</h4>
-                            <p class="text-sm text-teal-800">NP היא מחלקת השפות להן קיים "מוודא" דטרמיניסטי הפועל בזמן פולינומיאלי. לכל מילה בשפה יש "עדות" $c$ (באורך פולינומי) שהמוודא בודק ומאשר. ההגדרות שקולות!</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-                    <span class="text-xl mr-2">💡</span>
-                    <strong class="text-amber-800">למה זה חשוב למבחן?</strong>
-                    <p class="text-amber-900 mt-2">רבים טועים לחשוב ש-NP אומר "Non-Polynomial" (לא פולינומי). זה שגוי! $P \subseteq NP$, מכיוון שכל בעיה ב-P יכולה להיות מאומתת בקלות (המוודא פשוט יפתור אותה בעצמו ויתעלם מהעדות). השאלה הפתוחה הגדולה ביותר במדעי המחשב היא $P \overset{?}{=} NP$. האם "קל לבדוק" שקול ל"קל לפתור"? מרבית המדענים מאמינים שלא.</p>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: מוודאים ושייכות ל-NP (ממ"ן 07)</h3>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-indigo-800 mb-2">מוודאים למכונות טיורינג (למשל $\overline{E_{TM}}$)</h4>
-                            <p class="text-sm text-indigo-900 mb-2">בשאלה 3 מבקשים לבנות מוודא (Verifier) לשפה המייצגת "המכונה המקבלת משהו". זה פשוט!</p>
-                            <ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
-                                <li><b>העדות (Certificate):</b> מילה $w$ כלשהי, שנטען שהמכונה מקבלת, יחד עם היסטוריית החישוב המקבלת (רצף קונפיגורציות).</li>
-                                <li><b>פעולת המוודא:</b> הוא פשוט מוודא שהיסטוריית החישוב חוקית, שהיא מתחילה במצב ההתחלתי על $w$, ומסתיימת במצב המקבל. לחלופין, אם לא מעבירים היסטוריה, הוא פשוט מריץ את המכונה על המילה $w$ שהועברה כעדות.</li>
-                                <li><b>המלכודת:</b> האם קיים מוודא שרץ <b>בזמן פולינומי</b> לקלט $⟨M⟩$? לא! אין שום ערובה שמכונה תעצור בתוך זמן פולינומי. אם היא רצה $2^{1000}$ צעדים לפני שהיא מקבלת, המוודא ייאלץ לרוץ כמות צעדים עצומה. זו בדיוק הסיבה ששפות רבות הקשורות ל-TM אינן ב-NP (הן לא כריעות, או שאין להן עדות פולינומית).</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-teal-800 mb-2">המחלקה $NP \cap coNP$ (למשל פירוק לגורמים ראשוניים)</h4>
-                            <p class="text-sm text-teal-900 mb-2">בשאלה 5 בודקים מספר $n$ שהוא מכפלה של שני ראשוניים $p, q$. שפות שבהן ניתן לתת עדות "חיובית" (כן, מצאתי!) וגם עדות "שלילית" (לא, בוודאות אי אפשר) שייכות לחיתוך של שתי המחלקות.</p>
-                            <ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
-                                <li><b>עדות לקיום (שייכות ל-NP):</b> נותנים את הגורמים $p, q$. המוודא בודק ש- $p \cdot q = n$, ושניהם ראשוניים (בדיקת ראשוניות היא פולינומית לפי משפט AKS!).</li>
-                                <li><b>עדות לאי-קיום (שייכות ל-coNP):</b> איך נוכיח ש-$n$ *אינו* מכפלה של שני ראשוניים? הרי יש לו פירוק יחיד לגורמים! נספק פשוט את הפירוק המלא לגורמים ראשוניים של $n$.</li>
-                                <li>המוודא בודק שכל הגורמים שסופקו הם אכן ראשוניים, שמכפלתם שווה ל-$n$, ואז פשוט סופר כמה גורמים יש. אם יש יותר מ-2 גורמים (או גורם אחד בלבד שאינו $n$), אזי המספר *אינו* מורכב מ-2 ראשוניים בדיוק, והמוודא של המשלים יקבל.</li>
-                                <li>מכיוון שהמספר המקסימלי של גורמים למספר $n$ חסום על ידי $\log_2 n$ (פולינומי באורך הקלט!), זוהי עדות קצרה הניתנת לאימות מהיר.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-7-1')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-7-3')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content" id="module-7-2">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.2</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">המחלקה NP: ניחוש מוצלח או אימות מהיר?</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">קשה לפתור, קל לבדוק</h3>
+<p class="mb-4">הרבה מהבעיות שאנו מנסים לפתור במציאות (כמו תכנון מסלול שליחויות אופטימלי, סידור מערכת שעות ללא התנגשויות) נראות קשות מאוד. אם אין לנו מושג איך למצוא פתרון יעיל, אנו שואלים שאלה חלופית: <b>בהינתן פתרון מוצע ("עדות" או Certificate), האם לפחות קל לנו לבדוק שהוא נכון?</b></p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl text-center">
+<div class="text-4xl mb-4">🔮</div>
+<h4 class="font-bold text-lg text-indigo-900 mb-2">ההגדרה האי-דטרמיניסטית</h4>
+<p class="text-sm text-indigo-800">NP היא מחלקת השפות הניתנות להכרעה על ידי מכונת טיורינג <b>אי-דטרמיניסטית (NTM)</b> בזמן פולינומיאלי (Nondeterministic Polynomial time).</p>
+</div>
+<div class="bg-teal-50 border border-teal-200 p-6 rounded-xl text-center">
+<div class="text-4xl mb-4">🕵️‍♂️</div>
+<h4 class="font-bold text-lg text-teal-900 mb-2">ההגדרה של "מוודא" (Verifier)</h4>
+<p class="text-sm text-teal-800">NP היא מחלקת השפות להן קיים "מוודא" דטרמיניסטי הפועל בזמן פולינומיאלי. לכל מילה בשפה יש "עדות" $c$ (באורך פולינומי) שהמוודא בודק ומאשר. ההגדרות שקולות!</p>
+</div>
+</div>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">למה זה חשוב למבחן?</strong>
+<p class="text-amber-900 mt-2">רבים טועים לחשוב ש-NP אומר "Non-Polynomial" (לא פולינומי). זה שגוי! $P \subseteq NP$, מכיוון שכל בעיה ב-P יכולה להיות מאומתת בקלות (המוודא פשוט יפתור אותה בעצמו ויתעלם מהעדות). השאלה הפתוחה הגדולה ביותר במדעי המחשב היא $P \overset{?}{=} NP$. האם "קל לבדוק" שקול ל"קל לפתור"? מרבית המדענים מאמינים שלא.</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-1')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-3')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 7.3: Cook-Levin (SAT)
                  ============================== -->
-            <div id="module-7-3" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.3</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">משפט קוק-לוין והבעיה הראשונה שהיא NP-שלמה</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מלכת כל הבעיות הקשות</h3>
-                    <p class="mb-4">ב-1971 הוכיח סטיבן קוק (ובהמשך, במקביל, ליאוניד לוין) שקיימת בעיה ב-NP שהיא "קשה כמו כל בעיה אחרת ב-NP". כלומר, אם נמצא אלגוריתם פולינומי לבעיה הזו, נוכל לפתור *כל* בעיה ב-NP בזמן פולינומיאלי!</p>
-                    <p class="mb-4">לבעיה הזו קוראים $SAT$ (ספיקות של נוסיחים בוליאניים), או בצורתה המצומצמת $3SAT$.</p>
-                    
-                    <div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-l-lg mb-6">
-                        <strong class="text-rose-900">הגדרת NP-שלמות (NP-Complete):</strong><br>
-                        <ul class="list-disc list-inside mt-2 text-rose-800 space-y-1">
-                            <li>תנאי 1: השפה שייכת ל-NP (קיימת עדות הניתנת לווידוא יעיל).</li>
-                            <li>תנאי 2: לכל שפה אחרת ב-NP קיימת <b>רדוקציה פולינומיאלית</b> לשפה שלנו ($A \leq_P B$).</li>
-                        </ul>
-                    </div>
-
-                    <p class="mb-4">הוכחת משפט קוק-לוין היא בניית "נוסחת על" ארוכה (אך באורך פולינומי) המדמה כל מעבר מצב בטבלת ההיסטוריה של מכונת טיורינג הלא-דטרמיניסטית שפותרת בעיה כלשהי ב-NP. הנוסחה תהיה ספיקה אם ורק אם המכונה מקבלת את הקלט בענף חישוב כלשהו.</p>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: ניתוח מודלים מוגבלים (ממ"ן 07)</h3>
-                    <p class="mb-4 text-slate-700">בשאלה 4 מציגים "מכונה מתחייבת", שהיא מודל שמתפצל (אי-דטרמיניסטית) פעם אחת, ומאותו רגע ואילך, תמיד בוחר באותו ענף במצב דומה. כיצד ננתח מודלים כאלה שכביכול יש להם כוח של NTM אך מוגבל?</p>
-                    
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                        <h4 class="font-bold text-indigo-800 mb-2">סימולציה של מספר ענפים חסום</h4>
-                        <ul class="list-disc list-inside text-sm text-indigo-900 space-y-2">
-                            <li>מכונת טיורינג אי-דטרמיניסטית רגילה שרצה זמן $t(n)$ יוצרת עץ חישוב עם בערך $O(c^{t(n)})$ ענפים, ולכן סימולציה דטרמיניסטית רגילה דורשת זמן אקספוננציאלי.</li>
-                            <li>במכונה ה"מתחייבת", ברגע שנעשתה הבחירה הראשונה הלא-דטרמיניסטית – היא קובעת את המשך הריצה לכל השלבים הבאים. משמעות הדבר היא <b>שאין עץ חישוב ענקי</b>! מספר הענפים הכולל (כלומר, סך כל ה"אסטרטגיות" של המכונה) חסום על ידי מספר המצבים כפול מספר סמלי הסרט, שהוא גודל <b>קבוע</b>!</li>
-                            <li><b>הטריק להוכחת P:</b> אם מספר הפיצולים (ענפי החישוב) הכולל של ה-NTM חסום על ידי קבוע או על ידי פולינום, אפשר פשוט להריץ סימולציה דטרמיניסטית של כל אחד מהענפים בזה אחר זה!</li>
-                            <li>זמן הריצה של הסימולציה יהיה: (מספר הענפים) $\times$ (זמן הריצה של כל ענף). אם שניהם פולינומים (או קבוע ופולינום), התוצאה היא <b>זמן ריצה פולינומי</b>, והשפה שייכת ל-P.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-7-2')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-7-4')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content" id="module-7-3">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.3</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">משפט קוק-לוין והבעיה הראשונה שהיא NP-שלמה</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">מלכת כל הבעיות הקשות</h3>
+<p class="mb-4">ב-1971 הוכיח סטיבן קוק (ובהמשך, במקביל, ליאוניד לוין) שקיימת בעיה ב-NP שהיא "קשה כמו כל בעיה אחרת ב-NP". כלומר, אם נמצא אלגוריתם פולינומי לבעיה הזו, נוכל לפתור *כל* בעיה ב-NP בזמן פולינומיאלי!</p>
+<p class="mb-4">לבעיה הזו קוראים $SAT$ (ספיקות של נוסיחים בוליאניים), או בצורתה המצומצמת $3SAT$.</p>
+<div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-l-lg mb-6">
+<strong class="text-rose-900">הגדרת NP-שלמות (NP-Complete):</strong><br/>
+<ul class="list-disc list-inside mt-2 text-rose-800 space-y-1">
+<li>תנאי 1: השפה שייכת ל-NP (קיימת עדות הניתנת לווידוא יעיל).</li>
+<li>תנאי 2: לכל שפה אחרת ב-NP קיימת <b>רדוקציה פולינומיאלית</b> לשפה שלנו ($A \leq_P B$).</li>
+</ul>
+</div>
+<p class="mb-4">הוכחת משפט קוק-לוין היא בניית "נוסחת על" ארוכה (אך באורך פולינומי) המדמה כל מעבר מצב בטבלת ההיסטוריה של מכונת טיורינג הלא-דטרמיניסטית שפותרת בעיה כלשהי ב-NP. הנוסחה תהיה ספיקה אם ורק אם המכונה מקבלת את הקלט בענף חישוב כלשהו.</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-2')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-4')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 7.4: NPC Library & Graph Engine
                  ============================== -->
-            <div id="module-7-4" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.4</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">ספריית ה-NPC ורדוקציות גרפים</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">התפשטות הרדוקציות</h3>
-                    <p class="mb-4">ברגע שקוק-לוין הוכיחו ש-3SAT היא NP-שלמה, נוצר אפקט דומינו. חוקרים מצאו עשרות (וכיום אלפי) בעיות אחרות שהן NP-שלמות על ידי הוכחת <b>רדוקציה פולינומיאלית מ-3SAT אליהן</b> (ישירות או בעקיפין). אם $3SAT \leq_P CLIQUE$, אזי גם $CLIQUE$ היא NPC.</p>
-                </div>
-
-                <!-- Interactive Graph Engine -->
-                <div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8">
-                    <h3 class="text-2xl font-bold text-white mb-2">מנוע גרפים: רדוקציה מ-3SAT ל-CLIQUE / VERTEX-COVER</h3>
-                    <p class="text-slate-400 mb-6">לחץ על הכפתורים כדי לראות את המחשת הקשר בין הבעיות (ויזואליזציה פשוטה המדגימה "קליקה" ו"כיסוי קודקודים").</p>
-
-                    <div class="glass-panel p-6 rounded-xl text-center">
-                        <div class="flex justify-center gap-4 mb-6 relative z-10">
-                            <button onclick="drawGraph('clique')" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold transition">הצג בעיית CLIQUE (קליקה בגודל 4)</button>
-                            <button onclick="drawGraph('vc')" class="px-6 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded font-bold transition">הצג בעיית VERTEX-COVER (כיסוי ב-3 קודקודים)</button>
-                        </div>
-                        
-                        <div class="relative w-full h-[300px] border border-slate-700 rounded-lg bg-slate-800 overflow-hidden mx-auto max-w-2xl">
-                            <!-- SVG Canvas -->
-                            <svg id="graph-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Edge definitions -->
-                                <defs>
-                                    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1" />
-                                    </marker>
-                                </defs>
-                                
-                                <!-- Elements injected by JS -->
-                            </svg>
-                        </div>
-                        
-                        <div id="graph-desc" class="text-slate-300 font-bold mt-4 h-12"></div>
-                    </div>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-                    <span class="text-xl mr-2">💡</span>
-                    <strong class="text-amber-800">הטריק של $CLIQUE$ ו-$VERTEX-COVER$:</strong>
-                    <p class="text-amber-900 mt-2">רדוקציה נפוצה במבחנים! גרף $G$ מכיל קליקה (תת-גרף שכולם מחוברים לכולם) בגודל $k$, <b>אם ורק אם</b> בגרף המשלים $\overline{G}$ יש כיסוי קודקודים (קבוצת קודקודים שנוגעת בכל קשת) בגודל $V-k$.</p>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: רדוקציות מ-3SAT (ממ"ן 07)</h3>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-indigo-800 mb-2">טריק הגאדג'טים (Gadgets) ל-3COLOR</h4>
-                            <p class="text-sm text-indigo-900 mb-2">בשאלה 6 נדרשת רדוקציה מ-3SAT לבעיית צביעת גרף ב-3 צבעים. איך הופכים פסוקית לוליאנית לצמתים בגרף?</p>
-                            <ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
-                                <li><b>משתנים כצמתים:</b> על כל משתנה $x_i$, יוצרים צומת עבורו ועבור השלילה שלו $\overline{x_i}$. מחברים אותם בקשת כדי להבטיח שייצבעו בצבעים שונים (True/False). בנוסף יש קודקוד עזר "Base" שמחובר לשניהם, כך שהם חייבים להיצבע רק ב-2 מתוך 3 הצבעים.</li>
-                                <li><b>פסוקיות כמשולשים (Gadget):</b> לכל פסוקית $(l_1 \vee l_2 \vee l_3)$ בונים תת-גרף קטן שמחבר את הצמתים המייצגים את הליטרלים. המבנה חייב להיות כזה שניתן לצבוע אותו <b>אם ורק אם</b> לפחות אחד מ-3 הליטרלים מקבל צבע שמוגדר כ-True.</li>
-                                <li><b>זמן הרדוקציה:</b> מכיוון שעל כל משתנה ועל כל פסוקית אנו מוסיפים מספר <b>קבוע</b> של צמתים וקשתות, בניית הגרף לוקחת זמן $O(n+m)$ והיא כמובן פולינומית!</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-teal-800 mb-2">אוטומטים ופסוקיות (למשל חיתוך $k$ אוטומטים)</h4>
-                            <p class="text-sm text-teal-900 mb-2">בשאלה 7 יש להבחין בין חיתוך של 2 אוטומטים (שפתיר פולינומית) לחיתוך של $k$ אוטומטים כשהמספר לא קבוע.</p>
-                            <ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
-                                <li><b>רדוקציה מ-3SAT לחיתוך אוטומטים:</b> איך? פשוט יוצרים לכל פסוקית אוטומט משלה!</li>
-                                <li>הקלט של האוטומט יהיה מחרוזת בינארית באורך $n$ שמייצגת השמה ($0$ או $1$ לכל משתנה). האוטומט של פסוקית $C_i$ פשוט יבדוק את התווים הרלוונטיים במחרוזת ויוודא שההשמה מספקת את הפסוקית שלו (לפחות אחד מ-3 הליטרלים מתקיים).</li>
-                                <li>מכיוון שצריך למצוא מחרוזת <b>אחת</b> שמתקבלת על ידי <b>כל</b> האוטומטים, זה אומר מציאת השמה שמספקת את כל הפסוקיות יחד! (חיתוך שפות מראה ספיקות).</li>
-                                <li><b>ההבדל הקריטי לחיתוך של $k$ קבוע מול משתנה:</b> כשעושים חיתוך של 2 (או $c$ קבוע) אוטומטים, אוטומט המכפלה הוא בגודל $O(|Q_1| \times |Q_2|)$ שזה עדיין פולינומי. אבל כשיש $k$ אוטומטים (כאשר $k$ תלוי באורך הקלט, כלומר מספר הפסוקיות ב-3SAT), גודל אוטומט המכפלה מתפוצץ ل-$O(|Q|^k)$ וזה אקספוננציאלי! לכן הבעיה הכללית היא NP-Hard.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-7-3')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-7-5')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא לסיבוכיות מקום</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content" id="module-7-4">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.4</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">ספריית ה-NPC ורדוקציות גרפים</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">התפשטות הרדוקציות</h3>
+<p class="mb-4">ברגע שקוק-לוין הוכיחו ש-3SAT היא NP-שלמה, נוצר אפקט דומינו. חוקרים מצאו עשרות (וכיום אלפי) בעיות אחרות שהן NP-שלמות על ידי הוכחת <b>רדוקציה פולינומיאלית מ-3SAT אליהן</b> (ישירות או בעקיפין). אם $3SAT \leq_P CLIQUE$, אזי גם $CLIQUE$ היא NPC.</p>
+</div>
+<!-- Interactive Graph Engine -->
+<div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8">
+<h3 class="text-2xl font-bold text-white mb-2">מנוע גרפים: רדוקציה מ-3SAT ל-CLIQUE / VERTEX-COVER</h3>
+<p class="text-slate-400 mb-6">לחץ על הכפתורים כדי לראות את המחשת הקשר בין הבעיות (ויזואליזציה פשוטה המדגימה "קליקה" ו"כיסוי קודקודים").</p>
+<div class="glass-panel p-6 rounded-xl text-center">
+<div class="flex justify-center gap-4 mb-6 relative z-10">
+<button class="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold transition" onclick="drawGraph('clique')">הצג בעיית CLIQUE (קליקה בגודל 4)</button>
+<button class="px-6 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded font-bold transition" onclick="drawGraph('vc')">הצג בעיית VERTEX-COVER (כיסוי ב-3 קודקודים)</button>
+</div>
+<div class="relative w-full h-[300px] border border-slate-700 rounded-lg bg-slate-800 overflow-hidden mx-auto max-w-2xl">
+<!-- SVG Canvas -->
+<svg height="100%" id="graph-svg" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- Edge definitions -->
+<defs>
+<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"></path>
+</marker>
+</defs>
+<!-- Elements injected by JS -->
+</svg>
+</div>
+<div class="text-slate-300 font-bold mt-4 h-12" id="graph-desc"></div>
+</div>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">הטריק של $CLIQUE$ ו-$VERTEX-COVER$:</strong>
+<p class="text-amber-900 mt-2">רדוקציה נפוצה במבחנים! גרף $G$ מכיל קליקה (תת-גרף שכולם מחוברים לכולם) בגודל $k$, <b>אם ורק אם</b> בגרף המשלים $\overline{G}$ יש כיסוי קודקודים (קבוצת קודקודים שנוגעת בכל קשת) בגודל $V-k$.</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-3')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-5')">
+<span>הבא לסיבוכיות מקום</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 7.5: Space Complexity & Savitch
                  ============================== -->
-            <div id="module-7-5" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.5</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות מקום ומשפט סביץ' (Savitch)</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מעבר לזמן: המחלקה PSPACE</h3>
-                    <p class="mb-4">עד כה התמקדנו בזמן ריצה. כעת אנו בוחנים את <b>סיבוכיות המקום (Space Complexity)</b>, כלומר כמות תאי הזיכרון (הסרט) המקסימלית שמכונת הטיורינג דורשת כפונקציה של אורך הקלט.</p>
-                    
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-6">
-                        <strong class="text-xl text-indigo-900">המחלקה PSPACE:</strong><br>
-                        <p class="mt-2 text-indigo-800">אוסף הבעיות הניתנות להכרעה על ידי מכונת טיורינג דטרמיניסטית בסיבוכיות מקום פולינומיאלית $O(n^k)$. באופן דומה, NPSPACE מוגדרת עבור מכונות אי-דטרמיניסטיות.</p>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">משפט סביץ' (Savitch's Theorem)</h3>
-                    <p class="mb-4 text-slate-700">בזמן ריצה, המעבר ממכונה אי-דטרמיניסטית (NTM) למכונה דטרמיניסטית (DTM) מניב קנס שייתכן והוא אקספוננציאלי. אבל בזיכרון, התמונה שונה לחלוטין!</p>
-                    
-                    <div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center mb-6 shadow-sm">
-                        <div class="text-2xl font-black text-emerald-800 mb-2">NPSPACE = PSPACE</div>
-                        <p class="text-emerald-700 text-sm">משפט סביץ' קובע כי כל בעיה שניתנת לפתרון בסיבוכיות מקום $f(n)$ במכונה אי-דטרמיניסטית, ניתנת לפתרון בסיבוכיות מקום $O(f^2(n))$ במכונה דטרמיניסטית. לכן המחלקות הפולינומיאליות שלהן מתלכדות לחלוטין!</p>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">הבעיה הקשה מכולן: TQBF</h3>
-                    <p class="mb-4 text-slate-700">בדיוק כפי ש-3SAT היא האם-של כל הבעיות ה-NP-שלמות, קיימת בעיה המייצגת את הקושי המקסימלי במחלקת PSPACE. זוהי בעיית ה-<b>TQBF</b> (True Quantified Boolean Formulas), שהיא הכללה של SAT עם כמתים ($\forall, \exists$) על המשתנים הבוליאניים.</p>
-                    <p class="mb-4 text-slate-700">הוכח ש-TQBF היא <b>PSPACE-Complete</b> (PSPACE-שלמה). יתרה מזאת, ידוע כי $NP \subseteq PSPACE$, מה שאומר שמחלקה זו רחבה וחזקה יותר מ-NP ויכולה לפתור כל בעיה ב-NP בקלות (ואפילו לחשב אסטרטגיה מנצחת למשחקי לוח).</p>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-7-4')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="window.location.href='module_8_epilogue.html'" class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>סיום: למילון ההיררכיה ואפילוג</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Modal for American Questions -->
-    <div id="questions-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
-        <div id="modal-container" class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300">
-            <!-- Header -->
-            <div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
-                <div>
-                    <div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
-                    <h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
-                </div>
-                <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Content -->
-            <div class="p-8 overflow-y-auto flex-1 bg-slate-50">
-                <div class="max-w-3xl mx-auto">
-                    <div class="flex items-center gap-4 mb-8">
-                        <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
-                        <div class="flex-1 flex gap-2" id="q-dots"></div>
-                    </div>
-                    <div id="q-content" class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200"></div>
-                </div>
-            </div>
-
-            <!-- Footer -->
-            <div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
-                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors">הקודם</button>
-                <button id="btn-modal-next" onclick="nextQuestion()" class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">הבא</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script>
+<div class="tab-content" id="module-7-5">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.5</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות מקום ומשפט סביץ' (Savitch)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">מעבר לזמן: המחלקה PSPACE</h3>
+<p class="mb-4">עד כה התמקדנו בזמן ריצה. כעת אנו בוחנים את <b>סיבוכיות המקום (Space Complexity)</b>, כלומר כמות תאי הזיכרון (הסרט) המקסימלית שמכונת הטיורינג דורשת כפונקציה של אורך הקלט.</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-6">
+<strong class="text-xl text-indigo-900">המחלקה PSPACE:</strong><br/>
+<p class="mt-2 text-indigo-800">אוסף הבעיות הניתנות להכרעה על ידי מכונת טיורינג דטרמיניסטית בסיבוכיות מקום פולינומיאלית $O(n^k)$. באופן דומה, NPSPACE מוגדרת עבור מכונות אי-דטרמיניסטיות.</p>
+</div>
+<h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">משפט סביץ' (Savitch's Theorem)</h3>
+<p class="mb-4 text-slate-700">בזמן ריצה, המעבר ממכונה אי-דטרמיניסטית (NTM) למכונה דטרמיניסטית (DTM) מניב קנס שייתכן והוא אקספוננציאלי. אבל בזיכרון, התמונה שונה לחלוטין!</p>
+<div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center mb-6 shadow-sm">
+<div class="text-2xl font-black text-emerald-800 mb-2">NPSPACE = PSPACE</div>
+<p class="text-emerald-700 text-sm">משפט סביץ' קובע כי כל בעיה שניתנת לפתרון בסיבוכיות מקום $f(n)$ במכונה אי-דטרמיניסטית, ניתנת לפתרון בסיבוכיות מקום $O(f^2(n))$ במכונה דטרמיניסטית. לכן המחלקות הפולינומיאליות שלהן מתלכדות לחלוטין!</p>
+</div>
+<h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">הבעיה הקשה מכולן: TQBF</h3>
+<p class="mb-4 text-slate-700">בדיוק כפי ש-3SAT היא האם-של כל הבעיות ה-NP-שלמות, קיימת בעיה המייצגת את הקושי המקסימלי במחלקת PSPACE. זוהי בעיית ה-<b>TQBF</b> (True Quantified Boolean Formulas), שהיא הכללה של SAT עם כמתים ($\forall, \exists$) על המשתנים הבוליאניים.</p>
+<p class="mb-4 text-slate-700">הוכח ש-TQBF היא <b>PSPACE-Complete</b> (PSPACE-שלמה). יתרה מזאת, ידוע כי $NP \subseteq PSPACE$, מה שאומר שמחלקה זו רחבה וחזקה יותר מ-NP ויכולה לפתור כל בעיה ב-NP בקלות (ואפילו לחשב אסטרטגיה מנצחת למשחקי לוח).</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-4')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_8_epilogue.html'">
+<span>סיום: למילון ההיררכיה ואפילוג</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Unified Toolbox -->
+</main>
+<!-- Modal for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
+<!-- Header -->
+<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+<div>
+<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
+<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Content -->
+<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+<div class="flex-1 flex gap-2" id="q-dots"></div>
+</div>
+<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content"></div>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
         // Tab Management
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => { el.classList.remove('active'); });
@@ -831,25 +779,18 @@
         }
 
         function selectAnswer(idx) {
-            if(isQuestionAnswered) return;
             const q = questionsData[currentSectionId].questions[currentQuestionIndex];
             const isCorrect = (idx === q.ans);
             const fb = document.getElementById('q-feedback');
-            
-            isQuestionAnswered = true;
-            q.opts.forEach((_, i) => {
-                const b = document.getElementById('opt-'+i);
-                b.disabled = true;
-                b.classList.add('cursor-not-allowed');
-                if(i !== idx) b.style.opacity = '0.5';
-            });
-            
             const btn = document.getElementById('opt-'+idx);
+            
             if(isCorrect) {
+                btn.classList.remove('incorrect');
                 btn.classList.add('correct');
                 fb.className = 'q-feedback show-correct';
                 fb.innerHTML = `<strong>נכון!</strong> ${q.exps[idx]}`;
             } else {
+                btn.classList.remove('correct');
                 btn.classList.add('incorrect');
                 fb.className = 'q-feedback show-incorrect';
                 fb.innerHTML = `<strong>שגוי:</strong> ${q.exps[idx]}`;
@@ -877,5 +818,220 @@
             initGraph();
         });
     </script>
+<script src="questions_module_7.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_7']) {
+                const modData = window.COURSE_QUESTIONS['module_7'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-7-')) {
+                        targetKey = '7_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
+    </script>
+<!-- Toolbox Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="toolbox-modal">
+<div class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🛠️</div>
+<div>
+<h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
+<p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
+</div>
+</div>
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeToolboxModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
+</div>
+</div>
+</div><div class="hidden" id="toolbox-data-container">
+<div id="toolbox-data-7_1">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">הוכחת שייכות ל-P</h4>
+<p class="mb-4 text-slate-700">בשאלה 2 תתבקשו להראות ששפות שונות שייכות למחלקה P. הטריק המרכזי הוא לתאר אלגוריתם שעושה חיפוש או בדיקה בצורה יעילה (ללא ניחושים אי-דטרמיניסטים), ולהוכיח שמספר הפעולות חסום פולינומית.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">אוטומטים ושפות (למשל $EVEN_{DFA}$)</h4>
+<p class="text-sm text-indigo-900 mb-2">כאשר מבקשים לבדוק אם אוטומט מקיים תכונה כמו "כל מילה המתקבלת היא באורך זוגי", הדרך היעילה היא בעזרת <b>חיפוש גרפים</b>.</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li>אפשר להכפיל את המצבים: מצבי "הגענו באורך זוגי" ($Q_{even}$) ומצבי "הגענו באורך אי-זוגי" ($Q_{odd}$).</li>
+<li>הרצת אלגוריתם $BFS$ או $DFS$ מ-$q_0$ ה"זוגי", כדי לבדוק האם קיים מסלול למצב מקבל כלשהו שהוא "אי-זוגי".</li>
+<li>זמן הריצה של חיפוש בגרף הוא תמיד פולינומי ($O(|V|+|E|)$), וכיוון שהכפלנו את המצבים פי 2, זה נשאר ליניארי ביחס לגודל האוטומט. מצאנו בעיה? נדחה. לא מצאנו? נקבל. לכן השפה ב-P.</li>
+</ul>
+</div>
+<div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
+<h4 class="font-bold text-teal-800 mb-2">גרפים חסומים (למשל דרגה חסומה)</h4>
+<p class="text-sm text-teal-900 mb-2">מציאת קליקה בגודל $k$ בגרף כללי נראית כמו בעיה שדורשת $O(n^k)$ זמן. אם $k$ תלוי ב-$n$, זה חסם מעריכי!</p>
+<ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
+<li>אבל אם יש <b>חסם על הדרגה</b> (למשל דרגה מקסימלית 5), כל קודקוד יכול להיות מקושר לכל היותר ל-5 קודקודים אחרים.</li>
+<li>כדי למצוא קליקה בגודל $k$, עלינו רק לבחור צומת התחלתי (יש $n$ אפשרויות), ואז לבדוק תתי-קבוצות בגודל $k-1$ <b>מתוך השכנים שלו בלבד</b>. בגרף בעל דרגה מירבית 5, יש לכל היותר $\binom{5}{k-1}$ אפשרויות לבדוק!</li>
+<li>המספר $\binom{5}{k-1}$ הוא <b>קבוע חסום</b>. מכאן שזמן הריצה הכולל הוא $n$ כפול קבוע, כלומר $O(n)$, וזו סיבוכיות פולינומית!</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="toolbox-data-7_2">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">מוודאים ושייכות ל-NP</h4>
+<div class="space-y-4">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">מוודאים למכונות טיורינג (למשל $\overline{E_{TM}}$)</h4>
+<p class="text-sm text-indigo-900 mb-2">בשאלה 3 מבקשים לבנות מוודא (Verifier) לשפה המייצגת "המכונה המקבלת משהו". זה פשוט!</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><b>העדות (Certificate):</b> מילה $w$ כלשהי, שנטען שהמכונה מקבלת, יחד עם היסטוריית החישוב המקבלת (רצף קונפיגורציות).</li>
+<li><b>פעולת המוודא:</b> הוא פשוט מוודא שהיסטוריית החישוב חוקית, שהיא מתחילה במצב ההתחלתי על $w$, ומסתיימת במצב המקבל. לחלופין, אם לא מעבירים היסטוריה, הוא פשוט מריץ את המכונה על המילה $w$ שהועברה כעדות.</li>
+<li><b>המלכודת:</b> האם קיים מוודא שרץ <b>בזמן פולינומי</b> לקלט $⟨M⟩$? לא! אין שום ערובה שמכונה תעצור בתוך זמן פולינומי. אם היא רצה $2^{1000}$ צעדים לפני שהיא מקבלת, המוודא ייאלץ לרוץ כמות צעדים עצומה. זו בדיוק הסיבה ששפות רבות הקשורות ל-TM אינן ב-NP (הן לא כריעות, או שאין להן עדות פולינומית).</li>
+</ul>
+</div>
+<div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
+<h4 class="font-bold text-teal-800 mb-2">המחלקה $NP \cap coNP$ (למשל פירוק לגורמים ראשוניים)</h4>
+<p class="text-sm text-teal-900 mb-2">בשאלה 5 בודקים מספר $n$ שהוא מכפלה של שני ראשוניים $p, q$. שפות שבהן ניתן לתת עדות "חיובית" (כן, מצאתי!) וגם עדות "שלילית" (לא, בוודאות אי אפשר) שייכות לחיתוך של שתי המחלקות.</p>
+<ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
+<li><b>עדות לקיום (שייכות ל-NP):</b> נותנים את הגורמים $p, q$. המוודא בודק ש- $p \cdot q = n$, ושניהם ראשוניים (בדיקת ראשוניות היא פולינומית לפי משפט AKS!).</li>
+<li><b>עדות לאי-קיום (שייכות ל-coNP):</b> איך נוכיח ש-$n$ *אינו* מכפלה של שני ראשוניים? הרי יש לו פירוק יחיד לגורמים! נספק פשוט את הפירוק המלא לגורמים ראשוניים של $n$.</li>
+<li>המוודא בודק שכל הגורמים שסופקו הם אכן ראשוניים, שמכפלתם שווה ל-$n$, ואז פשוט סופר כמה גורמים יש. אם יש יותר מ-2 גורמים (או גורם אחד בלבד שאינו $n$), אזי המספר *אינו* מורכב מ-2 ראשוניים בדיוק, והמוודא של המשלים יקבל.</li>
+<li>מכיוון שהמספר המקסימלי של גורמים למספר $n$ חסום על ידי $\log_2 n$ (פולינומי באורך הקלט!), זוהי עדות קצרה הניתנת לאימות מהיר.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">הוכחות שייכות ל-NP</h4>
+<ul class="list-disc list-inside space-y-1 text-sm text-indigo-900">
+<li>העדיפו שימוש ב"עד" (Certificate) ומאמת במקום בניית מכונה לא דטרמיניסטית.</li>
+<li>הגדירו בדיוק מהו ה"עד".</li>
+<li><b>חובה:</b> ציינו שהעד הוא ב<b>גודל פולינומי</b> ביחס לקלט והסבירו בקצרה למה.</li>
+<li>תארו מאמת שקורא את הקלט ואת העד, וודאו שזמן הבדיקה פולינומי.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="toolbox-data-7_4">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">ניתוח מודלים מוגבלים</h4>
+<p class="mb-4 text-slate-700">בשאלה 4 מציגים "מכונה מתחייבת", שהיא מודל שמתפצל (אי-דטרמיניסטית) פעם אחת, ומאותו רגע ואילך, תמיד בוחר באותו ענף במצב דומה. כיצד ננתח מודלים כאלה שכביכול יש להם כוח של NTM אך מוגבל?</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">סימולציה של מספר ענפים חסום</h4>
+<ul class="list-disc list-inside text-sm text-indigo-900 space-y-2">
+<li>מכונת טיורינג אי-דטרמיניסטית רגילה שרצה זמן $t(n)$ יוצרת עץ חישוב עם בערך $O(c^{t(n)})$ ענפים, ולכן סימולציה דטרמיניסטית רגילה דורשת זמן אקספוננציאלי.</li>
+<li>במכונה ה"מתחייבת", ברגע שנעשתה הבחירה הראשונה הלא-דטרמיניסטית – היא קובעת את המשך הריצה לכל השלבים הבאים. משמעות הדבר היא <b>שאין עץ חישוב ענקי</b>! מספר הענפים הכולל (כלומר, סך כל ה"אסטרטגיות" של המכונה) חסום על ידי מספר המצבים כפול מספר סמלי הסרט, שהוא גודל <b>קבוע</b>!</li>
+<li><b>הטריק להוכחת P:</b> אם מספר הפיצולים (ענפי החישוב) הכולל של ה-NTM חסום על ידי קבוע או על ידי פולינום, אפשר פשוט להריץ סימולציה דטרמיניסטית של כל אחד מהענפים בזה אחר זה!</li>
+<li>זמן הריצה של הסימולציה יהיה: (מספר הענפים) $\times$ (זמן הריצה של כל ענף). אם שניהם פולינומים (או קבוע ופולינום), התוצאה היא <b>זמן ריצה פולינומי</b>, והשפה שייכת ל-P.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="toolbox-data-7_3">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">רדוקציות מ-3SAT</h4>
+<div class="space-y-4">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">טריק הגאדג'טים (Gadgets) ל-3COLOR</h4>
+<p class="text-sm text-indigo-900 mb-2">בשאלה 6 נדרשת רדוקציה מ-3SAT לבעיית צביעת גרף ב-3 צבעים. איך הופכים פסוקית לוליאנית לצמתים בגרף?</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><b>משתנים כצמתים:</b> על כל משתנה $x_i$, יוצרים צומת עבורו ועבור השלילה שלו $\overline{x_i}$. מחברים אותם בקשת כדי להבטיח שייצבעו בצבעים שונים (True/False). בנוסף יש קודקוד עזר "Base" שמחובר לשניהם, כך שהם חייבים להיצבע רק ב-2 מתוך 3 הצבעים.</li>
+<li><b>פסוקיות כמשולשים (Gadget):</b> לכל פסוקית $(l_1 \vee l_2 \vee l_3)$ בונים תת-גרף קטן שמחבר את הצמתים המייצגים את הליטרלים. המבנה חייב להיות כזה שניתן לצבוע אותו <b>אם ורק אם</b> לפחות אחד מ-3 הליטרלים מקבל צבע שמוגדר כ-True.</li>
+<li><b>זמן הרדוקציה:</b> מכיוון שעל כל משתנה ועל כל פסוקית אנו מוסיפים מספר <b>קבוע</b> של צמתים וקשתות, בניית הגרף לוקחת זמן $O(n+m)$ והיא כמובן פולינומית!</li>
+</ul>
+</div>
+<div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
+<h4 class="font-bold text-teal-800 mb-2">אוטומטים ופסוקיות (למשל חיתוך $k$ אוטומטים)</h4>
+<p class="text-sm text-teal-900 mb-2">בשאלה 7 יש להבחין בין חיתוך של 2 אוטומטים (שפתיר פולינומית) לחיתוך של $k$ אוטומטים כשהמספר לא קבוע.</p>
+<ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
+<li><b>רדוקציה מ-3SAT לחיתוך אוטומטים:</b> איך? פשוט יוצרים לכל פסוקית אוטומט משלה!</li>
+<li>הקלט של האוטומט יהיה מחרוזת בינארית באורך $n$ שמייצגת השמה ($0$ או $1$ לכל משתנה). האוטומט של פסוקית $C_i$ פשוט יבדוק את התווים הרלוונטיים במחרוזת ויוודא שההשמה מספקת את הפסוקית שלו (לפחות אחד מ-3 הליטרלים מתקיים).</li>
+<li>מכיוון שצריך למצוא מחרוזת <b>אחת</b> שמתקבלת על ידי <b>כל</b> האוטומטים, זה אומר מציאת השמה שמספקת את כל הפסוקיות יחד! (חיתוך שפות מראה ספיקות).</li>
+<li><b>ההבדל הקריטי לחיתוך של $k$ קבוע מול משתנה:</b> כשעושים חיתוך של 2 (או $c$ קבוע) אוטומטים, אוטומט המכפלה הוא בגודל $O(|Q_1| \times |Q_2|)$ שזה עדיין פולינומי. אבל כשיש $k$ אוטומטים (כאשר $k$ תלוי באורך הקלט, כלומר מספר הפסוקיות ב-3SAT), גודל אוטומט המכפלה מתפוצץ ل-$O(|Q|^k)$ וזה אקספוננציאלי! לכן הבעיה הכללית היא NP-Hard.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+                function openToolboxModal(sectionId) {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    const contentArea = document.getElementById('toolbox-modal-content');
+                    const dataDiv = document.getElementById('toolbox-data-' + sectionId);
+                    
+                    if (dataDiv && dataDiv.innerHTML.trim() !== '') {
+                        contentArea.innerHTML = dataDiv.innerHTML;
+                    } else {
+                        contentArea.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-16 text-slate-400">
+                                <svg class="h-16 w-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-xl font-medium">אין ארגז כלים מיוחד ליחידה זו</p>
+                                <p class="text-sm mt-2">טריקים ופרקטיקות מופיעים ביחידות רלוונטיות בלבד.</p>
+                            </div>
+                        `;
+                    }
+
+                    modal.classList.remove('hidden');
+                    modal.style.display = 'flex';
+                    
+                    // Trigger reflow
+                    void modal.offsetWidth;
+                    
+                    modal.classList.remove('opacity-0');
+                    container.classList.remove('scale-95');
+                    container.classList.add('scale-100');
+                }
+
+                function closeToolboxModal() {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    modal.classList.add('opacity-0');
+                    container.classList.remove('scale-100');
+                    container.classList.add('scale-95');
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+                </script>
 </body>
 </html>

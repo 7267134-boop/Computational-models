@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מודול 6: רדוקציות ותכונות שפות - למידה מעמיקה</title>
-
-    <!-- Google Fonts Heebo -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 6: רדוקציות ותכונות שפות - למידה מעמיקה</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -28,14 +27,12 @@
             }
         }
     </script>
-
-    <!-- MathJax for rendering math symbols -->
-    <script>
+<!-- MathJax for rendering math symbols -->
+<script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-    <style>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -46,24 +43,12 @@
         .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .nav-group-title {
-            font-size: 0.75rem; font-weight: 800; color: #64748b;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            margin-bottom: 0.5rem; margin-top: 1.5rem;
-        }
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
 
-        .nav-btn {
-            display: block; width: 100%; text-align: right;
-            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
-            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
-        }
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
 
-        .nav-btn:hover { background-color: #1e293b; color: #fff; }
-        .nav-btn.active-nav {
-            background-color: #2563eb; color: #fff; font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            border-right: 4px solid #60a5fa;
-        }
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
 
         .concept-box {
             background: #ffffff; padding: 2rem; border-radius: 1rem;
@@ -84,9 +69,48 @@
 
         aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
         .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
-        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
-        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
 
         /* Simulator Styles */
         .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
@@ -116,454 +140,455 @@
         .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
         .show-correct { display: block; background: #d1fae5; color: #065f46; }
         .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
-    </style>
-    <script src="theme-manager.js"></script>
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
 </head>
-
 <body class="flex h-screen overflow-hidden text-slate-800">
-
-    <button id="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" class="absolute top-4 right-[21rem] z-50 bg-slate-800 text-white p-2 rounded-full shadow-lg hover:bg-slate-700 focus:outline-none flex items-center justify-center w-10 h-10">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-    </button>
-
-    <aside class="w-80 bg-slate-900 text-slate-300 flex-shrink-0 h-full overflow-y-auto relative z-40 shadow-2xl">
-        <div class="p-6">
-            <h1 class="text-2xl font-black text-white mb-2 tracking-tight">מודלים חישוביים</h1>
-            <p class="text-sm text-slate-400 mb-8 font-medium">למידה אינטראקטיבית</p>
-
-            <div class="space-y-1">
-                <div class="nav-group-title">חלק 6: רדוקציות ותכונות</div>
-                
-                <div class="flex gap-2 items-stretch mb-2">
-                    <button onclick="showTab('module-6-1')" id="btn-module-6-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
-                        <span>🔗 6.1 רדוקציית מיפוי ו-$A_{TM}$</span>
-                    </button>
-                    <button onclick="openModal('6_1')" title="תרגול אמריקאי: 6.1" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-6-2')" id="btn-module-6-2" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🍚 6.2 משפט רייס (Rice)</span>
-                    </button>
-                    <button onclick="openModal('6_2')" title="תרגול אמריקאי: 6.2" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-6-3')" id="btn-module-6-3" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🧩 6.3 בעיית הדומינו (PCP)</span>
-                    </button>
-                    <button onclick="openModal('6_3')" title="תרגול אמריקאי: 6.3" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-6-4')" id="btn-module-6-4" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>📜 6.4 היסטוריות חישוב ו-LBA</span>
-                    </button>
-                    <button onclick="openModal('6_4')" title="תרגול אמריקאי: 6.4" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-            </div>
-            
-            <div class="mt-10 space-y-2">
-                <a href="module_5_decidability.html" class="block text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 5 (כריעות)</a>
-                <a href="module_7_complexity.html" class="block text-center text-sm text-blue-400 hover:text-blue-300 underline font-bold mt-2">המשך למודול 7 (סיבוכיות ו-NP)</a>
-            </div>
-        </div>
-    </aside>
-
-    <main class="flex-1 overflow-y-auto relative">
-        <div class="max-w-5xl mx-auto p-12 pb-32">
-            
-            <!-- ==============================
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 6: רדוקציות ומשפט רייס</strong>
+<span class="text-[0.8rem] leading-tight block">נלמד טכניקה עוצמתית להוכחת אי-כריעות על ידי רדוקציות ממיפוי ($A \leq_m B$). נכיר את משפט רייס שקובע שכל תכונה לא טריוויאלית של שפות RE אינה כריעה.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="space-y-1">
+<div class="nav-group-title">חלק 6: רדוקציות ותכונות</div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-6-1" onclick="showTab('module-6-1')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🔗 6.1 רדוקציית מיפוי ו-$A_{TM}$</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('6_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('6_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-6-2" onclick="showTab('module-6-2')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🍚 6.2 משפט רייס (Rice)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('6_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('6_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-6-3" onclick="showTab('module-6-3')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🧩 6.3 בעיית הדומינו (PCP)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('6_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('6_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-6-4" onclick="showTab('module-6-4')" style="border: 0 !important; border-radius: 0 !important;">
+<span>📜 6.4 היסטוריות חישוב ו-LBA</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('6_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('6_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_5_decidability.html">
+<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>ליחידה הקודמת</span>
+</a>
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_7_complexity.html">
+<span>ליחידה הבאה</span>
+<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div></aside>
+<main class="flex-1 overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-12 pb-32">
+<!-- ==============================
                  TAB 6.1: Reductions
                  ============================== -->
-            <div id="module-6-1" class="tab-content active">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">רדוקציות מיפוי ומינוף ידע קודם</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">אל תמציא את הגלגל מחדש</h3>
-                    <p class="mb-4">במודול הקודם עבדנו קשה מאוד עם שיטת האלכסון כדי להוכיח שבעיה אחת בודדת (בעיית הקבלה, $A_{TM}$) אינה כריעה. אבל מה אם נרצה להוכיח שבעיית העצירה ($HALT_{TM}$) אינה כריעה? או בעיית הריקנות ($E_{TM}$)? האם נצטרך לעשות שיטת אלכסון מסובכת לכל אחת מהן?</p>
-                    <p class="mb-4">כאן נכנסות לתמונה ה<b>רדוקציות</b> (Reductions). רעיון פשוט: "אם אני יכול להפוך את הבעיה שלי לבעיה שפתרת הרגע - אז כנראה ששתי הבעיות קשורות". פורמלית, רדוקציית מיפוי $A \leq_m B$ אומרת שקיימת פונקציה חשיבה $f$ שמעבירה קלטים מ-$A$ לקלטים של $B$, כך ש- $w \in A \iff f(w) \in B$.</p>
-                    
-                    <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6">
-                        <span class="text-xl font-black text-blue-800 tracking-wider">כלל האצבע של רדוקציות: "העברת המחלה"</span>
-                        <p class="text-lg mt-4 font-bold text-blue-900">$A \leq_m B$</p>
-                        <p class="text-blue-800 mt-2"><b>חיובי (בניית פתרון):</b> אם $B$ קלה (כריעה), אז גם $A$ קלה.</p>
-                        <p class="text-blue-800"><b>שלילי (העברת קושי):</b> אם $A$ קשה (לא כריעה), אז <b>חייב להיות</b> שגם $B$ קשה!</p>
-                    </div>
-
-                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-                        <span class="text-xl mr-2">💡</span>
-                        <strong class="text-amber-800">למה זה חשוב למבחן?</strong>
-                        <p class="text-amber-900 mt-2">רוב שאלות הממ"נים ידרשו מכם להראות ששפה $L$ אינה כריעה. הדרך לעשות זאת היא תמיד להראות רדוקציה <b>מ-$A_{TM}$ (או משפה ידועה אחרת) אל השפה $L$</b>. עליכם להגדיר פונקציה הלוקחת מכונה $M$ וקלט $w$, ומייצרת מכונה חדשה $M'$ שתקיים את תנאי השפה $L$ בדיוק כאשר $M$ עוצרת/מקבלת את $w$.</p>
-                    </div>
-                </div>
-
-                <div class="theory-box mt-10 mb-8">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-6">4 הרדוקציות הקלאסיות (חובה להכיר!)</h3>
-                    <p class="mb-4 text-slate-700">בספר הלימוד מודגמות רדוקציות מ-$A_{TM}$ לארבע בעיות מרכזיות הנוגעות למכונות טיורינג. הבנת הבניות האלו היא מפתח לפתרון שאלות במבחן.</p>
-                    
-                    <div class="space-y-6">
-                        <!-- HALT_TM -->
-                        <div class="bg-white border-r-4 border-rose-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-rose-800 mb-2">1. בעיית העצירה ($HALT_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם מכונה $M$ עוצרת על קלט $w$ (בלי קשר אם היא מקבלת או דוחה)?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($A_{TM} \leq_m HALT_{TM}$):</b> בהינתן $\langle M, w \rangle$, נבנה מכונה חדשה $M'$ שפועלת כך על קלט $x$: מריצה את $M$ על $x$. אם $M$ מקבלת, $M'$ מקבלת ועוצרת. אם $M$ דוחה, $M'$ נכנסת ל<b>לולאה אינסופית</b>. <br>כעת, $M'$ עוצרת על $w$ <b>אם ורק אם</b> $M$ קיבלה את $w$!</p>
-                        </div>
-
-                        <!-- E_TM -->
-                        <div class="bg-white border-r-4 border-orange-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-orange-800 mb-2">2. בעיית הריקנות ($E_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמכונה $M$ מזהה היא ריקה?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> בהינתן $\langle M, w \rangle$, נבנה מכונה $M_1$ שמתעלמת מהקלט שלה $x$, אלא אם כן $x = w$. אם $x \neq w$, היא דוחה. אם $x = w$, היא מריצה את $M$ על $w$.<br>
+<div class="tab-content active" id="module-6-1">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">רדוקציות מיפוי ומינוף ידע קודם</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">אל תמציא את הגלגל מחדש</h3>
+<p class="mb-4">במודול הקודם עבדנו קשה מאוד עם שיטת האלכסון כדי להוכיח שבעיה אחת בודדת (בעיית הקבלה, $A_{TM}$) אינה כריעה. אבל מה אם נרצה להוכיח שבעיית העצירה ($HALT_{TM}$) אינה כריעה? או בעיית הריקנות ($E_{TM}$)? האם נצטרך לעשות שיטת אלכסון מסובכת לכל אחת מהן?</p>
+<p class="mb-4">כאן נכנסות לתמונה ה<b>רדוקציות</b> (Reductions). רעיון פשוט: "אם אני יכול להפוך את הבעיה שלי לבעיה שפתרת הרגע - אז כנראה ששתי הבעיות קשורות". פורמלית, רדוקציית מיפוי $A \leq_m B$ אומרת שקיימת פונקציה חשיבה $f$ שמעבירה קלטים מ-$A$ לקלטים של $B$, כך ש- $w \in A \iff f(w) \in B$.</p>
+<div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6">
+<span class="text-xl font-black text-blue-800 tracking-wider">כלל האצבע של רדוקציות: "העברת המחלה"</span>
+<p class="text-lg mt-4 font-bold text-blue-900">$A \leq_m B$</p>
+<p class="text-blue-800 mt-2"><b>חיובי (בניית פתרון):</b> אם $B$ קלה (כריעה), אז גם $A$ קלה.</p>
+<p class="text-blue-800"><b>שלילי (העברת קושי):</b> אם $A$ קשה (לא כריעה), אז <b>חייב להיות</b> שגם $B$ קשה!</p>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">למה זה חשוב למבחן?</strong>
+<p class="text-amber-900 mt-2">רוב שאלות הממ"נים ידרשו מכם להראות ששפה $L$ אינה כריעה. הדרך לעשות זאת היא תמיד להראות רדוקציה <b>מ-$A_{TM}$ (או משפה ידועה אחרת) אל השפה $L$</b>. עליכם להגדיר פונקציה הלוקחת מכונה $M$ וקלט $w$, ומייצרת מכונה חדשה $M'$ שתקיים את תנאי השפה $L$ בדיוק כאשר $M$ עוצרת/מקבלת את $w$.</p>
+</div>
+</div>
+<div class="theory-box mt-10 mb-8">
+<h3 class="text-2xl font-bold text-slate-800 mb-6">4 הרדוקציות הקלאסיות (חובה להכיר!)</h3>
+<p class="mb-4 text-slate-700">בספר הלימוד מודגמות רדוקציות מ-$A_{TM}$ לארבע בעיות מרכזיות הנוגעות למכונות טיורינג. הבנת הבניות האלו היא מפתח לפתרון שאלות במבחן.</p>
+<div class="space-y-6">
+<!-- HALT_TM -->
+<div class="bg-white border-r-4 border-rose-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-rose-800 mb-2">1. בעיית העצירה ($HALT_{TM}$)</h4>
+<p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם מכונה $M$ עוצרת על קלט $w$ (בלי קשר אם היא מקבלת או דוחה)?</p>
+<p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($A_{TM} \leq_m HALT_{TM}$):</b> בהינתן $\langle M, w \rangle$, נבנה מכונה חדשה $M'$ שפועלת כך על קלט $x$: מריצה את $M$ על $x$. אם $M$ מקבלת, $M'$ מקבלת ועוצרת. אם $M$ דוחה, $M'$ נכנסת ל<b>לולאה אינסופית</b>. <br/>כעת, $M'$ עוצרת על $w$ <b>אם ורק אם</b> $M$ קיבלה את $w$!</p>
+</div>
+<!-- E_TM -->
+<div class="bg-white border-r-4 border-orange-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-orange-800 mb-2">2. בעיית הריקנות ($E_{TM}$)</h4>
+<p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמכונה $M$ מזהה היא ריקה?</p>
+<p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> בהינתן $\langle M, w \rangle$, נבנה מכונה $M_1$ שמתעלמת מהקלט שלה $x$, אלא אם כן $x = w$. אם $x \neq w$, היא דוחה. אם $x = w$, היא מריצה את $M$ על $w$.<br/>
                             התוצאה: אם $M$ מקבלת את $w$, השפה של $M_1$ היא $\{w\}$ (לא ריקה). אם $M$ אינה מקבלת, השפה של $M_1$ ריקה ($\emptyset$). זהו טריק עוצמתי שנקרא <b>הפיכת הקלט לחלק מקידוד המכונה</b>.</p>
-                        </div>
-
-                        <!-- EQ_TM -->
-                        <div class="bg-white border-r-4 border-blue-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-blue-800 mb-2">3. בעיית השקילות ($EQ_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם שתי מכונות $M_1, M_2$ מקבלות בדיוק את אותה שפה?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($E_{TM} \leq_m EQ_{TM}$):</b> קל מאוד! בהינתן מכונה $M$, נבנה מכונת דמי $M_{reject}$ שדוחה כל קלט. כעת פשוט נשאל את $EQ_{TM}$ האם $M$ שקולה ל-$M_{reject}$. הן שקולות אם ורק אם $L(M)$ ריקה.</p>
-                        </div>
-
-                        <!-- REGULAR_TM -->
-                        <div class="bg-white border-r-4 border-emerald-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-emerald-800 mb-2">4. בעיית הרגולריות ($REGULAR_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמזהה $M$ היא שפה רגולרית?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> נבנה $M_2$ שעבור קלט $x$: אם $x$ מהצורה $0^n1^n$ (שפה לא רגולרית), היא מקבלת אותו. אם $x$ לא מהצורה הזו, היא מריצה את $M$ על $w$ ואם $M$ מקבלת, $M_2$ מקבלת גם.<br>
+</div>
+<!-- EQ_TM -->
+<div class="bg-white border-r-4 border-blue-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-blue-800 mb-2">3. בעיית השקילות ($EQ_{TM}$)</h4>
+<p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם שתי מכונות $M_1, M_2$ מקבלות בדיוק את אותה שפה?</p>
+<p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($E_{TM} \leq_m EQ_{TM}$):</b> קל מאוד! בהינתן מכונה $M$, נבנה מכונת דמי $M_{reject}$ שדוחה כל קלט. כעת פשוט נשאל את $EQ_{TM}$ האם $M$ שקולה ל-$M_{reject}$. הן שקולות אם ורק אם $L(M)$ ריקה.</p>
+</div>
+<!-- REGULAR_TM -->
+<div class="bg-white border-r-4 border-emerald-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-emerald-800 mb-2">4. בעיית הרגולריות ($REGULAR_{TM}$)</h4>
+<p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמזהה $M$ היא שפה רגולרית?</p>
+<p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> נבנה $M_2$ שעבור קלט $x$: אם $x$ מהצורה $0^n1^n$ (שפה לא רגולרית), היא מקבלת אותו. אם $x$ לא מהצורה הזו, היא מריצה את $M$ על $w$ ואם $M$ מקבלת, $M_2$ מקבלת גם.<br/>
                             מה קיבלנו? אם $M$ מקבלת את $w$, $M_2$ מקבלת את <b>כל</b> המחרוזות ($\Sigma^*$, שהיא שפה רגולרית!). אם $M$ לא מקבלת, $M_2$ מקבלת רק את $\{0^n1^n\}$ (שאינה רגולרית). זו בדיוק ההוכחה שבעיה זו אינה כריעה.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית רדוקציות מיפוי (ממ"ן 06)</h3>
-                    <p class="mb-4 text-slate-700">במטלות יבקשו מכם לבנות רדוקציות מיפוי משפות מפורסמות אל השפה הנבדקת (למשל $A_{TM} \le_m CF_{TM}$). הנה השלד שתמיד חוזר על עצמו:</p>
-                    
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
-                        <h4 class="font-bold text-indigo-800 mb-2">טריק 1: רדוקציה המבוססת על התעלמות מקלט</h4>
-                        <p class="text-sm text-indigo-900 mb-2">המטרה ברדוקציה מ-$HALT_{TM}$ או $A_{TM}$ היא לקחת קלט $\langle M, w \rangle$ ולייצר מכונה <b>חדשה</b> $M'$. המבנה הנפוץ ביותר ל-$M'$ על קלט משלה $x$:</p>
-                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
-                            <li>"התעלם מהקלט $x$".</li>
-                            <li>"הרץ את $M$ המקורית על $w$ המקורי".</li>
-                            <li>"אם $M$ מקבלת (או עוצרת), <b>קבל</b>. אחרת, <b>דחה</b>".</li>
-                        </ul>
-                        <p class="text-sm text-indigo-900 mt-2"><b>ניתוח השפה ש-$M'$ מקבלת:</b> אם $M$ קיבלה את $w$, אז $M'$ תקבל <b>כל קלט $x$</b>. לכן $L(M') = \Sigma^*$. אם $M$ לא קיבלה, $M'$ תדחה <b>כל קלט $x$</b> (או תיתקע בלולאה). לכן $L(M') = \emptyset$. בעזרת הטריק הזה אפשר להוכיח רדוקציות ל-$E_{TM}$, $ALL_{TM}$, ועוד.</p>
-                    </div>
-
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                        <h4 class="font-bold text-indigo-800 mb-2">טריק 2: יצירת תכונה לפי תנאי (משפחות של שפות)</h4>
-                        <p class="text-sm text-indigo-900 mb-2">בשאלות כמו שאלה 6 בממ"ן 06 (על השפה $CF_{TM}$), אנו רוצים ש-$L(M')$ תהיה CFL אם $M$ מקבלת, ולא-CFL אם לא (או להיפך). השלד ישתנה קצת:</p>
-                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
-                            <li>"אם $x$ שייך לשפה שהיא תמיד CFL (למשל $0^n1^n$), <b>קבל</b>."</li>
-                            <li>"אחרת (אם $x$ שייך למשפחה הלא-CFL, כמו $a^nb^nc^n$), הרץ את $M$ על $w$."</li>
-                            <li>"אם $M$ מקבלת, <b>קבל</b>. אחרת, <b>דחה</b>."</li>
-                        </ul>
-                        <p class="text-sm text-indigo-900 mt-2 font-bold">התוצאה: אם $M$ מקבלת, $L(M')$ תהיה איחוד של שתי השפות. אם שתיהן מתלכדות לשפה רגולרית/CFL (למשל $\Sigma^*$), השגנו את המטרה. אם $M$ דוחה, $M'$ תקבל רק את המילים שעברו את השלב הראשון ($0^n1^n$), שהיא שפה שהיא CFL (או ההיפך בתלות בניסוח). שחקו עם הסדר ועם השפות בשלבים 1-2 כדי לקבל את המקרים הרצויים!</p>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="window.location.href='module_5_decidability.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-6-2')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+</div>
+</div>
+</div>
+<div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm">
+<h3 class="text-xl font-bold text-slate-800 mb-4">📋 טבלת סיכום: סטטוס כריעות/זיהוי של בעיות מרכזיות</h3>
+<p class="text-sm text-slate-600 mb-4">טבלה זו מרכזת את כל הבעיות שלמדנו. השתמשו בה כמסמך עזר מהיר לפני מבחן.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-right border-collapse">
+<thead>
+<tr class="bg-slate-200 text-slate-800">
+<th class="p-3 border border-slate-300 font-bold">בעיה</th>
+<th class="p-3 border border-slate-300 font-bold">כריעה (R)?</th>
+<th class="p-3 border border-slate-300 font-bold">ב-RE?</th>
+<th class="p-3 border border-slate-300 font-bold">הערה</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-emerald-50">
+<td class="p-2 border border-slate-300 font-mono">$A_{DFA}$, $E_{DFA}$, $EQ_{DFA}$</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-sm">סימולציה / BFS / הפרש סימטרי</td>
+</tr>
+<tr class="bg-emerald-50">
+<td class="p-2 border border-slate-300 font-mono">$A_{CFG}$, $E_{CFG}$</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-sm">דרך CNF / סימון משתנים</td>
+</tr>
+<tr class="bg-amber-50">
+<td class="p-2 border border-slate-300 font-mono">$A_{TM}$</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-sm">סימולציה אוניברסלית; $\overline{A_{TM}} \notin RE$</td>
+</tr>
+<tr class="bg-amber-50">
+<td class="p-2 border border-slate-300 font-mono">$HALT_{TM}$</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-emerald-700 font-bold">✅ כן</td>
+<td class="p-2 border border-slate-300 text-sm">$A_{TM} \leq_m HALT_{TM}$</td>
+</tr>
+<tr class="bg-rose-50">
+<td class="p-2 border border-slate-300 font-mono">$E_{TM}$</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-sm">$\overline{E_{TM}} \in RE$ (מנה מילים), אך $E_{TM} \notin RE$</td>
+</tr>
+<tr class="bg-rose-50">
+<td class="p-2 border border-slate-300 font-mono">$EQ_{TM}$</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-sm">גם $EQ_{TM}$ וגם $\overline{EQ_{TM}}$ לא ב-RE</td>
+</tr>
+<tr class="bg-rose-50">
+<td class="p-2 border border-slate-300 font-mono">$EQ_{CFG}$</td>
+<td class="p-2 border border-slate-300 text-rose-700 font-bold">❌ לא</td>
+<td class="p-2 border border-slate-300 text-slate-500">—</td>
+<td class="p-2 border border-slate-300 text-sm">CFL לא סגורה לחיתוך/משלים</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_5_decidability.html'">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-2')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 6.2: Rice's Theorem
                  ============================== -->
-            <div id="module-6-2" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">משפט רייס (Rice's Theorem)</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כלי הנשק החזק ביותר במדעי המחשב</h3>
-                    <p class="mb-4">הנרי רייס הוכיח משפט מדהים ב-1953 שעושה חיים קלים במבחנים: <b>כל תכונה לא טריוויאלית של שפות הניתנות לזיהוי-טיורינג, היא בלתי כריעה.</b></p>
-                    <p class="mb-4">במילים פשוטות: אי אפשר לכתוב תוכנית שתקרא קוד של תוכנית אחרת, ותוכל להגיד באופן כללי משהו על "מה היא עושה" (למשל: האם היא מקבלת קלטים זוגיים? האם היא מקבלת שפה סופית? האם היא שקולה ל-Java?). כל שאלה שקשורה <b>לשפה (הפונקציונליות)</b> ולא לדרך המימוש (כמה שורות קוד יש), היא חסרת פתרון כללי.</p>
-                </div>
-
-                <!-- Rice's Theorem Clinic -->
-                <div class="theory-box relative overflow-hidden bg-slate-50 border-purple-200 p-8 rounded-2xl mb-8">
-                    <h3 class="text-2xl font-bold text-purple-900 mb-2">קליניקת רייס: האם המשפט חל על הבעיה שלך?</h3>
-                    <p class="text-purple-700 mb-6">לחץ על השאלות כדי לגלות האם בעיה מסוימת ניתנת להוכחת אי-כריעות בעזרת משפט רייס.</p>
-                    
-                    <div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-lg border border-slate-100">
-                        <!-- Q1 -->
-                        <div id="rice-q1" class="rice-node">האם הבעיה שואלת על המכונה עצמה או על השפה שהיא מקבלת?</div>
-                        
-                        <div id="rice-ans1" class="flex justify-center gap-4 rice-hidden mb-6">
-                            <button onclick="riceStep(1, 'machine')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded font-bold text-slate-700">על המכונה / דרך הפעולה</button>
-                            <button onclick="riceStep(1, 'language')" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded font-bold text-white">על השפה (L(M))</button>
-                        </div>
-
-                        <!-- Path: Machine -->
-                        <div id="rice-path-machine" class="rice-hidden bg-red-50 text-red-800 p-4 rounded text-center font-bold">
+<div class="tab-content" id="module-6-2">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.2</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">משפט רייס (Rice's Theorem)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">כלי הנשק החזק ביותר במדעי המחשב</h3>
+<p class="mb-4">הנרי רייס הוכיח משפט מדהים ב-1953 שעושה חיים קלים במבחנים: <b>כל תכונה לא טריוויאלית של שפות הניתנות לזיהוי-טיורינג, היא בלתי כריעה.</b></p>
+<p class="mb-4">במילים פשוטות: אי אפשר לכתוב תוכנית שתקרא קוד של תוכנית אחרת, ותוכל להגיד באופן כללי משהו על "מה היא עושה" (למשל: האם היא מקבלת קלטים זוגיים? האם היא מקבלת שפה סופית? האם היא שקולה ל-Java?). כל שאלה שקשורה <b>לשפה (הפונקציונליות)</b> ולא לדרך המימוש (כמה שורות קוד יש), היא חסרת פתרון כללי.</p>
+</div>
+<!-- Rice's Theorem Clinic -->
+<div class="theory-box relative overflow-hidden bg-slate-50 border-purple-200 p-8 rounded-2xl mb-8">
+<h3 class="text-2xl font-bold text-purple-900 mb-2">קליניקת רייס: האם המשפט חל על הבעיה שלך?</h3>
+<p class="text-purple-700 mb-6">לחץ על השאלות כדי לגלות האם בעיה מסוימת ניתנת להוכחת אי-כריעות בעזרת משפט רייס.</p>
+<div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-lg border border-slate-100">
+<!-- Q1 -->
+<div class="rice-node" id="rice-q1">האם הבעיה שואלת על המכונה עצמה או על השפה שהיא מקבלת?</div>
+<div class="flex justify-center gap-4 rice-hidden mb-6" id="rice-ans1">
+<button class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded font-bold text-slate-700" onclick="riceStep(1, 'machine')">על המכונה / דרך הפעולה</button>
+<button class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded font-bold text-white" onclick="riceStep(1, 'language')">על השפה (L(M))</button>
+</div>
+<!-- Path: Machine -->
+<div class="rice-hidden bg-red-50 text-red-800 p-4 rounded text-center font-bold" id="rice-path-machine">
                             ❌ אי אפשר להשתמש במשפט רייס! המשפט חל רק על תכונות של שפות. אם השאלה היא "האם המכונה עוצרת תוך 50 צעדים?" זה מתאר ריצה/סיבוכיות, לא את השפה עצמה.
-                            <br><button onclick="riceReset()" class="mt-4 px-4 py-1 text-sm bg-red-200 hover:bg-red-300 rounded">התחל מחדש</button>
-                        </div>
-
-                        <!-- Path: Language Q2 -->
-                        <div id="rice-q2" class="rice-hidden rice-node">האם התכונה "לא טריוויאלית"? (כלומר, יש מכונה ששפתה מקיימת את התכונה, ויש מכונה ששפתה לא)</div>
-                        
-                        <div id="rice-ans2" class="flex justify-center gap-4 rice-hidden mb-6">
-                            <button onclick="riceStep(2, 'trivial')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded font-bold text-slate-700">לא, היא טריוויאלית</button>
-                            <button onclick="riceStep(2, 'nontrivial')" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded font-bold text-white">כן, היא לא טריוויאלית</button>
-                        </div>
-
-                        <!-- Path: Trivial -->
-                        <div id="rice-path-trivial" class="rice-hidden bg-yellow-50 text-yellow-800 p-4 rounded text-center font-bold">
+                            <br/><button class="mt-4 px-4 py-1 text-sm bg-red-200 hover:bg-red-300 rounded" onclick="riceReset()">התחל מחדש</button>
+</div>
+<!-- Path: Language Q2 -->
+<div class="rice-hidden rice-node" id="rice-q2">האם התכונה "לא טריוויאלית"? (כלומר, יש מכונה ששפתה מקיימת את התכונה, ויש מכונה ששפתה לא)</div>
+<div class="flex justify-center gap-4 rice-hidden mb-6" id="rice-ans2">
+<button class="px-4 py-2 bg-slate-200 hover:bg-slate-300 rounded font-bold text-slate-700" onclick="riceStep(2, 'trivial')">לא, היא טריוויאלית</button>
+<button class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded font-bold text-white" onclick="riceStep(2, 'nontrivial')">כן, היא לא טריוויאלית</button>
+</div>
+<!-- Path: Trivial -->
+<div class="rice-hidden bg-yellow-50 text-yellow-800 p-4 rounded text-center font-bold" id="rice-path-trivial">
                             ⚠️ הבעיה היא טריוויאלית (או שכולם מקיימים או שאף אחד). בעיות כאלו הן דווקא כריעות (האלגוריתם פשוט אומר תמיד "כן" או תמיד "לא"). רייס לא תקף פה.
-                            <br><button onclick="riceReset()" class="mt-4 px-4 py-1 text-sm bg-yellow-200 hover:bg-yellow-300 rounded">התחל מחדש</button>
-                        </div>
-
-                        <!-- Path: Non-Trivial (Success) -->
-                        <div id="rice-path-success" class="rice-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-6 rounded-xl text-center shadow-inner">
-                            <div class="text-4xl mb-2">🎉</div>
-                            <h4 class="font-black text-xl mb-2">בינגו! משפט רייס תקף.</h4>
-                            <p>מכיוון שהתכונה מתייחסת ל<b>שפה (פונקציונליות)</b> והיא <b>לא טריוויאלית</b> (יש מי שמקיים ויש מי שלא), משפט רייס קובע מיד שהבעיה <b>אינה כריעה</b>. חסכת לעצמך רדוקציה ארוכה במבחן!</p>
-                            <button onclick="riceReset()" class="mt-6 px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-500">נסה שוב</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: איך להוכיח בעזרת משפט רייס (ממ"ן 06)</h3>
-                    <p class="mb-4 text-slate-700">השימוש במשפט רייס מקצר דרך להוכיח ששפות כמו $CF_{TM}$ אינן כריעות. הנה השלבים הפורמליים שאתם <b>חייבים</b> לכתוב בתשובה (ראו שאלה 6 סעיף א'):</p>
-                    
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                        <ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
-                            <li><b>הגדרת התכונה $P$:</b> הגדירו במדויק את התכונה. "התכונה $P$ היא להיות שפה חסרת-הקשר (CFL)."</li>
-                            <li><b>הוכחה שהתכונה מתייחסת רק לשפה:</b> ציינו במפורש ש"התכונה $P$ היא תכונה של השפה $L(M)$ המזוהה על ידי המכונה, ולא תלויה באופן המימוש של המכונה עצמה". למשל: אם $L(M_1) = L(M_2)$, הרי ששתיהן שפות חסרות הקשר או ששתיהן לא.</li>
-                            <li><b>הוכחת אי-טריוויאליות (חובה להביא 2 דוגמאות):</b>
-                                <ul class="list-disc list-inside ml-6 mt-1 space-y-1">
-                                    <li><b>מכונה המקיימת את התכונה ($T_{yes}$):</b> בנו מכונה פשוטה $M_{yes}$ (למשל, מכונה שדוחה כל קלט). השפה שלה היא $\emptyset$. מכיוון ש-$\emptyset$ היא שפה רגולרית (ולכן CFL), התכונה מתקיימת! הקבוצה אינה ריקה.</li>
-                                    <li><b>מכונה שאינה מקיימת את התכונה ($T_{no}$):</b> בנו מכונה פשוטה $M_{no}$ (למשל, מכונה המזהה את השפה $a^nb^nc^n$). זו אינה שפה חסרת-הקשר! לכן התכונה <b>לא</b> מתקיימת כאן. הקבוצה אינה $RE$.</li>
-                                </ul>
-                            </li>
-                            <li><b>מסקנה:</b> מכיוון שזו תכונה לא טריוויאלית של שפות ב-$RE$, לפי משפט רייס, השפה $CF_{TM}$ המגדירה אותה אינה כריעה. מש"ל.</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-6-1')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-6-3')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+                            <br/><button class="mt-4 px-4 py-1 text-sm bg-yellow-200 hover:bg-yellow-300 rounded" onclick="riceReset()">התחל מחדש</button>
+</div>
+<!-- Path: Non-Trivial (Success) -->
+<div class="rice-hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-6 rounded-xl text-center shadow-inner" id="rice-path-success">
+<div class="text-4xl mb-2">🎉</div>
+<h4 class="font-black text-xl mb-2">בינגו! משפט רייס תקף.</h4>
+<p>מכיוון שהתכונה מתייחסת ל<b>שפה (פונקציונליות)</b> והיא <b>לא טריוויאלית</b> (יש מי שמקיים ויש מי שלא), משפט רייס קובע מיד שהבעיה <b>אינה כריעה</b>. חסכת לעצמך רדוקציה ארוכה במבחן!</p>
+<button class="mt-6 px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-500" onclick="riceReset()">נסה שוב</button>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-1')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-3')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 6.3: Post Correspondence Problem
                  ============================== -->
-            <div id="module-6-3" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.3</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">בעיית ההתאמה של פוסט (PCP)</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">חידות דומינו בלתי פתירות</h3>
-                    <p class="mb-4">רדוקציות בדרך כלל נעשות בין בעיות של מכונות טיורינג. אך החוקר אמיל פוסט המציא בעיה שנראית כמו חידה לילדים: <b>בעיית הדומינו</b>. באופן מדהים, החידה הזו אינה כריעה!</p>
-                    <p class="mb-4"><b>הבעיה:</b> מקבלים אוסף של סוגי אבני דומינו (כל אחת מכילה מחרוזת למעלה ומחרוזת למטה). מותר להשתמש בכל אבן כמה פעמים שרוצים. השאלה: האם אפשר לסדר שורת אבנים, כך שהמילה שנוצרת מקריאת החלק העליון תהיה <b>זהה לחלוטין</b> למילה שנוצרת מקריאת החלק התחתון?</p>
-                </div>
-
-                <!-- PCP Domino Simulator -->
-                <div class="theory-box relative overflow-hidden bg-white border border-slate-200 shadow-xl p-8 rounded-2xl mb-8">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-2">מעבדת PCP: נסה למצוא התאמה!</h3>
-                    <p class="text-slate-600 mb-6">לחץ על האבנים מהאוסף כדי להוסיף אותן לרצף שלך. נסה ליצור מחרוזת עליונה שזהה לתחתונה. שים לב שככל שמרכיבים יותר, זה עלול לצאת משליטה!</p>
-                    
-                    <!-- Tile Collection -->
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 flex flex-wrap justify-center gap-4" id="pcp-collection">
-                        <!-- Tiles generated by JS -->
-                    </div>
-
-                    <!-- User Board -->
-                    <div class="min-h-[150px] bg-slate-800 p-6 rounded-xl border border-slate-700 mb-4 flex flex-col items-center">
-                        <div class="text-slate-400 text-sm mb-4">הרצף שלך:</div>
-                        <div class="flex flex-wrap justify-center items-center min-h-[70px]" id="pcp-board">
-                            <!-- Selected dominoes go here -->
-                        </div>
-                    </div>
-
-                    <!-- Result Validation -->
-                    <div class="flex flex-col items-center">
-                        <div class="flex gap-4 w-full max-w-lg mb-4">
-                            <div class="flex-1 bg-slate-100 p-3 rounded border border-slate-200 text-center">
-                                <div class="text-xs text-slate-500 font-bold uppercase mb-1">עליון</div>
-                                <div id="pcp-top-str" class="font-mono text-blue-700 tracking-widest text-lg min-h-[1.5rem]"></div>
-                            </div>
-                            <div class="flex-1 bg-slate-100 p-3 rounded border border-slate-200 text-center">
-                                <div class="text-xs text-slate-500 font-bold uppercase mb-1">תחתון</div>
-                                <div id="pcp-bot-str" class="font-mono text-blue-700 tracking-widest text-lg min-h-[1.5rem]"></div>
-                            </div>
-                        </div>
-                        
-                        <div id="pcp-status" class="text-lg font-bold mb-4 h-8 flex items-center justify-center"></div>
-
-                        <div class="flex gap-4">
-                            <button onclick="pcpCheck()" class="px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-500 transition shadow">בדוק התאמה</button>
-                            <button onclick="pcpClear()" class="px-6 py-2 bg-slate-600 text-white font-bold rounded-lg hover:bg-slate-500 transition shadow">נקה לוח</button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-                    <span class="text-xl mr-2">💡</span>
-                    <strong class="text-amber-800">למה זה חשוב? (קשר למכונות טיורינג)</strong>
-                    <p class="text-amber-900 mt-2">ההוכחה ש-PCP אינה כריעה נעשית על ידי רדוקציה מבעיית הקבלה ($A_{TM}$). כל אבן דומינו מייצגת צעד חישוב אחד (מעבר מדינה). ההתאמה בין למעלה למטה מתאפשרת <b>רק אם</b> המכונה מגיעה למצב מקבל. ה-PCP כל כך חזק שמשתמשים בו כדי להוכיח בעיות בלתי כריעות מחוץ לעולם טיורינג (למשל, בעיית שקילות דקדוקים $EQ_{CFG}$).</p>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-6-2')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-6-4')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content" id="module-6-3">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.3</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">בעיית ההתאמה של פוסט (PCP)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">חידות דומינו בלתי פתירות</h3>
+<p class="mb-4">רדוקציות בדרך כלל נעשות בין בעיות של מכונות טיורינג. אך החוקר אמיל פוסט המציא בעיה שנראית כמו חידה לילדים: <b>בעיית הדומינו</b>. באופן מדהים, החידה הזו אינה כריעה!</p>
+<p class="mb-4"><b>הבעיה:</b> מקבלים אוסף של סוגי אבני דומינו (כל אחת מכילה מחרוזת למעלה ומחרוזת למטה). מותר להשתמש בכל אבן כמה פעמים שרוצים. השאלה: האם אפשר לסדר שורת אבנים, כך שהמילה שנוצרת מקריאת החלק העליון תהיה <b>זהה לחלוטין</b> למילה שנוצרת מקריאת החלק התחתון?</p>
+</div>
+<!-- PCP Domino Simulator -->
+<div class="theory-box relative overflow-hidden bg-white border border-slate-200 shadow-xl p-8 rounded-2xl mb-8">
+<h3 class="text-2xl font-bold text-slate-800 mb-2">מעבדת PCP: נסה למצוא התאמה!</h3>
+<p class="text-slate-600 mb-6">לחץ על האבנים מהאוסף כדי להוסיף אותן לרצף שלך. נסה ליצור מחרוזת עליונה שזהה לתחתונה. שים לב שככל שמרכיבים יותר, זה עלול לצאת משליטה!</p>
+<!-- Tile Collection -->
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 flex flex-wrap justify-center gap-4" id="pcp-collection">
+<!-- Tiles generated by JS -->
+</div>
+<!-- User Board -->
+<div class="min-h-[150px] bg-slate-800 p-6 rounded-xl border border-slate-700 mb-4 flex flex-col items-center">
+<div class="text-slate-400 text-sm mb-4">הרצף שלך:</div>
+<div class="flex flex-wrap justify-center items-center min-h-[70px]" id="pcp-board">
+<!-- Selected dominoes go here -->
+</div>
+</div>
+<!-- Result Validation -->
+<div class="flex flex-col items-center">
+<div class="flex gap-4 w-full max-w-lg mb-4">
+<div class="flex-1 bg-slate-100 p-3 rounded border border-slate-200 text-center">
+<div class="text-xs text-slate-500 font-bold uppercase mb-1">עליון</div>
+<div class="font-mono text-blue-700 tracking-widest text-lg min-h-[1.5rem]" id="pcp-top-str"></div>
+</div>
+<div class="flex-1 bg-slate-100 p-3 rounded border border-slate-200 text-center">
+<div class="text-xs text-slate-500 font-bold uppercase mb-1">תחתון</div>
+<div class="font-mono text-blue-700 tracking-widest text-lg min-h-[1.5rem]" id="pcp-bot-str"></div>
+</div>
+</div>
+<div class="text-lg font-bold mb-4 h-8 flex items-center justify-center" id="pcp-status"></div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-500 transition shadow" onclick="pcpCheck()">בדוק התאמה</button>
+<button class="px-6 py-2 bg-slate-600 text-white font-bold rounded-lg hover:bg-slate-500 transition shadow" onclick="pcpClear()">נקה לוח</button>
+</div>
+</div>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">למה זה חשוב? (קשר למכונות טיורינג)</strong>
+<p class="text-amber-900 mt-2">ההוכחה ש-PCP אינה כריעה נעשית על ידי רדוקציה מבעיית הקבלה ($A_{TM}$). כל אבן דומינו מייצגת צעד חישוב אחד (מעבר מדינה). ההתאמה בין למעלה למטה מתאפשרת <b>רק אם</b> המכונה מגיעה למצב מקבל. ה-PCP כל כך חזק שמשתמשים בו כדי להוכיח בעיות בלתי כריעות מחוץ לעולם טיורינג (למשל, בעיית שקילות דקדוקים $EQ_{CFG}$).</p>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-2')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-4')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 6.4: Computation Histories & LBA
                  ============================== -->
-            <div id="module-6-4" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.4</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">היסטוריות חישוב ומודל ה-LBA</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כשהזיכרון חסום: Linear Bounded Automaton</h3>
-                    <p class="mb-4">עד עכשיו דיברנו על מכונת טיורינג עם סרט אינסופי. אבל המחשבים במציאות מוגבלים בזיכרון. מודל ה-<b>LBA</b> (אוטומט חסום ליניארית) הוא מכונת טיורינג שהסרט שלה <b>מוגבל באורכו לאורך הקלט המקורי בלבד</b> (או לפרופורציה ליניארית אליו).</p>
-                    
-                    <div class="bg-indigo-50 border border-indigo-200 p-6 rounded-lg text-center mb-6">
-                        <p class="text-xl font-bold text-indigo-900 mb-2">בעיית הקבלה ב-LBA היא כריעה!</p>
-                        <p class="text-indigo-800">בניגוד למכונת טיורינג מלאה, ל-LBA יש מספר סופי של קונפיגורציות אפשריות: <br> 
-                        $|Q| \times |\Gamma|^n \times n$ <br>
+<div class="tab-content" id="module-6-4">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 6.4</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">היסטוריות חישוב ומודל ה-LBA</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">כשהזיכרון חסום: Linear Bounded Automaton</h3>
+<p class="mb-4">עד עכשיו דיברנו על מכונת טיורינג עם סרט אינסופי. אבל המחשבים במציאות מוגבלים בזיכרון. מודל ה-<b>LBA</b> (אוטומט חסום ליניארית) הוא מכונת טיורינג שהסרט שלה <b>מוגבל באורכו לאורך הקלט המקורי בלבד</b> (או לפרופורציה ליניארית אליו).</p>
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-lg text-center mb-6">
+<p class="text-xl font-bold text-indigo-900 mb-2">בעיית הקבלה ב-LBA היא כריעה!</p>
+<p class="text-indigo-800">בניגוד למכונת טיורינג מלאה, ל-LBA יש מספר סופי של קונפיגורציות אפשריות: <br/> 
+                        $|Q| \times |\Gamma|^n \times n$ <br/>
                         לכן, כדי לפתור את $A_{LBA}$, פשוט מסמלצים אותה. אם היא עברה את מספר הקונפיגורציות המקסימלי מבלי לעצור – היא נכנסה ללולאה, ונדחה מיד!</p>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">היסטוריית חישוב (Computation History)</h3>
-                    <p class="mb-4 text-slate-700">היסטוריית חישוב היא פשוט שרשור של כל הקונפיגורציות שמכונה עברה, משלב ההתחלה ועד מצב מקבל: $C_1 \# C_2^R \# C_3 \# C_4^R ... \# C_m$. (היפוך כל קונפיגורציה זוגית מקל על בדיקת מעברים בעזרת מחסנית). טכניקה זו היא הדרך העיקרית לבצע רדוקציות מ-$A_{TM}$ לבעיות שאינן קשורות למכונות טיורינג ישירות, אלא לאוטומטים או לדקדוקים.</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                        <div class="bg-white border-t-4 border-rose-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-rose-800 mb-2">אי-כריעות של $E_{LBA}$</h4>
-                            <p class="text-sm text-slate-700 mb-2">בעוד שבעיית הקבלה של LBA היא כריעה, בעיית הריקנות שלו ($E_{LBA}$) <b>איננה כריעה!</b></p>
-                            <p class="text-sm text-slate-700"><b>הרדוקציה מ-$A_{TM}$:</b> בהינתן $\langle M,w \rangle$, נבנה LBA שדוגם מחרוזת ומוודא שהיא מהווה <b>היסטוריית חישוב מקבלת וחוקית</b> של $M$ על $w$. מכיוון שבהיסטוריית חישוב המעבר מקונפיגורציה $C_i$ ל-$C_{i+1}$ מחייב בדיקה מקומית בלבד (התווים באותו מקום סביב ראש הקריאה), אוטומט LBA מסוגל לבדוק זאת על ידי סימון תווים הלוך ושוב לאורך הסרט הסופי. השפה של ה-LBA תהיה מורכבת מאותה היסטוריית חישוב יחידה (אם קיימת), ולכן תהיה לא ריקה <b>אם ורק אם</b> $M$ קיבלה את $w$.</p>
-                        </div>
-                        <div class="bg-white border-t-4 border-purple-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-purple-800 mb-2">ההפתעה של $ALL_{CFG}$</h4>
-                            <p class="text-sm text-slate-700 mb-2">בפרק 5 למדנו ש-$E_{CFG}$ (האם דקדוק יוצר שפה ריקה) היא בעיה <b>כריעה</b>. ניתן היה לחשוב שגם שאלת ה"האם הדקדוק יוצר את <b>כל</b> המחרוזות האפשריות" ($ALL_{CFG}$) כריעה. אך מתברר ש-$ALL_{CFG}$ <b>איננה כריעה!</b></p>
-                            <p class="text-sm text-slate-700"><b>הרדוקציה מ-$A_{TM}$:</b> במקום לבנות דקדוק שיוצר את היסטוריית החישוב המקבלת (שזה בלתי אפשרי לדקדוק חופשי הקשר לבדוק שוויון לאורך כל הקונפיגורציות בלי יכולת חצייה חופשית), אנו בונים דקדוק שיוצר את <b>כל המחרוזות שאינן היסטוריית חישוב חוקית מקבלת</b> של $M$ על $w$. הדקדוק הזה יכסה את $\Sigma^*$ <b>אם ורק אם</b> $M$ <b>לא</b> קיבלה את $w$!</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: כריעות במודלים שווי-ערך ל-LBA (ממ"ן 06)</h3>
-                    <p class="mb-4 text-slate-700">בשאלה 5 בממ"ן 06 אתם נדרשים להראות שבעיית הריקנות ($E_{ANFA}$) עבור מודל חדש (ANFA - אוטומט סופי פשוט עם שתי רגליים על הקלט) אינה כריעה. הדרך הקלה ביותר לגשת לבעיות אלו היא למצוא שקילות למודל קיים.</p>
-                    
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                        <h4 class="font-bold text-indigo-800 mb-2">אבחון כוח חישובי (שקילות ל-LBA)</h4>
-                        <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
-                            <li>אוטומט עם שני ראשים שקוראים את הקלט ויכולים לנוע ימינה ושמאלה, הוא חזק משמעותית מ-DFA רגיל.</li>
-                            <li>למעשה, שני ראשים הקוראים קלט סופי יכולים לסמלץ סרט זיכרון באורך הקלט (יכולת לשמור אינדקסים, לבדוק שוויון תוויות בקצות מחרוזת, וכו'). המודל הזה <b>שקול לחלוטין בכוחו ל-LBA</b>.</li>
-                            <li>ברגע שהבנתם שמודל מתנהג כמו LBA:
-                                <ul class="list-circle list-inside ml-6 mt-1 space-y-1 text-slate-700">
-                                    <li>בעיית הקבלה שלו (האם המודל מקבל מחרוזת ספציפית) תהיה <b>כריעה</b> בדיוק מאותה סיבה (סימולציה וזיהוי לולאות, כי מספר הקונפיגורציות חסום).</li>
-                                    <li>בעיית הריקנות שלו ($E$) או האוניברסליות שלו ($ALL$) תהיה <b>לא כריעה</b>, בעזרת אותה רדוקציה בדיוק כמו זו שעשינו מ-$A_{TM}$ ל-$E_{LBA}$ המבוססת על היסטוריות חישוב! פשוט טוענים "מכיוון שהמודל שקול ל-LBA, ניתן להשתמש בו לאימות היסטוריית חישוב חוקית של $M$ על $w$ ממש כמו ב-LBA".</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-6-3')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="window.location.href='module_7_complexity.html'" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>המשך לסיבוכיות</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Modal for American Questions -->
-    <div id="questions-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
-        <div id="modal-container" class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300">
-            <!-- Header/Body/Footer similar to prev models... -->
-            <div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
-                <div>
-                    <div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
-                    <h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
-                </div>
-                <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <div class="p-8 overflow-y-auto flex-1 bg-slate-50">
-                <div class="max-w-3xl mx-auto">
-                    <div class="flex items-center gap-4 mb-8">
-                        <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
-                        <div class="flex-1 flex gap-2" id="q-dots"></div>
-                    </div>
-                    <div id="q-content" class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200"></div>
-                </div>
-            </div>
-
-            <div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
-                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors">הקודם</button>
-                <button id="btn-modal-next" onclick="nextQuestion()" class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">הבא</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script>
+</div>
+<h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">היסטוריית חישוב (Computation History)</h3>
+<p class="mb-4 text-slate-700">היסטוריית חישוב היא פשוט שרשור של כל הקונפיגורציות שמכונה עברה, משלב ההתחלה ועד מצב מקבל: $C_1 \# C_2^R \# C_3 \# C_4^R ... \# C_m$. (היפוך כל קונפיגורציה זוגית מקל על בדיקת מעברים בעזרת מחסנית). טכניקה זו היא הדרך העיקרית לבצע רדוקציות מ-$A_{TM}$ לבעיות שאינן קשורות למכונות טיורינג ישירות, אלא לאוטומטים או לדקדוקים.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div class="bg-white border-t-4 border-rose-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-rose-800 mb-2">אי-כריעות של $E_{LBA}$</h4>
+<p class="text-sm text-slate-700 mb-2">בעוד שבעיית הקבלה של LBA היא כריעה, בעיית הריקנות שלו ($E_{LBA}$) <b>איננה כריעה!</b></p>
+<p class="text-sm text-slate-700"><b>הרדוקציה מ-$A_{TM}$:</b> בהינתן $\langle M,w \rangle$, נבנה LBA שדוגם מחרוזת ומוודא שהיא מהווה <b>היסטוריית חישוב מקבלת וחוקית</b> של $M$ על $w$. מכיוון שבהיסטוריית חישוב המעבר מקונפיגורציה $C_i$ ל-$C_{i+1}$ מחייב בדיקה מקומית בלבד (התווים באותו מקום סביב ראש הקריאה), אוטומט LBA מסוגל לבדוק זאת על ידי סימון תווים הלוך ושוב לאורך הסרט הסופי. השפה של ה-LBA תהיה מורכבת מאותה היסטוריית חישוב יחידה (אם קיימת), ולכן תהיה לא ריקה <b>אם ורק אם</b> $M$ קיבלה את $w$.</p>
+</div>
+<div class="bg-white border-t-4 border-purple-500 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-purple-800 mb-2">ההפתעה של $ALL_{CFG}$</h4>
+<p class="text-sm text-slate-700 mb-2">בפרק 5 למדנו ש-$E_{CFG}$ (האם דקדוק יוצר שפה ריקה) היא בעיה <b>כריעה</b>. ניתן היה לחשוב שגם שאלת ה"האם הדקדוק יוצר את <b>כל</b> המחרוזות האפשריות" ($ALL_{CFG}$) כריעה. אך מתברר ש-$ALL_{CFG}$ <b>איננה כריעה!</b></p>
+<p class="text-sm text-slate-700"><b>הרדוקציה מ-$A_{TM}$:</b> במקום לבנות דקדוק שיוצר את היסטוריית החישוב המקבלת (שזה בלתי אפשרי לדקדוק חופשי הקשר לבדוק שוויון לאורך כל הקונפיגורציות בלי יכולת חצייה חופשית), אנו בונים דקדוק שיוצר את <b>כל המחרוזות שאינן היסטוריית חישוב חוקית מקבלת</b> של $M$ על $w$. הדקדוק הזה יכסה את $\Sigma^*$ <b>אם ורק אם</b> $M$ <b>לא</b> קיבלה את $w$!</p>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-6-3')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_7_complexity.html'">
+<span>המשך לסיבוכיות</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Unified Toolbox -->
+</main>
+<!-- Modal for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
+<!-- Header/Body/Footer similar to prev models... -->
+<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+<div>
+<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
+<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+<div class="flex-1 flex gap-2" id="q-dots"></div>
+</div>
+<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content"></div>
+</div>
+</div>
+<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
         // Tab Management
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => { el.classList.remove('active'); });
@@ -890,25 +915,18 @@
         }
 
         function selectAnswer(idx) {
-            if(isQuestionAnswered) return;
             const q = questionsData[currentSectionId].questions[currentQuestionIndex];
             const isCorrect = (idx === q.ans);
             const fb = document.getElementById('q-feedback');
-            
-            isQuestionAnswered = true;
-            q.opts.forEach((_, i) => {
-                const b = document.getElementById('opt-'+i);
-                b.disabled = true;
-                b.classList.add('cursor-not-allowed');
-                if(i !== idx) b.style.opacity = '0.5';
-            });
-            
             const btn = document.getElementById('opt-'+idx);
+            
             if(isCorrect) {
+                btn.classList.remove('incorrect');
                 btn.classList.add('correct');
                 fb.className = 'q-feedback show-correct';
                 fb.innerHTML = `<strong>נכון!</strong> ${q.exps[idx]}`;
             } else {
+                btn.classList.remove('correct');
                 btn.classList.add('incorrect');
                 fb.className = 'q-feedback show-incorrect';
                 fb.innerHTML = `<strong>שגוי:</strong> ${q.exps[idx]}`;
@@ -947,5 +965,194 @@
             riceReset();
         });
     </script>
+<script src="questions_module_6.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_6']) {
+                const modData = window.COURSE_QUESTIONS['module_6'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-6-')) {
+                        targetKey = '6_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
+    </script>
+<!-- Toolbox Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="toolbox-modal">
+<div class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🛠️</div>
+<div>
+<h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
+<p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
+</div>
+</div>
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeToolboxModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
+</div>
+</div>
+</div><div class="hidden" id="toolbox-data-container">
+<div id="toolbox-data-6_1">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">בניית רדוקציות מיפוי</h4>
+<p class="mb-4 text-slate-700">במטלות יבקשו מכם לבנות רדוקציות מיפוי משפות מפורסמות אל השפה הנבדקת (למשל $A_{TM} \le_m CF_{TM}$). הנה השלד שתמיד חוזר על עצמו:</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+<h4 class="font-bold text-indigo-800 mb-2">טריק 1: רדוקציה המבוססת על התעלמות מקלט</h4>
+<p class="text-sm text-indigo-900 mb-2">המטרה ברדוקציה מ-$HALT_{TM}$ או $A_{TM}$ היא לקחת קלט $\langle M, w \rangle$ ולייצר מכונה <b>חדשה</b> $M'$. המבנה הנפוץ ביותר ל-$M'$ על קלט משלה $x$:</p>
+<ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+<li>"התעלם מהקלט $x$".</li>
+<li>"הרץ את $M$ המקורית על $w$ המקורי".</li>
+<li>"אם $M$ מקבלת (או עוצרת), <b>קבל</b>. אחרת, <b>דחה</b>".</li>
+</ul>
+<p class="text-sm text-indigo-900 mt-2"><b>ניתוח השפה ש-$M'$ מקבלת:</b> אם $M$ קיבלה את $w$, אז $M'$ תקבל <b>כל קלט $x$</b>. לכן $L(M') = \Sigma^*$. אם $M$ לא קיבלה, $M'$ תדחה <b>כל קלט $x$</b> (או תיתקע בלולאה). לכן $L(M') = \emptyset$. בעזרת הטריק הזה אפשר להוכיח רדוקציות ל-$E_{TM}$, $ALL_{TM}$, ועוד.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">טריק 2: יצירת תכונה לפי תנאי (משפחות של שפות)</h4>
+<p class="text-sm text-indigo-900 mb-2">בשאלות כמו שאלה 6 במבחנים ומטלות (על השפה $CF_{TM}$), אנו רוצים ש-$L(M')$ תהיה CFL אם $M$ מקבלת, ולא-CFL אם לא (או להיפך). השלד ישתנה קצת:</p>
+<ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+<li>"אם $x$ שייך לשפה שהיא תמיד CFL (למשל $0^n1^n$), <b>קבל</b>."</li>
+<li>"אחרת (אם $x$ שייך למשפחה הלא-CFL, כמו $a^nb^nc^n$), הרץ את $M$ על $w$."</li>
+<li>"אם $M$ מקבלת, <b>קבל</b>. אחרת, <b>דחה</b>."</li>
+</ul>
+<p class="text-sm text-indigo-900 mt-2 font-bold">התוצאה: אם $M$ מקבלת, $L(M')$ תהיה איחוד של שתי השפות. אם שתיהן מתלכדות לשפה רגולרית/CFL (למשל $\Sigma^*$), השגנו את המטרה. אם $M$ דוחה, $M'$ תקבל רק את המילים שעברו את השלב הראשון ($0^n1^n$), שהיא שפה שהיא CFL (או ההיפך בתלות בניסוח). שחקו עם הסדר ועם השפות בשלבים 1-2 כדי לקבל את המקרים הרצויים!</p>
+</div>
+</div>
+</div>
+<div id="toolbox-data-6_3">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">איך להוכיח בעזרת משפט רייס</h4>
+<p class="mb-4 text-slate-700">השימוש במשפט רייס מקצר דרך להוכיח ששפות כמו $CF_{TM}$ אינן כריעות. הנה השלבים הפורמליים שאתם <b>חייבים</b> לכתוב בתשובה (ראו שאלה 6 סעיף א'):</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
+<li><b>הגדרת התכונה $P$:</b> הגדירו במדויק את התכונה. "התכונה $P$ היא להיות שפה חסרת-הקשר (CFL)."</li>
+<li><b>הוכחה שהתכונה מתייחסת רק לשפה:</b> ציינו במפורש ש"התכונה $P$ היא תכונה של השפה $L(M)$ המזוהה על ידי המכונה, ולא תלויה באופן המימוש של המכונה עצמה". למשל: אם $L(M_1) = L(M_2)$, הרי ששתיהן שפות חסרות הקשר או ששתיהן לא.</li>
+<li><b>הוכחת אי-טריוויאליות (חובה להביא 2 דוגמאות):</b>
+<ul class="list-disc list-inside ml-6 mt-1 space-y-1">
+<li><b>מכונה המקיימת את התכונה ($T_{yes}$):</b> בנו מכונה פשוטה $M_{yes}$ (למשל, מכונה שדוחה כל קלט). השפה שלה היא $\emptyset$. מכיוון ש-$\emptyset$ היא שפה רגולרית (ולכן CFL), התכונה מתקיימת! הקבוצה אינה ריקה.</li>
+<li><b>מכונה שאינה מקיימת את התכונה ($T_{no}$):</b> בנו מכונה פשוטה $M_{no}$ (למשל, מכונה המזהה את השפה $a^nb^nc^n$). זו אינה שפה חסרת-הקשר! לכן התכונה <b>לא</b> מתקיימת כאן. הקבוצה אינה $RE$.</li>
+</ul>
+</li>
+<li><b>מסקנה:</b> מכיוון שזו תכונה לא טריוויאלית של שפות ב-$RE$, לפי משפט רייס, השפה $CF_{TM}$ המגדירה אותה אינה כריעה. מש"ל.</li>
+</ol>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+<h4 class="font-bold text-indigo-800 mb-2">איך להוכיח נכון בעזרת משפט רייס</h4>
+<ol class="list-decimal list-inside space-y-1 text-sm text-indigo-900">
+<li>הגדירו את התכונה כ<b>תכונה של שפות RE</b> במפורש.</li>
+<li>הציגו מכונה $M_{yes}$ (שמזהה שפה שמקיימת את התכונה) ומכונה $M_{no}$ (שמזהה שפה שלא).</li>
+<li>סכמו תמיד את המשפט המלא כדי לא לאבד נקודות פורמליות.</li>
+</ol>
+</div>
+<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
+<h4 class="font-bold text-emerald-800 mb-2">תבנית לרדוקציית מיפוי</h4>
+<p class="text-sm text-emerald-900">"על קלט $x$, הפונקציה $f$ מחשבת פלט כדלקמן..." $\rightarrow$ "נניח $x \in A$ אז $f(x) \in B$" $\rightarrow$ "נניח $x \notin A$ אז $f(x) \notin B$".</p>
+</div>
+</div>
+</div>
+<div id="toolbox-data-6_4">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">כריעות במודלים שווי-ערך ל-LBA</h4>
+<p class="mb-4 text-slate-700">בשאלה 5 במבחנים ומטלות אתם נדרשים להראות שבעיית הריקנות ($E_{ANFA}$) עבור מודל חדש (ANFA - אוטומט סופי פשוט עם שתי רגליים על הקלט) אינה כריעה. הדרך הקלה ביותר לגשת לבעיות אלו היא למצוא שקילות למודל קיים.</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">אבחון כוח חישובי (שקילות ל-LBA)</h4>
+<ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+<li>אוטומט עם שני ראשים שקוראים את הקלט ויכולים לנוע ימינה ושמאלה, הוא חזק משמעותית מ-DFA רגיל.</li>
+<li>למעשה, שני ראשים הקוראים קלט סופי יכולים לסמלץ סרט זיכרון באורך הקלט (יכולת לשמור אינדקסים, לבדוק שוויון תוויות בקצות מחרוזת, וכו'). המודל הזה <b>שקול לחלוטין בכוחו ל-LBA</b>.</li>
+<li>ברגע שהבנתם שמודל מתנהג כמו LBA:
+                                <ul class="list-circle list-inside ml-6 mt-1 space-y-1 text-slate-700">
+<li>בעיית הקבלה שלו (האם המודל מקבל מחרוזת ספציפית) תהיה <b>כריעה</b> בדיוק מאותה סיבה (סימולציה וזיהוי לולאות, כי מספר הקונפיגורציות חסום).</li>
+<li>בעיית הריקנות שלו ($E$) או האוניברסליות שלו ($ALL$) תהיה <b>לא כריעה</b>, בעזרת אותה רדוקציה בדיוק כמו זו שעשינו מ-$A_{TM}$ ל-$E_{LBA}$ המבוססת על היסטוריות חישוב! פשוט טוענים "מכיוון שהמודל שקול ל-LBA, ניתן להשתמש בו לאימות היסטוריית חישוב חוקית של $M$ על $w$ ממש כמו ב-LBA".</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<script>
+                function openToolboxModal(sectionId) {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    const contentArea = document.getElementById('toolbox-modal-content');
+                    const dataDiv = document.getElementById('toolbox-data-' + sectionId);
+                    
+                    if (dataDiv && dataDiv.innerHTML.trim() !== '') {
+                        contentArea.innerHTML = dataDiv.innerHTML;
+                    } else {
+                        contentArea.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-16 text-slate-400">
+                                <svg class="h-16 w-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-xl font-medium">אין ארגז כלים מיוחד ליחידה זו</p>
+                                <p class="text-sm mt-2">טריקים ופרקטיקות מופיעים ביחידות רלוונטיות בלבד.</p>
+                            </div>
+                        `;
+                    }
+
+                    modal.classList.remove('hidden');
+                    modal.style.display = 'flex';
+                    
+                    // Trigger reflow
+                    void modal.offsetWidth;
+                    
+                    modal.classList.remove('opacity-0');
+                    container.classList.remove('scale-95');
+                    container.classList.add('scale-100');
+                }
+
+                function closeToolboxModal() {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    modal.classList.add('opacity-0');
+                    container.classList.remove('scale-100');
+                    container.classList.add('scale-95');
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+                </script>
 </body>
 </html>

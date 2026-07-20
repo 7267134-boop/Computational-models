@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
 
+<html dir="rtl" lang="he">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מודול 1: תשתית מתמטית - מודלים חישוביים</title>
-
-    <!-- Google Fonts Heebo -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 1: תשתית מתמטית - מודלים חישוביים</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -32,14 +29,12 @@
             }
         }
     </script>
-
-    <!-- MathJax for rendering math symbols -->
-    <script>
+<!-- MathJax for rendering math symbols -->
+<script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-    <style>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -95,38 +90,13 @@
             padding-right: 0.5rem;
         }
 
-        .nav-group-title {
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
 
-        .nav-btn {
-            display: block;
-            width: 100%;
-            text-align: right;
-            padding: 0.85rem 1rem 0.85rem 3rem;
-            border-radius: 0.5rem;
-            color: #cbd5e1;
-            transition: all 0.2s;
-            font-size: 0.95rem;
-        }
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
 
-        .nav-btn:hover {
-            background-color: #1e293b;
-            color: #fff;
-        }
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
 
-        .nav-btn.active-nav {
-            background-color: #2563eb;
-            color: #fff;
-            font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            border-right: 4px solid #60a5fa;
-        }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
 
         /* Improved Concept Box */
         .concept-box {
@@ -180,15 +150,46 @@
         }
 
         #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
             transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
         }
 
         body:not(.sidebar-collapsed) #sidebar-toggle-btn {
-            right: 21rem;
+            right: 20rem;
         }
 
         body.sidebar-collapsed #sidebar-toggle-btn {
-            right: 1rem;
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
         }
 
         .nav-btn-prev,
@@ -411,598 +412,559 @@
             border: 1px solid #fecaca;
             color: #991b1b;
         }
-    </style>
-    <script src="theme-manager.js"></script>
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
 </head>
-
 <body class="text-slate-800 h-screen flex overflow-hidden">
-
-    <!-- Sidebar Toggle Button -->
-    <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
-        class="fixed top-6 right-[21rem] z-50 w-10 h-10 bg-slate-800 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-slate-700 hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-slate-400">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-    </button>
-
-    <!-- Sidebar Navigation -->
-    <aside
-        class="w-80 bg-darker text-slate-300 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-slate-800">
-        <div class="p-6 border-b border-slate-800 bg-darker">
-            <h1 class="text-3xl font-black text-white tracking-tight leading-tight">מודלים<br><span
-                    class="text-blue-500">חישוביים</span></h1>
-            <p class="text-xs text-slate-400 mt-2">מודול 1: תשתית מתמטית</p>
-        </div>
-
-        <div class="flex-1 overflow-y-auto dark-scroll p-4 pb-20">
-            <div class="nav-group">
-                <div class="nav-group-title">חלק 1: יסודות והגדרות</div>
-
-                <!-- 1.1 Item -->
-                <div class="flex gap-2 items-stretch mb-2">
-                    <button onclick="showTab('models-basics')" id="btn-models-basics"
-                        class="nav-btn active-nav flex-1 !mb-0 !pr-4">
-                        <span>🔤 1.1 אלפבית, מחרוזות</span>
-                    </button>
-                    <button onclick="openModal('1_1', '1.1 אלפבית, מחרוזות ושפות')" title="תרגול: פרק 1.1"
-                        class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex-shrink-0 flex items-center justify-center transition-colors text-rose-500 font-bold text-xl shadow-inner border border-slate-600/50">
-                        ?
-                    </button>
-                </div>
-
-                <!-- 1.2 Item -->
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('models-operations')" id="btn-models-operations"
-                        class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>⚙️ 1.2 פעולות מתמטיות</span>
-                    </button>
-                    <button onclick="openModal('1_2', '1.2 פעולות מתמטיות על שפות')" title="תרגול: פרק 1.2"
-                        class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex-shrink-0 flex items-center justify-center transition-colors text-rose-500 font-bold text-xl shadow-inner border border-slate-600/50">
-                        ?
-                    </button>
-                </div>
-                
-                <!-- 1.3 Item -->
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('models-proofs')" id="btn-models-proofs"
-                        class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🛠️ 1.3 כלי הוכחה מתמטיים</span>
-                    </button>
-                    <button onclick="openModal('1_3', '1.3 כלי הוכחה מתמטיים')" title="תרגול: פרק 1.3"
-                        class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex-shrink-0 flex items-center justify-center transition-colors text-rose-500 font-bold text-xl shadow-inner border border-slate-600/50">
-                        ?
-                    </button>
-                </div>
-            </div>
-        </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 overflow-y-auto scroll-smooth bg-transparent relative">
-        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
-
-            <!-- ==========================================
+<!-- Sidebar Toggle Button -->
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<!-- Sidebar Navigation -->
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 1: תשתית מתמטית</strong>
+<span class="text-[0.8rem] leading-tight block">ביחידה זו נניח את התשתית המתמטית לקורס: נגדיר אלפבית, מחרוזות ושפות, נלמד על פעולות מתמטיות על שפות ועל כלי הוכחה בסיסיים כמו אינדוקציה והכלה דו-כיוונית.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="nav-group">
+<div class="nav-group-title">חלק 1: יסודות והגדרות</div>
+<!-- 1.1 Item -->
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-models-basics" onclick="showTab('models-basics')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🔤 1.1 אלפבית, מחרוזות</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('1_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('1_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<!-- 1.2 Item -->
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-models-operations" onclick="showTab('models-operations')" style="border: 0 !important; border-radius: 0 !important;">
+<span>⚙️ 1.2 פעולות מתמטיות</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('1_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('1_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<!-- 1.3 Item -->
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-models-proofs" onclick="showTab('models-proofs')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🛠️ 1.3 כלי הוכחה מתמטיים</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('1_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('1_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_2_automata.html">
+<span>ליחידה הבאה</span>
+<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div></aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto scroll-smooth bg-transparent relative">
+<div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+<!-- ==========================================
                  PART 1.1: BASICS
             =========================================== -->
-            <div id="models-basics" class="tab-content active">
-                <header class="mb-12 border-b pb-6">
-                    <div
-                        class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
+<div class="tab-content active" id="models-basics">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
                         חלק 1.1
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מושגי יסוד: אלפבית, מחרוזות ושפות
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מושגי יסוד: אלפבית, מחרוזות ושפות
                     </h2>
-                    <p class="text-xl text-slate-600 leading-relaxed">
+<p class="text-xl text-slate-600 leading-relaxed">
                         כדי להבין מה מחשבים מסוגלים לפתור, עלינו קודם כל להגדיר בצורה מתמטית וקפדנית את השפה שבה אנו
                         "מדברים" איתם. יחידה זו מניחה את היסודות לכל הקורס, ולהבנתן חשיבות קריטית בפתרון ממ"נים והוכחות
                         בהמשך.
                     </p>
-                </header>
-
-                <div class="bg-blue-50 border-r-4 border-blue-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
-                    <strong class="text-blue-800 font-black text-lg block mb-2">בונים שפה מאפס</strong>
+</header>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+<strong class="text-blue-800 font-black text-lg block mb-2">בונים שפה מאפס</strong>
                     תחשבו על שפות תכנות, או אפילו על השפה העברית. הכל מתחיל מאבני בניין בסיסיות שאנחנו קוראים להן "אותיות" (האלפבית). כשאנחנו מחברים כמה אותיות יחד, אנחנו יוצרים "מילה" (מחרוזת). וכשאנחנו אוספים הרבה מילים חוקיות לתוך מילון אחד, אנחנו בעצם מגדירים את ה"שפה" עצמה. המושגים הפורמליים שלמטה הם בדיוק זה – רק בייצוג מתמטי שמאפשר למחשב להבין אותם בצורה מושלמת ובלי מקום לבלבול.
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-4">
-                    <div class="concept-box border-l-4 border-blue-500">
-                        <h3 class="text-xl font-bold text-blue-900 mb-2">אלפבית ($\Sigma$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-4">
+<div class="concept-box border-l-4 border-blue-500">
+<h3 class="text-xl font-bold text-blue-900 mb-2">אלפבית ($\Sigma$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             קבוצה סופית ובלתי ריקה של סמלים (תווים). מתוך האלפבית אנו מרכיבים את כל שאר המושגים.
-                            <br><br><span
-                                class="font-mono bg-blue-50 px-2 py-1 rounded border border-blue-100 text-blue-800 text-base">דוגמה:
+                            <br/><br/><span class="font-mono bg-blue-50 px-2 py-1 rounded border border-blue-100 text-blue-800 text-base">דוגמה:
                                 $\Sigma = \{0, 1\}$ או $\Sigma = \{a, b, c\}$</span>
-                        </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-blue-500">
-                        <h3 class="text-xl font-bold text-blue-900 mb-2">מחרוזת / מילה ($w$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</p>
+</div>
+<div class="concept-box border-l-4 border-blue-500">
+<h3 class="text-xl font-bold text-blue-900 mb-2">מחרוזת / מילה ($w$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             סדרה סופית של סמלים הלקוחים מתוך האלפבית $\Sigma$. אורך המחרוזת $w$ מוגדר כמספר התווים שבה,
                             ומסומן כ-$|w|$.
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-blue-500">
-                        <h3 class="text-xl font-bold text-blue-900 mb-2">המחרוזת הריקה ($\epsilon$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</div>
+<div class="concept-box border-l-4 border-blue-500">
+<h3 class="text-xl font-bold text-blue-900 mb-2">המחרוזת הריקה ($\epsilon$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             מחרוזת מיוחדת שאין בה אף תו. אורכה הוא אפס: $|\epsilon| = 0$. היא משמשת כאיבר ניטרלי בפעולת
                             השרשור (כמו 0 בחיבור או 1 בכפל). לעולם לא רושמים $\epsilon$ כאיבר ב-$\Sigma$.
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-blue-500">
-                        <h3 class="text-xl font-bold text-blue-900 mb-2">שפה פורמלית ($L$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</div>
+<div class="concept-box border-l-4 border-blue-500">
+<h3 class="text-xl font-bold text-blue-900 mb-2">שפה פורמלית ($L$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             כל אוסף (קבוצה) של מחרוזות. קבוצת כל המחרוזות האפשריות מכל אורך אפשרי מעל אלפבית $\Sigma$
                             מסומנת כ-$\Sigma^*$. שפה היא פשוט תת-קבוצה $L \subseteq \Sigma^*$.
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-blue-500 col-span-1 md:col-span-2">
-                        <h3 class="text-xl font-bold text-blue-900 mb-2">חלקי מחרוזת: רישא, סיפא ותת-מילה</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+</div>
+<div class="concept-box border-l-4 border-blue-500 col-span-1 md:col-span-2">
+<h3 class="text-xl font-bold text-blue-900 mb-2">חלקי מחרוזת: רישא, סיפא ותת-מילה</h3>
+<p class="text-sm text-slate-700 leading-relaxed mb-3">
                             אם $w = rs$ אז $r$ היא <b>רישא (תחילית / prefix)</b> ו-$s$ היא <b>סיפא (סופית / suffix)</b> של $w$. שימו לב שלכל מילה $w$ יש בדיוק $|w|+1$ אופנים לחלוקה לרישא וסיפא (כולל המקרה שבו הרישא או הסיפא הן המחרוזת הריקה $\varepsilon$).
                         </p>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+<p class="text-sm text-slate-700 leading-relaxed">
                             אם $w = rts$ אז $t$ היא <b>תת-מילה (substring)</b> של $w$. למשל, "בני" היא תת-מילה של "אבטיח". 
-                            <br><br>
-                            <b>העמקה:</b> אם $|w| = n$ וכל התווים ב-$w$ שונים זה מזה, כמה תת-מילים יש ל-$w$?
+                            <br/><br/>
+<b>העמקה:</b> אם $|w| = n$ וכל התווים ב-$w$ שונים זה מזה, כמה תת-מילים יש ל-$w$?
                             נחלק לשלושה סוגים:
                             <ul class="list-disc list-inside mt-2 space-y-1">
-                                <li>תת-מילים באורך 0: רק אחת (המחרוזת הריקה $\varepsilon$).</li>
-                                <li>תת-מילים באורך 1: בדיוק $n$ (כל האותיות הבודדות).</li>
-                                <li>תת-מילים באורך 2 ומעלה: כל תת-מילה כזו מאופיינת בתו ההתחלתי ובתו הסופי שלה (שני אינדקסים שונים מתוך $n$). יש $\binom{n}{2}$ בחירות כאלה.</li>
-                            </ul>
+<li>תת-מילים באורך 0: רק אחת (המחרוזת הריקה $\varepsilon$).</li>
+<li>תת-מילים באורך 1: בדיוק $n$ (כל האותיות הבודדות).</li>
+<li>תת-מילים באורך 2 ומעלה: כל תת-מילה כזו מאופיינת בתו ההתחלתי ובתו הסופי שלה (שני אינדקסים שונים מתוך $n$). יש $\binom{n}{2}$ בחירות כאלה.</li>
+</ul>
                             בסך הכל נקבל: $\binom{n}{2} + n + 1$ תת-מילים!
                         </p>
-                    </div>
-                </div>
-
-                <div
-                    class="col-span-1 md:col-span-2 bg-amber-50 border border-amber-200 p-5 rounded-xl mb-10 text-amber-900 leading-relaxed shadow-sm">
-                    <strong>💡 נקודה שחשוב לזכור:</strong>
-                    סטודנטים רבים מתבלבלים בין <b>קבוצה ריקה</b> $\emptyset$ (שפה ללא מילים כלל, גודלה 0) לבין השפה
-                    <b>$\{\epsilon\}$</b> (שפה המכילה מילה אחת והיא המילה הריקה, גודלה 1). אלו דברים שונים לחלוטין!
-                    ההבדל ביניהם מהותי במיוחד כשעוסקים בפעולות שרשור (נראה זאת בחלק 1.2).
-                </div>
-
-                <!-- Simulator 1.1 -->
-                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-                    <div class="p-8 bg-slate-50 flex flex-col transition-all duration-500">
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-                            <!-- Left: Alphabet & Constraints -->
-                            <div class="space-y-6">
-                                <div>
-                                    <label class="block text-sm font-bold text-slate-700 mb-2">1. הגדר אלפבית $\Sigma$
+</div>
+</div>
+<div class="col-span-1 md:col-span-2 bg-rose-50 border-2 border-rose-300 p-6 rounded-xl mb-10 text-rose-900 leading-relaxed shadow-md">
+<strong class="text-lg block mb-3">⚠️ מלכודת קלאסית במבחנים: $\emptyset$ לעומת $\{\epsilon\}$</strong>
+<p class="mb-3">סטודנטים רבים מתבלבלים בין שני מושגים שנראים דומים אך שונים מהותית:</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="bg-white p-4 rounded-lg border border-rose-200">
+<div class="text-center font-mono font-black text-2xl text-rose-700 mb-2">$\emptyset$</div>
+<p class="text-sm"><b>השפה הריקה</b> — שפה שאין בה אף מחרוזת. גודלה (מספר האיברים) הוא <b>0</b>. אין בה את $\epsilon$, ואין בה שום דבר אחר.</p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-rose-200">
+<div class="text-center font-mono font-black text-2xl text-rose-700 mb-2">$\{\epsilon\}$</div>
+<p class="text-sm"><b>שפה עם איבר אחד</b> — שפה שמכילה מחרוזת אחת בדיוק, והיא המחרוזת הריקה. גודלה הוא <b>1</b>.</p>
+</div>
+</div>
+<p class="text-sm mb-2"><b>למה זה קריטי?</b> ההבדל מתגלה מיד כשמבצעים פעולות:</p>
+<ul class="list-disc list-inside text-sm space-y-1 mb-2">
+<li><b>שרשור:</b> $L \circ \emptyset = \emptyset$ (שרשור עם שפה ריקה "הורג" הכל — אין עם מי לשרשר!), אבל $L \circ \{\epsilon\} = L$ (שרשור עם המחרוזת הריקה לא משנה דבר).</li>
+<li><b>כוכב קלין:</b> $\emptyset^* = \{\epsilon\}$ (שימו לב! סגור קלין של השפה הריקה <b>אינו</b> ריק — הוא מכיל שרשור של 0 מילים, שזה $\epsilon$).</li>
+<li><b>$L^0$:</b> לכל שפה $L$ (כולל $\emptyset$), מתקיים $L^0 = \{\epsilon\}$.</li>
+</ul>
+</div>
+<!-- Simulator 1.1 -->
+<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+<div class="p-8 bg-slate-50 flex flex-col transition-all duration-500">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<!-- Left: Alphabet & Constraints -->
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2">1. הגדר אלפבית $\Sigma$
                                         (תווים מופרדים בפסיק):</label>
-                                    <input type="text" id="sim1-sigma" value="a, b, c"
-                                        class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm"
-                                        oninput="updateSim1()">
-                                    <div class="mt-4 text-center text-indigo-700 font-mono text-2xl bg-indigo-50/50 p-4 border border-indigo-100 rounded-xl shadow-sm"
-                                        id="sim1-sigma-display">
+<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm" id="sim1-sigma" oninput="updateSim1()" type="text" value="a, b, c"/>
+<div class="mt-4 text-center text-indigo-700 font-mono text-2xl bg-indigo-50/50 p-4 border border-indigo-100 rounded-xl shadow-sm" id="sim1-sigma-display">
                                         $\Sigma = \{ a, b, c \}$
                                     </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-sm font-bold text-slate-700 mb-2">2. אורך המחרוזת הרצויה
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-2">2. אורך המחרוזת הרצויה
                                         ($|w|$):</label>
-                                    <div
-                                        class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                                        <input type="range" id="sim1-len" min="0" max="10" value="5"
-                                            oninput="document.getElementById('len-val').innerText = this.value">
-                                        <span id="len-val"
-                                            class="font-mono font-black text-2xl w-8 text-center text-indigo-600">5</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Right: Generation Controls & Visual Result -->
-                            <div class="flex flex-col">
-                                <label class="block text-sm font-bold text-slate-700 mb-2">3. יצירת מילים מתוך
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<input id="sim1-len" max="10" min="0" oninput="document.getElementById('len-val').innerText = this.value" type="range" value="5"/>
+<span class="font-mono font-black text-2xl w-8 text-center text-indigo-600" id="len-val">5</span>
+</div>
+</div>
+</div>
+<!-- Right: Generation Controls & Visual Result -->
+<div class="flex flex-col">
+<label class="block text-sm font-bold text-slate-700 mb-2">3. יצירת מילים מתוך
                                     האלפבית:</label>
-                                <div class="flex gap-3 mb-4">
-                                    <button onclick="generateWordVisual()"
-                                        class="bg-indigo-600 hover:bg-indigo-700 text-white flex-1 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
-                                            fill="currentColor">
-                                            <path fill-rule="evenodd"
-                                                d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z"
-                                                clip-rule="evenodd" />
-                                        </svg>
+<div class="flex gap-3 mb-4">
+<button class="bg-indigo-600 hover:bg-indigo-700 text-white flex-1 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2" onclick="generateWordVisual()">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" fill-rule="evenodd"></path>
+</svg>
                                         יצירה אוטומטית
                                     </button>
-                                    <button onclick="generateEpsilonVisual()"
-                                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center text-xl font-mono"
-                                        title="צור מחרוזת ריקה">
+<button class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center text-xl font-mono" onclick="generateEpsilonVisual()" title="צור מחרוזת ריקה">
                                         ε
                                     </button>
-                                </div>
-
-                                <div class="sim-result flex-1 flex flex-col items-center justify-center text-center overflow-hidden relative"
-                                    id="sim1-word-area">
-                                    <div class="text-slate-400 font-medium text-sm mb-2">המחרוזת $w$ תופיע כאן</div>
-                                    <div id="sim1-tiles-container"
-                                        class="flex flex-wrap justify-center min-h-[60px] ltr items-center pb-2"></div>
-                                    <div id="sim1-math-result"
-                                        class="mt-4 text-indigo-600 font-bold opacity-0 transition-opacity duration-300 h-8">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <hr class="border-slate-200 my-8">
-
-                        <!-- Language Builder -->
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-4">4. בניית שפה חלקה ($L$) מעל
+</div>
+<div class="sim-result flex-1 flex flex-col items-center justify-center text-center overflow-hidden relative" id="sim1-word-area">
+<div class="text-slate-400 font-medium text-sm mb-2">המחרוזת $w$ תופיע כאן</div>
+<div class="flex flex-wrap justify-center min-h-[60px] ltr items-center pb-2" id="sim1-tiles-container"></div>
+<div class="mt-4 text-indigo-600 font-bold opacity-0 transition-opacity duration-300 h-8" id="sim1-math-result">
+</div>
+</div>
+</div>
+</div>
+<hr class="border-slate-200 my-8"/>
+<!-- Language Builder -->
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-4">4. בניית שפה חלקה ($L$) מעל
                                 האלפבית שבחרת:</label>
-                            <div class="flex gap-4 items-center">
-                                <button onclick="generateLanguageVisual()"
-                                    class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg">
+<div class="flex gap-4 items-center">
+<button class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg" onclick="generateLanguageVisual()">
                                     הצג את השפה $\Sigma^2$
                                 </button>
-                                <div class="text-sm text-slate-500">מציג את כל המילים באורך 2 המורכבות מהתווים שהזנת
+<div class="text-sm text-slate-500">מציג את כל המילים באורך 2 המורכבות מהתווים שהזנת
                                     למעלה.</div>
-                            </div>
-
-                            <div class="mt-6 bg-white border border-slate-200 p-6 rounded-xl shadow-sm min-h-[100px] flex flex-wrap gap-2 justify-center items-center"
-                                id="sim1-lang-result">
-                                <span class="text-slate-400">השפה השלמה תופיע כאן...</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-end items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('models-operations')"
-                        class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==========================================
+</div>
+<div class="mt-6 bg-white border border-slate-200 p-6 rounded-xl shadow-sm min-h-[100px] flex flex-wrap gap-2 justify-center items-center" id="sim1-lang-result">
+<span class="text-slate-400">השפה השלמה תופיע כאן...</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<div></div>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-operations')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==========================================
                  PART 1.2: OPERATIONS
             =========================================== -->
-            <div id="models-operations" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div
-                        class="inline-block px-4 py-1 bg-purple-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
+<div class="tab-content" id="models-operations">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-purple-600 text-white rounded-full font-bold text-sm mb-4 tracking-wider uppercase">
                         חלק 1.2
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">פעולות מתמטיות על שפות
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">פעולות מתמטיות על שפות
                     </h2>
-                    <p class="text-xl text-slate-600 leading-relaxed">
+<p class="text-xl text-slate-600 leading-relaxed">
                         ממש כפי שאריתמטיקה משתמשת בחיבור וכפל על מספרים, בתורת השפות אנו מבצעים פעולות על קבוצות של
                         מחרוזות. השליטה בפעולות אלו (חיתוך, איחוד, שרשור, סגורים והיפוך) היא קריטית לפתרון ממ"נים
                         והוכחות בהמשך.
                     </p>
-                </header>
-
-                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2">פעולות
+</header>
+<h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2">פעולות
                     בסיסיות (תורת הקבוצות)</h3>
-
-                <div class="bg-purple-50 border-r-4 border-purple-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
-                    <strong class="text-purple-800 font-black text-lg block mb-2">חיבור מילונים</strong>
+<div class="bg-purple-50 border-r-4 border-purple-500 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+<strong class="text-purple-800 font-black text-lg block mb-2">חיבור מילונים</strong>
                     "שפה" במודלים חישוביים היא בסך הכל קבוצה (אוסף) של מילים. לכן, הפעולות הכי טבעיות שאפשר לעשות על שפות הן פעולות של "תורת הקבוצות" הבסיסית. במקום לעבוד עם קבוצות של מספרים, אנחנו עובדים עם קבוצות של מילים. "איחוד" פירושו לקחת שני מילונים ולשפוך אותם לספר אחד ענק. "חיתוך" פירושו למצוא אילו מילים בדיוק מופיעות במקביל בשני המילונים. פשוט וקל!
                 </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">איחוד שפות ($L_1 \cup L_2$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+<h3 class="text-xl font-bold text-purple-900 mb-2">איחוד שפות ($L_1 \cup L_2$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             שפה המכילה כל מילה שנמצאת ב-$L_1$ <b>או</b> ב-$L_2$ (או בשתיהן).
-                            <br><br>
+                            <br/><br/>
                             $L_1 \cup L_2 = \{ w \mid w \in L_1 \text{ or } w \in L_2 \}$
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">חיתוך שפות ($L_1 \cap L_2$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</div>
+<div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+<h3 class="text-xl font-bold text-purple-900 mb-2">חיתוך שפות ($L_1 \cap L_2$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             שפה המכילה <b>רק</b> את המילים שנמצאות בו-זמנית גם ב-$L_1$ וגם ב-$L_2$. אם אין מילים
                             משותפות, נקבל קבוצה ריקה ($\emptyset$).
-                            <br><br>
+                            <br/><br/>
                             $L_1 \cap L_2 = \{ w \mid w \in L_1 \text{ and } w \in L_2 \}$
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">הפרש שפות ($L_1 \setminus L_2$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</div>
+<div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+<h3 class="text-xl font-bold text-purple-900 mb-2">הפרש שפות ($L_1 \setminus L_2$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             שפה המכילה את כל המילים שנמצאות ב-$L_1$ <b>אך לא</b> נמצאות ב-$L_2$.
-                            <br><br>
+                            <br/><br/>
                             $L_1 \setminus L_2 = \{ w \mid w \in L_1 \text{ and } w \notin L_2 \}$
                         </p>
-                    </div>
-                </div>
-
-                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2 mt-4">
+</div>
+</div>
+<h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-purple-200 inline-block pb-2 mt-4">
                     פעולות ייחודיות לשפות פורמליות</h3>
-
-                <div class="bg-purple-50 border-r-4 border-purple-600 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
-                    <strong class="text-purple-800 font-black text-lg block mb-2">כפל והדבקה של מילים</strong>
+<div class="bg-purple-50 border-r-4 border-purple-600 p-5 mb-8 rounded-l-xl text-slate-700 shadow-sm">
+<strong class="text-purple-800 font-black text-lg block mb-2">כפל והדבקה של מילים</strong>
                     אם עד עכשיו עבדנו רק ברמת ה"מילונים", הפעולות הבאות נכנסות ממש <b>לתוך המילים עצמן</b>. שרשור (Concatenation) זו פעולת ה"הדבקה" – אנחנו לוקחים מילה מהמילון הראשון, ומדביקים לה לזנב מילה מהמילון השני כדי לייצר מילה חדשה לחלוטין וארוכה יותר. ומכאן, "סגור קליני" (הכוכב המפורסם) הוא פשוט שרשור של שפה לעצמה שוב ושוב, כמה פעמים שרק נרצה (כולל 0 פעמים, מה שיוצר את המילה הריקה $\epsilon$).
                 </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">שרשור (Concatenation) - $L_1 \circ L_2$</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<h3 class="text-xl font-bold text-purple-900 mb-2">שרשור (Concatenation) - $L_1 \circ L_2$</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             מייצר שפה חדשה, בה כל מילה מורכבת מחיבור (הדבקה) של מילה מ-$L_1$ עם מילה מ-$L_2$. שימו לב
                             שסדר השרשור משנה! ($L_1 \circ L_2 \neq L_2 \circ L_1$).
-                            <br><br>
+                            <br/><br/>
                             $L_1 \circ L_2 = \{ w_1 w_2 \mid w_1 \in L_1, w_2 \in L_2 \}$
                         </p>
-                        <div class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm">
-                            <ul class="list-disc list-inside text-sm text-purple-800 font-medium">
-                                <li>$L \circ \{\epsilon\} = L$ (איבר ניטרלי)</li>
-                                <li>$L \circ \emptyset = \emptyset$ (איפוס)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">היפוך שפה (Reversal) - $L^R$</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+<div class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm">
+<ul class="list-disc list-inside text-sm text-purple-800 font-medium">
+<li>$L \circ \{\epsilon\} = L$ (איבר ניטרלי)</li>
+<li>$L \circ \emptyset = \emptyset$ (איפוס)</li>
+</ul>
+</div>
+</div>
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<h3 class="text-xl font-bold text-purple-900 mb-2">היפוך שפה (Reversal) - $L^R$</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             השפה המתקבלת מלקיחת כל מילה בשפה המקורית $L$, והפיכת סדר האותיות שבה.
-                            <br><br>
+                            <br/><br/>
                             $L^R = \{ w^R \mid w \in L \}$
                         </p>
-                        <div
-                            class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm text-sm text-slate-600">
+<div class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm text-sm text-slate-600">
                             לדוגמה: אם $L = \{ab, baa\}$, אז $L^R = \{ba, aab\}$.
                         </div>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">סגור קליני ($L^*$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
+</div>
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<h3 class="text-xl font-bold text-purple-900 mb-2">סגור קליני ($L^*$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
                             איחוד כל חזקות השרשור של השפה מ-0 ועד אינסוף.
-                            <br>
-                            $L^* = L^0 \cup L^1 \cup L^2 \dots$<br><br>
+                            <br/>
+                            $L^* = L^0 \cup L^1 \cup L^2 \dots$<br/><br/>
                             הסגור הקליני <b>תמיד יכיל את $\epsilon$</b> מכיוון ש-$L^0 = \{\epsilon\}$. גם אם נפעיל אותו
                             על שפה ריקה: $\emptyset^* = \{\epsilon\}$.
                         </p>
-                    </div>
-
-                    <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
-                        <h3 class="text-xl font-bold text-purple-900 mb-2">סגור חיובי ($L^+$)</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">
-                            איחוד כל החזקות <b>החל מ-1</b> (ללא חזקת אפס).<br>
-                            $L^+ = L^1 \cup L^2 \cup L^3 \dots$<br><br>
+</div>
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<h3 class="text-xl font-bold text-purple-900 mb-2">סגור חיובי ($L^+$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
+                            איחוד כל החזקות <b>החל מ-1</b> (ללא חזקת אפס).<br/>
+                            $L^+ = L^1 \cup L^2 \cup L^3 \dots$<br/><br/>
                             הסגור החיובי יכיל את $\epsilon$ <b>רק אם</b> היא כבר הייתה קיימת בשפת המקור. מתקיים הקשר:
                             $L^* = L^+ \cup \{\epsilon\}$.
                         </p>
-                    </div>
-                </div>
-
-                <!-- Simulator 1.2 -->
-                <div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-                    <div class="p-8 bg-white transition-all duration-500">
-                        <div
-                            class="bg-blue-50 border border-blue-100 text-blue-800 text-sm p-4 rounded-xl mb-8 flex items-start gap-3">
-                            <span class="text-xl">💡</span>
-                            <p>הזן מילים מופרדות בפסיק. השתמש באות <b>e</b> (או <b>ε</b>) עבור המילה הריקה. השתמש
+</div>
+</div>
+<!-- Simulator 1.2 -->
+<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+<div class="p-8 bg-white transition-all duration-500">
+<div class="bg-blue-50 border border-blue-100 text-blue-800 text-sm p-4 rounded-xl mb-8 flex items-start gap-3">
+<span class="text-xl">💡</span>
+<p>הזן מילים מופרדות בפסיק. השתמש באות <b>e</b> (או <b>ε</b>) עבור המילה הריקה. השתמש
                                 ב-<b>0</b> לשפה ריקה $\emptyset$. שימו לב לתוצאות המשתנות, במיוחד בפעולות חיתוך ושרשור
                                 מול קבוצה ריקה - אלו דקויות תיאורטיות חשובות להבנת מודלים חישוביים.</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
-                                <label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-                                    <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 1</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
+<label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 1</span>
                                     $L_1 =$
                                 </label>
-                                <input type="text" id="sim2-l1" value="ab, baa"
-                                    class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-indigo-700">
-                            </div>
-                            <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
-                                <label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-                                    <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 2</span>
+<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-indigo-700" id="sim2-l1" type="text" value="ab, baa"/>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
+<label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 2</span>
                                     $L_2 =$
                                 </label>
-                                <input type="text" id="sim2-l2" value="a, ab, e"
-                                    class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-purple-700">
-                            </div>
-                        </div>
-
-                        <div
-                            class="bg-slate-100 rounded-2xl p-2 mb-8 inline-flex flex-wrap gap-2 justify-center w-full shadow-sm border border-slate-200">
-                            <button onclick="calcOpVisual('union')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-purple-700" id="sim2-l2" type="text" value="a, ab, e"/>
+</div>
+</div>
+<div class="bg-slate-100 rounded-2xl p-2 mb-8 inline-flex flex-wrap gap-2 justify-center w-full shadow-sm border border-slate-200">
+<button class="flex-1 min-w-[120px] bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('union')">$L_1
                                 \cup L_2$</button>
-                            <button onclick="calcOpVisual('intersect')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+<button class="flex-1 min-w-[120px] bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('intersect')">$L_1
                                 \cap L_2$</button>
-                            <button onclick="calcOpVisual('diff')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+<button class="flex-1 min-w-[120px] bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('diff')">$L_1
                                 \setminus L_2$</button>
-                            <button onclick="calcOpVisual('concat')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1
+<button class="flex-1 min-w-[120px] bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('concat')">$L_1
                                 \circ L_2$</button>
-                            <button onclick="calcOpVisual('reverse')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-pink-50 text-slate-700 hover:text-pink-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^R$</button>
-                            <button onclick="calcOpVisual('power2')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^2$</button>
-                            <button onclick="calcOpVisual('star')"
-                                class="flex-1 min-w-[120px] bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5">$L_1^*$</button>
-                        </div>
-
-                        <!-- Result Display Panel -->
-                        <div
-                            class="relative bg-slate-800 rounded-2xl p-6 min-h-[160px] shadow-lg border border-slate-700 flex flex-col justify-center items-center overflow-hidden">
-                            <div class="absolute inset-0 opacity-10 pointer-events-none"
-                                style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
-                            </div>
-
-                            <div id="sim2-op-label" class="text-slate-400 font-mono text-sm mb-4 absolute top-4 left-4">
+<button class="flex-1 min-w-[120px] bg-white hover:bg-pink-50 text-slate-700 hover:text-pink-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('reverse')">$L_1^R$</button>
+<button class="flex-1 min-w-[120px] bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('power2')">$L_1^2$</button>
+<button class="flex-1 min-w-[120px] bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('star')">$L_1^*$</button>
+</div>
+<!-- Result Display Panel -->
+<div class="relative bg-slate-800 rounded-2xl p-6 min-h-[160px] shadow-lg border border-slate-700 flex flex-col justify-center items-center overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
+</div>
+<div class="text-slate-400 font-mono text-sm mb-4 absolute top-4 left-4" id="sim2-op-label">
                                 ממתין לפעולה...</div>
-
-                            <div id="sim2-result-tiles"
-                                class="flex flex-wrap justify-center items-center gap-3 z-10 w-full">
-                                <span class="text-slate-500 font-medium text-lg">בחר פעולה מהתפריט למעלה כדי לראות את
+<div class="flex flex-wrap justify-center items-center gap-3 z-10 w-full" id="sim2-result-tiles">
+<span class="text-slate-500 font-medium text-lg">בחר פעולה מהתפריט למעלה כדי לראות את
                                     שפת התוצאה</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('models-basics')"
-                        class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-
-                    <button onclick="showTab('models-proofs')"
-                        class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 1.3 Mathematical Proof Tools -->
-            <div id="models-proofs" class="tab-content">
-                <div class="mb-12">
-                    <h2 class="text-4xl font-black text-slate-800 mb-6 tracking-tight">כלי הוכחה מתמטיים <span class="text-indigo-600">🛠️</span></h2>
-                    <p class="text-xl text-slate-600 leading-relaxed max-w-3xl">
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-basics')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-proofs')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- 1.3 Mathematical Proof Tools -->
+<div class="tab-content" id="models-proofs">
+<div class="mb-12">
+<h2 class="text-4xl font-black text-slate-800 mb-6 tracking-tight">כלי הוכחה מתמטיים <span class="text-indigo-600">🛠️</span></h2>
+<p class="text-xl text-slate-600 leading-relaxed max-w-3xl">
                         כדי להוכיח טענות על שפות ואוטומטים נצטרך ארגז כלים מתמטי. הכלים המרכזיים בקורס הם <b>הכלה דו-כיוונית</b> ו<b>אינדוקציה מתמטית על מחרוזות</b>.
                     </p>
-                </div>
-
-                <!-- Double Inclusion -->
-                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-indigo-200 inline-block pb-2">1. הכלה דו-כיוונית (Double Inclusion)</h3>
-                
-                <div class="theory-box">
-                    <p class="mb-4">
+</div>
+<!-- Double Inclusion -->
+<h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-indigo-200 inline-block pb-2">1. הכלה דו-כיוונית (Double Inclusion)</h3>
+<div class="theory-box">
+<p class="mb-4">
                         כאשר נרצה להוכיח ששתי שפות (או שתי קבוצות) $L_A$ ו-$L_B$ הן שוות, כלומר $L_A = L_B$, עלינו להוכיח שני כיוונים:
                     </p>
-                    <ul class="list-none space-y-3 font-medium text-slate-800 mb-6">
-                        <li class="flex items-center gap-3">
-                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-lg text-sm shrink-0">כיוון 1 ($\subseteq$)</span> 
-                            <span>נוכיח ש-$L_A \subseteq L_B$. כלומר, לכל מילה $w \in L_A$, נוכיח שבהכרח $w \in L_B$.</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-lg text-sm shrink-0">כיוון 2 ($\supseteq$)</span> 
-                            <span>נוכיח ש-$L_A \supseteq L_B$. כלומר, לכל מילה $w \in L_B$, נוכיח שבהכרח $w \in L_A$.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="concept-box border-l-4 border-indigo-500 bg-white shadow-md">
-                    <h3 class="text-xl font-bold text-indigo-900 mb-2">דוגמה להוכחה בהכלה דו-כיוונית</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+<ul class="list-none space-y-3 font-medium text-slate-800 mb-6">
+<li class="flex items-center gap-3">
+<span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-lg text-sm shrink-0">כיוון 1 ($\subseteq$)</span>
+<span>נוכיח ש-$L_A \subseteq L_B$. כלומר, לכל מילה $w \in L_A$, נוכיח שבהכרח $w \in L_B$.</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-lg text-sm shrink-0">כיוון 2 ($\supseteq$)</span>
+<span>נוכיח ש-$L_A \supseteq L_B$. כלומר, לכל מילה $w \in L_B$, נוכיח שבהכרח $w \in L_A$.</span>
+</li>
+</ul>
+</div>
+<div class="concept-box border-l-4 border-indigo-500 bg-white shadow-md">
+<h3 class="text-xl font-bold text-indigo-900 mb-2">דוגמה להוכחה בהכלה דו-כיוונית</h3>
+<p class="text-sm text-slate-700 leading-relaxed mb-4">
                         נוכיח שעבור כל שפה $L$, מתקיים: $L \circ \{\epsilon\} = L$.
                     </p>
-                    
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
-                        <h4 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">כיוון ראשון: $L \circ \{\epsilon\} \subseteq L$</h4>
-                        <p class="text-sm text-slate-700">
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+<h4 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">כיוון ראשון: $L \circ \{\epsilon\} \subseteq L$</h4>
+<p class="text-sm text-slate-700">
                             תהי מילה $w \in L \circ \{\epsilon\}$. לפי הגדרת שרשור שפות, קיימות מילים $w_1 \in L$ ו-$w_2 \in \{\epsilon\}$ כך ש-$w = w_1 w_2$.
                             היות ש-$w_2 \in \{\epsilon\}$, בהכרח $w_2 = \epsilon$.
-                            לכן $w = w_1 \epsilon = w_1$. מכיוון ש-$w_1 \in L$, הרי ש-$w \in L$.<br>
+                            לכן $w = w_1 \epsilon = w_1$. מכיוון ש-$w_1 \in L$, הרי ש-$w \in L$.<br/>
                             מסקנה: $L \circ \{\epsilon\} \subseteq L$.
                         </p>
-                    </div>
-
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                        <h4 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">כיוון שני: $L \subseteq L \circ \{\epsilon\}$</h4>
-                        <p class="text-sm text-slate-700">
+</div>
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+<h4 class="font-bold text-slate-800 mb-2 text-sm border-b pb-1">כיוון שני: $L \subseteq L \circ \{\epsilon\}$</h4>
+<p class="text-sm text-slate-700">
                             תהי מילה $w \in L$. נוכל לכתוב אותה בצורה: $w = w \epsilon$.
                             מכיוון ש-$w \in L$ ו-$\epsilon \in \{\epsilon\}$, הרי שהשרשור $w \epsilon$ שייך לקבוצה $L \circ \{\epsilon\}$.
-                            לכן, $w \in L \circ \{\epsilon\}$.<br>
+                            לכן, $w \in L \circ \{\epsilon\}$.<br/>
                             מסקנה: $L \subseteq L \circ \{\epsilon\}$.
                         </p>
-                    </div>
-                </div>
-
-                <!-- Induction on Strings -->
-                <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-indigo-200 inline-block pb-2 mt-8">2. אינדוקציה מתמטית על מחרוזות</h3>
-                
-                <div class="theory-box">
-                    <p class="mb-4">
+</div>
+</div>
+<!-- Induction on Strings -->
+<h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-indigo-200 inline-block pb-2 mt-8">2. אינדוקציה מתמטית על מחרוזות</h3>
+<div class="theory-box">
+<p class="mb-4">
                         אינדוקציה מתמטית משמשת להוכחת טענות עבור כל המחרוזות בשפה (הוכחה על אינסוף איברים). בקורס נשתמש לרוב באינדוקציה על <b>אורך המחרוזת</b> $|w|$.
                     </p>
-                    <ol class="list-decimal list-inside space-y-3 font-medium text-slate-800">
-                        <li>
-                            <b class="text-indigo-700">בסיס האינדוקציה:</b> מוכיחים את הטענה עבור המחרוזת הקצרה ביותר. בדרך כלל עבור $|w|=0$, כלומר מראים שהטענה מתקיימת עבור מחרוזת ריקה $w=\epsilon$.
+<ol class="list-decimal list-inside space-y-3 font-medium text-slate-800">
+<li>
+<b class="text-indigo-700">בסיס האינדוקציה:</b> מוכיחים את הטענה עבור המחרוזת הקצרה ביותר. בדרך כלל עבור $|w|=0$, כלומר מראים שהטענה מתקיימת עבור מחרוזת ריקה $w=\epsilon$.
                         </li>
-                        <li>
-                            <b class="text-indigo-700">הנחת האינדוקציה:</b> מניחים שהטענה נכונה עבור כל מחרוזת באורך מסוים $n$ (כלומר, עבור כל $w$ כך ש-$|w|=n$).
+<li>
+<b class="text-indigo-700">הנחת האינדוקציה:</b> מניחים שהטענה נכונה עבור כל מחרוזת באורך מסוים $n$ (כלומר, עבור כל $w$ כך ש-$|w|=n$).
                         </li>
-                        <li>
-                            <b class="text-indigo-700">צעד האינדוקציה:</b> מוכיחים שהטענה נכונה עבור מחרוזת באורך $n+1$. עושים זאת על ידי ייצוג המחרוזת כ-$w = x\sigma$, כאשר $x$ היא מחרוזת מאורך $n$ שעליה אפשר להפעיל את הנחת האינדוקציה, ו-$\sigma \in \Sigma$ היא אות בודדת (האות האחרונה במחרוזת).
+<li>
+<b class="text-indigo-700">צעד האינדוקציה:</b> מוכיחים שהטענה נכונה עבור מחרוזת באורך $n+1$. עושים זאת על ידי ייצוג המחרוזת כ-$w = x\sigma$, כאשר $x$ היא מחרוזת מאורך $n$ שעליה אפשר להפעיל את הנחת האינדוקציה, ו-$\sigma \in \Sigma$ היא אות בודדת (האות האחרונה במחרוזת).
                         </li>
-                    </ol>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('models-operations')" class="nav-btn-prev flex items-center gap-2 text-slate-500 hover:text-blue-600 font-bold transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-
-                    <a href="module_2_automata.html" class="nav-btn-next flex items-center gap-2 text-blue-600 hover:text-blue-800 font-bold transition-colors">
-                        <span>הבא למודול 2</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Questions Modal -->
-    <div id="questions-modal"
-        class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
-        <div class="bg-white w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform"
-            id="modal-container">
-            <!-- Close Button -->
-            <button onclick="closeModal()"
-                class="absolute top-6 left-6 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 w-10 h-10 rounded-full flex items-center justify-center transition-colors z-20 shadow-sm border border-slate-200">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
-                    stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-
-            <!-- Modal Header -->
-            <div class="bg-slate-50 p-8 border-b border-slate-200 sticky top-0 z-10">
-                <div class="flex items-center gap-3 mb-2">
-                    <div
-                        class="w-10 h-10 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center font-bold text-xl shadow-sm border border-rose-200">
-                        ?</div>
-                    <h2 id="modal-title" class="text-3xl font-black text-slate-800">תרגול שאלות הבנה</h2>
-                </div>
-                <p id="modal-subtitle" class="text-slate-500 font-medium text-lg pr-14">בחן את עצמך</p>
-            </div>
-
-            <!-- Modal Body (Scrollable) -->
-            <div id="modal-content" class="p-8 overflow-y-auto flex-1 dark-scroll bg-slate-50/50">
-                <!-- Questions injected here by JS -->
-            </div>
-        </div>
-    </div>
-
-    <script>
+</ol>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-operations')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_2_automata.html'">
+<span>הבא לחלק 2</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Background and Container for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-[90vw] md:w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300" id="modal-container">
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-rose-100 text-rose-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">?</div>
+<div>
+<h2 class="text-3xl font-black text-slate-800 tracking-tight" id="modal-title">תרגול שאלות הבנה אקדמית</h2>
+<p class="text-slate-500 font-medium" id="modal-subtitle">פרק X</p>
+</div>
+</div>
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-3xl mx-auto pb-10" id="q-content">
+<!-- Question injected here -->
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 border-t border-slate-100 bg-white flex justify-between items-center z-10">
+<button class="px-6 py-2 rounded-xl text-slate-500 font-bold hover:bg-slate-100 transition-colors opacity-50 cursor-not-allowed" id="btn-modal-prev" onclick="prevQuestion()">
+                    הקודם
+                </button>
+<div class="flex gap-1" id="q-dots"></div>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">
+                    הבא
+                </button>
+</div>
+</div>
+</div>
+<script>
         // --- Navigation ---
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
@@ -1265,104 +1227,133 @@
         };
 
         // --- Modal Logic ---
-        function openModal(sectionId, title) {
-            const modal = document.getElementById('questions-modal');
-            const container = document.getElementById('modal-container');
-            const data = questionsData[sectionId];
+        let currentSectionId = '';
+        let currentQuestionIndex = 0;
 
-            document.getElementById('modal-title').innerText = data.title;
-            document.getElementById('modal-subtitle').innerText = data.subtitle;
-
-            const content = document.getElementById('modal-content');
-            content.innerHTML = ''; // clear
-
-            data.questions.forEach((q, qIndex) => {
-                const qCard = document.createElement('div');
-                qCard.className = 'q-card';
-                qCard.id = `q-${q.id}`;
-
-                let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${q.q}</h3><div class="space-y-3">`;
-
-                if (q.type === 'deep_dive') {
-                    const cleanExp = q.exp.replace(/'/g, "\\'");
-                    html += `<button onclick="answerDeepDive('q-${q.id}', '${cleanExp}')" class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
-                } else {
-                    q.opts.forEach((opt, optIndex) => {
-                        const isCorrect = (optIndex === q.ans);
-                        const cleanExp = q.exps[optIndex].replace(/'/g, "\\'");
-                        html += `<button onclick="answerModalQuestion('q-${q.id}', ${optIndex}, ${isCorrect}, '${cleanExp}')" class="q-option">`;
-                        html += String.fromCharCode(1488 + optIndex) + ') ' + opt;
-                        html += `</button>`;
-                    });
-                }
-
-                html += `</div><div class="q-feedback"></div>`;
-                qCard.innerHTML = html;
-                content.appendChild(qCard);
-            });
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            // Trigger reflow for transition
-            void modal.offsetWidth;
-            modal.classList.remove('opacity-0');
-            container.classList.remove('scale-95');
-
-            if (window.MathJax) { MathJax.typesetPromise([content, document.getElementById('modal-title')]); }
+        function openModal(sectionId) {
+            try {
+                currentSectionId = sectionId;
+                currentQuestionIndex = 0;
+                
+                document.getElementById('modal-title').innerText = questionsData[sectionId].title;
+                document.getElementById('modal-subtitle').innerText = questionsData[sectionId].subtitle;
+                
+                const modal = document.getElementById('questions-modal');
+                const container = document.getElementById('modal-container');
+                
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+                void modal.offsetWidth; // reflow
+                modal.classList.remove('opacity-0'); container.classList.remove('scale-95');
+                
+                renderQuestion();
+            } catch (err) { console.error("Modal open error:", err); }
         }
 
         function closeModal() {
-            const modal = document.getElementById('questions-modal');
-            const container = document.getElementById('modal-container');
-
-            modal.classList.add('opacity-0');
-            container.classList.add('scale-95');
-
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 300); // match duration
+            try {
+                const modal = document.getElementById('questions-modal');
+                const container = document.getElementById('modal-container');
+                
+                modal.classList.add('opacity-0'); container.classList.add('scale-95');
+                setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+            } catch (err) { console.error("Modal close error:", err); }
         }
 
-        function answerModalQuestion(cardId, optionIndex, isCorrect, explanation) {
-            const container = document.getElementById(cardId);
-            const options = container.querySelectorAll('.q-option');
-            const feedback = container.querySelector('.q-feedback');
-
-            if (isCorrect) {
-                // Correct answer: disable all, highlight correct
-                options.forEach((opt, idx) => {
-                    opt.disabled = true;
-                    if (idx === optionIndex) {
-                        opt.classList.remove('incorrect');
-                        opt.classList.add('correct');
-                    }
-                });
-                feedback.className = 'q-feedback show-correct';
-                feedback.innerHTML = `<strong>נכון מאוד!</strong><br>${explanation}`;
+        function renderQuestion() {
+            const data = questionsData[currentSectionId];
+            const qData = data.questions[currentQuestionIndex];
+            
+            document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
+            
+            let html = `
+                <div class="q-card shadow-sm">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 leading-tight">${qData.q}</h3>
+                    <div class="space-y-3" id="options-container">
+            `;
+            
+            if (qData.type === 'deep_dive') {
+                html += `<button class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2" onclick="showDeepDiveAnswer()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
             } else {
-                // Incorrect answer: mark this one as incorrect, leave others enabled
-                const selectedOpt = options[optionIndex];
-                selectedOpt.disabled = true;
-                selectedOpt.classList.add('incorrect');
-
-                feedback.className = 'q-feedback show-incorrect';
-                feedback.innerHTML = `<strong>תשובה שגויה.</strong><br>${explanation}`;
+                qData.opts.forEach((opt, idx) => {
+                    html += `<button class="q-option" id="opt-${idx}" onclick="selectAnswer(${idx})">${String.fromCharCode(1488 + idx)}. ${opt}</button>`;
+                });
+            }
+            
+            html += `</div><div id="q-feedback" class="q-feedback"></div></div>`;
+            document.getElementById('q-content').innerHTML = html;
+            
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise().catch(e => console.log(e));
             }
 
-            if (window.MathJax) { MathJax.typesetPromise([feedback]); }
+            const btnPrev = document.getElementById('btn-modal-prev');
+            const btnNext = document.getElementById('btn-modal-next');
+            
+            if(currentQuestionIndex === 0) {
+                btnPrev.classList.add('opacity-50', 'cursor-not-allowed'); btnPrev.disabled = true;
+            } else {
+                btnPrev.classList.remove('opacity-50', 'cursor-not-allowed'); btnPrev.disabled = false;
+            }
+
+            if(currentQuestionIndex === data.questions.length - 1) {
+                btnNext.innerText = 'סיום'; btnNext.className = "px-6 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors shadow-sm";
+            } else {
+                btnNext.innerText = 'הבא'; btnNext.className = "px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm";
+            }
+            renderDots(data.questions.length);
         }
 
-        function answerDeepDive(cardId, explanation) {
-            const container = document.getElementById(cardId);
-            const btn = container.querySelector('button');
-            const feedback = container.querySelector('.q-feedback');
+        function renderDots(total) {
+            let html = '';
+            for(let i=0; i<total; i++) {
+                html += `<div class="w-2.5 h-2.5 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-200'}"></div>`;
+            }
+            document.getElementById('q-dots').innerHTML = html;
+        }
 
-            btn.style.display = 'none';
-            feedback.className = 'q-feedback show-correct';
-            feedback.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${explanation}`;
+        function showDeepDiveAnswer() {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const feedbackEl = document.getElementById('q-feedback');
+            document.getElementById('options-container').innerHTML = '';
+            feedbackEl.className = 'q-feedback show-correct';
+            feedbackEl.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${qData.exp}`;
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
 
-            if (window.MathJax) { MathJax.typesetPromise([feedback]); }
+        function selectAnswer(selectedIndex) {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === qData.ans);
+            const feedbackEl = document.getElementById('q-feedback');
+            const clickedBtn = document.getElementById('opt-' + selectedIndex);
+            let specificFeedback = qData.exps[selectedIndex];
+
+            if(isCorrect) {
+                clickedBtn.classList.remove('incorrect');
+                clickedBtn.classList.add('correct');
+                feedbackEl.className = 'q-feedback show-correct';
+                feedbackEl.innerHTML = `<strong>כל הכבוד!</strong> ${specificFeedback}`;
+            } else {
+                clickedBtn.classList.remove('correct');
+                clickedBtn.classList.add('incorrect');
+                feedbackEl.className = 'q-feedback show-incorrect';
+                feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
+            }
+            
+            if(window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function nextQuestion() {
+            if(currentQuestionIndex < questionsData[currentSectionId].questions.length - 1) {
+                currentQuestionIndex++; renderQuestion();
+            } else { closeModal(); }
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); }
         }
 
 
@@ -1604,6 +1595,40 @@
             updateSim1();
         });
     </script>
-</body>
+<script src="questions_module_1.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_1']) {
+                const modData = window.COURSE_QUESTIONS['module_1'];
+                for (let key in modData) {
+                    if (!questionsData[key]) {
+                        questionsData[key] = { title: "תרגול שאלות", subtitle: "פרק " + key, questions: [] };
+                    }
+                    questionsData[key].questions = [];
 
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[key].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[key].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+</body>
 </html>

@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מודול 8: אפילוג והיררכיית השפות - למידה מעמיקה</title>
-
-    <!-- Google Fonts Heebo -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 8: אפילוג והיררכיית השפות - למידה מעמיקה</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -28,14 +27,12 @@
             }
         }
     </script>
-
-    <!-- MathJax for rendering math symbols -->
-    <script>
+<!-- MathJax for rendering math symbols -->
+<script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-    <style>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -46,24 +43,12 @@
         .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .nav-group-title {
-            font-size: 0.75rem; font-weight: 800; color: #64748b;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            margin-bottom: 0.5rem; margin-top: 1.5rem;
-        }
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
 
-        .nav-btn {
-            display: block; width: 100%; text-align: right;
-            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
-            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
-        }
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
 
-        .nav-btn:hover { background-color: #1e293b; color: #fff; }
-        .nav-btn.active-nav {
-            background-color: #2563eb; color: #fff; font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            border-right: 4px solid #60a5fa;
-        }
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
 
         .concept-box {
             background: #ffffff; padding: 2rem; border-radius: 1rem;
@@ -84,9 +69,48 @@
 
         aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
         .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
-        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
-        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
 
         /* Hierarchy Visualizer */
         .layer {
@@ -112,206 +136,236 @@
         .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
         .show-correct { display: block; background: #d1fae5; color: #065f46; }
         .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
-    </style>
-    <script src="theme-manager.js"></script>
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
 </head>
-
 <body class="flex h-screen overflow-hidden text-slate-800">
-
-    <button id="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" class="absolute top-4 right-[21rem] z-50 bg-slate-800 text-white p-2 rounded-full shadow-lg hover:bg-slate-700 focus:outline-none flex items-center justify-center w-10 h-10">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-    </button>
-
-    <aside class="w-80 bg-slate-900 text-slate-300 flex-shrink-0 h-full overflow-y-auto relative z-40 shadow-2xl">
-        <div class="p-6">
-            <h1 class="text-2xl font-black text-white mb-2 tracking-tight">מודלים חישוביים</h1>
-            <p class="text-sm text-slate-400 mb-8 font-medium">למידה אינטראקטיבית</p>
-
-            <div class="space-y-1">
-                <div class="nav-group-title">חלק 8: אפילוג וסיכום</div>
-                
-                <div class="flex gap-2 items-stretch mb-2">
-                    <button onclick="showTab('module-8-1')" id="btn-module-8-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
-                        <span>🌌 8.1 המילון הוויזואלי להיררכיה</span>
-                    </button>
-                    <button onclick="openModal('8_1')" title="תרגול אמריקאי מסכם" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-8-2')" id="btn-module-8-2" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🎓 8.2 סיכום הקורס ומבט קדימה</span>
-                    </button>
-                </div>
-            </div>
-            
-            <div class="mt-10 space-y-2">
-                <a href="module_7_complexity.html" class="block text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 7 (סיבוכיות)</a>
-                <a href="index.html" class="block text-center text-sm text-blue-400 hover:text-blue-300 underline font-bold mt-2">חזור לעמוד הראשי (אינדקס)</a>
-            </div>
-        </div>
-    </aside>
-
-    <main class="flex-1 overflow-y-auto relative">
-        <div class="max-w-5xl mx-auto p-12 pb-32">
-            
-            <!-- ==============================
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 8: אפילוג והעשרה</strong>
+<span class="text-[0.8rem] leading-tight block">סיכום המבט על תורת החישוב וסיבוכיות: מבט על נושאים מתקדמים, השערת P=NP וההשפעה של מודלים מורכבים יותר על מדעי המחשב.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="space-y-1">
+<div class="nav-group-title">חלק 8: אפילוג וסיכום</div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-8-1" onclick="showTab('module-8-1')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🌌 8.1 המילון הוויזואלי להיררכיה</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('8_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('8_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex gap-2 items-stretch mb-2 mt-4">
+<button class="nav-btn flex-1 !mb-0 !pr-4" id="btn-module-8-2" onclick="showTab('module-8-2')">
+<span>🎓 8.2 סיכום הקורס ומבט קדימה</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_7_complexity.html">
+<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>ליחידה הקודמת</span>
+</a>
+</div></aside>
+<main class="flex-1 overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-12 pb-32">
+<!-- ==============================
                  TAB 8.1: Visual Dictionary
                  ============================== -->
-            <div id="module-8-1" class="tab-content active">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 8.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">המילון הוויזואלי: היררכיית השפות המלאה</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">התמונה הגדולה</h3>
-                    <p class="mb-4">במהלך הקורס למדנו על מגוון רחב של מחלקות שפות (ממחלקת הרגולריות ועד למחלקות הבלתי ניתנות לזיהוי לחלוטין). כעת, נחבר הכל לתמונה אחת גדולה. לחץ על כל מחלקה בדיאגרמה כדי לקבל סיכום של ההגדרות, המודלים והשפות המאפיינות אותה.</p>
-                </div>
-
-                <!-- Hierarchy Visualizer -->
-                <div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8 flex flex-col md:flex-row gap-8">
-                    
-                    <!-- Diagram Area -->
-                    <div class="relative w-full md:w-1/2 h-[500px] bg-slate-800 rounded-xl border border-slate-700 overflow-hidden flex items-end justify-center pb-10">
-                        <!-- All Languages -->
-                        <div onclick="showInfo('ALL')" class="layer bg-slate-900/80 w-[95%] h-[450px] z-[1]">
-                            <div class="layer-content"><div class="text-xl font-bold">כל השפות ב-$\Sigma^*$</div><div class="text-xs mt-1">בלתי בנות-מנייה</div></div>
-                        </div>
-                        
-                        <!-- RE & co-RE intersection trick: we'll just stack them logically for a Venn diagram feel -->
-                        
-                        <!-- RE (Recognizable) -->
-                        <div onclick="showInfo('RE')" class="layer bg-purple-900/70 w-[85%] h-[380px] z-[2]">
-                            <div class="layer-content"><div class="text-lg font-bold">RE (מזוהות)</div><div class="text-xs mt-1">$A_{TM}$ ו-$HALT_{TM}$ נמצאות פה</div></div>
-                        </div>
-                        
-                        <!-- Decidable (R) -->
-                        <div onclick="showInfo('R')" class="layer bg-rose-700/80 w-[75%] h-[300px] z-[3]">
-                            <div class="layer-content"><div class="text-lg font-bold">R (כריעות / Decidable)</div><div class="text-xs mt-1">$A_{DFA}, A_{CFG}$ נמצאות פה</div></div>
-                        </div>
-                        
-                        <!-- NP -->
-                        <div onclick="showInfo('NP')" class="layer bg-emerald-600/80 w-[60%] h-[230px] z-[4]">
-                            <div class="layer-content"><div class="text-lg font-bold">NP</div><div class="text-xs mt-1">$SAT, CLIQUE$ נמצאות פה (NPC)</div></div>
-                        </div>
-                        
-                        <!-- P -->
-                        <div onclick="showInfo('P')" class="layer bg-blue-600/90 w-[45%] h-[160px] z-[5]">
-                            <div class="layer-content"><div class="text-md font-bold">P</div><div class="text-xs mt-1">זמן פולינומיאלי יעיל ($PATH$)</div></div>
-                        </div>
-                        
-                        <!-- CFL -->
-                        <div onclick="showInfo('CFL')" class="layer bg-teal-500/90 w-[30%] h-[100px] z-[6]">
-                            <div class="layer-content"><div class="text-sm font-bold">CFL</div><div class="text-[10px] mt-1">$0^n 1^n$</div></div>
-                        </div>
-                        
-                        <!-- Regular -->
-                        <div onclick="showInfo('REG')" class="layer bg-yellow-500/90 w-[15%] h-[50px] z-[7]">
-                            <div class="layer-content"><div class="text-xs font-bold text-slate-900">Regular</div></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Info Panel Area -->
-                    <div class="w-full md:w-1/2 bg-white rounded-xl p-6 shadow-inner border border-slate-200">
-                        <div id="info-panel" class="h-full">
-                            <div class="text-slate-400 text-center flex flex-col items-center justify-center h-full">
-                                <span class="text-4xl mb-4">👆</span>
-                                <span>לחץ על אחת המחלקות בדיאגרמה להצגת המידע עליה.</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="window.location.href='module_7_complexity.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-8-2')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>לסיכום ולסיום</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+<div class="tab-content active" id="module-8-1">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 8.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">המילון הוויזואלי: היררכיית השפות המלאה</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">התמונה הגדולה</h3>
+<p class="mb-4">במהלך הקורס למדנו על מגוון רחב של מחלקות שפות (ממחלקת הרגולריות ועד למחלקות הבלתי ניתנות לזיהוי לחלוטין). כעת, נחבר הכל לתמונה אחת גדולה. לחץ על כל מחלקה בדיאגרמה כדי לקבל סיכום של ההגדרות, המודלים והשפות המאפיינות אותה.</p>
+</div>
+<!-- Hierarchy Visualizer -->
+<div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8 flex flex-col md:flex-row gap-8">
+<!-- Diagram Area -->
+<div class="relative w-full md:w-1/2 h-[500px] bg-slate-800 rounded-xl border border-slate-700 overflow-hidden flex items-end justify-center pb-10">
+<!-- All Languages -->
+<div class="layer bg-slate-900/80 w-[95%] h-[450px] z-[1]" onclick="showInfo('ALL')">
+<div class="layer-content"><div class="text-xl font-bold">כל השפות ב-$\Sigma^*$</div><div class="text-xs mt-1">בלתי בנות-מנייה</div></div>
+</div>
+<!-- RE & co-RE intersection trick: we'll just stack them logically for a Venn diagram feel -->
+<!-- RE (Recognizable) -->
+<div class="layer bg-purple-900/70 w-[85%] h-[380px] z-[2]" onclick="showInfo('RE')">
+<div class="layer-content"><div class="text-lg font-bold">RE (מזוהות)</div><div class="text-xs mt-1">$A_{TM}$ ו-$HALT_{TM}$ נמצאות פה</div></div>
+</div>
+<!-- Decidable (R) -->
+<div class="layer bg-rose-700/80 w-[75%] h-[300px] z-[3]" onclick="showInfo('R')">
+<div class="layer-content"><div class="text-lg font-bold">R (כריעות / Decidable)</div><div class="text-xs mt-1">$A_{DFA}, A_{CFG}$ נמצאות פה</div></div>
+</div>
+<!-- NP -->
+<div class="layer bg-emerald-600/80 w-[60%] h-[230px] z-[4]" onclick="showInfo('NP')">
+<div class="layer-content"><div class="text-lg font-bold">NP</div><div class="text-xs mt-1">$SAT, CLIQUE$ נמצאות פה (NPC)</div></div>
+</div>
+<!-- P -->
+<div class="layer bg-blue-600/90 w-[45%] h-[160px] z-[5]" onclick="showInfo('P')">
+<div class="layer-content"><div class="text-md font-bold">P</div><div class="text-xs mt-1">זמן פולינומיאלי יעיל ($PATH$)</div></div>
+</div>
+<!-- CFL -->
+<div class="layer bg-teal-500/90 w-[30%] h-[100px] z-[6]" onclick="showInfo('CFL')">
+<div class="layer-content"><div class="text-sm font-bold">CFL</div><div class="text-[10px] mt-1">$0^n 1^n$</div></div>
+</div>
+<!-- Regular -->
+<div class="layer bg-yellow-500/90 w-[15%] h-[50px] z-[7]" onclick="showInfo('REG')">
+<div class="layer-content"><div class="text-xs font-bold text-slate-900">Regular</div></div>
+</div>
+</div>
+<!-- Info Panel Area -->
+<div class="w-full md:w-1/2 bg-white rounded-xl p-6 shadow-inner border border-slate-200">
+<div class="h-full" id="info-panel">
+<div class="text-slate-400 text-center flex flex-col items-center justify-center h-full">
+<span class="text-4xl mb-4">👆</span>
+<span>לחץ על אחת המחלקות בדיאגרמה להצגת המידע עליה.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_7_complexity.html'">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-8-2')">
+<span>לסיכום ולסיום</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 8.2: Course Summary
                  ============================== -->
-            <div id="module-8-2" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-emerald-600 text-white rounded-full font-bold text-sm mb-4">סיום הקורס</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">סיכום מסע בעולם המודלים</h2>
-                </header>
-
-                <div class="concept-box text-center py-12 bg-emerald-50 border-emerald-200">
-                    <div class="text-6xl mb-6">🎓</div>
-                    <h3 class="text-3xl font-bold text-emerald-900 mb-4">ברכות! הגעת לסיום הדרך.</h3>
-                    <p class="text-lg text-emerald-800 max-w-2xl mx-auto">
+<div class="tab-content" id="module-8-2">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-emerald-600 text-white rounded-full font-bold text-sm mb-4">סיום הקורס</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">סיכום מסע בעולם המודלים</h2>
+</header>
+<div class="concept-box text-center py-12 bg-emerald-50 border-emerald-200">
+<div class="text-6xl mb-6">🎓</div>
+<h3 class="text-3xl font-bold text-emerald-900 mb-4">ברכות! הגעת לסיום הדרך.</h3>
+<p class="text-lg text-emerald-800 max-w-2xl mx-auto">
                         התחלנו מאוטומטים סופיים פשוטים שזוכרים רק מצב בודד, עלינו לאוטומטי מחסנית ודקדוקים היכולים לספור ולהתאים זוגות, והגענו למכונת טיורינג - המודל האולטימטיבי המייצג כל מחשב וכל אלגוריתם בעולם.
-                        <br><br>
+                        <br/><br/>
                         גילינו שלמרות כוחו העצום של המחשב, קיימות <b>בעיות בלתי כריעות</b> ששום מחשב מעולם לא יוכל לפתור (כמו בעיית העצירה).
-                        <br><br>
+                        <br/><br/>
                         לבסוף, שאלנו על יעילות, וגילינו את שאלת <b>P לעומת NP</b> ואת עולם ה-NP-שלמות שמלווה מהנדסים ומדענים עד היום במאבק לפתור בעיות מורכבות.
                     </p>
-                </div>
-
-                <div class="mt-16 flex justify-center pt-8 border-t border-slate-200">
-                    <button onclick="window.location.href='index.html'" class="px-8 py-4 rounded-2xl bg-slate-800 text-white font-bold hover:bg-slate-700 transition-transform hover:scale-105 shadow-xl flex items-center gap-3 text-xl">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
-                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
-                        </svg>
-                        <span>חזור לאינדקס הראשי</span>
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Modal for American Questions -->
-    <div id="questions-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0">
-        <div id="modal-container" class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300">
-            <!-- Header -->
-            <div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
-                <div>
-                    <div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">חידון מסכם</div>
-                    <h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
-                </div>
-                <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Content -->
-            <div class="p-8 overflow-y-auto flex-1 bg-slate-50">
-                <div class="max-w-3xl mx-auto">
-                    <div class="flex items-center gap-4 mb-8">
-                        <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
-                        <div class="flex-1 flex gap-2" id="q-dots"></div>
-                    </div>
-                    <div id="q-content" class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200"></div>
-                </div>
-            </div>
-
-            <!-- Footer -->
-            <div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
-                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors">הקודם</button>
-                <button id="btn-modal-next" onclick="nextQuestion()" class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">הבא</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script>
+</div>
+<div class="mt-16 flex justify-center pt-8 border-t border-slate-200">
+<button class="px-8 py-4 rounded-2xl bg-slate-800 text-white font-bold hover:bg-slate-700 transition-transform hover:scale-105 shadow-xl flex items-center gap-3 text-xl" onclick="window.location.href='index.html'">
+<svg class="h-8 w-8" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+</svg>
+<span>חזור לאינדקס הראשי</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
+<!-- Header -->
+<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+<div>
+<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">חידון מסכם</div>
+<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Content -->
+<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+<div class="flex-1 flex gap-2" id="q-dots"></div>
+</div>
+<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content"></div>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
         // Tab Management
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => { el.classList.remove('active'); });
@@ -436,25 +490,18 @@
         }
 
         function selectAnswer(idx) {
-            if(isQuestionAnswered) return;
             const q = questionsData[currentSectionId].questions[currentQuestionIndex];
             const isCorrect = (idx === q.ans);
             const fb = document.getElementById('q-feedback');
-            
-            isQuestionAnswered = true;
-            q.opts.forEach((_, i) => {
-                const b = document.getElementById('opt-'+i);
-                b.disabled = true;
-                b.classList.add('cursor-not-allowed');
-                if(i !== idx) b.style.opacity = '0.5';
-            });
-            
             const btn = document.getElementById('opt-'+idx);
+            
             if(isCorrect) {
+                btn.classList.remove('incorrect');
                 btn.classList.add('correct');
                 fb.className = 'q-feedback show-correct';
                 fb.innerHTML = `<strong>נכון!</strong> ${q.exps[idx]}`;
             } else {
+                btn.classList.remove('correct');
                 btn.classList.add('incorrect');
                 fb.className = 'q-feedback show-incorrect';
                 fb.innerHTML = `<strong>שגוי:</strong> ${q.exps[idx]}`;
@@ -476,6 +523,49 @@
                 renderQuestion();
             }
         }
+    </script>
+<script src="questions_module_8.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_8']) {
+                const modData = window.COURSE_QUESTIONS['module_8'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-8-')) {
+                        targetKey = '8_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
     </script>
 </body>
 </html>

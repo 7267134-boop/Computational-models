@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
 
+<html dir="rtl" lang="he">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מודול 3: שפות חסרות הקשר ואוטומט מחסנית - למידה מעמיקה</title>
-
-    <!-- Google Fonts Heebo -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 3: שפות חסרות הקשר ואוטומט מחסנית - למידה מעמיקה</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -30,14 +27,12 @@
             }
         }
     </script>
-
-    <!-- MathJax for rendering math symbols -->
-    <script>
+<!-- MathJax for rendering math symbols -->
+<script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-    <style>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
@@ -48,24 +43,12 @@
         .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .nav-group-title {
-            font-size: 0.75rem; font-weight: 800; color: #64748b;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            margin-bottom: 0.5rem; margin-top: 1.5rem;
-        }
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
 
-        .nav-btn {
-            display: block; width: 100%; text-align: right;
-            padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem;
-            color: #cbd5e1; transition: all 0.2s; font-size: 0.95rem;
-        }
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
 
-        .nav-btn:hover { background-color: #1e293b; color: #fff; }
-        .nav-btn.active-nav {
-            background-color: #2563eb; color: #fff; font-weight: 600;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            border-right: 4px solid #60a5fa;
-        }
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
 
         .concept-box {
             background: #ffffff; padding: 2rem; border-radius: 1rem;
@@ -86,9 +69,48 @@
 
         aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
         .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-        #sidebar-toggle-btn { transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s; }
-        body:not(.sidebar-collapsed) #sidebar-toggle-btn { right: 21rem; }
-        body.sidebar-collapsed #sidebar-toggle-btn { right: 1rem; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
 
         /* Generic simulator inputs */
         .glass-input { background: #ffffff; border: 1px solid #cbd5e1; transition: all 0.3s ease; }
@@ -109,765 +131,708 @@
         .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
         .show-correct { display: block; background: #d1fae5; color: #065f46; }
         .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
-    </style>
-    <script src="theme-manager.js"></script>
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
 </head>
-
 <body class="flex h-screen overflow-hidden text-slate-800">
-
-    <button id="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')" class="absolute top-4 right-[21rem] z-50 bg-slate-800 text-white p-2 rounded-full shadow-lg hover:bg-slate-700 focus:outline-none flex items-center justify-center w-10 h-10">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-    </button>
-
-    <aside class="w-80 bg-slate-900 text-slate-300 flex-shrink-0 h-full overflow-y-auto relative z-40 shadow-2xl">
-        <div class="p-6">
-            <h1 class="text-2xl font-black text-white mb-2 tracking-tight">מודלים חישוביים</h1>
-            <p class="text-sm text-slate-400 mb-8 font-medium">למידה אינטראקטיבית</p>
-
-            <div class="space-y-1">
-                <div class="nav-group-title">חלק 3: מעבר לרגולריות</div>
-                
-                <div class="flex gap-2 items-stretch mb-2">
-                    <button onclick="showTab('module-3-1')" id="btn-module-3-1" class="nav-btn active-nav flex-1 !mb-0 !pr-4">
-                        <span>🎈 3.1 מגבלות ולמת הניפוח</span>
-                    </button>
-                    <button onclick="openModal('3_1')" title="תרגול אמריקאי: 3.1" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-3-2')" id="btn-module-3-2" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🌳 3.2 שפות חסרות הקשר (CFG)</span>
-                    </button>
-                    <button onclick="openModal('3_2')" title="תרגול אמריקאי: 3.2" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-3-3')" id="btn-module-3-3" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>🥞 3.3 אוטומט מחסנית (PDA)</span>
-                    </button>
-                    <button onclick="openModal('3_3')" title="תרגול אמריקאי: 3.3" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-
-                <div class="flex gap-2 items-stretch mb-2 mt-4">
-                    <button onclick="showTab('module-3-4')" id="btn-module-3-4" class="nav-btn flex-1 !mb-0 !pr-4">
-                        <span>👑 3.4 היררכיית חומסקי</span>
-                    </button>
-                    <button onclick="openModal('3_4')" title="תרגול אמריקאי: 3.4" class="bg-slate-700 hover:bg-slate-600 rounded-lg w-10 flex text-rose-500 font-bold items-center justify-center border border-slate-600">?</button>
-                </div>
-            </div>
-            
-            <a href="module_2_automata.html" class="block mt-10 text-center text-sm text-slate-500 hover:text-slate-300 underline">חזור למודול 2</a>
-        </div>
-    </aside>
-
-    <main class="flex-1 overflow-y-auto scroll-smooth relative z-10">
-        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
-
-            <!-- ==============================
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 3: מעבר לרגולריות</strong>
+<span class="text-[0.8rem] leading-tight block">נלמד על שפות חסרות הקשר, דקדוקים (CFG), אוטומטי מחסנית (PDA) ולמת הניפוח שמאפשרת לנו להוכיח ששפות אינן רגולריות או אינן חסרות הקשר.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="space-y-1">
+<div class="nav-group-title">חלק 3: מעבר לרגולריות</div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-3-1" onclick="showTab('module-3-1')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🎈 3.1 מגבלות ולמת הניפוח</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('3_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('3_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-3-2" onclick="showTab('module-3-2')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🌳 3.2 שפות חסרות הקשר (CFG)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('3_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('3_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-3-3" onclick="showTab('module-3-3')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🥞 3.3 אוטומט מחסנית (PDA)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('3_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('3_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-3-4" onclick="showTab('module-3-4')" style="border: 0 !important; border-radius: 0 !important;">
+<span>👑 3.4 היררכיית חומסקי</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('3_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('3_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_2_automata.html">
+<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>ליחידה הקודמת</span>
+</a>
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_4_turing.html">
+<span>ליחידה הבאה</span>
+<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div></aside>
+<main class="flex-1 overflow-y-auto scroll-smooth relative z-10">
+<div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+<!-- ==============================
                  TAB 3.1: PUMPING LEMMA
                  ============================== -->
-            <div id="module-3-1" class="tab-content active">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">גבולות הכוח: מתי אוטומט סופי נשבר?</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">המעבר לעולם הלא-רגולרי</h3>
-                    <p class="mb-4">עד כה, היינו בטוחים שאוטומטים סופיים (DFA, NFA) וביטויים רגולריים (RE) מסוגלים לתאר המון שפות: מילים שמסתיימות ב-"101", מילים עם מספר זוגי של אפסים, וכדומה. אבל האם יש משימות שמחשב כזה <b>פשוט לא מסוגל</b> לעשות?</p>
-                    <p class="mb-4">כן. זיכרו שאוטומט סופי חייב לכלול כמות <b>סופית</b> וקבועה מראש של מצבים. הוא אינו יכול "לספור" עד אינסוף. תחשבו על שפה פשוטה כמו: <b>$L = \{0^n 1^n \mid n \ge 0\}$</b> (כמות מסוימת של אפסים, ואחריה <b>בדיוק</b> אותה כמות של אחדות).</p>
-                    <p>אם היינו מנסים לבנות DFA לשפה הזו, האוטומט היה חייב "לזכור" כמה אפסים הוא קרא כדי לוודא שיופיעו בדיוק אותו מספר אחדות. מכיוון ש-$n$ יכול להיות עצום (נניח מליארד אפסים), האוטומט יזדקק למיליארד מצבים. ואם $n$ הוא שתי מיליארד? נצטרך יותר. מכיוון שזיכרון האוטומט הוא סופי ו-$n$ אינו חסום, אי אפשר לפתור זאת באמצעות DFA. זוהי <b>שפה שאינה רגולרית</b>.</p>
-                </div>
-
-                <div class="theory-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">למת הניפוח לשפות רגולריות (Pumping Lemma)</h3>
-                    <p class="mb-4">כדי <b>להוכיח מתמטית</b> ששפה מסוימת אינה רגולרית, אנחנו משתמשים במשפט חזק מאוד שנקרא "למת הניפוח". הרעיון התיאורטי פשוט:</p>
-                    <ul class="list-disc list-inside space-y-4 mb-4 text-slate-700">
-                        <li>אם שפה $L$ היא רגולרית, אז קיים עבורה DFA שיש לו מספר מסוים של מצבים. נקרא למספר המצבים הזה $p$ (קבוע הניפוח).</li>
-                        <li>אם ניקח מילה חוקית בשפה $L$ שהיא <b>מאוד ארוכה</b> (אורכה $p$ לפחות), אז במהלך ריצת האוטומט על המילה הזו, האוטומט חייב לעבור דרך יותר מ-$p$ תחנות.</li>
-                        <li>לפי עקרון שובך היונים, אם יש $p$ מצבים אבל ביקרנו ב-$p+1$ תחנות, סימן ש<b>ביקרנו לפחות באותו מצב פעמיים</b>. כלומר, עשינו <b>לולאה (Loop)</b>!</li>
-                    </ul>
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
-                        <strong>ההגדרה הפורמלית:</strong> אם $L$ שפה רגולרית, קיים מספר $p>0$ (אורך הניפוח), כך שכל מילה $w \in L$ המקיימת $|w| \ge p$, ניתנת לחלוקה ל-3 חלקים $w = xyz$ המקיימים:
+<div class="tab-content active" id="module-3-1">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">גבולות הכוח: מתי אוטומט סופי נשבר?</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">המעבר לעולם הלא-רגולרי</h3>
+<p class="mb-4">עד כה, היינו בטוחים שאוטומטים סופיים (DFA, NFA) וביטויים רגולריים (RE) מסוגלים לתאר המון שפות: מילים שמסתיימות ב-"101", מילים עם מספר זוגי של אפסים, וכדומה. אבל האם יש משימות שמחשב כזה <b>פשוט לא מסוגל</b> לעשות?</p>
+<p class="mb-4">כן. זיכרו שאוטומט סופי חייב לכלול כמות <b>סופית</b> וקבועה מראש של מצבים. הוא אינו יכול "לספור" עד אינסוף. תחשבו על שפה פשוטה כמו: <b>$L = \{0^n 1^n \mid n \ge 0\}$</b> (כמות מסוימת של אפסים, ואחריה <b>בדיוק</b> אותה כמות של אחדות).</p>
+<p>אם היינו מנסים לבנות DFA לשפה הזו, האוטומט היה חייב "לזכור" כמה אפסים הוא קרא כדי לוודא שיופיעו בדיוק אותו מספר אחדות. מכיוון ש-$n$ יכול להיות עצום (נניח מליארד אפסים), האוטומט יזדקק למיליארד מצבים. ואם $n$ הוא שתי מיליארד? נצטרך יותר. מכיוון שזיכרון האוטומט הוא סופי ו-$n$ אינו חסום, אי אפשר לפתור זאת באמצעות DFA. זוהי <b>שפה שאינה רגולרית</b>.</p>
+</div>
+<div class="theory-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">למת הניפוח לשפות רגולריות (Pumping Lemma)</h3>
+<p class="mb-4">כדי <b>להוכיח מתמטית</b> ששפה מסוימת אינה רגולרית, אנחנו משתמשים במשפט חזק מאוד שנקרא "למת הניפוח". הרעיון התיאורטי פשוט:</p>
+<ul class="list-disc list-inside space-y-4 mb-4 text-slate-700">
+<li>אם שפה $L$ היא רגולרית, אז קיים עבורה DFA שיש לו מספר מסוים של מצבים. נקרא למספר המצבים הזה $p$ (קבוע הניפוח).</li>
+<li>אם ניקח מילה חוקית בשפה $L$ שהיא <b>מאוד ארוכה</b> (אורכה $p$ לפחות), אז במהלך ריצת האוטומט על המילה הזו, האוטומט חייב לעבור דרך יותר מ-$p$ תחנות.</li>
+<li>לפי עקרון שובך היונים, אם יש $p$ מצבים אבל ביקרנו ב-$p+1$ תחנות, סימן ש<b>ביקרנו לפחות באותו מצב פעמיים</b>. כלומר, עשינו <b>לולאה (Loop)</b>!</li>
+</ul>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
+<strong>ההגדרה הפורמלית:</strong> אם $L$ שפה רגולרית, קיים מספר $p&gt;0$ (אורך הניפוח), כך שכל מילה $w \in L$ המקיימת $|w| \ge p$, ניתנת לחלוקה ל-3 חלקים $w = xyz$ המקיימים:
                         <ol class="list-decimal list-inside mt-2 space-y-1 font-mono text-sm">
-                            <li>$|y| > 0$ (החלק $y$ לא ריק, כלומר הלולאה אכן קרתה)</li>
-                            <li>$|xy| \le p$ (הלולאה קרתה במהלך $p$ הצעדים הראשונים)</li>
-                            <li>$\forall i \ge 0 : x \cdot y^i \cdot z \in L$ (אפשר "לנפח" את הלולאה על ידי שכפול $y$ פעמים רבות או מחיקתו ($i=0$), והמילה עדיין תתקבל על ידי האוטומט ועדיין תהיה שייכת לשפה)</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הוכחה בשלילה - משחק מול "שד"</h3>
-                    <p class="mb-4">השימוש המרכזי בלמת הניפוח הוא לא להוכיח ששפה רגולרית (לזה משתמשים באוטומט), אלא להוכיח ששפה <b>אינה</b> רגולרית! הדרך לעשות זאת היא משחק בשלילה המורכב מ-4 שלבים:</p>
-                    <div class="space-y-3">
-                        <div class="flex items-start">
-                            <span class="bg-slate-800 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">1</span>
-                            <div><b>נניח בשלילה</b> שהשפה $L$ דווקא כן רגולרית. מכאן נובע, לפי הלמה, שקיים קבוע $p$ מסוים כלשהו (שאין לנו שליטה עליו).</div>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="bg-slate-800 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">2</span>
-                            <div><b>אנחנו בוחרים</b> מילה $w \in L$ שמקיימת את התנאי $|w| \ge p$. נבחר מילה אסטרטגית שקל להכשיל (למשל $w = 0^p 1^p$).</div>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="bg-rose-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">3</span>
-                            <div><b>"השד" מחלק</b> את המילה $w$ שלנו ל-$xyz$ בצורה כזו שהתנאים (1) ו-(2) מתקיימים. אין לנו שליטה על איך השד חילק, אנו רק יודעים ש-$|xy| \le p$ וש-$|y|>0$.</div>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">4</span>
-                            <div><b>אנחנו "מנפחים"</b>. אנו מוצאים מספר $i$ (למשל $i=2$ או $i=0$) שאם ננפח את $y$ בעזרתו המילה החדשה <b>לא</b> תהיה שייכת ל-$L$! זוהי סתירה, והוכחנו שהשפה לא רגולרית!</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: שילוב שפות רגולריות ולא-רגולריות (פעולות מעורבות)</h3>
-                    <p class="mb-4 text-slate-700">במבחנים מופיעות לעיתים קרובות שאלות מבלבלות על תכונות סגירות של שפות. עליכם למצוא דוגמאות מופרכות לכאורה שמפריכות סגירות בין משפחות. הנה טריק מחשבתי חזק:</p>
-                    <ul class="list-disc list-inside space-y-3 text-slate-700 font-medium mb-4">
-                        <li><b>סגירות קיימת רק בתוך המשפחה:</b> חיתוך, איחוד או הפרש של שתי שפות <b>רגולריות</b> תמיד ייתן שפה <b>רגולרית</b>.</li>
-                        <li><b>הטריק של פעולה מעורבת:</b> נניח שיש להמציא מצב שבו $L_1$ היא רגולרית, ההפרש $L_2 \setminus L_1$ הוא רגולרי, <b>אבל</b> $L_2$ עצמה <b>אינה</b> רגולרית. איך זה ייתכן שיצרנו משהו רגולרי משפה לא רגולרית?</li>
-                        <li>התשובה טמונה ב<b>העלמת החלק הבעייתי</b>! אם נחסר מהשפה הלא רגולרית את עצמה (או שפה גדולה ממנה), נישאר עם קבוצה ריקה, שהיא כידוע שפה רגולרית!</li>
-                    </ul>
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg mt-2 text-slate-700">
-                        <strong>בניית דוגמה מנצחת:</strong> עלינו לספק דוגמה קונקרטית לתנאי מעלה.
-                        <br>1. נבחר את $L_2$ להיות השפה הלא-רגולרית הכי מפורסמת שלנו: $L_2 = \{a^n b^n \mid n \ge 0\}$.
-                        <br>2. נבחר את $L_1$ להיות השפה הרגולרית הכי גדולה שאפשר: $L_1 = \Sigma^*$. (שפת כל המילים).
-                        <br>3. נחשב את ההפרש $L_2 \setminus L_1$: מתוך שפת $a^n b^n$ נחסר את כל המילים האפשריות. מה נשאר? <b>קבוצה ריקה $\emptyset$</b>.
-                        <br>4. הקבוצה הריקה היא תמיד שפה <b>רגולרית</b> (האוטומט שלה הוא חסר מצבים מקבלים). 
-                        <br><b>הראינו בהצלחה ש-$L_1$ רגולרית, $L_2 \setminus L_1$ רגולרית, אך $L_2$ אינה רגולרית!</b> חפשו תמיד איך למחוק את ה"אינסוף הלא חסום" באמצעות חיתוך עם קבוצה ריקה או חיסור השפה כולה.
-                    </div>
-                </div>
-
-                <div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
-                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-teal-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
-                    
-                    <h3 class="text-3xl font-black text-white mb-2 relative z-10">סימולטור ניפוח רגולרי ($L = \{0^n1^n\}$)</h3>
-                    <p class="mb-4 text-slate-300 relative z-10">נניח שקבוע הניפוח הוא <b class="text-emerald-400">p = 4</b>. נבחר מילה באורך $\ge p$, למשל $0^4 1^4$.<br>
-                    הלמה אומרת ש<strong>קיימת</strong> חלוקה אחת שעליה נוכל להתבסס, אבל ה"שד" בוחר אותה. כדי שנוכל להוכיח שהשפה לא רגולרית, עלינו להראות שכל חלוקה אפשרית תישבר בניפוח!<br>
+<li>$|y| &gt; 0$ (החלק $y$ לא ריק, כלומר הלולאה אכן קרתה)</li>
+<li>$|xy| \le p$ (הלולאה קרתה במהלך $p$ הצעדים הראשונים)</li>
+<li>$\forall i \ge 0 : x \cdot y^i \cdot z \in L$ (אפשר "לנפח" את הלולאה על ידי שכפול $y$ פעמים רבות או מחיקתו ($i=0$), והמילה עדיין תתקבל על ידי האוטומט ועדיין תהיה שייכת לשפה)</li>
+</ol>
+</div>
+</div>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">הוכחה בשלילה - משחק מול "שד"</h3>
+<p class="mb-4">השימוש המרכזי בלמת הניפוח הוא לא להוכיח ששפה רגולרית (לזה משתמשים באוטומט), אלא להוכיח ששפה <b>אינה</b> רגולרית! הדרך לעשות זאת היא משחק בשלילה המורכב מ-4 שלבים:</p>
+<div class="space-y-3">
+<div class="flex items-start">
+<span class="bg-slate-800 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">1</span>
+<div><b>נניח בשלילה</b> שהשפה $L$ דווקא כן רגולרית. מכאן נובע, לפי הלמה, שקיים קבוע $p$ מסוים כלשהו (שאין לנו שליטה עליו).</div>
+</div>
+<div class="flex items-start">
+<span class="bg-slate-800 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">2</span>
+<div><b>אנחנו בוחרים</b> מילה $w \in L$ שמקיימת את התנאי $|w| \ge p$. נבחר מילה אסטרטגית שקל להכשיל (למשל $w = 0^p 1^p$).</div>
+</div>
+<div class="flex items-start">
+<span class="bg-rose-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">3</span>
+<div><b>"השד" מחלק</b> את המילה $w$ שלנו ל-$xyz$ בצורה כזו שהתנאים (1) ו-(2) מתקיימים. אין לנו שליטה על איך השד חילק, אנו רק יודעים ש-$|xy| \le p$ וש-$|y|&gt;0$.</div>
+</div>
+<div class="flex items-start">
+<span class="bg-emerald-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold ml-3 mt-1 flex-shrink-0">4</span>
+<div><b>אנחנו "מנפחים"</b>. אנו מוצאים מספר $i$ (למשל $i=2$ או $i=0$) שאם ננפח את $y$ בעזרתו המילה החדשה <b>לא</b> תהיה שייכת ל-$L$! זוהי סתירה, והוכחנו שהשפה לא רגולרית!</div>
+</div>
+</div>
+</div>
+<div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
+<div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-40 h-40 bg-teal-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+<h3 class="text-3xl font-black text-white mb-2 relative z-10">סימולטור ניפוח רגולרי ($L = \{0^n1^n\}$)</h3>
+<p class="mb-4 text-slate-300 relative z-10">נניח שקבוע הניפוח הוא <b class="text-emerald-400">p = 4</b>. נבחר מילה באורך $\ge p$, למשל $0^4 1^4$.<br/>
+                    הלמה אומרת ש<strong>קיימת</strong> חלוקה אחת שעליה נוכל להתבסס, אבל ה"שד" בוחר אותה. כדי שנוכל להוכיח שהשפה לא רגולרית, עלינו להראות שכל חלוקה אפשרית תישבר בניפוח!<br/>
                     התנאי $|xy| \le p$ מכריח את $y$ להיות מורכב אך ורק מאפסים. בואו נראה מה יקרה אם היינו משמיטים תנאי זה (חלוקה שגויה).</p>
-                    
-                    <div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-6 rounded-2xl relative z-10">
-                        <div class="flex flex-col md:flex-row gap-8">
-                            <div class="flex-1 bg-slate-900 p-5 rounded-xl border border-slate-600 shadow-sm">
-                                <h4 class="font-bold text-emerald-400 mb-4 border-b border-slate-600 pb-2">שלב 1: בחר חלוקה</h4>
-                                <div class="space-y-3">
-                                    <label class="flex items-center gap-3 p-3 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
-                                        <input type="radio" name="reg-pump-split" value="valid" checked onchange="regPumpRenderSplit()" class="w-5 h-5 accent-emerald-500">
-                                        <div>
-                                            <span class="font-mono text-emerald-300">תקין ($|xy| \le 4$):</span>
-                                            <div class="text-xs text-slate-400">$y$ מורכב רק מ-0.</div>
-                                        </div>
-                                    </label>
-                                    <label class="flex items-center gap-3 p-3 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
-                                        <input type="radio" name="reg-pump-split" value="invalid" onchange="regPumpRenderSplit()" class="w-5 h-5 accent-rose-500">
-                                        <div>
-                                            <span class="font-mono text-rose-300 text-base">שגוי (התעלמות מהתנאי):</span>
-                                            <div class="text-xs text-slate-400">$y$ מכיל 0 ו-1 (זה עובר על החוקים ולכן לא הוכחה תקינה).</div>
-                                        </div>
-                                    </label>
-                                </div>
-                            </div>
-                            
-                            <div class="flex-1 bg-slate-900 p-5 rounded-xl border border-slate-600 shadow-sm flex flex-col justify-center items-center">
-                                <h4 class="font-bold text-blue-400 mb-4 border-b border-slate-600 pb-2 w-full text-center">שלב 2: בחר ניפוח ($i$)</h4>
-                                <div class="flex justify-center items-center gap-6 my-4">
-                                    <button onclick="regChangePump(-1)" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-2xl text-blue-300 flex items-center justify-center transition-transform hover:scale-110 shadow-sm">-</button>
-                                    <div class="text-center">
-                                        <div class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">i =</div>
-                                        <div id="reg-pump-i-value" class="text-5xl font-black text-blue-400 w-16">1</div>
-                                    </div>
-                                    <button onclick="regChangePump(1)" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-2xl text-blue-300 flex items-center justify-center transition-transform hover:scale-110 shadow-sm">+</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 bg-slate-950 rounded-2xl p-6 shadow-inner border border-slate-700 relative overflow-hidden">
-                            <div id="reg-pump-word-display" class="flex justify-center flex-wrap gap-2 mb-6 ltr font-mono text-2xl" dir="ltr">
-                                <!-- Computed word parts injected here -->
-                            </div>
-                            <div id="reg-pump-result" class="text-center font-bold text-xl p-4 rounded-xl border-2 transition-all duration-300">
-                                <!-- Result logic injected here -->
-                            </div>
-                        </div>
+<div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-6 rounded-2xl relative z-10">
+<div class="flex flex-col md:flex-row gap-8">
+<div class="flex-1 bg-slate-900 p-5 rounded-xl border border-slate-600 shadow-sm">
+<h4 class="font-bold text-emerald-400 mb-4 border-b border-slate-600 pb-2">שלב 1: בחר חלוקה</h4>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+<input checked="" class="w-5 h-5 accent-emerald-500" name="reg-pump-split" onchange="regPumpRenderSplit()" type="radio" value="valid"/>
+<div>
+<span class="font-mono text-emerald-300">תקין ($|xy| \le 4$):</span>
+<div class="text-xs text-slate-400">$y$ מורכב רק מ-0.</div>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-800 transition-colors">
+<input class="w-5 h-5 accent-rose-500" name="reg-pump-split" onchange="regPumpRenderSplit()" type="radio" value="invalid"/>
+<div>
+<span class="font-mono text-rose-300 text-base">שגוי (התעלמות מהתנאי):</span>
+<div class="text-xs text-slate-400">$y$ מכיל 0 ו-1 (זה עובר על החוקים ולכן לא הוכחה תקינה).</div>
+</div>
+</label>
+</div>
+</div>
+<div class="flex-1 bg-slate-900 p-5 rounded-xl border border-slate-600 shadow-sm flex flex-col justify-center items-center">
+<h4 class="font-bold text-blue-400 mb-4 border-b border-slate-600 pb-2 w-full text-center">שלב 2: בחר ניפוח ($i$)</h4>
+<div class="flex justify-center items-center gap-6 my-4">
+<button class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-2xl text-blue-300 flex items-center justify-center transition-transform hover:scale-110 shadow-sm" onclick="regChangePump(-1)">-</button>
+<div class="text-center">
+<div class="text-sm text-slate-400 font-bold uppercase tracking-wider mb-1">i =</div>
+<div class="text-5xl font-black text-blue-400 w-16" id="reg-pump-i-value">1</div>
+</div>
+<button class="w-12 h-12 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-2xl text-blue-300 flex items-center justify-center transition-transform hover:scale-110 shadow-sm" onclick="regChangePump(1)">+</button>
+</div>
+</div>
+</div>
+<div class="mt-8 bg-slate-950 rounded-2xl p-6 shadow-inner border border-slate-700 relative overflow-hidden">
+<div class="flex justify-center flex-wrap gap-2 mb-6 ltr font-mono text-2xl" dir="ltr" id="reg-pump-word-display">
+<!-- Computed word parts injected here -->
+</div>
+<div class="text-center font-bold text-xl p-4 rounded-xl border-2 transition-all duration-300" id="reg-pump-result">
+<!-- Result logic injected here -->
+</div>
+</div>
+</div>
+</div>
+<div class="bg-rose-50 border-2 border-rose-300 p-5 rounded-xl mt-8 text-rose-900 shadow-md">
+<strong class="text-lg block mb-2">⚠️ אזהרה קריטית: למת הניפוח היא תנאי הכרחי בלבד!</strong>
+<p class="text-sm mb-3">למת הניפוח אומרת שכל שפה רגולרית מקיימת את תנאי הניפוח. אבל <b>ההיפך לא נכון!</b> קיימות שפות שמקיימות את תנאי הניפוח אך <b>אינן רגולריות</b>. לכן, אם שפה לא מקיימת את הלמה — היא בוודאות לא רגולרית. אבל אם היא כן מקיימת — אי אפשר לדעת!</p>
+<div class="bg-white p-4 rounded-lg border border-rose-200 text-sm">
+<b>דוגמה קלאסית:</b> השפה $L = \{a^i b^j c^k \mid \text{if } i=1 \text{ then } j=k\}$ מקיימת את למת הניפוח (ניתן תמיד לנפח את חלק ה-$a$), אך אינה רגולרית! במקרים כאלה, <b>חייבים להשתמש בתכונות סגירות</b> (למשל חיתוך עם שפה רגולרית אחרת) כדי להוכיח שהשפה אינה רגולרית.
                     </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="window.location.href='module_2_automata.html'" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-3-2')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_2_automata.html'">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-2')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 3.2: CFG & CNF
                  ============================== -->
-            <div id="module-3-2" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">שפות חסרות הקשר ודקדוקים (CFG)</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">איך מתארים שפה בלי מכונה?</h3>
-                    <p class="mb-4">ראינו שאי אפשר לבנות אוטומט סופי לשפה $0^n1^n$. אבל האם יש דרך אחרת <b>לתאר</b> אותה? כן, במקום לחשוב על "מכונה שקוראת מילה ומאשרת", בואו נחשוב על "מכונת דפוס שמייצרת מילים". מנגנון כזה נקרא <b>דקדוק (Grammar)</b>.</p>
-                    <p class="mb-4">בדקדוק חסר-הקשר (Context-Free Grammar), יש לנו משתנים שיכולים להפוך למחרוזות אחרות. למשל, משתנה $S$ שיכול להפוך ל-$0S1$ או למילה הריקה $\epsilon$.</p>
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg font-mono text-center text-lg">
-                        S &rarr; 0S1<br>
-                        S &rarr; &epsilon;
+<div class="tab-content" id="module-3-2">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.2</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">שפות חסרות הקשר ודקדוקים (CFG)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">איך מתארים שפה בלי מכונה?</h3>
+<p class="mb-4">ראינו שאי אפשר לבנות אוטומט סופי לשפה $0^n1^n$. אבל האם יש דרך אחרת <b>לתאר</b> אותה? כן, במקום לחשוב על "מכונה שקוראת מילה ומאשרת", בואו נחשוב על "מכונת דפוס שמייצרת מילים". מנגנון כזה נקרא <b>דקדוק (Grammar)</b>.</p>
+<p class="mb-4">בדקדוק חסר-הקשר (Context-Free Grammar), יש לנו משתנים שיכולים להפוך למחרוזות אחרות. למשל, משתנה $S$ שיכול להפוך ל-$0S1$ או למילה הריקה $\epsilon$.</p>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg font-mono text-center text-lg">
+                        S → 0S1<br/>
+                        S → ε
                     </div>
-                    <p class="mt-4">אם נפעיל את הכלל הראשון 3 פעמים, נקבל $000S111$, ואז נפעיל את הכלל השני ונקבל בדיוק את המילה $000111$. כך למעשה הדקדוק <b>סופר בשבילנו</b> במקביל!</p>
-                </div>
-
-                <div class="theory-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית של CFG (רביעייה)</h3>
-                    <p class="mb-4">דקדוק חסר-הקשר $G$ מוגדר באופן מתמטי על ידי 4 איברים ($V, \Sigma, R, S$):</p>
-                    <ul class="list-disc list-inside space-y-3 text-slate-700">
-                        <li><strong>$V$ (משתנים - Variables)</strong>: קבוצה סופית של אותיות גדולות (כמו $S, A, B$) שיכולות להמשיך "להתפתח" ולהיות מוחלפות.</li>
-                        <li><strong>$\Sigma$ (טרמינלים - Terminals)</strong>: האלפבית הרגיל (כמו $0, 1, a, b$). אלו האותיות הסופיות של המילה, אי אפשר להחליף אותן.</li>
-                        <li><strong>$R$ (כללי גזירה - Rules)</strong>: אוסף של חוקים שמגדירים מה אפשר להחליף במה. כל חוק הוא מהצורה $A \rightarrow w$, כאשר בצד שמאל חייב להיות משתנה אחד בודד (זה משמעות ה"חסר-הקשר", לא משנה מה סביבו), ובצד ימין יכול להיות שילוב כלשהו של משתנים וטרמינלים.</li>
-                        <li><strong>$S$ (משתנה התחלתי)</strong>: המשתנה $S \in V$ שממנו תמיד מתחילים את תהליך הגזירה.</li>
-                    </ul>
-                </div>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">עצי גזירה (Parse Trees) ודו-משמעיות (Ambiguity)</h3>
-                    <p class="mb-4">במקום לרשום את כללי הגזירה בשורה אחת כמו $S \Rightarrow 0S1 \Rightarrow 00S11 \Rightarrow 0011$, נהוג לצייר <b>עץ גזירה</b>. השורש של העץ הוא $S$, והעלים שלו הם הטרמינלים שמרכיבים את המילה הסופית. מבנה העץ חשוב מאוד, כי הוא מראה את ה<b>תחביר</b> של המילה (למשל, בקומפיילרים, האם לעשות קודם כפל או חיבור).</p>
-                    <p class="mb-4"><b>דו-משמעיות:</b> אם לאותה מילה בדיוק יש <b>יותר מעץ גזירה חוקי אחד</b> באותו דקדוק, הדקדוק נקרא דו-משמעי (Ambiguous). זו בעיה, כי אם המילה הייתה "1+2*3", עץ אחד יחשב "9" והעץ השני יחשב "7"!</p>
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
-                        <h4 class="font-bold text-indigo-800 mb-2">דוגמה מהחיים: "פרת דודתנו השמנה"</h4>
-                        <p class="text-sm text-indigo-900">בשפות טבעיות קיימת רב-משמעיות רבה. למשל בצירוף השמני "פרת דודתנו השמנה". האם הפרה שמנה או הדודה שמנה? לצירוף זה יש למעשה שני עצי גזירה שונים בתחביר העברי: עץ אחד שמצמיד את תואר השם "השמנה" למילה "פרת" (ואז הפרה שמנה), ועץ שני שמצמיד את תואר השם למילה "דודתנו" (ואז הדודה שמנה). מכיוון שאין בשפה העברית סוגריים, נוצרת רב-משמעיות אמיתית שרק ההקשר יכול לפתור.</p>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית דקדוקים (CFG) לשפות מורכבות</h3>
-                    <p class="mb-4 text-slate-700">במבחנים תתבקשו לעיתים קרובות להמציא דקדוק לשפה מסובכת. אי אפשר פשוט "לנחש" – ישנן תבניות חשיבה שחוזרות על עצמן. הנה השימושיות שבהן:</p>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-indigo-800 mb-2">1. טריק "פירוק המעריכים" (חזקות מחוברות)</h4>
-                            <p class="text-sm text-indigo-900 mb-2">כאשר יש חזקה שהיא סכום של שתי חזקות או יותר, למשל $L = \{a^i b^{i+j} c^j\}$. אי אפשר לספור $i$ ואז $j$ ביחד אל תוך ה-$b$ בפעם אחת. הפתרון הוא <b>לפרק את החזקה המחוברת לכפל</b>: $b^{i+j} = b^i \cdot b^j$.</p>
-                            <p class="text-sm text-indigo-900">כעת השפה היא $a^i b^i \cdot b^j c^j$. זה פשוט שרשור של שתי שפות שקל לספור! נבנה דקדוק שיגזור $S \to X Y$, כאשר $X$ דואג ל-$a^i b^i$ (בעזרת $X \to aXb | \epsilon$) ו-$Y$ דואג ל-$b^j c^j$ (בעזרת $Y \to bYc | \epsilon$). אם המבנה דורש הכלה פנימית, למשל $a^i b^k c^i$ (כאשר $b$ באמצע), נבנה מבנה "בצל": $S \to aSc | B$, ובפנים $B \to bB | \epsilon$.</p>
+<p class="mt-4">אם נפעיל את הכלל הראשון 3 פעמים, נקבל $000S111$, ואז נפעיל את הכלל השני ונקבל בדיוק את המילה $000111$. כך למעשה הדקדוק <b>סופר בשבילנו</b> במקביל!</p>
+</div>
+<div class="theory-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית של CFG (רביעייה)</h3>
+<p class="mb-4">דקדוק חסר-הקשר $G$ מוגדר באופן מתמטי על ידי 4 איברים ($V, \Sigma, R, S$):</p>
+<ul class="list-disc list-inside space-y-3 text-slate-700">
+<li><strong>$V$ (משתנים - Variables)</strong>: קבוצה סופית של אותיות גדולות (כמו $S, A, B$) שיכולות להמשיך "להתפתח" ולהיות מוחלפות.</li>
+<li><strong>$\Sigma$ (טרמינלים - Terminals)</strong>: האלפבית הרגיל (כמו $0, 1, a, b$). אלו האותיות הסופיות של המילה, אי אפשר להחליף אותן.</li>
+<li><strong>$R$ (כללי גזירה - Rules)</strong>: אוסף של חוקים שמגדירים מה אפשר להחליף במה. כל חוק הוא מהצורה $A \rightarrow w$, כאשר בצד שמאל חייב להיות משתנה אחד בודד (זה משמעות ה"חסר-הקשר", לא משנה מה סביבו), ובצד ימין יכול להיות שילוב כלשהו של משתנים וטרמינלים.</li>
+<li><strong>$S$ (משתנה התחלתי)</strong>: המשתנה $S \in V$ שממנו תמיד מתחילים את תהליך הגזירה.</li>
+</ul>
+</div>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">עצי גזירה (Parse Trees) ודו-משמעיות (Ambiguity)</h3>
+<p class="mb-4">במקום לרשום את כללי הגזירה בשורה אחת כמו $S \Rightarrow 0S1 \Rightarrow 00S11 \Rightarrow 0011$, נהוג לצייר <b>עץ גזירה</b>. השורש של העץ הוא $S$, והעלים שלו הם הטרמינלים שמרכיבים את המילה הסופית. מבנה העץ חשוב מאוד, כי הוא מראה את ה<b>תחביר</b> של המילה (למשל, בקומפיילרים, האם לעשות קודם כפל או חיבור).</p>
+<p class="mb-4"><b>דו-משמעיות:</b> אם לאותה מילה בדיוק יש <b>יותר מעץ גזירה חוקי אחד</b> באותו דקדוק, הדקדוק נקרא דו-משמעי (Ambiguous). זו בעיה, כי אם המילה הייתה "1+2*3", עץ אחד יחשב "9" והעץ השני יחשב "7"!</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+<h4 class="font-bold text-indigo-800 mb-2">דוגמה מהחיים: "פרת דודתנו השמנה"</h4>
+<p class="text-sm text-indigo-900">בשפות טבעיות קיימת רב-משמעיות רבה. למשל בצירוף השמני "פרת דודתנו השמנה". האם הפרה שמנה או הדודה שמנה? לצירוף זה יש למעשה שני עצי גזירה שונים בתחביר העברי: עץ אחד שמצמיד את תואר השם "השמנה" למילה "פרת" (ואז הפרה שמנה), ועץ שני שמצמיד את תואר השם למילה "דודתנו" (ואז הדודה שמנה). מכיוון שאין בשפה העברית סוגריים, נוצרת רב-משמעיות אמיתית שרק ההקשר יכול לפתור.</p>
+</div>
+</div>
+<div class="bg-amber-50 border-2 border-amber-300 p-5 rounded-xl mt-6 text-amber-900">
+<strong class="block mb-2">💡 הבחנה חשובה: דקדוק דו-משמעי לעומת שפה דו-משמעית מיסודה</strong>
+<p class="text-sm">אם מצאנו שדקדוק מסוים הוא דו-משמעי, ייתכן שנוכל <b>לתקן</b> אותו — לכתוב דקדוק אחר לאותה שפה שהוא חד-משמעי (לדוגמה: להוסיף עדיפות לכפל על חיבור). אולם קיימות שפות שהן <b>דו-משמעיות מיסודן (Inherently Ambiguous)</b> — לא קיים <i>שום</i> דקדוק חד-משמעי שיגדיר אותן. דוגמה קלאסית: $\{a^i b^j c^k \mid i=j \text{ or } j=k\}$.</p>
+</div>
+<div class="theory-box relative overflow-hidden">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">הצורה התקנית של חומסקי (Chomsky Normal Form)</h3>
+<p class="mb-4">כדי לעבוד עם דקדוקים בצורה אלגוריתמית נוחה, פרופ' נועם חומסקי הגדיר צורה "סטנדרטית" ומסודרת שאליה ניתן להמיר <b>כל</b> דקדוק חסר-הקשר. בדקדוק CNF, כל חוקי הגזירה חייבים להיות באחת משתי הצורות הבאות:</p>
+<ol class="list-decimal list-inside space-y-2 font-mono text-center text-lg bg-blue-50 p-4 rounded-lg text-blue-900 mb-6">
+<li>$A \rightarrow BC$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק שני משתנים)</span></li>
+<li>$A \rightarrow a$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק טרמינל אחד בודד)</span></li>
+</ol>
+<h4 class="font-bold text-lg mb-3">5 שלבי ההמרה ל-CNF:</h4>
+<div class="space-y-4 text-sm">
+<div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
+<b class="text-blue-600">1. משתנה התחלתי חדש:</b> מוסיפים משתנה $S_0 \rightarrow S$ כדי להבטיח שהמשתנה ההתחלתי אף פעם לא יופיע בצד ימין של כלל גזירה.
                         </div>
-
-                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-blue-800 mb-2">2. הפרדת מקרים (תנאי OR)</h4>
-                            <p class="text-sm text-blue-900 mb-2">כאשר השפה מוגדרת עם תנאי "או", למשל $L = \{a^n b^m \mid n=m \text{ OR } n \le m\}$. אל תנסו לבנות חוק אחד שיעשה את שני הדברים! <b>דקדוק הוא אי-דטרמיניסטי מטבעו</b> ויכול "לנחש" איזה מסלול לבחור.</p>
-                            <p class="text-sm text-blue-900">פשוט הגדירו משתנה לכל מקרה: $S \to S_1 \mid S_2$. המשתנה $S_1$ יטפל במקרה הראשון (שוויון) ו-$S_2$ יטפל במקרה השני (קטן-שווה).</p>
+<div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
+<b class="text-blue-600">2. סילוק כללי $\epsilon$:</b> מזהים משתנים ש"נעלמים" ($A \rightarrow \epsilon$). מוחקים אותם, ומעדכנים את שאר הכללים כאילו $A$ נעלם (למשל אם $S \rightarrow aA$, מוסיפים $S \rightarrow a$).
                         </div>
-
-                        <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-emerald-800 mb-2">3. פלינדרומים ותת-מחרוזות הפוכות ($v^R$)</h4>
-                            <p class="text-sm text-emerald-900 mb-2">אם השפה דורשת שמחרוזת תופיע איפשהו בצד ימין, ושתמונת המראה שלה ($v^R$) תופיע בצד שמאל, זהו בעצם פלינדרום מפוצל. המבנה הקלאסי לפלינדרום הוא $P \to \sigma P \sigma \mid \epsilon$.</p>
-                            <p class="text-sm text-emerald-900">כדי לאפשר עוד "זבל" מסביב לפלינדרום או ביניהם (כלומר, $v$ הוא רק <i>תת-מחרוזת</i> בתוך $u$), נוסיף משתנים שגוזרים את $\Sigma^*$ בסוף או בהתחלה. לדוגמה לחוק שמייצר פלינדרום שבמרכזו "זבל" $C$: ייראה כמו $P \to aPa \mid bPb \mid C$, כאשר $C \to aC \mid bC \mid \epsilon$.</p>
+<div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
+<b class="text-blue-600">3. סילוק כללי יחידה (Unit Rules):</b> מוחקים כללים מהצורה $A \rightarrow B$. במקומם, כל דבר ש-$B$ יודע לגזור, מוסיפים שגם $A$ ידע לגזור ישירות.
                         </div>
-                    </div>
-                </div>
-
-                <div class="theory-box relative overflow-hidden">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הצורה התקנית של חומסקי (Chomsky Normal Form)</h3>
-                    <p class="mb-4">כדי לעבוד עם דקדוקים בצורה אלגוריתמית נוחה, פרופ' נועם חומסקי הגדיר צורה "סטנדרטית" ומסודרת שאליה ניתן להמיר <b>כל</b> דקדוק חסר-הקשר. בדקדוק CNF, כל חוקי הגזירה חייבים להיות באחת משתי הצורות הבאות:</p>
-                    <ol class="list-decimal list-inside space-y-2 font-mono text-center text-lg bg-blue-50 p-4 rounded-lg text-blue-900 mb-6">
-                        <li>$A \rightarrow BC$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק שני משתנים)</span></li>
-                        <li>$A \rightarrow a$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק טרמינל אחד בודד)</span></li>
-                    </ol>
-                    
-                    <h4 class="font-bold text-lg mb-3">5 שלבי ההמרה ל-CNF:</h4>
-                    <div class="space-y-4 text-sm">
-                        <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
-                            <b class="text-blue-600">1. משתנה התחלתי חדש:</b> מוסיפים משתנה $S_0 \rightarrow S$ כדי להבטיח שהמשתנה ההתחלתי אף פעם לא יופיע בצד ימין של כלל גזירה.
+<div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
+<b class="text-blue-600">4. סילוק כללים ארוכים:</b> כלל כמו $A \rightarrow BCD$ מפוצל לשרשרת כללים בינאריים בעזרת משתנים חדשים: $A \rightarrow BX$ ו- $X \rightarrow CD$.
                         </div>
-                        <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
-                            <b class="text-blue-600">2. סילוק כללי $\epsilon$:</b> מזהים משתנים ש"נעלמים" ($A \rightarrow \epsilon$). מוחקים אותם, ומעדכנים את שאר הכללים כאילו $A$ נעלם (למשל אם $S \rightarrow aA$, מוסיפים $S \rightarrow a$).
+<div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
+<b class="text-blue-600">5. סילוק טרמינלים מעורבים:</b> בכלל כמו $A \rightarrow bC$, מחליפים את $b$ במשתנה חדש $U_b \rightarrow b$ ולכן $A \rightarrow U_b C$.
                         </div>
-                        <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
-                            <b class="text-blue-600">3. סילוק כללי יחידה (Unit Rules):</b> מוחקים כללים מהצורה $A \rightarrow B$. במקומם, כל דבר ש-$B$ יודע לגזור, מוסיפים שגם $A$ ידע לגזור ישירות.
-                        </div>
-                        <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
-                            <b class="text-blue-600">4. סילוק כללים ארוכים:</b> כלל כמו $A \rightarrow BCD$ מפוצל לשרשרת כללים בינאריים בעזרת משתנים חדשים: $A \rightarrow BX$ ו- $X \rightarrow CD$.
-                        </div>
-                        <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
-                            <b class="text-blue-600">5. סילוק טרמינלים מעורבים:</b> בכלל כמו $A \rightarrow bC$, מחליפים את $b$ במשתנה חדש $U_b \rightarrow b$ ולכן $A \rightarrow U_b C$.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: פישוט דקדוקים ודו-משמעיות</h3>
-                    <p class="mb-4 text-slate-700">בנוסף להמרה לצורת חומסקי (CNF), עלינו לדעת כיצד לנקות דקדוקים מ"זבל" שאינו תורם דבר, ולהוכיח אם הם דו-משמעיים או לא.</p>
-                    
-                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg mb-4 text-amber-900">
-                        <h4 class="font-bold text-amber-800 mb-2">1. סילוק סימנים מיותרים (Useless Variables)</h4>
-                        <p class="text-sm mb-2">משתנה הוא "מיותר" אם אי אפשר להגיע אליו ממשתנה ההתחלה, או שהוא מעגלי/תקוע ולעולם לא יסיים לגזור טרמינלים סופיים. חובה לבצע את שני השלבים הבאים <b>בסדר הזה בדיוק</b>:</p>
-                        <ol class="list-decimal list-inside space-y-1 text-sm font-medium">
-                            <li><b>שלב א: מציאת משתנים יצרניים (Generating):</b> עובדים מלמטה למעלה. מסמנים כל משתנה שגוזר ישירות טרמינלים (או $\epsilon$). לאחר מכן, מסמנים כל משתנה שיודע לגזור רצף של משתנים שכבר סומנו כיצרניים. מוחקים את כל החוקים והמשתנים <b>שלא</b> סומנו (כי הם "תקועים" ולא יולידו מילה לעולם).</li>
-                            <li><b>שלב ב: מציאת משתנים ישיגים (Reachable):</b> עובדים מלמעלה למטה. מתחילים ממשתנה $S$ ומסמנים אותו. אז מסמנים כל משתנה שמופיע בצד ימין של כלל גזירה ממשתנה שכבר סומן. מוחקים את המשתנים (והחוקים) <b>שלא סומנו</b> (אלו ענפים מתים שאין אליהם גישה).</li>
-                        </ol>
-                        <p class="text-xs text-red-700 mt-2 font-bold">* אזהרה: אם תהפכו את הסדר ותבדקו קודם ישיגות, ייתכן שתמצאו שמשתנה כלשהו ישיג, אבל אחרי סילוק המשתנים הלא-יצרניים בשלב הבא, תנתקו את הדרך אליו! תמיד קודם יצרניים, ואז ישיגים.</p>
-                    </div>
-
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg text-indigo-900">
-                        <h4 class="font-bold text-indigo-800 mb-2">2. הוכחת דו-משמעיות (Ambiguity)</h4>
-                        <p class="text-sm mb-2">כדי להוכיח שדקדוק הוא <b>דו-משמעי</b>, אין טעם להראות חוקים שנראים כפולים. עליכם להביא <b>הוכחה ניצחת</b>: מצאו <b>מילה אחת ספציפית</b> השייכת לשפה, והראו עבורה שני עצי גזירה שונים לחלוטין. מומלץ לחפש מילה קצרה מאוד (למשל מילה באורך 2 או 3) ולצייר לה את שני העצים (או לכתוב שתי גזירות שמאליות leftmost שונות שמובילות לאותה מילה).</p>
-                    </div>
-                </div>
-
-                <!-- NEW: CFG Simulator -->
-                <div class="theory-box relative overflow-hidden mt-8 bg-slate-900 border-none text-white shadow-2xl p-8 rounded-2xl">
-                    <div class="absolute top-0 right-0 w-48 h-48 bg-fuchsia-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
-                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
-                    
-                    <h3 class="text-3xl font-black text-white mb-4 relative z-10">סימולטור גזירות (Derivation Simulator)</h3>
-                    <p class="mb-6 text-slate-300 relative z-10 text-lg">בואו נראה איך דקדוקים שונים "מייצרים" מילים שלב אחרי שלב, על ידי החלפת המשתנה השמאלי ביותר בכל פעם (Leftmost Derivation).</p>
-                    
-                    <div class="bg-slate-800/80 backdrop-blur p-6 rounded-2xl shadow-sm border border-slate-700 w-full mx-auto relative z-10">
-                        <div class="flex flex-wrap justify-center gap-3 mb-8 border-b border-slate-700 pb-6">
-                            <button onclick="cfgLoadGrammar('0n1n')" id="cfg-btn-0n1n" class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105">שפת 0^n 1^n</button>
-                            <button onclick="cfgLoadGrammar('palindromes')" id="cfg-btn-palindromes" class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105">פלינדרומים</button>
-                            <button onclick="cfgLoadGrammar('arithmetic')" id="cfg-btn-arithmetic" class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105">ביטויים חשבוניים</button>
-                        </div>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
-                            <div class="md:col-span-4 bg-slate-900 p-5 rounded-xl border border-slate-700 flex flex-col">
-                                <h4 class="font-bold text-slate-400 mb-4 border-b border-slate-700 pb-2 uppercase tracking-widest text-sm shrink-0">כללי הדקדוק</h4>
-                                <div id="cfg-rules-display" class="font-mono text-left text-lg space-y-2 ltr text-slate-300 flex-1 overflow-y-auto min-h-[160px]" dir="ltr">
-                                    <!-- Rules injected here -->
-                                </div>
-                            </div>
-                            <div class="md:col-span-8 flex flex-col justify-between">
-                                <div class="flex-1 bg-slate-900 rounded-xl border border-slate-700 p-6 flex flex-col items-center justify-center min-h-[200px] relative overflow-hidden shadow-inner">
-                                    <h4 class="absolute top-4 right-4 font-bold text-slate-500 uppercase tracking-widest text-xs">מצב נוכחי</h4>
-                                    
-                                    <div id="cfg-current-string" class="font-mono text-4xl sm:text-5xl tracking-widest font-black ltr mb-4 text-white text-center break-all" dir="ltr">
-                                        <!-- Current string injected here with animations -->
-                                    </div>
-                                    <div id="cfg-derivation-path" class="text-slate-500 font-mono text-sm mt-4 ltr text-center flex flex-wrap justify-center gap-2 items-center" dir="ltr">
-                                        <!-- Path injected here -->
-                                    </div>
-                                </div>
-                                <div class="flex justify-center gap-4 mt-6">
-                                    <button onclick="cfgReset()" class="px-6 py-3 rounded-xl text-slate-400 bg-slate-900 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700 font-bold">התחל מחדש</button>
-                                    <button onclick="cfgDeriveStep()" id="btn-cfg-step" class="flex-1 px-8 py-3 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white font-black text-xl hover:from-fuchsia-500 hover:to-indigo-500 transition-all shadow-[0_0_20px_rgba(192,38,211,0.4)] hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2">
-                                        <span>גזור משתנה שמאלי</span>
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div id="cfg-message" class="mt-6 text-center text-lg font-bold h-8 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"></div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-3-1')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-3-3')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+</div>
+</div>
+<!-- NEW: CFG Simulator -->
+<div class="theory-box relative overflow-hidden mt-8 bg-slate-900 border-none text-white shadow-2xl p-8 rounded-2xl">
+<div class="absolute top-0 right-0 w-48 h-48 bg-fuchsia-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-48 h-48 bg-indigo-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+<h3 class="text-3xl font-black text-white mb-4 relative z-10">סימולטור גזירות (Derivation Simulator)</h3>
+<p class="mb-6 text-slate-300 relative z-10 text-lg">בואו נראה איך דקדוקים שונים "מייצרים" מילים שלב אחרי שלב, על ידי החלפת המשתנה השמאלי ביותר בכל פעם (Leftmost Derivation).</p>
+<div class="bg-slate-800/80 backdrop-blur p-6 rounded-2xl shadow-sm border border-slate-700 w-full mx-auto relative z-10">
+<div class="flex flex-wrap justify-center gap-3 mb-8 border-b border-slate-700 pb-6">
+<button class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105" id="cfg-btn-0n1n" onclick="cfgLoadGrammar('0n1n')">שפת 0^n 1^n</button>
+<button class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105" id="cfg-btn-palindromes" onclick="cfgLoadGrammar('palindromes')">פלינדרומים</button>
+<button class="px-6 py-3 rounded-xl font-black transition-all shadow-lg border hover:scale-105" id="cfg-btn-arithmetic" onclick="cfgLoadGrammar('arithmetic')">ביטויים חשבוניים</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<div class="md:col-span-4 bg-slate-900 p-5 rounded-xl border border-slate-700 flex flex-col">
+<h4 class="font-bold text-slate-400 mb-4 border-b border-slate-700 pb-2 uppercase tracking-widest text-sm shrink-0">כללי הדקדוק</h4>
+<div class="font-mono text-left text-lg space-y-2 ltr text-slate-300 flex-1 overflow-y-auto min-h-[160px]" dir="ltr" id="cfg-rules-display">
+<!-- Rules injected here -->
+</div>
+</div>
+<div class="md:col-span-8 flex flex-col justify-between">
+<div class="flex-1 bg-slate-900 rounded-xl border border-slate-700 p-6 flex flex-col items-center justify-center min-h-[200px] relative overflow-hidden shadow-inner">
+<h4 class="absolute top-4 right-4 font-bold text-slate-500 uppercase tracking-widest text-xs">מצב נוכחי</h4>
+<div class="font-mono text-4xl sm:text-5xl tracking-widest font-black ltr mb-4 text-white text-center break-all" dir="ltr" id="cfg-current-string">
+<!-- Current string injected here with animations -->
+</div>
+<div class="text-slate-500 font-mono text-sm mt-4 ltr text-center flex flex-wrap justify-center gap-2 items-center" dir="ltr" id="cfg-derivation-path">
+<!-- Path injected here -->
+</div>
+</div>
+<div class="flex justify-center gap-4 mt-6">
+<button class="px-6 py-3 rounded-xl text-slate-400 bg-slate-900 hover:bg-slate-700 hover:text-white transition-colors border border-slate-700 font-bold" onclick="cfgReset()">התחל מחדש</button>
+<button class="flex-1 px-8 py-3 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 text-white font-black text-xl hover:from-fuchsia-500 hover:to-indigo-500 transition-all shadow-[0_0_20px_rgba(192,38,211,0.4)] hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2" id="btn-cfg-step" onclick="cfgDeriveStep()">
+<span>גזור משתנה שמאלי</span>
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 text-center text-lg font-bold h-8 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]" id="cfg-message"></div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-1')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-3')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 3.3: PDA
                  ============================== -->
-            <div id="module-3-3" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.3</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">אוטומט מחסנית (PDA)</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">השדרוג: זיכרון לטווח ארוך</h3>
-                    <p class="mb-4">ראינו שדקדוק (CFG) יכול לתאר את השפה $0^n1^n$. אבל אם אנחנו רוצים לחזור למודל של <b>מכונה</b> (כמו ה-DFA) - מה חסר לה כדי להצליח לספור? התשובה היא: <b>טיוטה!</b></p>
-                    <p class="mb-4">נוסיף לאוטומט שלנו רכיב זיכרון מיוחד שנקרא <b>מחסנית (Stack)</b>. המחסנית עובדת בשיטת <b>LIFO</b> (Last In, First Out). זה כמו ערימת צלחות במסעדה: הצלחת האחרונה ששמנו בערימה, היא הראשונה שניקח משם.</p>
-                    <p>כדי לפתור את $0^n1^n$, האוטומט החדש יעשה דבר פשוט: על כל "0" שהוא קורא בקלט, הוא <b>ידחוף</b> מטבע למחסנית. כשהוא יתחיל לקרוא "1", על כל "1" הוא <b>ישלוף</b> מטבע מהמחסנית. בסוף, אם המחסנית התרוקנה בדיוק כשהקלט נגמר - סימן שהיו בדיוק אותו מספר אפסים ואחדות!</p>
-                </div>
-
-                <div class="theory-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית ומעברים</h3>
-                    <p class="mb-4">אוטומט מחסנית מוגדר כשישייה (6 איברים). ההבדל המרכזי מה-NFA הרגיל הוא <b>$\Gamma$ (אלפבית המחסנית)</b> – אלו האותיות שמותר לנו לדחוף פנימה (שלפעמים שונות מאותיות הקלט). בנוסף, פונקציית המעברים $\delta$ הופכת להיות מורכבת יותר.</p>
-                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg font-mono text-center text-lg mb-4 text-blue-900">
-                        קלט סרט, שליפה &rarr; דחיפה
-                        <br>
-                        a, b &rarr; c
+<div class="tab-content" id="module-3-3">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.3</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">אוטומט מחסנית (PDA)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">השדרוג: זיכרון לטווח ארוך</h3>
+<p class="mb-4">ראינו שדקדוק (CFG) יכול לתאר את השפה $0^n1^n$. אבל אם אנחנו רוצים לחזור למודל של <b>מכונה</b> (כמו ה-DFA) - מה חסר לה כדי להצליח לספור? התשובה היא: <b>טיוטה!</b></p>
+<p class="mb-4">נוסיף לאוטומט שלנו רכיב זיכרון מיוחד שנקרא <b>מחסנית (Stack)</b>. המחסנית עובדת בשיטת <b>LIFO</b> (Last In, First Out). זה כמו ערימת צלחות במסעדה: הצלחת האחרונה ששמנו בערימה, היא הראשונה שניקח משם.</p>
+<p>כדי לפתור את $0^n1^n$, האוטומט החדש יעשה דבר פשוט: על כל "0" שהוא קורא בקלט, הוא <b>ידחוף</b> מטבע למחסנית. כשהוא יתחיל לקרוא "1", על כל "1" הוא <b>ישלוף</b> מטבע מהמחסנית. בסוף, אם המחסנית התרוקנה בדיוק כשהקלט נגמר - סימן שהיו בדיוק אותו מספר אפסים ואחדות!</p>
+</div>
+<div class="theory-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית ומעברים</h3>
+<p class="mb-4">אוטומט מחסנית מוגדר כשישייה (6 איברים). ההבדל המרכזי מה-NFA הרגיל הוא <b>$\Gamma$ (אלפבית המחסנית)</b> – אלו האותיות שמותר לנו לדחוף פנימה (שלפעמים שונות מאותיות הקלט). בנוסף, פונקציית המעברים $\delta$ הופכת להיות מורכבת יותר.</p>
+<div class="bg-blue-50 border border-blue-200 p-4 rounded-lg font-mono text-center text-lg mb-4 text-blue-900">
+                        קלט סרט, שליפה → דחיפה
+                        <br/>
+                        a, b → c
                     </div>
-                    <ul class="list-disc list-inside space-y-2 text-slate-700">
-                        <li><strong>קריאה (a):</strong> איזו אות אני קורא כרגע מסרט הקלט?</li>
-                        <li><strong>שליפה - Pop (b):</strong> איזו אות אני <b>דורש</b> שתהיה עכשיו בראש המחסנית כדי שהמעבר יתבצע? האות הזו תוצא החוצה.</li>
-                        <li><strong>דחיפה - Push (c):</strong> איזו אות אני דוחף כעת לראש המחסנית במקום מה שהוצאתי?</li>
-                    </ul>
-                    <p class="mt-4 text-sm text-slate-500">הערה: ניתן להשתמש ב-$\epsilon$ בכל אחד מהשלבים. למשל $a, \epsilon \rightarrow c$ אומר: קרא a, אל תשלוף כלום, ותדחוף c.</p>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: בניית אוטומט מחסנית (PDA) לשפות מורכבות</h3>
-                    <p class="mb-4 text-slate-700">במבחנים, בניית PDA מצריכה חשיבה יצירתית ושימוש נכון בזיכרון המחסנית. הנה שתי שיטות חובה:</p>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-indigo-800 mb-2">1. טריק "מעבר הפאזה" ותחתית המחסנית (\$)</h4>
-                            <p class="text-sm text-indigo-900 mb-2">הקלט מסודר, ואנחנו צריכים לספור מספר תנאים מצטברים, למשל $a^{i-j} b^i c^j$. זה אומר שמספר ה-$b$-ים שווה למספר ה-$a$-ים ועוד מספר ה-$c$-ים. איך עושים את זה כשה-$b$ באמצע?</p>
-                            <p class="text-sm text-indigo-900">הטריק הוא לבצע "מעבר פאזה" ברגע שמחסנית מתרוקנת עד לתחתית שלה (\$):</p>
-                            <ul class="list-disc list-inside text-sm text-indigo-900 mt-1">
-                                <li>שלב א': קוראים $a$, ודוחפים אות $X$ למחסנית.</li>
-                                <li>שלב ב': מתחילים לקרוא $b$. על כל $b$ שקוראים, <b>שולפים</b> $X$. כך אנו מאזנים את החלק הראשון של המשוואה ($a^{i-j}$).</li>
-                                <li>שלב ג': <b>רגע האמת:</b> כשהמחסנית מגיעה ל-\$ (כלומר ה-$X$-ים נגמרו, קראנו בדיוק $i-j$ פעמים $b$), אנחנו משנים פאזה! כעת, על כל $b$ נוסף שנקרא, <b>נדחוף</b> $Y$ למחסנית. אלו יהיו $j$ פעמים.</li>
-                                <li>שלב ד': מתחילים לקרוא $c$, ועל כל $c$ <b>שולפים</b> $Y$.</li>
-                            </ul>
-                        </div>
-
-                        <div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-rose-800 mb-2">2. טריק "נחש את הטעות" (עבור שפת ההשלמה)</h4>
-                            <p class="text-sm text-rose-900 mb-2">שאלה קלאסית במבחן מבקשת לבנות PDA לשפה של מילים ש<b>אינן</b> בצורה מסוימת (למשל מילים שאינן $ww$ או אינן $(a^n b)^n$). ברור שהשפה המקורית (ללא השלילה) לא חסרת-הקשר, אבל המשלימה שלה כן!</p>
-                            <p class="text-sm text-rose-900">כיצד PDA "מוכיח" שהמילה פגומה? בזכות האי-דטרמיניזם. אם המילה אמורה להיות מורכבת מבלוקים שווים, האוטומט יכול "לנחש" (בלחיצת קסם של $\epsilon$-מעבר) איזה בלוק הוא זה שיהרוס את הסדרה, לספור את גודלו, ואז להשוות מול הבלוק הבא כדי להוכיח שהם לא שווים. אם הניחוש היה נכון – המילה מתקבלת (כי הוכחנו שהיא פגומה!).</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
-                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
-                    
-                    <h3 class="text-3xl font-black text-white mb-2 relative z-10">סימולטור אוטומט מחסנית (PDA) מתקדם</h3>
-                    <p class="mb-8 text-slate-300 text-lg relative z-10">הסימולטור מריץ את האוטומט לשפה <span class="font-mono bg-slate-800 px-2 rounded text-blue-300">L = {0ⁿ1ⁿ}</span>. בחרו קלט תקין או שגוי כדי לראות את מנגנון ה-LIFO בפעולה.</p>
-                    
-                    <div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-6 rounded-2xl relative z-10">
-                        <div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-700 pb-6 gap-6">
-                            <div class="flex items-center gap-3 w-full md:w-auto">
-                                <label class="text-slate-400 font-bold">בחר קלט:</label>
-                                <select id="pda-input-select" onchange="pdaChangeInput()" class="bg-slate-900 border border-slate-600 text-white px-4 py-2 rounded-lg outline-none focus:border-blue-500 cursor-pointer flex-1">
-                                    <option value="0011">0011 (תקין)</option>
-                                    <option value="000111">000111 (תקין)</option>
-                                    <option value="011">011 (שגוי - יותר 1 מ-0)</option>
-                                    <option value="001">001 (שגוי - יותר 0 מ-1)</option>
-                                    <option value="0101">0101 (שגוי - סדר לא נכון)</option>
-                                </select>
-                            </div>
-                            <div class="font-mono text-3xl tracking-[0.3em] font-black" id="pda-input-display" dir="ltr">
-                                <!-- Input string injected here -->
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col md:flex-row gap-12 justify-center items-end min-h-[300px]">
-                            <!-- State Machine -->
-                            <div class="flex-1 w-full bg-slate-900/50 rounded-xl p-6 border border-slate-700 flex flex-col justify-between h-[300px]">
-                                <h4 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-4 border-b border-slate-700 pb-2">מצב האוטומט</h4>
-                                <div class="flex justify-center items-center gap-4 flex-1">
-                                    <div id="pda-state-q1" class="w-16 h-16 rounded-full border-2 flex items-center justify-center font-bold font-mono transition-all duration-300 border-blue-500 bg-blue-900/40 text-blue-300 shadow-[0_0_15px_rgba(59,130,246,0.5)]">q₁</div>
-                                    <div class="flex flex-col items-center">
-                                        <div class="text-xs text-slate-400 font-mono mb-1">0, &epsilon; &rarr; A</div>
-                                        <div class="w-16 h-1 bg-slate-700 relative">
-                                            <div id="pda-transition-arrow" class="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-1 bg-blue-500 transition-all duration-300"></div>
-                                        </div>
-                                    </div>
-                                    <div id="pda-state-q2" class="w-16 h-16 rounded-full border-2 border-slate-600 bg-slate-800 text-slate-400 flex items-center justify-center font-bold font-mono transition-all duration-300">q₂</div>
-                                    <div class="flex flex-col items-center ml-2">
-                                        <div class="text-xs text-slate-400 font-mono mb-1">&epsilon;, $ &rarr; &epsilon;</div>
-                                        <div class="w-12 h-1 bg-slate-700 relative"></div>
-                                    </div>
-                                    <div id="pda-state-q3" class="w-16 h-16 rounded-full border-4 border-double border-slate-600 bg-slate-800 text-slate-400 flex items-center justify-center font-bold font-mono transition-all duration-300">q₃</div>
-                                </div>
-                                <div id="pda-status" class="mt-4 font-bold text-lg h-12 text-center text-slate-300 flex items-center justify-center">
+<ul class="list-disc list-inside space-y-2 text-slate-700">
+<li><strong>קריאה (a):</strong> איזו אות אני קורא כרגע מסרט הקלט?</li>
+<li><strong>שליפה - Pop (b):</strong> איזו אות אני <b>דורש</b> שתהיה עכשיו בראש המחסנית כדי שהמעבר יתבצע? האות הזו תוצא החוצה.</li>
+<li><strong>דחיפה - Push (c):</strong> איזו אות אני דוחף כעת לראש המחסנית במקום מה שהוצאתי?</li>
+</ul>
+<p class="mt-4 text-sm text-slate-500">הערה: ניתן להשתמש ב-$\epsilon$ בכל אחד מהשלבים. למשל $a, \epsilon \rightarrow c$ אומר: קרא a, אל תשלוף כלום, ותדחוף c.</p>
+</div>
+<div class="theory-box relative overflow-hidden bg-slate-900 border-none text-white shadow-2xl p-8">
+<div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
+<h3 class="text-3xl font-black text-white mb-2 relative z-10">סימולטור אוטומט מחסנית (PDA) מתקדם</h3>
+<p class="mb-8 text-slate-300 text-lg relative z-10">הסימולטור מריץ את האוטומט לשפה <span class="font-mono bg-slate-800 px-2 rounded text-blue-300">L = {0ⁿ1ⁿ}</span>. בחרו קלט תקין או שגוי כדי לראות את מנגנון ה-LIFO בפעולה.</p>
+<div class="bg-slate-800/80 backdrop-blur border border-slate-700 p-6 rounded-2xl relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-700 pb-6 gap-6">
+<div class="flex items-center gap-3 w-full md:w-auto">
+<label class="text-slate-400 font-bold">בחר קלט:</label>
+<select class="bg-slate-900 border border-slate-600 text-white px-4 py-2 rounded-lg outline-none focus:border-blue-500 cursor-pointer flex-1" id="pda-input-select" onchange="pdaChangeInput()">
+<option value="0011">0011 (תקין)</option>
+<option value="000111">000111 (תקין)</option>
+<option value="011">011 (שגוי - יותר 1 מ-0)</option>
+<option value="001">001 (שגוי - יותר 0 מ-1)</option>
+<option value="0101">0101 (שגוי - סדר לא נכון)</option>
+</select>
+</div>
+<div class="font-mono text-3xl tracking-[0.3em] font-black" dir="ltr" id="pda-input-display">
+<!-- Input string injected here -->
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-12 justify-center items-end min-h-[300px]">
+<!-- State Machine -->
+<div class="flex-1 w-full bg-slate-900/50 rounded-xl p-6 border border-slate-700 flex flex-col justify-between h-[300px]">
+<h4 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-4 border-b border-slate-700 pb-2">מצב האוטומט</h4>
+<div class="flex justify-center items-center gap-4 flex-1">
+<div class="w-16 h-16 rounded-full border-2 flex items-center justify-center font-bold font-mono transition-all duration-300 border-blue-500 bg-blue-900/40 text-blue-300 shadow-[0_0_15px_rgba(59,130,246,0.5)]" id="pda-state-q1">q₁</div>
+<div class="flex flex-col items-center">
+<div class="text-xs text-slate-400 font-mono mb-1">0, ε → A</div>
+<div class="w-16 h-1 bg-slate-700 relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-0 h-1 bg-blue-500 transition-all duration-300" id="pda-transition-arrow"></div>
+</div>
+</div>
+<div class="w-16 h-16 rounded-full border-2 border-slate-600 bg-slate-800 text-slate-400 flex items-center justify-center font-bold font-mono transition-all duration-300" id="pda-state-q2">q₂</div>
+<div class="flex flex-col items-center ml-2">
+<div class="text-xs text-slate-400 font-mono mb-1">ε, $ → ε</div>
+<div class="w-12 h-1 bg-slate-700 relative"></div>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-double border-slate-600 bg-slate-800 text-slate-400 flex items-center justify-center font-bold font-mono transition-all duration-300" id="pda-state-q3">q₃</div>
+</div>
+<div class="mt-4 font-bold text-lg h-12 text-center text-slate-300 flex items-center justify-center" id="pda-status">
                                     מחכה להתחלה...
                                 </div>
-                            </div>
-
-                            <!-- Controls & Stack Visual -->
-                            <div class="flex gap-8 items-end h-[300px]">
-                                <div class="flex flex-col gap-4 justify-end pb-4">
-                                    <button onclick="pdaStep()" id="btn-pda-step" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-black text-lg hover:from-blue-500 hover:to-blue-400 transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:scale-105 active:scale-95">קרא אות</button>
-                                    <button onclick="pdaReset()" class="px-4 py-2 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition-colors">אפס סימולציה</button>
-                                </div>
-
-                                <div class="flex flex-col items-center">
-                                    <div class="w-40 h-[260px] border-x-4 border-b-4 border-slate-600 rounded-b-2xl relative bg-slate-900 flex flex-col-reverse justify-start items-center p-3 gap-2 overflow-hidden shadow-inner" id="pda-stack">
-                                        <!-- Stack items injected here -->
-                                        <div class="w-full bg-slate-800 text-slate-500 font-mono text-center rounded-lg py-2 shrink-0 border border-slate-700">$</div>
-                                    </div>
-                                    <h4 class="font-bold text-slate-400 mt-4 tracking-widest uppercase text-sm">מחסנית</h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box mt-16">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">משפט השקילות: CFG $\equiv$ PDA</h3>
-                    <p class="mb-4">בדיוק כפי שהוכחנו ש-DFA ו-NFA שקולים בכוחם החישובי (פרק קודם), משפט מרכזי בתורת החישוב קובע כי <b>אוטומט מחסנית (PDA) ודקדוק חסר-הקשר (CFG) שקולים לחלוטין!</b></p>
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg mb-4 text-slate-700">
-                        <p><strong>משפט:</strong> שפה היא חסרת-הקשר (CFL) <b>אם ורק אם</b> קיים אוטומט מחסנית (PDA) המקבל אותה.</p>
-                    </div>
-                    <p class="mb-4 text-slate-700">המשמעות היא שכל שפה שאפשר ליצור באמצעות דקדוק (CFG), אפשר לבנות עבורה מכונה פיזית (עם מחסנית) שתבדוק מילים מול השפה, ולהיפך. ההוכחה של משפט זה בונה באופן קונסטרוקטיבי מודל אחד מתוך השני:</p>
-                    <ul class="list-disc list-inside space-y-3 text-slate-700">
-                        <li><b>מ-CFG ל-PDA:</b> בונים אוטומט מחסנית שמתחיל בדחיפת המשתנה ההתחלתי $S$ למחסנית, ובכל צעד הוא מנחש (בזכות ה<b>אי-דטרמיניזם</b>) איזה כלל גזירה להפעיל, שולף משתנה מהמחסנית ודוחף את תוצאת הגזירה במקומו (Top-Down Parsing).</li>
-                        <li><b>מ-PDA ל-CFG:</b> תהליך הפוך בו אנו מייצרים דקדוק שבו המשתנים הם מהצורה $A_{pq}$ אשר גוזרים את כל המחרוזות שלוקחות את ה-PDA ממצב $p$ למצב $q$ תוך השארת המחסנית ריקה כפי שהייתה (Bottom-Up).</li>
-                    </ul>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-3-2')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="showTab('module-3-4')" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ==============================
+</div>
+<!-- Controls & Stack Visual -->
+<div class="flex gap-8 items-end h-[300px]">
+<div class="flex flex-col gap-4 justify-end pb-4">
+<button class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-black text-lg hover:from-blue-500 hover:to-blue-400 transition-all shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:scale-105 active:scale-95" id="btn-pda-step" onclick="pdaStep()">קרא אות</button>
+<button class="px-4 py-2 rounded-xl text-slate-400 hover:bg-slate-700 hover:text-white transition-colors" onclick="pdaReset()">אפס סימולציה</button>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-40 h-[260px] border-x-4 border-b-4 border-slate-600 rounded-b-2xl relative bg-slate-900 flex flex-col-reverse justify-start items-center p-3 gap-2 overflow-hidden shadow-inner" id="pda-stack">
+<!-- Stack items injected here -->
+<div class="w-full bg-slate-800 text-slate-500 font-mono text-center rounded-lg py-2 shrink-0 border border-slate-700">$</div>
+</div>
+<h4 class="font-bold text-slate-400 mt-4 tracking-widest uppercase text-sm">מחסנית</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="theory-box mt-16">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">משפט השקילות: CFG $\equiv$ PDA</h3>
+<p class="mb-4">בדיוק כפי שהוכחנו ש-DFA ו-NFA שקולים בכוחם החישובי (פרק קודם), משפט מרכזי בתורת החישוב קובע כי <b>אוטומט מחסנית (PDA) ודקדוק חסר-הקשר (CFG) שקולים לחלוטין!</b></p>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg mb-4 text-slate-700">
+<p><strong>משפט:</strong> שפה היא חסרת-הקשר (CFL) <b>אם ורק אם</b> קיים אוטומט מחסנית (PDA) המקבל אותה.</p>
+</div>
+<p class="mb-4 text-slate-700">המשמעות היא שכל שפה שאפשר ליצור באמצעות דקדוק (CFG), אפשר לבנות עבורה מכונה פיזית (עם מחסנית) שתבדוק מילים מול השפה, ולהיפך. ההוכחה של משפט זה בונה באופן קונסטרוקטיבי מודל אחד מתוך השני:</p>
+<div class="space-y-6">
+<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-blue-700 flex items-center gap-2 mb-2">
+<span>🔽</span> כיוון 1: מ-CFG ל-PDA (Top-Down Parsing)
+                            </h4>
+<p class="text-slate-700 mb-2">בונים אוטומט מחסנית עם 3 מצבים: מצב התחלתי, מצב לולאה, ומצב מקבל. הרעיון הוא:</p>
+<ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+<li>דוחפים את $S$ (משתנה ההתחלה) ואת סמן התחתית $\$$ למחסנית.</li>
+<li>בלולאה: אם בראש המחסנית <b>משתנה</b> — מנחשים (אי-דטרמיניסטית) כלל גזירה ודוחפים את תוצאתו למחסנית.</li>
+<li>אם בראש המחסנית <b>טרמינל</b> — משווים לתו הנוכחי בסרט. אם שווה — שולפים ומתקדמים. אם לא — הענף מת.</li>
+<li>כשהמחסנית מתרוקנת עד $\$$ — עוברים למצב מקבל.</li>
+</ol>
+</div>
+<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-purple-700 flex items-center gap-2 mb-2">
+<span>🔼</span> כיוון 2: מ-PDA ל-CFG (שיטת $A_{pq}$)
+                            </h4>
+<p class="text-slate-700 mb-2">תהליך הפוך ומורכב יותר. אנו בונים דקדוק שבו <b>כל משתנה הוא מהצורה $A_{pq}$</b>. המשתנה $A_{pq}$ גוזר את כל המחרוזות שלוקחות את ה-PDA ממצב $p$ למצב $q$ כשהמחסנית חוזרת להיות ריקה כפי שהייתה.</p>
+<ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+<li><b>כלל מפתח 1 (שני חצאים):</b> $A_{pq} \rightarrow A_{pr} A_{rq}$ — פיצול הדרך ממצב $p$ למצב $q$ דרך מצב ביניים $r$ (כשבנקודת הפיצול המחסנית ריקה).</li>
+<li><b>כלל מפתח 2 (דחיפה ושליפה):</b> $A_{pq} \rightarrow a\, A_{rs}\, b$ — אם יש מעבר שדוחף סמל $t$ מ-$p$ ל-$r$ (קורא $a$), ומעבר ששולף $t$ מ-$s$ ל-$q$ (קורא $b$), אז המחרוזת עוטפת את מה שקורה באמצע.</li>
+<li><b>משתנה ההתחלה:</b> $S = A_{q_0, q_{accept}}$.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="concept-box border-l-4 border-violet-500 bg-violet-50/40 mt-8">
+<h3 class="text-2xl font-bold text-violet-900 mb-4">DPDA ו-DCFL: כשלא-דטרמיניזם באמת עושה הבדל</h3>
+<p class="mb-4">זוכרים שב-DFA מול NFA, הלא-דטרמיניזם לא הוסיף כוח חישובי? ב-PDA המצב <b>שונה לחלוטין!</b></p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+<div class="bg-white p-4 rounded-lg border border-violet-200">
+<h4 class="font-bold text-violet-800 mb-2">PDA (אי-דטרמיניסטי)</h4>
+<p class="text-sm text-slate-700">מזהה את כל השפות חסרות ההקשר (CFL). למשל: $\{ww^R \mid w \in \{0,1\}^*\}$ (פלינדרומים זוגיים) — צריך <b>לנחש</b> איפה האמצע.</p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-violet-200">
+<h4 class="font-bold text-violet-800 mb-2">DPDA (דטרמיניסטי)</h4>
+<p class="text-sm text-slate-700">מזהה מחלקה <b>מצומצמת יותר</b> — DCFL (שפות חסרות-הקשר דטרמיניסטיות). למשל: $\{wcw^R\}$ (פלינדרומים עם סימן אמצע) — לא צריך לנחש.</p>
+</div>
+</div>
+<div class="bg-violet-50 border-r-4 border-violet-500 p-4 rounded-lg">
+<p class="text-sm text-violet-900"><b>תכונה קריטית של DCFL:</b> שפות חסרות-הקשר דטרמיניסטיות <b>סגורות תחת משלים</b> (משפט 2.42 בספר). זו תכונה ש-CFL הכללית <b>לא מקיימת!</b> דוגמה: $\Sigma^* \setminus \{ww^R\}$ היא CFL (אפשר לנחש מיקום שגוי), אבל $\{ww^R\}$ עצמה היא CFL שמשלימה אינה DCFL. ההיררכיה היא: Regular $\subset$ DCFL $\subset$ CFL.</p>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-2')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-4')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
                  TAB 3.4: CHOMSKY HIERARCHY & PUMPING CFL
                  ============================== -->
-            <div id="module-3-4" class="tab-content">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.4</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">מגבלות ה-PDA והיררכיית חומסקי</h2>
-                </header>
-
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האם המחסנית פותרת הכל?</h3>
-                    <p class="mb-4">ראינו שבעזרת מחסנית (PDA) הצלחנו לפתור את בעיית הספירה של השפה $0^n1^n$. אבל האם אוטומט מחסנית מסוגל לחשב <b>הכל</b>? כדי להבין את הגבולות שלו, חשבו על השפה הבאה: <b>$L = \{a^n b^n c^n \mid n \ge 0\}$</b>.</p>
-                    <p class="mb-4">איך נבנה PDA לשפה הזו? נוכל לדחוף $a$-ים למחסנית, ואז לשלוף אותם כשנקרא $b$-ים כדי לוודא שכמות ה-$a$ שווה לכמות ה-$b$. <b>אבל אז המחסנית מתרוקנת!</b> לא נשאר לנו זיכרון כדי לבדוק שכמות ה-$c$ שווה גם היא. מכיוון שמחסנית מאבדת מידע כאשר שולפים ממנה (כדי להשוות), אי אפשר לבצע השוואה משולשת.</p>
-                    <p>מסקנה: <b>שפות הדורשות ספירה של יותר משני אלמנטים אינן חסרות-הקשר (Not CFL)</b>.</p>
-                </div>
-
-                <div class="theory-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">למת הניפוח לשפות חסרות הקשר</h3>
-                    <p class="mb-4">בדיוק כפי שהייתה לנו למת ניפוח כדי לשבור שפות רגולריות, יש לנו למה מורכבת יותר כדי לשבור שפות חסרות הקשר. הרעיון כאן מבוסס על עצי גזירה (Parse Trees): אם המילה ארוכה מספיק, מסלול בעץ הגזירה שלה יהיה ארוך מספיק כך שמשתנה כלשהו $A$ יחזור על עצמו. החזרה הזו מאפשרת "לשכפל" ענף שלם בעץ, מה שמייצר <b>שני</b> אזורי ניפוח במקביל במילה.</p>
-                    <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
-                        <strong>ההגדרה הפורמלית:</strong> אם $L$ שפה חסרת-הקשר, קיים אורך ניפוח $p>0$, כך שכל מילה $w \in L$ שאורכה $|w| \ge p$, ניתנת לחלוקה ל-<b>5 חלקים</b> $w = uvxyz$ המקיימים:
+<div class="tab-content" id="module-3-4">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.4</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">מגבלות ה-PDA והיררכיית חומסקי</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">האם המחסנית פותרת הכל?</h3>
+<p class="mb-4">ראינו שבעזרת מחסנית (PDA) הצלחנו לפתור את בעיית הספירה של השפה $0^n1^n$. אבל האם אוטומט מחסנית מסוגל לחשב <b>הכל</b>? כדי להבין את הגבולות שלו, חשבו על השפה הבאה: <b>$L = \{a^n b^n c^n \mid n \ge 0\}$</b>.</p>
+<p class="mb-4">איך נבנה PDA לשפה הזו? נוכל לדחוף $a$-ים למחסנית, ואז לשלוף אותם כשנקרא $b$-ים כדי לוודא שכמות ה-$a$ שווה לכמות ה-$b$. <b>אבל אז המחסנית מתרוקנת!</b> לא נשאר לנו זיכרון כדי לבדוק שכמות ה-$c$ שווה גם היא. מכיוון שמחסנית מאבדת מידע כאשר שולפים ממנה (כדי להשוות), אי אפשר לבצע השוואה משולשת.</p>
+<p>מסקנה: <b>שפות הדורשות ספירה של יותר משני אלמנטים אינן חסרות-הקשר (Not CFL)</b>.</p>
+</div>
+<div class="theory-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">למת הניפוח לשפות חסרות הקשר</h3>
+<p class="mb-4">בדיוק כפי שהייתה לנו למת ניפוח כדי לשבור שפות רגולריות, יש לנו למה מורכבת יותר כדי לשבור שפות חסרות הקשר. הרעיון כאן מבוסס על עצי גזירה (Parse Trees): אם המילה ארוכה מספיק, מסלול בעץ הגזירה שלה יהיה ארוך מספיק כך שמשתנה כלשהו $A$ יחזור על עצמו. החזרה הזו מאפשרת "לשכפל" ענף שלם בעץ, מה שמייצר <b>שני</b> אזורי ניפוח במקביל במילה.</p>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
+<strong>ההגדרה הפורמלית:</strong> אם $L$ שפה חסרת-הקשר, קיים אורך ניפוח $p&gt;0$, כך שכל מילה $w \in L$ שאורכה $|w| \ge p$, ניתנת לחלוקה ל-<b>5 חלקים</b> $w = uvxyz$ המקיימים:
                         <ol class="list-decimal list-inside mt-2 space-y-1 font-mono text-sm">
-                            <li>$|vy| > 0$ (לפחות אחד מחלקי הניפוח אינו ריק)</li>
-                            <li>$|vxy| \le p$ (אזור הניפוח קרוב מספיק זה לזה בתחתית העץ)</li>
-                            <li>$\forall i \ge 0 : u \cdot v^i \cdot x \cdot y^i \cdot z \in L$ (הניפוח קורה תמיד בשני המקומות $v$ ו-$y$ במקביל ובאותו מספר פעמים!)</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div class="theory-box border-slate-300 mt-8 mb-8 bg-white shadow-sm">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">🛠️ ארגז כלים: למת הניפוח לשפות חסרות הקשר - מקרי קיצון</h3>
-                    <p class="mb-4 text-slate-700">במבחנים, השפות שנדרש להפריך בעזרת למת הניפוח הן לרוב מורכבות ומכילות אי-שוויונות וקשרים משולשים. הנה הכלל המנצח:</p>
-                    
-                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg">
-                        <h4 class="font-bold text-amber-800 mb-2">טריק חובה: בחירת מילה על "גבול" התנאי</h4>
-                        <p class="text-sm text-amber-900 mb-2">נניח שעליכם להפריך את השפה: $L = \{a^k b^l c^{l-k} \mid l \ge k \ge 0, l-k \ge k\}$.</p>
-                        <p class="text-sm text-amber-900 mb-2">שימו לב לתנאי האחרון: $l-k \ge k$, שזה בעצם אומר $l \ge 2k$. אם תבחרו מילה סתמית שמקיימת את התנאי (למשל $k=p, l=4p$), הניפוח עלול להשאיר את המילה בתוך השפה כי יש "מרווח" גדול מדי.</p>
-                        <p class="text-sm text-amber-900 font-bold">הסוד: תמיד לבחור מילה שמקיימת את התנאי על הקשקש (שוויון במקום אי-שוויון)!</p>
-                        <p class="text-sm text-amber-900 mt-2">במקרה זה, נבחר $l = 2k$. נציב $k=p$ ונקבל $l=2p$. המילה הנבחרת תהיה $s = a^p b^{2p} c^p$. כעת, <b>כל שינוי קטן</b> שיעשה הניפוח יפר את האיזון העדין: אם ננפח $a$ או $b$, נהרוס את $l \ge 2k$. אם ננפח $b$ ו-$c$, נהרוס את הקשר ההדוק של אורכי הבלוקים. בזכות הבחירה בגבול, הסתירה הופכת למיידית לכל חלוקה אפשרית (כיוון ש-$vxy$ באורך המוגבל ב-$p$ לא יכול לגעת גם ב-$a$ וגם ב-$c$).</p>
-                    </div>
-                </div>
-
-                <!-- NEW: Pumping Lemma Game -->
-                <div class="theory-box relative overflow-hidden mt-8 border-4 border-blue-100">
-                    <h3 class="text-3xl font-black text-slate-800 mb-4 text-center">משחק שבירת השפה (CFL Pumping Game)</h3>
-                    <p class="mb-6 text-center text-slate-700 text-lg">בואו נוכיח ש-$L = \{a^n b^n c^n\}$ אינה חסרת הקשר! השד נתן לכם $p=3$. המחרוזת היא <span class="font-mono font-bold text-blue-600">aaabbbccc</span>.<br>נסו לבחור היכן יהיו החלקים שמנפחים ($v$ ו-$y$), ולאחר מכן נסו לנפח אותם כדי לראות אם אפשר "לצאת מהשפה". זכרו: אורך החלון $vxy$ חייב להיות $\le 3$.</p>
-                    
-                    <div class="bg-slate-50 p-6 rounded-2xl shadow-inner border border-slate-200">
-                        <div class="flex flex-col md:flex-row gap-8">
-                            <!-- Left: Split Control -->
-                            <div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                                <h4 class="font-bold text-blue-800 mb-4 border-b pb-2">שלב 1: בחירת חלוקה (Split)</h4>
-                                <p class="text-sm text-slate-600 mb-4">בחר איזו חלוקה השד יעשה. בכל החלוקות, $|vxy| \le 3$.</p>
-                                <div class="space-y-3">
-                                    <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
-                                        <input type="radio" name="cfl-split" value="a_b" checked onchange="cflRenderSplit()" class="w-5 h-5 text-blue-600">
-                                        <span class="font-mono text-lg">v, y נופלים על אותיות a, b</span>
-                                    </label>
-                                    <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
-                                        <input type="radio" name="cfl-split" value="b_c" onchange="cflRenderSplit()" class="w-5 h-5 text-blue-600">
-                                        <span class="font-mono text-lg">v, y נופלים על אותיות b, c</span>
-                                    </label>
-                                    <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
-                                        <input type="radio" name="cfl-split" value="only_c" onchange="cflRenderSplit()" class="w-5 h-5 text-blue-600">
-                                        <span class="font-mono text-lg">v, y שניהם רק בתוך האותיות c</span>
-                                    </label>
+<li>$|vy| &gt; 0$ (לפחות אחד מחלקי הניפוח אינו ריק)</li>
+<li>$|vxy| \le p$ (אזור הניפוח קרוב מספיק זה לזה בתחתית העץ)</li>
+<li>$\forall i \ge 0 : u \cdot v^i \cdot x \cdot y^i \cdot z \in L$ (הניפוח קורה תמיד בשני המקומות $v$ ו-$y$ במקביל ובאותו מספר פעמים!)</li>
+</ol>
+</div>
+</div>
+<!-- NEW: Pumping Lemma Game -->
+<div class="theory-box relative overflow-hidden mt-8 border-4 border-blue-100">
+<h3 class="text-3xl font-black text-slate-800 mb-4 text-center">משחק שבירת השפה (CFL Pumping Game)</h3>
+<p class="mb-6 text-center text-slate-700 text-lg">בואו נוכיח ש-$L = \{a^n b^n c^n\}$ אינה חסרת הקשר! השד נתן לכם $p=3$. המחרוזת היא <span class="font-mono font-bold text-blue-600">aaabbbccc</span>.<br/>נסו לבחור היכן יהיו החלקים שמנפחים ($v$ ו-$y$), ולאחר מכן נסו לנפח אותם כדי לראות אם אפשר "לצאת מהשפה". זכרו: אורך החלון $vxy$ חייב להיות $\le 3$.</p>
+<div class="bg-slate-50 p-6 rounded-2xl shadow-inner border border-slate-200">
+<div class="flex flex-col md:flex-row gap-8">
+<!-- Left: Split Control -->
+<div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-blue-800 mb-4 border-b pb-2">שלב 1: בחירת חלוקה (Split)</h4>
+<p class="text-sm text-slate-600 mb-4">בחר איזו חלוקה השד יעשה. בכל החלוקות, $|vxy| \le 3$.</p>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
+<input checked="" class="w-5 h-5 text-blue-600" name="cfl-split" onchange="cflRenderSplit()" type="radio" value="a_b"/>
+<span class="font-mono text-lg">v, y נופלים על אותיות a, b</span>
+</label>
+<label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
+<input class="w-5 h-5 text-blue-600" name="cfl-split" onchange="cflRenderSplit()" type="radio" value="b_c"/>
+<span class="font-mono text-lg">v, y נופלים על אותיות b, c</span>
+</label>
+<label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors">
+<input class="w-5 h-5 text-blue-600" name="cfl-split" onchange="cflRenderSplit()" type="radio" value="only_c"/>
+<span class="font-mono text-lg">v, y שניהם רק בתוך האותיות c</span>
+</label>
+</div>
+</div>
+<!-- Right: Pump Control -->
+<div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-emerald-800 mb-4 border-b pb-2">שלב 2: בחר ניפוח ($i$)</h4>
+<div class="flex justify-center items-center gap-6 my-6">
+<button class="w-12 h-12 rounded-full bg-emerald-100 hover:bg-emerald-200 font-black text-2xl text-emerald-800 flex items-center justify-center transition-transform hover:scale-110 shadow-sm" onclick="cflChangePump(-1)">-</button>
+<div class="text-center">
+<div class="text-sm text-slate-500 font-bold uppercase tracking-wider mb-1">i =</div>
+<div class="text-5xl font-black text-emerald-600 w-16" id="cfl-pump-i">1</div>
+</div>
+<button class="w-12 h-12 rounded-full bg-emerald-100 hover:bg-emerald-200 font-black text-2xl text-emerald-800 flex items-center justify-center transition-transform hover:scale-110 shadow-sm" onclick="cflChangePump(1)">+</button>
+</div>
+</div>
+<div class="text-center text-sm text-slate-500 bg-slate-50 p-3 rounded-lg">
+                                    כאשר $i=1$ זו המילה המקורית.<br/>כאשר $i=0$ אנו "שואבים" למטה.<br/>כאשר $i \ge 2$ אנו מנפחים למעלה.
                                 </div>
-                            </div>
-
-                            <!-- Right: Pump Control -->
-                            <div class="flex-1 bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                                <div>
-                                    <h4 class="font-bold text-emerald-800 mb-4 border-b pb-2">שלב 2: בחר ניפוח ($i$)</h4>
-                                    <div class="flex justify-center items-center gap-6 my-6">
-                                        <button onclick="cflChangePump(-1)" class="w-12 h-12 rounded-full bg-emerald-100 hover:bg-emerald-200 font-black text-2xl text-emerald-800 flex items-center justify-center transition-transform hover:scale-110 shadow-sm">-</button>
-                                        <div class="text-center">
-                                            <div class="text-sm text-slate-500 font-bold uppercase tracking-wider mb-1">i =</div>
-                                            <div id="cfl-pump-i" class="text-5xl font-black text-emerald-600 w-16">1</div>
-                                        </div>
-                                        <button onclick="cflChangePump(1)" class="w-12 h-12 rounded-full bg-emerald-100 hover:bg-emerald-200 font-black text-2xl text-emerald-800 flex items-center justify-center transition-transform hover:scale-110 shadow-sm">+</button>
-                                    </div>
-                                </div>
-                                <div class="text-center text-sm text-slate-500 bg-slate-50 p-3 rounded-lg">
-                                    כאשר $i=1$ זו המילה המקורית.<br>כאשר $i=0$ אנו "שואבים" למטה.<br>כאשר $i \ge 2$ אנו מנפחים למעלה.
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Result Display -->
-                        <div class="mt-8 bg-slate-900 rounded-2xl p-6 shadow-xl relative overflow-hidden">
-                            <h4 class="text-center text-slate-400 font-bold tracking-widest text-sm mb-4">המחרוזת לאחר הניפוח $uv^i xy^i z$</h4>
-                            
-                            <div id="cfl-word-display" class="flex justify-center flex-wrap gap-1 mb-8 ltr font-mono" dir="ltr">
-                                <!-- Computed word parts injected here -->
-                            </div>
-                            
-                            <div id="cfl-result-box" class="text-center font-bold text-xl p-4 rounded-xl border-2 transition-all duration-300">
-                                <!-- Result logic injected here -->
-                            </div>
-
-                            <div id="cfl-exam-text-container" class="mt-6 hidden border-t border-slate-700 pt-6">
-                                <h4 class="text-emerald-400 font-bold mb-3 flex items-center gap-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+</div>
+</div>
+<!-- Result Display -->
+<div class="mt-8 bg-slate-900 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+<h4 class="text-center text-slate-400 font-bold tracking-widest text-sm mb-4">המחרוזת לאחר הניפוח $uv^i xy^i z$</h4>
+<div class="flex justify-center flex-wrap gap-1 mb-8 ltr font-mono" dir="ltr" id="cfl-word-display">
+<!-- Computed word parts injected here -->
+</div>
+<div class="text-center font-bold text-xl p-4 rounded-xl border-2 transition-all duration-300" id="cfl-result-box">
+<!-- Result logic injected here -->
+</div>
+<div class="mt-6 hidden border-t border-slate-700 pt-6" id="cfl-exam-text-container">
+<h4 class="text-emerald-400 font-bold mb-3 flex items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                                     ניסוח פורמלי למבחן:
                                 </h4>
-                                <div id="cfl-exam-text" class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300 font-mono text-sm sm:text-base leading-relaxed ltr" dir="ltr">
-                                    <!-- Exam text injected here -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theory-box mt-16">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">תכונות סגירות של שפות חסרות-הקשר (CFL)</h3>
-                    <p class="mb-4 text-slate-700">בדיוק כפי שלמדנו שלשפות רגולריות יש תכונות סגירות (הן סגורות תחת איחוד, חיתוך, משלים, שרשור וכוכב קלין), כך גם נרצה לחקור את תכונות הסגירות של <b>השפות חסרות-הקשר</b>. מתברר שהתנהגותן שונה ומעניינת:</p>
-                    
-                    <div class="space-y-4">
-                        <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-emerald-800 flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+<div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300 font-mono text-sm sm:text-base leading-relaxed ltr" dir="ltr" id="cfl-exam-text">
+<!-- Exam text injected here -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="theory-box mt-16">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">תכונות סגירות של שפות חסרות-הקשר (CFL)</h3>
+<p class="mb-4 text-slate-700">בדיוק כפי שלמדנו שלשפות רגולריות יש תכונות סגירות (הן סגורות תחת איחוד, חיתוך, משלים, שרשור וכוכב קלין), כך גם נרצה לחקור את תכונות הסגירות של <b>השפות חסרות-הקשר</b>. מתברר שהתנהגותן שונה ומעניינת:</p>
+<div class="space-y-4">
+<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
+<h4 class="font-bold text-emerald-800 flex items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                                 סגירות תחת איחוד, שרשור וכוכב קלין (Kleene Star)
                             </h4>
-                            <p class="text-sm text-emerald-900 mt-2">משפחת השפות חסרות-הקשר <b>סגורה</b> תחת שלוש הפעולות הללו. קל מאוד להוכיח זאת באמצעות דקדוקים (CFG): בהינתן שני דקדוקים $G_1, G_2$ עם משתני התחלה $S_1, S_2$, כדי לאחד את השפות פשוט נוסיף כלל התחלה חדש $S \to S_1 | S_2$. כדי לשרשר נוסיף $S \to S_1 S_2$, ועבור סגור קליני נוסיף $S \to S_1 S | \varepsilon$.</p>
-                        </div>
-
-                        <div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-rose-800 flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+<p class="text-sm text-emerald-900 mt-2">משפחת השפות חסרות-הקשר <b>סגורה</b> תחת שלוש הפעולות הללו. קל מאוד להוכיח זאת באמצעות דקדוקים (CFG): בהינתן שני דקדוקים $G_1, G_2$ עם משתני התחלה $S_1, S_2$, כדי לאחד את השפות פשוט נוסיף כלל התחלה חדש $S \to S_1 | S_2$. כדי לשרשר נוסיף $S \to S_1 S_2$, ועבור סגור קליני נוסיף $S \to S_1 S | \varepsilon$.</p>
+</div>
+<div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
+<h4 class="font-bold text-rose-800 flex items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                                 אי-סגירות תחת חיתוך ומשלים
                             </h4>
-                            <p class="text-sm text-rose-900 mt-2">בשונה משפות רגולריות, שפות חסרות-הקשר <b>אינן סגורות</b> תחת חיתוך ומשלים. קל להראות זאת על ידי דוגמה נגדית פשוטה: השפה $L_1 = \{a^n b^n c^m\}$ חסרת-הקשר (מוודאת רק $a,b$). השפה $L_2 = \{a^m b^n c^n\}$ גם היא חסרת-הקשר. אבל, החיתוך שלהן $L_1 \cap L_2 = \{a^n b^n c^n\}$ דורש להשוות את שלושתם, וכבר הוכחנו בעזרת למת הניפוח ששפה זו <b>אינה</b> חסרת-הקשר! מכללי דה-מורגן נובע מיד שגם אין סגירות למשלים (אחרת הייתה גם סגירות לחיתוך).</p>
-                        </div>
-
-                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
-                            <h4 class="font-bold text-blue-800 flex items-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<p class="text-sm text-rose-900 mt-2">בשונה משפות רגולריות, שפות חסרות-הקשר <b>אינן סגורות</b> תחת חיתוך ומשלים. קל להראות זאת על ידי דוגמה נגדית פשוטה: השפה $L_1 = \{a^n b^n c^m\}$ חסרת-הקשר (מוודאת רק $a,b$). השפה $L_2 = \{a^m b^n c^n\}$ גם היא חסרת-הקשר. אבל, החיתוך שלהן $L_1 \cap L_2 = \{a^n b^n c^n\}$ דורש להשוות את שלושתם, וכבר הוכחנו בעזרת למת הניפוח ששפה זו <b>אינה</b> חסרת-הקשר! מכללי דה-מורגן נובע מיד שגם אין סגירות למשלים (אחרת הייתה גם סגירות לחיתוך).</p>
+</div>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
+<h4 class="font-bold text-blue-800 flex items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                                 חיתוך עם שפה רגולרית
                             </h4>
-                            <p class="text-sm text-blue-900 mt-2">אף שחיתוך של שתי שפות חסרות-הקשר אינו בהכרח חסר-הקשר, <b>חיתוך של שפה חסרת-הקשר עם שפה רגולרית יניב תמיד שפה חסרת-הקשר</b>. מוכיחים זאת על ידי בניית "אוטומט מכפלה" המשלב את המצבים של אוטומט המחסנית (עבור ה-CFL) יחד עם המצבים של האוטומט הסופי (DFA, עבור השפה הרגולרית), תוך כדי שימוש באותה מחסנית יחידה.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="concept-box text-center bg-gradient-to-br from-slate-800 to-slate-900 border-none text-white p-8 mt-12">
-                    <h3 class="text-3xl font-black mb-6">סיכום ביניים: היררכיית חומסקי</h3>
-                    <p class="mb-8 text-slate-300">הגענו לסיומו של המסע בעולם האוטומטים הסופיים והמחסניות. נועם חומסקי סידר את כל סוגי השפות למבנה היררכי כמו בבושקה רוסית - כל משפחה מכילה בתוכה את הקודמת ומוסיפה כוח חישובי:</p>
-                    
-                    <div class="flex flex-col items-center gap-4 text-slate-900 font-bold max-w-2xl mx-auto">
-                        <!-- Type 0 -->
-                        <div class="w-full bg-rose-200 p-3 rounded-t-xl border-b border-rose-300 shadow-md">
+<p class="text-sm text-blue-900 mt-2">אף שחיתוך של שתי שפות חסרות-הקשר אינו בהכרח חסר-הקשר, <b>חיתוך של שפה חסרת-הקשר עם שפה רגולרית יניב תמיד שפה חסרת-הקשר</b>. מוכיחים זאת על ידי בניית "אוטומט מכפלה" המשלב את המצבים של אוטומט המחסנית (עבור ה-CFL) יחד עם המצבים של האוטומט הסופי (DFA, עבור השפה הרגולרית), תוך כדי שימוש באותה מחסנית יחידה.</p>
+</div>
+</div>
+</div>
+<div class="concept-box text-center bg-gradient-to-br from-slate-800 to-slate-900 border-none text-white p-8 mt-12">
+<h3 class="text-3xl font-black mb-6">סיכום ביניים: היררכיית חומסקי</h3>
+<p class="mb-8 text-slate-300">הגענו לסיומו של המסע בעולם האוטומטים הסופיים והמחסניות. נועם חומסקי סידר את כל סוגי השפות למבנה היררכי כמו בבושקה רוסית - כל משפחה מכילה בתוכה את הקודמת ומוסיפה כוח חישובי:</p>
+<div class="flex flex-col items-center gap-4 text-slate-900 font-bold max-w-2xl mx-auto">
+<!-- Type 0 -->
+<div class="w-full bg-rose-200 p-3 rounded-t-xl border-b border-rose-300 shadow-md">
                             שפות ניתנות לחישוב מטיפוס 0 (מכונת טיורינג - נלמד בהמשך!)
                         </div>
-                        <!-- Type 1 -->
-                        <div class="w-[90%] bg-orange-200 p-3 border-b border-orange-300 shadow-sm relative -mt-5 pt-5 z-10 rounded-t-lg">
+<!-- Type 1 -->
+<div class="w-[90%] bg-orange-200 p-3 border-b border-orange-300 shadow-sm relative -mt-5 pt-5 z-10 rounded-t-lg">
                             שפות תלויות-הקשר מטיפוס 1 (אוטומט חסום ליניארית LBA)
                         </div>
-                        <!-- Type 2 -->
-                        <div class="w-[80%] bg-blue-200 p-3 border-b border-blue-300 shadow-sm relative -mt-5 pt-5 z-20 rounded-t-lg">
-                            שפות חסרות-הקשר מטיפוס 2 (אוטומט מחסנית PDA) <br><span class="text-sm font-normal text-blue-800">למשל: $0^n1^n$</span>
-                        </div>
-                        <!-- Type 3 -->
-                        <div class="w-[70%] bg-emerald-200 p-4 relative -mt-5 pt-5 z-30 rounded-b-xl rounded-t-lg shadow-sm">
-                            שפות רגולריות מטיפוס 3 (אוטומט סופי DFA/NFA) <br><span class="text-sm font-normal text-emerald-800">למשל: מחרוזות זוגיות</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button onclick="showTab('module-3-3')" class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button onclick="window.location.href='index.html'" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2">
-                        <span>הבא</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </main>
-
-    <!-- QUESTIONS MODAL -->
-    <div id="questions-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center transition-opacity duration-300 opacity-0">
-        <div id="modal-container" class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
-            <!-- Header -->
-            <div class="bg-slate-800 px-6 py-4 flex justify-between items-center text-white shrink-0">
-                <div>
-                    <h2 id="modal-title" class="text-xl font-bold">תרגול יחידה</h2>
-                    <p id="modal-subtitle" class="text-sm text-slate-300 mt-1">שאלות הבנה</p>
-                </div>
-                <button onclick="closeModal()" class="text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Progress -->
-            <div class="bg-slate-100 px-6 py-3 border-b border-slate-200 shrink-0 flex justify-between items-center">
-                <span id="q-counter" class="text-sm font-bold text-slate-600">שאלה 1 מתוך 5</span>
-                <div id="q-dots" class="flex gap-1.5">
-                    <!-- Dots -->
-                </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 overflow-y-auto flex-1 bg-slate-50">
-                <div id="q-content">
-                    <!-- Question injected here -->
-                </div>
-            </div>
-
-            <!-- Footer -->
-            <div class="px-6 py-4 border-t border-slate-200 bg-white flex justify-between shrink-0">
-                <button id="btn-modal-prev" onclick="prevQuestion()" class="px-5 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold transition-colors">הקודם</button>
-                <button id="btn-modal-next" onclick="nextQuestion()" class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm">הבא</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- JS LOGIC -->
-    <script>
+<!-- Type 2 -->
+<div class="w-[80%] bg-blue-200 p-3 border-b border-blue-300 shadow-sm relative -mt-5 pt-5 z-20 rounded-t-lg">
+                            שפות חסרות-הקשר מטיפוס 2 (אוטומט מחסנית PDA) <br/><span class="text-sm font-normal text-blue-800">למשל: $0^n1^n$</span>
+</div>
+<!-- Type 3 -->
+<div class="w-[70%] bg-emerald-200 p-4 relative -mt-5 pt-5 z-30 rounded-b-xl rounded-t-lg shadow-sm">
+                            שפות רגולריות מטיפוס 3 (אוטומט סופי DFA/NFA) <br/><span class="text-sm font-normal text-emerald-800">למשל: מחרוזות זוגיות</span>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-3-3')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='index.html'">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Unified Toolbox -->
+</main>
+<!-- QUESTIONS MODAL -->
+<div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center transition-opacity duration-300 opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-container">
+<!-- Header -->
+<div class="bg-slate-800 px-6 py-4 flex justify-between items-center text-white shrink-0">
+<div>
+<h2 class="text-xl font-bold" id="modal-title">תרגול יחידה</h2>
+<p class="text-sm text-slate-300 mt-1" id="modal-subtitle">שאלות הבנה</p>
+</div>
+<button class="text-slate-300 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-lg" onclick="closeModal()">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+<!-- Progress -->
+<div class="bg-slate-100 px-6 py-3 border-b border-slate-200 shrink-0 flex justify-between items-center">
+<span class="text-sm font-bold text-slate-600" id="q-counter">שאלה 1 מתוך 5</span>
+<div class="flex gap-1.5" id="q-dots">
+<!-- Dots -->
+</div>
+</div>
+<!-- Content -->
+<div class="p-6 overflow-y-auto flex-1 bg-slate-50">
+<div id="q-content">
+<!-- Question injected here -->
+</div>
+</div>
+<!-- Footer -->
+<div class="px-6 py-4 border-t border-slate-200 bg-white flex justify-between shrink-0">
+<button class="px-5 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- JS LOGIC -->
+<script>
         // Tab Navigation
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => {
@@ -1485,7 +1450,6 @@
         }
 
         function selectAnswer(selectedIndex) {
-            if(isQuestionAnswered) return;
             const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
             const isCorrect = (selectedIndex === qData.ans);
             const feedbackEl = document.getElementById('q-feedback');
@@ -1493,20 +1457,13 @@
             let specificFeedback = qData.exps[selectedIndex];
 
             if(isCorrect) {
-                isQuestionAnswered = true;
-                qData.opts.forEach((_, idx) => {
-                    const btn = document.getElementById('opt-' + idx);
-                    btn.disabled = true;
-                    btn.classList.add('cursor-not-allowed');
-                    if(idx !== selectedIndex) btn.style.opacity = '0.5';
-                });
-                clickedBtn.classList.add('correct');
                 clickedBtn.classList.remove('incorrect');
+                clickedBtn.classList.add('correct');
                 feedbackEl.className = 'q-feedback show-correct';
                 feedbackEl.innerHTML = `<strong>כל הכבוד!</strong> ${specificFeedback}`;
             } else {
-                clickedBtn.disabled = true;
-                clickedBtn.classList.add('incorrect', 'cursor-not-allowed');
+                clickedBtn.classList.remove('correct');
+                clickedBtn.classList.add('incorrect');
                 feedbackEl.className = 'q-feedback show-incorrect';
                 feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
             }
@@ -1553,5 +1510,230 @@
             cflRenderWord();
         });
     </script>
+<script src="questions_module_3.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_3']) {
+                const modData = window.COURSE_QUESTIONS['module_3'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-3-')) {
+                        targetKey = '3_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
+    </script>
+<!-- Toolbox Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="toolbox-modal">
+<div class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🛠️</div>
+<div>
+<h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
+<p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
+</div>
+</div>
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeToolboxModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
+</div>
+</div>
+</div><div class="hidden" id="toolbox-data-container">
+<div id="toolbox-data-3_1">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שילוב שפות רגולריות ולא-רגולריות (פעולות מעורבות)</h4>
+<p class="mb-4 text-slate-700">במבחנים מופיעות לעיתים קרובות שאלות מבלבלות על תכונות סגירות של שפות. עליכם למצוא דוגמאות מופרכות לכאורה שמפריכות סגירות בין משפחות. הנה טריק מחשבתי חזק:</p>
+<ul class="list-disc list-inside space-y-3 text-slate-700 font-medium mb-4">
+<li><b>סגירות קיימת רק בתוך המשפחה:</b> חיתוך, איחוד או הפרש של שתי שפות <b>רגולריות</b> תמיד ייתן שפה <b>רגולרית</b>.</li>
+<li><b>הטריק של פעולה מעורבת:</b> נניח שיש להמציא מצב שבו $L_1$ היא רגולרית, ההפרש $L_2 \setminus L_1$ הוא רגולרי, <b>אבל</b> $L_2$ עצמה <b>אינה</b> רגולרית. איך זה ייתכן שיצרנו משהו רגולרי משפה לא רגולרית?</li>
+<li>התשובה טמונה ב<b>העלמת החלק הבעייתי</b>! אם נחסר מהשפה הלא רגולרית את עצמה (או שפה גדולה ממנה), נישאר עם קבוצה ריקה, שהיא כידוע שפה רגולרית!</li>
+</ul>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg mt-2 text-slate-700">
+<strong>בניית דוגמה מנצחת:</strong> עלינו לספק דוגמה קונקרטית לתנאי מעלה.
+                        <br/>1. נבחר את $L_2$ להיות השפה הלא-רגולרית הכי מפורסמת שלנו: $L_2 = \{a^n b^n \mid n \ge 0\}$.
+                        <br/>2. נבחר את $L_1$ להיות השפה הרגולרית הכי גדולה שאפשר: $L_1 = \Sigma^*$. (שפת כל המילים).
+                        <br/>3. נחשב את ההפרש $L_2 \setminus L_1$: מתוך שפת $a^n b^n$ נחסר את כל המילים האפשריות. מה נשאר? <b>קבוצה ריקה $\emptyset$</b>.
+                        <br/>4. הקבוצה הריקה היא תמיד שפה <b>רגולרית</b> (האוטומט שלה הוא חסר מצבים מקבלים). 
+                        <br/><b>הראינו בהצלחה ש-$L_1$ רגולרית, $L_2 \setminus L_1$ רגולרית, אך $L_2$ אינה רגולרית!</b> חפשו תמיד איך למחוק את ה"אינסוף הלא חסום" באמצעות חיתוך עם קבוצה ריקה או חיסור השפה כולה.
+                    </div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">למת הניפוח לשפות חסרות הקשר - מקרי קיצון</h4>
+<p class="mb-4 text-slate-700">במבחנים, השפות שנדרש להפריך בעזרת למת הניפוח הן לרוב מורכבות ומכילות אי-שוויונות וקשרים משולשים. הנה הכלל המנצח:</p>
+<div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg">
+<h4 class="font-bold text-amber-800 mb-2">טריק חובה: בחירת מילה על "גבול" התנאי</h4>
+<p class="text-sm text-amber-900 mb-2">נניח שעליכם להפריך את השפה: $L = \{a^k b^l c^{l-k} \mid l \ge k \ge 0, l-k \ge k\}$.</p>
+<p class="text-sm text-amber-900 mb-2">שימו לב לתנאי האחרון: $l-k \ge k$, שזה בעצם אומר $l \ge 2k$. אם תבחרו מילה סתמית שמקיימת את התנאי (למשל $k=p, l=4p$), הניפוח עלול להשאיר את המילה בתוך השפה כי יש "מרווח" גדול מדי.</p>
+<p class="text-sm text-amber-900 font-bold">הסוד: תמיד לבחור מילה שמקיימת את התנאי על הקשקש (שוויון במקום אי-שוויון)!</p>
+<p class="text-sm text-amber-900 mt-2">במקרה זה, נבחר $l = 2k$. נציב $k=p$ ונקבל $l=2p$. המילה הנבחרת תהיה $s = a^p b^{2p} c^p$. כעת, <b>כל שינוי קטן</b> שיעשה הניפוח יפר את האיזון העדין: אם ננפח $a$ או $b$, נהרוס את $l \ge 2k$. אם ננפח $b$ ו-$c$, נהרוס את הקשר ההדוק של אורכי הבלוקים. בזכות הבחירה בגבול, הסתירה הופכת למיידית לכל חלוקה אפשרית (כיוון ש-$vxy$ באורך המוגבל ב-$p$ לא יכול לגעת גם ב-$a$ וגם ב-$c$).</p>
+</div>
+</div>
+</div>
+<div id="toolbox-data-3_2">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">בניית דקדוקים (CFG) לשפות מורכבות</h4>
+<p class="mb-4 text-slate-700">במבחנים תתבקשו לעיתים קרובות להמציא דקדוק לשפה מסובכת. אי אפשר פשוט "לנחש" – ישנן תבניות חשיבה שחוזרות על עצמן. הנה השימושיות שבהן:</p>
+<div class="space-y-4">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">1. טריק "פירוק המעריכים" (חזקות מחוברות)</h4>
+<p class="text-sm text-indigo-900 mb-2">כאשר יש חזקה שהיא סכום של שתי חזקות או יותר, למשל $L = \{a^i b^{i+j} c^j\}$. אי אפשר לספור $i$ ואז $j$ ביחד אל תוך ה-$b$ בפעם אחת. הפתרון הוא <b>לפרק את החזקה המחוברת לכפל</b>: $b^{i+j} = b^i \cdot b^j$.</p>
+<p class="text-sm text-indigo-900">כעת השפה היא $a^i b^i \cdot b^j c^j$. זה פשוט שרשור של שתי שפות שקל לספור! נבנה דקדוק שיגזור $S \to X Y$, כאשר $X$ דואג ל-$a^i b^i$ (בעזרת $X \to aXb | \epsilon$) ו-$Y$ דואג ל-$b^j c^j$ (בעזרת $Y \to bYc | \epsilon$). אם המבנה דורש הכלה פנימית, למשל $a^i b^k c^i$ (כאשר $b$ באמצע), נבנה מבנה "בצל": $S \to aSc | B$, ובפנים $B \to bB | \epsilon$.</p>
+</div>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg">
+<h4 class="font-bold text-blue-800 mb-2">2. הפרדת מקרים (תנאי OR)</h4>
+<p class="text-sm text-blue-900 mb-2">כאשר השפה מוגדרת עם תנאי "או", למשל $L = \{a^n b^m \mid n=m \text{ OR } n \le m\}$. אל תנסו לבנות חוק אחד שיעשה את שני הדברים! <b>דקדוק הוא אי-דטרמיניסטי מטבעו</b> ויכול "לנחש" איזה מסלול לבחור.</p>
+<p class="text-sm text-blue-900">פשוט הגדירו משתנה לכל מקרה: $S \to S_1 \mid S_2$. המשתנה $S_1$ יטפל במקרה הראשון (שוויון) ו-$S_2$ יטפל במקרה השני (קטן-שווה).</p>
+</div>
+<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
+<h4 class="font-bold text-emerald-800 mb-2">3. פלינדרומים ותת-מחרוזות הפוכות ($v^R$)</h4>
+<p class="text-sm text-emerald-900 mb-2">אם השפה דורשת שמחרוזת תופיע איפשהו בצד ימין, ושתמונת המראה שלה ($v^R$) תופיע בצד שמאל, זהו בעצם פלינדרום מפוצל. המבנה הקלאסי לפלינדרום הוא $P \to \sigma P \sigma \mid \epsilon$.</p>
+<p class="text-sm text-emerald-900">כדי לאפשר עוד "זבל" מסביב לפלינדרום או ביניהם (כלומר, $v$ הוא רק <i>תת-מחרוזת</i> בתוך $u$), נוסיף משתנים שגוזרים את $\Sigma^*$ בסוף או בהתחלה. לדוגמה לחוק שמייצר פלינדרום שבמרכזו "זבל" $C$: ייראה כמו $P \to aPa \mid bPb \mid C$, כאשר $C \to aC \mid bC \mid \epsilon$.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="toolbox-data-3_3">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">פישוט דקדוקים ודו-משמעיות</h4>
+<p class="mb-4 text-slate-700">בנוסף להמרה לצורת חומסקי (CNF), עלינו לדעת כיצד לנקות דקדוקים מ"זבל" שאינו תורם דבר, ולהוכיח אם הם דו-משמעיים או לא.</p>
+<div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg mb-4 text-amber-900">
+<h4 class="font-bold text-amber-800 mb-2">1. סילוק סימנים מיותרים (Useless Variables)</h4>
+<p class="text-sm mb-2">משתנה הוא "מיותר" אם אי אפשר להגיע אליו ממשתנה ההתחלה, או שהוא מעגלי/תקוע ולעולם לא יסיים לגזור טרמינלים סופיים. חובה לבצע את שני השלבים הבאים <b>בסדר הזה בדיוק</b>:</p>
+<ol class="list-decimal list-inside space-y-1 text-sm font-medium">
+<li><b>שלב א: מציאת משתנים יצרניים (Generating):</b> עובדים מלמטה למעלה. מסמנים כל משתנה שגוזר ישירות טרמינלים (או $\epsilon$). לאחר מכן, מסמנים כל משתנה שיודע לגזור רצף של משתנים שכבר סומנו כיצרניים. מוחקים את כל החוקים והמשתנים <b>שלא</b> סומנו (כי הם "תקועים" ולא יולידו מילה לעולם).</li>
+<li><b>שלב ב: מציאת משתנים ישיגים (Reachable):</b> עובדים מלמעלה למטה. מתחילים ממשתנה $S$ ומסמנים אותו. אז מסמנים כל משתנה שמופיע בצד ימין של כלל גזירה ממשתנה שכבר סומן. מוחקים את המשתנים (והחוקים) <b>שלא סומנו</b> (אלו ענפים מתים שאין אליהם גישה).</li>
+</ol>
+<p class="text-xs text-red-700 mt-2 font-bold">* אזהרה: אם תהפכו את הסדר ותבדקו קודם ישיגות, ייתכן שתמצאו שמשתנה כלשהו ישיג, אבל אחרי סילוק המשתנים הלא-יצרניים בשלב הבא, תנתקו את הדרך אליו! תמיד קודם יצרניים, ואז ישיגים.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg text-indigo-900">
+<h4 class="font-bold text-indigo-800 mb-2">2. הוכחת דו-משמעיות (Ambiguity)</h4>
+<p class="text-sm mb-2">כדי להוכיח שדקדוק הוא <b>דו-משמעי</b>, אין טעם להראות חוקים שנראים כפולים. עליכם להביא <b>הוכחה ניצחת</b>: מצאו <b>מילה אחת ספציפית</b> השייכת לשפה, והראו עבורה שני עצי גזירה שונים לחלוטין. מומלץ לחפש מילה קצרה מאוד (למשל מילה באורך 2 או 3) ולצייר לה את שני העצים (או לכתוב שתי גזירות שמאליות leftmost שונות שמובילות לאותה מילה).</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+<h4 class="font-bold text-indigo-800 mb-2">המרה לצורת נורמל חומסקי (CNF) - סדר הפעולות</h4>
+<ol class="list-decimal list-inside space-y-1 text-sm text-indigo-900">
+<li><b>סילוק כללי ε:</b> מצאו יצרני ε והוסיפו כללים בלעדיהם.</li>
+<li><b>סילוק כללי יחידה:</b> <code class="bg-white px-1">A → B</code>. העתיקו את הגזירות של B אל A.</li>
+<li><b>סילוק מיותרים:</b> מחקו משתנים ש<b>אינם נגזרים טרמינלית</b> ואז את אלו ש<b>אינם ישיגים</b>.</li>
+<li><b>CNF סופי:</b> החליפו טרמינלים ופצלו שרשראות ארוכות.</li>
+</ol>
+</div>
+<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-lg">
+<h4 class="font-bold text-emerald-800 mb-2">טיפ ללמת הניפוח ל-CFL</h4>
+<ul class="list-disc list-inside space-y-1 text-sm text-emerald-900">
+<li>השתמשו באילוץ <code class="bg-white px-1">|vwx| ≤ p</code>. האילוץ קובע ש-<code class="bg-white px-1">vwx</code> יכול לגעת לכל היותר ב<b>שני סוגי אותיות</b> סמוכים במחרוזת בעלת 3 גושים.</li>
+<li>ציינו במפורש: "מכיוון ש-<code class="bg-white px-1">|vwx| ≤ p</code>, המחרוזת לא יכולה להכיל את כל סוגי האותיות".</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="toolbox-data-3_4">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">בניית אוטומט מחסנית (PDA) לשפות מורכבות</h4>
+<p class="mb-4 text-slate-700">במבחנים, בניית PDA מצריכה חשיבה יצירתית ושימוש נכון בזיכרון המחסנית. הנה שתי שיטות חובה:</p>
+<div class="space-y-4">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">1. טריק "מעבר הפאזה" ותחתית המחסנית (\$)</h4>
+<p class="text-sm text-indigo-900 mb-2">הקלט מסודר, ואנחנו צריכים לספור מספר תנאים מצטברים, למשל $a^{i-j} b^i c^j$. זה אומר שמספר ה-$b$-ים שווה למספר ה-$a$-ים ועוד מספר ה-$c$-ים. איך עושים את זה כשה-$b$ באמצע?</p>
+<p class="text-sm text-indigo-900">הטריק הוא לבצע "מעבר פאזה" ברגע שמחסנית מתרוקנת עד לתחתית שלה (\$):</p>
+<ul class="list-disc list-inside text-sm text-indigo-900 mt-1">
+<li>שלב א': קוראים $a$, ודוחפים אות $X$ למחסנית.</li>
+<li>שלב ב': מתחילים לקרוא $b$. על כל $b$ שקוראים, <b>שולפים</b> $X$. כך אנו מאזנים את החלק הראשון של המשוואה ($a^{i-j}$).</li>
+<li>שלב ג': <b>רגע האמת:</b> כשהמחסנית מגיעה ל-\$ (כלומר ה-$X$-ים נגמרו, קראנו בדיוק $i-j$ פעמים $b$), אנחנו משנים פאזה! כעת, על כל $b$ נוסף שנקרא, <b>נדחוף</b> $Y$ למחסנית. אלו יהיו $j$ פעמים.</li>
+<li>שלב ד': מתחילים לקרוא $c$, ועל כל $c$ <b>שולפים</b> $Y$.</li>
+</ul>
+</div>
+<div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
+<h4 class="font-bold text-rose-800 mb-2">2. טריק "נחש את הטעות" (עבור שפת ההשלמה)</h4>
+<p class="text-sm text-rose-900 mb-2">שאלה קלאסית במבחן מבקשת לבנות PDA לשפה של מילים ש<b>אינן</b> בצורה מסוימת (למשל מילים שאינן $ww$ או אינן $(a^n b)^n$). ברור שהשפה המקורית (ללא השלילה) לא חסרת-הקשר, אבל המשלימה שלה כן!</p>
+<p class="text-sm text-rose-900">כיצד PDA "מוכיח" שהמילה פגומה? בזכות האי-דטרמיניזם. אם המילה אמורה להיות מורכבת מבלוקים שווים, האוטומט יכול "לנחש" (בלחיצת קסם של $\epsilon$-מעבר) איזה בלוק הוא זה שיהרוס את הסדרה, לספור את גודלו, ואז להשוות מול הבלוק הבא כדי להוכיח שהם לא שווים. אם הניחוש היה נכון – המילה מתקבלת (כי הוכחנו שהיא פגומה!).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+                function openToolboxModal(sectionId) {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    const contentArea = document.getElementById('toolbox-modal-content');
+                    const dataDiv = document.getElementById('toolbox-data-' + sectionId);
+                    
+                    if (dataDiv && dataDiv.innerHTML.trim() !== '') {
+                        contentArea.innerHTML = dataDiv.innerHTML;
+                    } else {
+                        contentArea.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-16 text-slate-400">
+                                <svg class="h-16 w-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-xl font-medium">אין ארגז כלים מיוחד ליחידה זו</p>
+                                <p class="text-sm mt-2">טריקים ופרקטיקות מופיעים ביחידות רלוונטיות בלבד.</p>
+                            </div>
+                        `;
+                    }
+
+                    modal.classList.remove('hidden');
+                    modal.style.display = 'flex';
+                    
+                    // Trigger reflow
+                    void modal.offsetWidth;
+                    
+                    modal.classList.remove('opacity-0');
+                    container.classList.remove('scale-95');
+                    container.classList.add('scale-100');
+                }
+
+                function closeToolboxModal() {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    modal.classList.add('opacity-0');
+                    container.classList.remove('scale-100');
+                    container.classList.add('scale-95');
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+                </script>
 </body>
 </html>
