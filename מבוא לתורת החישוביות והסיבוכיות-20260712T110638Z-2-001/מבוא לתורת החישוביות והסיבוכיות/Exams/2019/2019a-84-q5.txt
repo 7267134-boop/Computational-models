@@ -1,1 +1,0 @@
-Analog to proving the fact about verifier of time P for an NP language.

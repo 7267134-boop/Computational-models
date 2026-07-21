@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 4: תזת צ'רץ'-טיורינג ויסודות המודל החישובי - למידה מעמיקה</title>
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+<!-- MathJax for rendering math symbols -->
+<script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
+
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
+
+        .concept-box {
+            background: #ffffff; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-right: 4px solid #3b82f6; line-height: 1.8;
+        }
+
+        .theory-box {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+        .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Simulator Styles */
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
+        .tape-cell { width: 3rem; height: 3rem; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 1.5rem; font-weight: bold; border: 2px solid #cbd5e1; background: #fff; margin: 0 0.1rem; border-radius: 0.5rem; transition: all 0.3s ease; }
+        .tape-cell.active-head { background-color: #fef08a; border-color: #eab308; box-shadow: 0 0 15px rgba(234, 179, 8, 0.4); transform: scale(1.1); z-index: 10; }
+        .tape-cell.written { animation: pulseGreen 0.5s; }
+        @keyframes pulseGreen { 0% { background-color: #bbf7d0; } 100% { background-color: #fff; } }
+
+        /* Modals */
+        .hidden-sim { display: none !important; }
+        .q-option { display: block; width: 100%; text-align: right; padding: 1rem; margin-bottom: 0.75rem; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; font-weight: 500; color: #334155; }
+        .q-option:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
+        .q-option.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .q-option.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
+        .show-correct { display: block; background: #d1fae5; color: #065f46; }
+        .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+<!-- Notebook Box -->
+<div class="p-4 bg-slate-100 border-b border-slate-300">
+<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 4: מכונות טיורינג</strong>
+<span class="text-[0.8rem] leading-tight block">המודל החישובי החזק ביותר. נגדיר את מכונת טיורינג, שפות כריעות וניתנות לקבלה, והתזה של צ'רץ'-טיורינג שקובעת את גבולות החישוב האנושי והמכני.</span>
+</div>
+<!-- Back to Main Menu Strip -->
+<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
+<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>חזרה לתפריט ראשי</span>
+<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
+</svg>
+</div>
+</a>
+</div>
+<!-- Main Navigation Items -->
+<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+<div class="space-y-1">
+<div class="nav-group-title">חלק 4: חישוביות - תזת צ'רץ'-טיורינג</div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-4-1" onclick="showTab('module-4-1')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🤖 4.1 מודל טיורינג וקונפיגורציות</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('4_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('4_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-4-2" onclick="showTab('module-4-2')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🏋️ 4.2 שקילות מודלים (Robustness)</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('4_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('4_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-4-3" onclick="showTab('module-4-3')" style="border: 0 !important; border-radius: 0 !important;">
+<span>🚀 4.3 מודלים מתקדמים</span>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('4_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('4_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
+</div>
+</div>
+<!-- Bottom Strips -->
+<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_3_context_free.html">
+<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>ליחידה הקודמת</span>
+</a>
+<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_5_decidability.html">
+<span>ליחידה הבאה</span>
+<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div></aside>
+<main class="flex-1 overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-12 pb-32">
+<!-- ==============================
+                 TAB 4.1: Turing Machine & Configurations
+                 ============================== -->
+<div class="tab-content active" id="module-4-1">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 4.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">מכונת טיורינג (Turing Machine) וקונפיגורציות</h2>
+</header>
+<div class="concept-box relative">
+<button onclick="openSingleSim('sim-wrapper-4-1', 'סינכרון מוח וזיכרון: מכונת טיורינג המזהה 0^{2^n}')" class="absolute top-4 left-4 w-12 h-12 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-full flex items-center justify-center shadow-md border border-blue-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h3 class="text-2xl font-bold text-slate-800 mb-4">מה זה בעצם מחשב?</h3>
+<p class="mb-4">במודולים הקודמים ראינו שהאוטומט הסופי זוכר רק את המצב הנוכחי שלו, ואוטומט המחסנית זוכר כמות לא מוגבלת של מידע אך בצורה מוגבלת של LIFO (נכנס אחרון, יוצא ראשון). כעת אנו שואלים: <b>מה אם היינו נותנים לאוטומט גישה חופשית לכל נקודה בזיכרון הבלתי מוגבל שלו?</b></p>
+<p class="mb-4">אלן טיורינג ענה על השאלה הזו ב-1936. הוא המציא מודל תיאורטי שבו יש לאוטומט סרט אינסופי, ויש לו <b>ראש קורא/כותב (Read/Write Head)</b>. בכל צעד, המכונה יכולה לקרוא את התו שתחת הראש, לכתוב תו חדש, לזוז ימינה או שמאלה, ולשנות מצב.</p>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg mb-4 text-blue-900">
+<strong>הגדרה פורמלית - שביעייה:</strong><br/>
+                        מכונת טיורינג היא שביעייה $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{accept}, q_{reject})$ כאשר:
+                        <ul class="list-disc list-inside mt-2 space-y-1">
+<li>$Q$ קבוצת מצבים סופית.</li>
+<li>$\Sigma$ אלפבית הקלט (אינו כולל את התו הריק $\sqcup$).</li>
+<li>$\Gamma$ אלפבית הסרט ($\Sigma \subset \Gamma$, וכן $\sqcup \in \Gamma$).</li>
+<li>$\delta: Q \times \Gamma \to Q \times \Gamma \times \{L, R\}$ פונקציית המעברים.</li>
+<li>$q_0$ מצב התחלתי, $q_{accept}$ מצב מקבל, $q_{reject}$ מצב דוחה.</li>
+</ul>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">נקודה שחשוב לזכור למבחן:</strong>
+<p class="text-amber-900 mt-2">בניגוד לאוטומט סופי (שקורא קלט מההתחלה עד הסוף ורק אז מכריע), מכונת טיורינג יכולה לקבל או לדחות קלט <b>באופן מיידי</b> ברגע שהיא מגיעה למצב $q_{accept}$ או $q_{reject}$. היא לא חייבת לסיים לקרוא את הקלט! כמו כן, ייתכן שהיא לא תעצור לעולם (לולאה אינסופית).</p>
+</div>
+</div>
+<div class="theory-box mt-6 mb-8 relative">
+<button onclick="openSingleSim('sim-wrapper-4-1-loop', 'מלכודת הלולאה: מכריע לעומת מזהה')" class="absolute top-4 left-4 w-12 h-12 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h3 class="text-2xl font-bold text-slate-800 mb-4">זיהוי מול הכרעה (Recognizable vs. Decidable)</h3>
+<p class="mb-4 text-slate-700">בניגוד לאוטומטים קודמים שתמיד עצרו בסוף הקלט, למכונת טיורינג יש שלוש תוצאות אפשריות: לקבל, לדחות, או <b>לא לעצור לעולם</b> (להיכנס ללולאה אינסופית). עובדה זו יוצרת שתי רמות של זיהוי שפות:</p>
+<ul class="list-disc list-inside space-y-4 mb-4 text-slate-700">
+<li>
+<strong class="text-blue-700">שפה ניתנת לזיהוי-טיורינג (Turing-Recognizable):</strong> קיימת מכונת טיורינג שעבור כל מילה <b>בשפה</b> תעצור ותקבל. אבל עבור מילה ש<b>אינה בשפה</b>, ייתכן שהמכונה תדחה וייתכן שהיא תרוץ לנצח בלי לעצור. (נקרא גם Recursively Enumerable).
+                        </li>
+<li>
+<strong class="text-emerald-700">שפה כריעה-טיורינג (Turing-Decidable):</strong> קיימת מכונת טיורינג ("מכריע" - Decider) ש<b>תמיד עוצרת</b> לכל קלט אפשרי. היא מקבלת אם המילה בשפה, ודוחה אם המילה אינה בשפה. זהו מודל חזק ובטוח יותר, כי אנו יודעים שתמיד נקבל תשובה סופית.
+                        </li>
+</ul>
+<!-- (Simulation 4.1 Loop moved to bottom) -->
+    <div id="sim-wrapper-4-1-loop" class="hidden-sim bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-rose-400">2</span>
+                מלכודת הלולאה: מכריע לעומת מזהה
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">הסימולציה מציגה שתי מכונות על קלט שלא שייך לשפה. המכריע מתוכנן היטב לזהות שגיאה ולעצור מיד (לדחות). המזהה אלגוריתם נאיבי - הראש נע ימינה ושמאלה בחוסר תוחלת ולעולם אינו עוצר.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-4 flex flex-col items-center">
+                    <h4 class="text-lg font-bold text-slate-300 mb-2">מכונה מכריעה (Decider)</h4>
+                    <div id="sim4-1-decider-status" class="mb-4 h-6 text-center"></div>
+                    <div id="sim4-1-decider-graph" class="w-full h-48 bg-slate-900 rounded-lg border border-slate-700 relative"></div>
+                </div>
+                <div class="bg-slate-800 rounded-xl border border-slate-700 p-4 flex flex-col items-center">
+                    <h4 class="text-lg font-bold text-slate-300 mb-2">מכונה מזהה בלבד (Recognizer)</h4>
+                    <div id="sim4-1-rec-status" class="mb-4 h-6 text-center"></div>
+                    <div id="sim4-1-recognizer-graph" class="w-full h-48 bg-slate-900 rounded-lg border border-slate-700 relative"></div>
+                    <div class="mt-4 flex items-center gap-2 text-slate-400 font-mono">
+                        <span>צעדים: </span>
+                        <span id="sim4-1-loop-step" class="text-yellow-400 font-bold text-xl">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_1_loop_init()">אתחל מחדש</button>
+                <button id="sim4-1-loop-btn-run" class="px-6 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors font-bold shadow-lg" onclick="sim4_1_loop_run()">הרץ סימולציה מפוצלת</button>
+                <button id="sim4-1-loop-btn-rescue" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors font-bold disabled:opacity-50" onclick="sim4_1_loop_rescue()" disabled>נסה לחלץ מהלולאה!</button>
+            </div>
+        </div>
+    </div>
+</div>
+<p class="text-sm text-slate-500 bg-slate-100 p-3 rounded border border-slate-200">הערה: כל שפה כריעה היא כמובן גם ניתנת לזיהוי. כפי שנלמד במודול הבא, ישנן שפות הניתנות לזיהוי אך אינן כריעות!</p>
+</div>
+<!-- Phase 2: אסטרטגיות חישוב מתקדמות -->
+<div class="theory-box mt-6 mb-8 relative">
+    <h3 class="text-2xl font-bold text-slate-800 mb-4">אסטרטגיות חישוב פנימיות</h3>
+    <p class="mb-4 text-slate-700">בגלל המגבלות של סרט אחד ותנועה איטית ימינה ושמאלה, מכונות טיורינג משתמשות בטריקים מחוכמים כדי לחשב משימות מורכבות:</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <!-- 1. Ping Pong -->
+        <div class="bg-indigo-50 border border-indigo-200 p-5 rounded-xl relative">
+            <button onclick="openSingleSim('sim-wrapper-4-1-pingpong', 'אסטרטגיית הפינג-פונג ($w\\#w$)')" class="absolute top-4 left-4 w-10 h-10 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+                <span class="text-xl">🕹️</span>
+            </button>
+            <h4 class="font-bold text-indigo-900 mb-2">אסטרטגיית "פינג-פונג"</h4>
+            <p class="text-sm text-indigo-800">הראש "רץ" הלוך ושוב לאורך הסרט כדי להשוות תווים בשני צדדים של מחרוזת מופרדת (למשל השפה $w\#w$). המכונה <b>זוכרת</b> את התו שקראה באמצעות המצב הנוכחי שלה!</p>
+        </div>
+        
+        <!-- 2. Pendulum -->
+        <div class="bg-teal-50 border border-teal-200 p-5 rounded-xl relative">
+            <button onclick="openSingleSim('sim-wrapper-4-1-pendulum', 'אסטרטגיית המטוטלת (אלפבית מצומצם)')" class="absolute top-4 left-4 w-10 h-10 bg-teal-100 hover:bg-teal-200 text-teal-600 rounded-full flex items-center justify-center shadow-md border border-teal-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+                <span class="text-xl">🕹️</span>
+            </button>
+            <h4 class="font-bold text-teal-900 mb-2">אסטרטגיית המטוטלת</h4>
+            <p class="text-sm text-teal-800">איך מוצאים את האמצע של מחרוזת בלי לכתוב תווים מיוחדים? הראש מוחק תו אחד מכל קצה לסירוגין בתנועת "מטוטלת" שהולכת וקטנה, עד שהיא נעצרת בדיוק באמצע.</p>
+        </div>
+        
+        <!-- 3. Config Decoder -->
+        <div class="bg-rose-50 border border-rose-200 p-5 rounded-xl relative">
+            <button onclick="openSingleSim('sim-wrapper-4-1-config', 'פענוח קונפיגורציות')" class="absolute top-4 left-4 w-10 h-10 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+                <span class="text-xl">🕹️</span>
+            </button>
+            <h4 class="font-bold text-rose-900 mb-2">קריאת קונפיגורציות</h4>
+            <p class="text-sm text-rose-800">הקונפיגורציה היא "צילום בזק" של המכונה: תוכן הסרט, מיקום הראש, והמצב. כיצד מפענחים מחרוזת מוזרה כמו $01q_2 00$ למצב הפיזי של המכונה?</p>
+        </div>
+    </div>
+</div>
+</div>
+
+    <!-- Phase 2 Wrappers -->
+    <div id="sim-wrapper-4-1-pingpong" class="hidden-sim bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-indigo-400">3</span>
+                אסטרטגיית הפינג פונג - המצב כזיכרון
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">הסימולציה ממחישה כיצד מכונת טיורינג מזהה מחרוזות בצורה של $w\#w$. כשקוראים תו בצידו השמאלי של ה-#, שומרים אותו בזיכרון הווירטואלי של ה"מוח" (המצב). אז המכונה רצה ימינה כדי לחפש את התו התואם.</p>
+            <div class="flex items-center justify-center mb-6 h-[80px]">
+                <div id="sim4-1-pp-ghost" class="text-3xl bg-slate-800/80 px-4 py-2 rounded-xl text-white font-bold opacity-0 transition-opacity duration-300 border border-slate-600 shadow-xl relative top-0 flex items-center gap-3">
+                    <span class="text-slate-400 text-sm font-normal">המוח זוכר:</span>
+                    <span id="sim4-1-pp-ghost-char" class="text-indigo-400 font-mono">0</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-center overflow-x-auto py-4 mb-4 dark-scroll" id="sim4-1-pp-tape"></div>
+            <div class="w-full h-2 bg-slate-800 rounded-full mb-8 relative">
+                <div id="sim4-1-pp-head" class="absolute w-8 h-8 -top-3 bg-yellow-400/80 rounded-full shadow-[0_0_15px_rgba(250,204,21,0.6)] flex items-center justify-center transition-all duration-300 ease-in-out transform -translate-x-1/2">
+                    <div class="w-3 h-3 bg-yellow-200 rounded-full"></div>
+                </div>
+            </div>
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_1_pp_init()">אתחל מחדש</button>
+                <button id="sim4-1-pp-btn-step" class="px-6 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors font-bold shadow-lg flex items-center gap-2" onclick="sim4_1_pp_step()">
+                    <span>צעד הבא</span>
+                </button>
+                <button id="sim4-1-pp-btn-run" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors font-bold" onclick="sim4_1_pp_run()">הרץ באנימציה</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="sim-wrapper-4-1-pendulum" class="hidden-sim bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-teal-400">4</span>
+                אסטרטגיית המטוטלת - זיהוי אמצע
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">הסימולציה תמחיש כיצד ראש מכונת הטיורינג מבצע "מטוטלת" (זז לקצה אחד, מוחק אותו, ואז רץ עד הקצה השני ומוחק אותו) כדי למצוא את האמצע של המחרוזת מבלי להשתמש בתווים מיותרים.</p>
+            <div class="flex items-center justify-center mb-8 h-[120px] relative">
+                <!-- SVG Pendulum path visualization -->
+                <svg id="sim4-1-pendulum-svg" class="absolute w-full h-full opacity-30"></svg>
+                <div class="flex items-center justify-center overflow-x-auto py-4 z-10 w-full" id="sim4-1-pendulum-tape"></div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_1_pen_init()">אתחל מחדש</button>
+                <button id="sim4-1-pen-btn-run" class="px-6 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white transition-colors font-bold shadow-lg flex items-center gap-2" onclick="sim4_1_pen_run()">
+                    <span>הרץ מטוטלת</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="sim-wrapper-4-1-config" class="hidden-sim bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-rose-400">5</span>
+                מפענח הקונפיגורציות
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">קונפיגורציה היא מחרוזת פשוטה שמייצגת את כל המצב הפיזי של מכונת הטיורינג בנקודת זמן אחת. הקלידו קונפיגורציה (למשל: <code>101q_2 001</code>) או השתמשו בכפתור כדי לתרגם אותה למצב הפיזי.</p>
+            
+            <div class="flex justify-center mb-8">
+                <div class="bg-slate-800 p-4 rounded-xl border border-slate-600 shadow-inner flex items-center gap-4 w-full max-w-lg text-2xl font-mono text-center justify-center">
+                    <input type="text" id="sim4-1-config-input" class="bg-transparent border-none text-white outline-none w-full text-center tracking-[0.2em]" value="00q_accept 1">
+                </div>
+            </div>
+            
+            <div class="flex justify-center gap-4 items-center mb-8">
+                <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-slate-400 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Physical representation -->
+            <div class="bg-slate-800/80 p-8 rounded-xl border border-slate-700 relative mb-6 min-h-[160px] flex items-center justify-center">
+                <div id="sim4-1-config-state" class="absolute top-4 left-6 bg-rose-500/20 text-rose-300 px-4 py-1 rounded-lg border border-rose-500/50 font-bold tracking-wider">
+                    מצב: q_accept
+                </div>
+                <div class="flex items-center justify-center w-full" id="sim4-1-config-tape"></div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-6 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors font-bold shadow-lg" onclick="sim4_1_config_decode()">פענח קונפיגורציה</button>
+            </div>
+        </div>
+    </div>
+<!-- (Simulation 4.1 moved to bottom) -->
+    <div id="sim-wrapper-4-1" class="hidden-sim bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-blue-400">1</span>
+                סינכרון מוח וזיכרון: מכונת טיורינג המזהה $0^{2^n}$
+            </h3>
+        </div>
+        
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">סימולציה זו ממחישה כיצד גרף המעברים של המכונה ("המוח") שולט בתזוזת הראש הפיזית על הסרט ("הזיכרון"). המכונה מסמנת כל $0$ שני ב-$x$. שימו לב איך המצב הנוכחי מייצג אגירת מידע!</p>
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-slate-400">סטטוס:</span>
+                    <div id="sim4-1-status" class="text-white font-bold bg-slate-700 px-3 py-1 rounded-full text-sm">המתן...</div>
+                </div>
+                <div class="font-mono bg-slate-900 p-2 px-4 rounded text-blue-300 text-lg tracking-widest border border-slate-800 flex items-center gap-2" id="sim4-1-config"></div>
+            </div>
+            
+            <div class="flex items-center justify-center overflow-x-auto py-4 mb-4 dark-scroll" id="sim4-1-tape"></div>
+            <div class="text-center text-slate-500 text-xs mb-6">▲ ראש הקריאה/כתיבה מסומן בצהוב, המצב מופיע לפני התו הנקרא</div>
+            
+            <div class="w-full h-[320px] bg-slate-800 rounded-xl border border-slate-700 mb-6 relative overflow-hidden">
+                <div id="sim4-1-graph" class="w-full h-full"></div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <input type="text" id="sim4-1-input" value="00000000" class="bg-slate-900 border border-slate-700 text-white px-4 py-2 rounded-lg outline-none focus:border-blue-500 text-center w-32 font-mono" placeholder="קלט">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_1_init()">אתחל מכונה</button>
+                <button id="sim4-1-btn-step" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors font-bold shadow-lg flex items-center gap-2" onclick="sim4_1_step()">
+                    <span>צעד הבא</span>
+                </button>
+                <button id="sim4-1-btn-run" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors font-bold" onclick="sim4_1_run()">הרץ הכל</button>
+            </div>
+        </div>
+    </div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_3_context_free.html'">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-4-2')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
+                 TAB 4.2: Robustness
+                 ============================== -->
+<div class="tab-content" id="module-4-2">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 4.2</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">שקילות מודלים וחוסן (Robustness)</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">האם אפשר להמציא מודל חזק יותר?</h3>
+<p class="mb-4">אחת התכונות המדהימות של מכונת טיורינג היא ה<b>חוסן</b> שלה. מתברר שגם אם נוסיף לה לכאורה "כוחות על", הכוח החישובי שלה לא משתנה - היא תחלק את השפות בדיוק לאותן שתי קטגוריות: שפות הניתנות לזיהוי, ושפות שלא.</p>
+<div class="space-y-6 mt-6">
+<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm relative">
+<button onclick="openSingleSim('sim-wrapper-4-2', 'השיטוח הגדול: מכונה מרובת סרטים לעומת סרט יחיד')" class="absolute top-4 left-4 w-12 h-12 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-lg text-blue-700 flex items-center gap-2 mb-2">
+<span>🎥</span> מכונה מרובת סרטים (Multi-tape TM)
+                            </h4>
+<p class="text-slate-700">מכונה שיש לה $k$ סרטים ו-$k$ ראשים שזזים באופן עצמאי. אנו מוכיחים שקילות על ידי הדמייתה באמצעות מכונה בעלת סרט יחיד. הסרט היחיד מאחסן את התוכן של כל $k$ הסרטים, כשהוא מפריד ביניהם בעזרת תו מיוחד (למשל #), ומסמן באמצעות נקודה עלית (למשל $\dot{a}$) את המיקום של כל אחד מ-$k$ הראשים ההיפותטיים.</p>
+
+    <div id="sim-wrapper-4-2" class="hidden-sim mt-6 bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-blue-400">3</span>
+                השיטוח הגדול: מכונה מרובת סרטים לעומת סרט יחיד
+            </h3>
+        </div>
+        
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">הסימולציה מראה כיצד מכונת טיורינג עם סרט יחיד (למטה) נאלצת לבצע סריקה ארוכה $O(n)$ הלוך-ושוב רק כדי לבצע פעולת חישוב אחת קטנה $O(1)$ במכונה מרובת-סרטים (למעלה).</p>
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-slate-400">סטטוס:</span>
+                    <div id="sim4-2-multi-status" class="text-white font-bold bg-slate-700 px-3 py-1 rounded-full text-sm">המתן...</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-slate-400 text-sm">אוגרים זמניים בראש:</span>
+                    <div class="flex gap-2">
+                        <div id="sim4-2-mem-0" class="w-8 h-8 rounded border border-slate-600 text-slate-500 flex items-center justify-center font-mono font-bold">?</div>
+                        <div id="sim4-2-mem-1" class="w-8 h-8 rounded border border-slate-600 text-slate-500 flex items-center justify-center font-mono font-bold">?</div>
+                        <div id="sim4-2-mem-2" class="w-8 h-8 rounded border border-slate-600 text-slate-500 flex items-center justify-center font-mono font-bold">?</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-8 p-4 bg-slate-800/50 rounded-xl border border-slate-700">
+                <h4 class="text-lg font-bold text-slate-300 mb-4 text-center">האבסטרקציה (מכונה מרובת סרטים, $k=3$)</h4>
+                <div id="sim4-2-multi-tapes" class="flex flex-col gap-2 items-center"></div>
+            </div>
+            
+            <div class="mb-6 p-4 bg-slate-800/80 rounded-xl border border-slate-700 shadow-inner">
+                <h4 class="text-lg font-bold text-slate-300 mb-4 text-center">המציאות הפיזית (סרט יחיד עם תווי הפרדה ונקודות)</h4>
+                <div class="flex items-center overflow-x-auto py-4 dark-scroll" id="sim4-2-single-tape"></div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_2_multi_init()">אתחל</button>
+                <button id="sim4-2-btn-scan" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors font-bold shadow-lg" onclick="sim4_2_multi_scan()">
+                    בצע פעולה אחת בסרט היחיד
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm relative">
+<button onclick="openSingleSim('sim-wrapper-4-2-ntm', 'עץ החישוב האי-דטרמיניסטי: DFS מול BFS')" class="absolute top-4 left-4 w-12 h-12 bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-600 rounded-full flex items-center justify-center shadow-md border border-fuchsia-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-lg text-purple-700 flex items-center gap-2 mb-2">
+<span>🔀</span> מכונה אי-דטרמיניסטית (NTM)
+                            </h4>
+<p class="text-slate-700">מכונה שבה לכל מצב עשויות להיות מספר פעולות אפשריות במקביל (היוצרות עץ חישוב). מכונת טיורינג דטרמיניסטית יכולה לסמלץ אותה!</p>
+
+    <div id="sim-wrapper-4-2-ntm" class="hidden-sim mt-6 bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
+        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+            <h3 class="text-xl font-black text-white flex items-center gap-2">
+                <span class="text-fuchsia-400">4</span>
+                עץ החישוב האי-דטרמיניסטי: DFS מול BFS
+            </h3>
+        </div>
+        <div class="p-6">
+            <p class="text-slate-400 mb-6 text-sm">הסימולציה מציגה עץ חישוב אי-דטרמיניסטי עם מסלול שמאלי שנכנס ללולאה אינסופית ומסלול ימני שמקבל בקומה 4. ראו מדוע חייבים לסמלץ NTM בעזרת סיור לרוחב (BFS).</p>
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-slate-400">סטטוס:</span>
+                    <div id="sim4-2-ntm-status" class="text-white font-bold bg-slate-700 px-3 py-1 rounded-full text-sm">המתן...</div>
+                </div>
+            </div>
+            
+            <div class="w-full h-96 bg-slate-800 rounded-xl border border-slate-700 mb-6 relative overflow-hidden">
+                <div id="sim4-2-ntm-graph" class="w-full h-full"></div>
+            </div>
+            
+            <div class="flex gap-4 justify-center bg-slate-800/50 p-4 rounded-xl">
+                <button class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-colors font-bold" onclick="sim4_2_ntm_init()">אתחל עץ חישוב</button>
+                <button id="sim4-2-btn-dfs" class="px-6 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-colors font-bold shadow-lg" onclick="sim4_2_ntm_dfs()">
+                    סמלץ בעזרת DFS
+                </button>
+                <button id="sim4-2-btn-bfs" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-colors font-bold shadow-lg" onclick="sim4_2_ntm_bfs()">
+                    סמלץ בעזרת BFS
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-4">
+<span class="text-xl mr-2">💡</span>
+<strong class="text-amber-800">נקודה שחשוב לזכור:</strong>
+<p class="text-amber-900 mt-2">הסימולציה חייבת להתבצע בסריקת רוחב (<b>BFS</b>) ולא סריקת עומק (<b>DFS</b>). למה? כי אם נסרוק לעומק וניכנס לענף אינסופי של העץ (לולאה אינסופית), לעולם לא נמצא את המסלול המקבל שאולי מסתתר בענף אחר! ב-BFS אנו מתקדמים צעד אחד בכל ענף במקביל, ולכן אם יש מצב מקבל, מובטח לנו שנגיע אליו.</p>
+</div>
+</div>
+<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm">
+<h4 class="font-bold text-lg text-emerald-700 flex items-center gap-2 mb-2">
+<span>🖨️</span> מונה (Enumerator)
+                            </h4>
+<p class="text-slate-700">זוהי מכונת טיורינג המחוברת ל"מדפסת" קסומה. במקום לקבל קלט ולהחליט אם הוא חוקי, היא פשוט פועלת ללא קלט (או עם קלט ריק), ופולטת למדפסת מילים. <b>משפט:</b> שפה היא מזהה-טיורינג (Turing-recognizable) אם ורק אם קיים מונה המדפיס בדיוק את המילים שבשפה (אולי עם כפילויות, ואולי לא לפי הסדר).</p>
+</div>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-4-1')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-4-3')">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- ==============================
+                 TAB 4.3: Advanced Models
+                 ============================== -->
+<div class="tab-content" id="module-4-3">
+<header class="mb-12 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 4.3</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">מודלים מתקדמים ושקולים</h2>
+</header>
+<div class="concept-box">
+<h3 class="text-2xl font-bold text-slate-800 mb-4">לעלות מדרגה אל ה-RAM</h3>
+<p class="mb-4">מעבר לווריאציות הישירות על מכונת טיורינג, המדענים הוכיחו שקילות של מכונת טיורינג גם למודלים שנראים אחרת לחלוטין. זה מוכיח את ה<b>אוניברסליות</b> של תזת צ'רץ'-טיורינג: "כל תהליך חישובי אינטואיטיבי (אלגוריתם) ניתן לחישוב על ידי מכונת טיורינג".</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl">
+<h4 class="font-bold text-xl text-indigo-900 mb-2">אוטומט עם 2 מחסניות</h4>
+<p class="text-indigo-800 mb-4">אוטומט עם מחסנית אחת מוגבל לשפות חסרות הקשר (CFL). אבל מה אם נוסיף לו עוד מחסנית? מתברר שאוטומט כזה <b>שקול למכונת טיורינג!</b></p>
+<p class="text-sm text-indigo-700 bg-white/50 p-3 rounded"><b>איך זה עובד?</b> שתי המחסניות מדמות יחד סרט אינסופי. מחסנית אחת מחזיקה את כל מה שמימין לראש המכונה, והשנייה את כל מה שמשמאל לראש. כשהראש זז ימינה, הוא עושה POP מהמחסנית הימנית ו-PUSH למחסנית השמאלית.</p>
+</div>
+<div class="bg-teal-50 border border-teal-200 p-6 rounded-xl">
+<h4 class="font-bold text-xl text-teal-900 mb-2">מודל RAM (מחשב אמיתי)</h4>
+<p class="text-teal-800 mb-4">Random Access Machine הוא מודל תיאורטי של המחשב שאתה יושב עליו כעת. יש לו משתנים ויכולת לקפוץ לכל כתובת זיכרון ב-$O(1)$ בלי "לטייל" לאורך סרט ארוך.</p>
+<p class="text-sm text-teal-700 bg-white/50 p-3 rounded"><b>המסקנה המדהימה:</b> מכונת טיורינג, המודל הפרימיטיבי של סרט אינסופי וזחל ימינה-שמאלה, חזק בדיוק כמו המחשב הכי משוכלל בעולם (במונחי <i>מה אפשר לחשב</i>, לא כמה מהר).</p>
+</div>
+</div>
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl mt-6">
+<h4 class="font-bold text-xl text-indigo-900 mb-2">הבעיה העשירית של הילברט</h4>
+<p class="text-indigo-800 mb-4">בשנת 1900 הציג דיוויד הילברט 23 בעיות פתוחות. הבעיה העשירית ביקשה למצוא "אלגוריתם" (תהליך מכני) שיקבע האם לפולינום רב-משתנים במקדמים שלמים (כמו $4x^3 - y^2z + 8 = 0$) יש פתרון במספרים שלמים.</p>
+<p class="text-sm text-indigo-700 bg-white/50 p-3 rounded"><b>המסקנה המדהימה:</b> המושג "אלגוריתם" טרם הוגדר אז פורמלית. לאחר המצאת מכונת טיורינג, הבעיה נוסחה כשייכות לשפה פורמלית. בשנת 1970 הושלמה ההוכחה ש<b>לא קיימת מכונת טיורינג שיכולה להכריע שפה זו</b>! כלומר, הבעיה העשירית הוכחה כבלתי כריעה לחלוטין.</p>
+</div>
+</div>
+<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-4-2')">
+<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+<span>הקודם</span>
+</button>
+<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_5_decidability.html'">
+<span>הבא</span>
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+</svg>
+</button>
+</div>
+</div>
+</div>
+<!-- Unified Toolbox -->
+</main>
+<!-- Modal for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
+<!-- Modal Header -->
+<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+<div>
+<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
+<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Modal Content (Scrollable) -->
+<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+<div class="flex-1 flex gap-2" id="q-dots">
+<!-- Dots injected by JS -->
+</div>
+</div>
+<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content">
+<!-- Question and options injected by JS -->
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
+        // Tab Management
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('active-nav');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-nav');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Questions Data
+        const questionsData = {
+            "4_1": {
+                title: "הגדרת מכונת טיורינג", subtitle: "פרק 4.1",
+                questions: [
+                    {
+                        id: "4_1_1", q: "במכונת טיורינג סטנדרטית, מה קורה אם המכונה מגיעה למצב מתוך $q_{accept}$?",
+                        opts: [
+                            "היא ממשיכה לסרוק את הסרט עד שהיא פוגשת $\\sqcup$ (רווח).",
+                            "היא עוצרת באופן מיידי והקלט נחשב כמקובל.",
+                            "היא חוזרת למצב ההתחלתי $q_0$ להתחיל סריקה חדשה.",
+                            "היא חייבת להגיע קודם לקצה הימני של הסרט."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. אין צורך לחכות לרווח. המכונה לא חייבת לסיים לסרוק את כל הקלט.",
+                            "נכון מאוד! במכונת טיורינג, ברגע שראש הקריאה מגיע למצב $q_{accept}$, המכונה עוצרת מיידית והתשובה היא 'כן' (מקבל).",
+                            "שגוי. מצב מקבל הוא מצב סופי מוחלט (עצירה).",
+                            "שגוי. בניגוד לאוטומט סופי דטרמיניסטי שחייב לסיים את כל הקלט, במכונת טיורינג המיקום של הראש על הסרט ברגע ההגעה ל-$q_{accept}$ לא משנה."
+                        ]
+                    },
+                    {
+                        id: "4_1_2", q: "מה מגדירה 'קונפיגורציה' של מכונת טיורינג?",
+                        opts: [
+                            "רק את תוכן הסרט ברגע נתון.",
+                            "את המצב הנוכחי ואת התו שהראש קורא.",
+                            "את המצב הנוכחי, תוכן הסרט, ומיקום הראש הקורא/כותב.",
+                            "את סך כל המצבים במכונה ואת אלפבית הסרט."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. תוכן הסרט לבדו לא מספיק כדי לדעת מה המכונה תעשה בצעד הבא.",
+                            "שגוי. חסר מידע קריטי על שאר התווים שנמצאים על הסרט משמאל ומימין לראש.",
+                            "נכון. קונפיגורציה (למשל $u q v$) מכילה את כל המידע הדרוש כדי לשחזר בדיוק את מצב החישוב ברגע נתון: תוכן הסרט ($uv$), המצב הנוכחי ($q$), ומיקום הראש (על התו הראשון של מחרוזת $v$).",
+                            "שגוי. זו הגדרת המכונה עצמה (חלק מהשביעייה), לא קונפיגורציה רגעית."
+                        ]
+                    },
+                    {
+                        id: "4_1_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: מדוע הגדרנו את מכונת טיורינג כך שברגע שהיא מגיעה למצב קבלה או דחייה ($q_{accept}$ או $q_{reject}$) היא עוצרת מיד (Halting) ולא ממשיכה לעבד את שאר הסרט?",
+                        exp: "במודלים קודמים כמו אוטומט סופי, המכונה הייתה חייבת לקרוא את *כל* הקלט כדי להחליט אם לקבל או לדחות בסיום המחרוזת. במכונת טיורינג, לעומת זאת, סרט הקלט הוא אינסופי ולראש הקריאה יש אפשרות לנוע ימינה ושמאלה בחופשיות. אם המכונה לא הייתה עוצרת מיד עם ההגעה למצב, לא היה ברור 'מתי' בדיוק מסתיים החישוב (הרי המכונה יכולה להמשיך לנוע לנצח על הסרט האינסופי). העצירה המיידית (Halting) היא זו שמאפשרת למכונת טיורינג לקבל החלטה סופית ולהחזיר פלט באופן חד-משמעי."
+                    },
+                    {
+                        id: "4_1_dd_2",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: במכונת טיורינג שמוחקת אפסים לסירוגין (דוגמה 3.7 המזהה את השפה $\\{0^{2^n}\\}$), בהינתן קלט אפסים ארוך, נסו לאפיין את מיקומי האפסים שיימחקו בעת המעבר הראשון משמאל לימין.",
+                        exp: "אם נתייחס לתא הראשון על הסרט כאל תא מספר 0, לתא הבא כאל תא מספר 1 וכך הלאה, אז האפסים שיימחקו בעת המעבר מ-$q_2$ ל-$q_3$ הם אלו המצויים במקומות 1, 2, 4, 8 וכו', כלומר האפסים הנמצאים במקומות שהם חזקות של 2. המכונה בעצם מוחקת 'כל אפס שני' בכל סיבוב, מה שמשאיר את החזקות השלמות."
+                    },
+                    {
+                        id: "4_1_dd_3",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: באלגוריתם לזיהוי שפת המילים מהצורה $w\\#w$ (דוגמה 3.9), כיצד יידחה קלט מהצורה $wv\\#w$ כאשר $v$ היא מחרוזת לא ריקה?",
+                        exp: "אם התו הראשון ב-$v$ הוא 0, נגיע למצב שבו נדלג על כל ה-x-ים בחלק הימני של הסרט שמציינים תווים שכבר השווינו בהצלחה. אך כיוון שכל התווים ב-$w$ בחלק הימני של הסרט כבר הושוו לתווים זהים בחלק השמאלי, בתום מסע הדילוגים הזה נגיע לסימן הרווח (שמסמן את סוף הקלט). כיוון שאין חץ יציאה המתאים לתו הרווח, יידחה הקלט הזה. דחייה דומה מתבצעת אם התו הראשון ב-$v$ הוא 1."
+                    }
+                ]
+            },
+            "4_2": {
+                title: "חוסן (Robustness) של מכונות טיורינג", subtitle: "פרק 4.2",
+                questions: [
+                    {
+                        id: "4_2_1", q: "מדוע סימולציה של מכונת טיורינג אי-דטרמיניסטית (NTM) בעזרת מכונה דטרמיניסטית (DTM) חייבת להשתמש ב-BFS (סריקת רוחב) ולא ב-DFS (סריקת עומק)?",
+                        opts: [
+                            "כי DFS הוא אלגוריתם איטי יותר מבחינה אסימפטוטית מ-BFS.",
+                            "כי ב-DFS ה-DTM עלולה להיתקע בענף חישוב אינסופי (לולאה) ולפספס ענף אחר שמקבל.",
+                            "כי BFS דורש פחות זיכרון על הסרט.",
+                            "אין הבדל אמיתי, אפשר להשתמש גם ב-DFS."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. במקרה של עץ סופי, שני האלגוריתמים עוברים על כל הצמתים.",
+                            "נכון מאוד! בעץ החישוב של NTM יכולים להיות ענפים אינסופיים. אם נסרוק ב-DFS ונבחר ענף כזה, המכונה שלנו תרוץ לנצח. ב-BFS אנו מתקדמים רמה אחר רמה ולכן מובטח לנו למצוא הגעה ל-$q_{accept}$ אם קיימת כזו, אפילו אם יש ענפים אינסופיים מסביב.",
+                            "שגוי. ההיפך הוא הנכון: BFS לרוב דורש יותר זיכרון (תור) לעומת DFS (מחסנית העומק).",
+                            "שגוי. DFS ייכשל לחלוטין אם העץ מכיל מסלול אינסופי והמסלול המקבל נמצא מימינו."
+                        ]
+                    },
+                    {
+                        id: "4_2_2", q: "מהי המשמעות של 'מונה' (Enumerator) במכונות טיורינג?",
+                        opts: [
+                            "מכונה הסופרת כמה פעמים קלט מסוים מופיע בשפה.",
+                            "מכונה המדפיסה את כל מחרוזות הקלט הדחויות.",
+                            "מכונה (מחוברת למדפסת) הפולטת את רשימת כל המילים השייכות לשפה מסוימת.",
+                            "מכונה שמוודאת שהקלט אינו אינסופי."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. מונה אינו סופר במובן המתמטי (כמה פעמים).",
+                            "שגוי. המונה מגדיר את השפה עצמה על ידי המילים שהוא *כן* מדפיס.",
+                            "נכון! משפט מרכזי קובע ששפה ניתנת לזיהוי-טיורינג (Turing-recognizable) אם ורק אם קיים מונה שמדפיס את כל מחרוזות השפה. המילים יכולות להיות מודפסות בסדר כלשהו, ואפילו עם חזרות.",
+                            "שגוי. קלטים תמיד חייבים להיות באורך סופי במודלים אלו."
+                        ]
+                    },
+                    {
+                        id: "4_2_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: כאשר מתארים סימולציה של מכונת טיורינג מרובת-סרטים (Multi-Tape) באמצעות מכונת טיורינג בעלת סרט יחיד, כיצד המכונה המסמלצת 'יודעת' איפה נמצאים ראשי הקריאה על כל אחד מהסרטים המקוריים?",
+                        exp: "הרעיון המרכזי בסימולציה המפורסמת של מכונה מרובת-סרטים הוא 'לשטח' את כל הסרטים של המכונה המקורית לתוך סרט אחד ארוך. כדי לזכור היכן נמצא כל ראש בכל סרט מדומה, אנו מרחיבים את אלפבית הסרט (Tape Alphabet).<br><br>עבור כל תו מקורי $\\gamma$ (למשל $a$ או $b$), אנו מוסיפים לאלפבית גם תו מסומן $\\dot{\\gamma}$ (למשל $\\dot{a}$ עם נקודה מעליו). המכונה בעלת הסרט היחיד תרוץ בזהירות הלוך ושוב מתחילת הסרט ועד סוף החלק הכתוב, ותחפש את התווים המסומנים בנקודות אלו. התווים המנוקדים משמשים בתור סמנים וירטואליים שבעצם מצביעים ואומרים 'כאן בדיוק עומד ראש הקריאה של הסרט ה-i המקורי'."
+                    }
+                ]
+            },
+            "4_3": {
+                title: "מודלים מתקדמים", subtitle: "פרק 4.3",
+                questions: [
+                    {
+                        id: "4_3_1", q: "כיצד אוטומט בעל שתי מחסניות מסמלץ מכונת טיורינג (סרט יחיד)?",
+                        opts: [
+                            "המחסנית הראשונה משמשת למצבים המקבלים והשנייה לדוחים.",
+                            "המחסנית הראשונה שומרת את תוכני הסרט משמאל לראש הקורא, והשנייה שומרת את תוכני הסרט מימינו.",
+                            "אוטומט עם שתי מחסניות אינו שקול למכונת טיורינג אלא שקול לדקדוק.",
+                            "שתי המחסניות מדמות קריאה רציפה בלבד ולא כתיבה."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. אין למחסניות קשר לסטטוס הקבלה.",
+                            "נכון מאוד! כדי לזוז ימינה, עושים PUSH לתוכנית השמאלית ו-POP מראש המחסנית הימנית. בצורה כזו שתי מחסניות מדמות סרט אינסופי מלא, והמודל שקול בעוצמתו למכונת טיורינג.",
+                            "שגוי. אוטומט עם *מחסנית אחת* שקול לדקדוק (CFL). שתי מחסניות כבר קופצות לעוצמת מחשב מלא.",
+                            "שגוי. באמצעות ה-PUSH ו-POP ניתן לדמות כתיבה בקלות."
+                        ]
+                    },
+                    {
+                        id: "4_3_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: מהי התזה של צ'רץ'-טיורינג (Church-Turing Thesis), ומדוע היא מוגדרת כ'תזה' או כ'השערה' בלבד ולא כמשפט מתמטי הניתן להוכחה?",
+                        exp: "התזה של צ'רץ'-טיורינג קובעת כי המושג האינטואיטיבי של 'אלגוריתם' (כל תהליך חישוב מכני, שלב-אחר-שלב וברור) שקול לחלוטין לכוח החישוב של מכונות טיורינג. במילים אחרות, התזה טוענת שכל מה שניתן לחישוב על ידי מחשב תיאורטי (או אדם עם אינסוף זמן ועפרונות), יכול להיות מחושב במדויק על ידי מכונת טיורינג.<br><br>היא מוגדרת כ'תזה' ולא כמשפט מתמטי מהסיבה הפשוטה שהמושג 'אלגוריתם' הוא מונח אינטואיטיבי ואנושי שאינו מוגדר מתמטית באופן פורמלי (לפחות עד שהמציאו את מכונת הטיורינג). מכיוון שאי אפשר להוכיח שוויון מתמטי בין מושג פילוסופי חופשי לבין מודל מתמטי פורמלי, טענה זו לעולם תישאר בגדר השערה. עם זאת, התזה מקובלת כאמת מדעית מוחלטת כיוון שכל מודל חישובי מורכב שאי פעם הומצא הוכח כאינו חזק יותר ממכונת הטיורינג הפשוטה."
+                    }
+                ]
+            }
+        };
+
+        // Modal Logic
+        let currentSectionId = null;
+        let currentQuestionIndex = 0;
+        let isQuestionAnswered = false;
+
+        function openModal(sectionId) {
+            currentSectionId = sectionId;
+            currentQuestionIndex = 0;
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            void modal.offsetWidth; // force reflow
+            modal.classList.remove('opacity-0');
+            container.classList.remove('scale-95');
+
+            renderQuestion();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('questions-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.add('opacity-0');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        function renderQuestion() {
+            isQuestionAnswered = false;
+            const data = questionsData[currentSectionId];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-subtitle').innerText = data.subtitle;
+
+            document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
+            
+            const dotsContainer = document.getElementById('q-dots');
+            dotsContainer.innerHTML = '';
+            for(let i = 0; i < data.questions.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-300'}`;
+                dotsContainer.appendChild(dot);
+            }
+
+            const qData = data.questions[currentQuestionIndex];
+            const content = document.getElementById('q-content');
+            
+            let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${qData.q}</h3><div class="space-y-3" id="options-container">`;
+            
+            if (qData.type === 'deep_dive') {
+                html += `<button class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2" onclick="showDeepDiveAnswer()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
+            } else {
+                qData.opts.forEach((opt, idx) => {
+                    html += `<button id="opt-${idx}" onclick="selectAnswer(${idx})" class="q-option flex items-start gap-3">
+                        <span class="font-bold text-blue-600 w-6 text-center shrink-0 border border-blue-200 rounded bg-blue-50">${String.fromCharCode(1488 + idx)}</span>
+                        <span class="text-right">${opt}</span>
+                    </button>`;
+                });
+            }
+            html += `</div><div id="q-feedback" class="q-feedback"></div>`;
+            
+            content.innerHTML = html;
+
+            document.getElementById('btn-modal-prev').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+            const nextBtn = document.getElementById('btn-modal-next');
+            if (currentQuestionIndex === data.questions.length - 1) {
+                nextBtn.innerText = 'סיים חזרה';
+                nextBtn.classList.replace('bg-blue-600', 'bg-emerald-600');
+                nextBtn.classList.replace('hover:bg-blue-700', 'hover:bg-emerald-700');
+            } else {
+                nextBtn.innerText = 'הבא';
+                nextBtn.classList.replace('bg-emerald-600', 'bg-blue-600');
+                nextBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-blue-700');
+            }
+
+            if(window.MathJax) {
+                MathJax.typesetPromise([content]).catch(e => console.log(e));
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const isCorrect = (selectedIndex === qData.ans);
+            const feedbackEl = document.getElementById('q-feedback');
+            const clickedBtn = document.getElementById('opt-' + selectedIndex);
+            let specificFeedback = qData.exps[selectedIndex];
+
+            if(isCorrect) {
+                clickedBtn.classList.remove('incorrect');
+                clickedBtn.classList.add('correct');
+                feedbackEl.className = 'q-feedback show-correct';
+                feedbackEl.innerHTML = `<strong>כל הכבוד!</strong> ${specificFeedback}`;
+            } else {
+                clickedBtn.classList.remove('correct');
+                clickedBtn.classList.add('incorrect');
+                feedbackEl.className = 'q-feedback show-incorrect';
+                feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
+            }
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function showDeepDiveAnswer() {
+            const qData = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const feedbackEl = document.getElementById('q-feedback');
+            document.getElementById('options-container').innerHTML = '';
+            isQuestionAnswered = true;
+            feedbackEl.className = 'q-feedback show-correct';
+            feedbackEl.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${qData.exp}`;
+            if(window.MathJax) {
+                MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
+            }
+        }
+
+        function nextQuestion() {
+            const data = questionsData[currentSectionId];
+            if(currentQuestionIndex < data.questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                closeModal();
+            }
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // ==========================================
+        // TM Simulator Logic (L = {0^{2^n}})
+        // ==========================================
+        let tmTape = [];
+        let tmHead = 0;
+        let tmState = 'q1';
+        let tmInterval = null;
+        let isTmRunning = false;
+
+        function tmReset() {
+            const inputVal = document.getElementById('tm-input-string').value;
+            tmTape = inputVal.split('');
+            if(tmTape.length === 0) tmTape = ['_'];
+            // add buffer
+            for(let i=0; i<5; i++) tmTape.push('_');
+            
+            tmHead = 0;
+            tmState = 'q1';
+            isTmRunning = false;
+            clearInterval(tmInterval);
+            
+            document.getElementById('btn-tm-step').disabled = false;
+            document.getElementById('btn-tm-step').classList.remove('opacity-50');
+            document.getElementById('btn-tm-run').innerText = 'הרץ עד הסוף';
+            
+            updateTmUI('מוכן לפעולה', 'bg-slate-700');
+        }
+
+        function updateTmUI(statusText, statusColorClass) {
+            // Update tape
+            const container = document.getElementById('tm-tape-container');
+            container.innerHTML = '';
+            
+            // show around head
+            const startIdx = Math.max(0, tmHead - 5);
+            const endIdx = Math.min(tmTape.length - 1, tmHead + 5);
+            
+            for(let i = startIdx; i <= endIdx; i++) {
+                const cell = document.createElement('div');
+                let cellClass = 'tape-cell';
+                if(i === tmHead) cellClass += ' active-head';
+                cell.className = cellClass;
+                cell.innerText = tmTape[i] === '_' ? '␣' : tmTape[i];
+                container.appendChild(cell);
+            }
+            
+            // Update Status
+            const statusBadge = document.getElementById('tm-status');
+            statusBadge.innerText = statusText;
+            statusBadge.className = `text-white font-bold px-3 py-1 rounded-full ${statusColorClass}`;
+            
+            document.getElementById('tm-state-display').innerHTML = `מצב נוכחי: <span class="text-yellow-400 font-bold text-lg">${tmState}</span>`;
+            
+            // Configuration Display
+            let configStr = "";
+            for(let i=0; i<tmTape.length; i++) {
+                if(i === tmHead) configStr += `<span class="text-yellow-400 font-bold mx-1">${tmState}</span>`;
+                configStr += `<span class="mx-1">${tmTape[i] === '_' ? '␣' : tmTape[i]}</span>`;
+            }
+            if(tmHead === tmTape.length) {
+                configStr += `<span class="text-yellow-400 font-bold mx-1">${tmState}</span>`;
+            }
+            document.getElementById('tm-config-display').innerHTML = configStr;
+        }
+
+        // Logic for L = {0^{2^n}}
+        // M2 from Sipser:
+        // q1: sweep right. cross off every other 0. 
+        //     If 1st is _, REJECT. If 1st is 0, leave it.
+        //     Wait, exact logic:
+        //     1. Sweep L to R across tape, cross off every other 0.
+        //     2. If tape contained single 0, ACCEPT.
+        //     3. If tape contained more than one 0 and number of 0s was odd, REJECT.
+        //     4. Return head to left-hand end. Go to 1.
+        function tmStep() {
+            if(tmState === 'q_accept' || tmState === 'q_reject') return;
+            
+            const read = tmTape[tmHead] || '_';
+            let write = read;
+            let move = 'R';
+            let nextState = tmState;
+            
+            // Simplified hardcoded logic for M2
+            if(tmState === 'q1') {
+                if(read === '0') { write = '0'; move = 'R'; nextState = 'q2'; }
+                else if(read === '_') { write = '_'; move = 'R'; nextState = 'q_reject'; }
+                else if(read === 'x') { write = 'x'; move = 'R'; nextState = 'q1'; }
+            }
+            else if(tmState === 'q2') {
+                if(read === '0') { write = 'x'; move = 'R'; nextState = 'q3'; }
+                else if(read === 'x') { write = 'x'; move = 'R'; nextState = 'q2'; }
+                else if(read === '_') { write = '_'; move = 'L'; nextState = 'q_accept'; } // only one 0 seen
+            }
+            else if(tmState === 'q3') {
+                if(read === '0') { write = '0'; move = 'R'; nextState = 'q4'; }
+                else if(read === 'x') { write = 'x'; move = 'R'; nextState = 'q3'; }
+                else if(read === '_') { write = '_'; move = 'R'; nextState = 'q_reject'; } // odd > 1
+            }
+            else if(tmState === 'q4') {
+                if(read === '0') { write = 'x'; move = 'R'; nextState = 'q3'; }
+                else if(read === 'x') { write = 'x'; move = 'R'; nextState = 'q4'; }
+                else if(read === '_') { write = '_'; move = 'L'; nextState = 'q5'; } // even > 1, go back
+            }
+            else if(tmState === 'q5') {
+                if(read === '0' || read === 'x') { write = read; move = 'L'; nextState = 'q5'; }
+                else if(read === '_') { write = '_'; move = 'R'; nextState = 'q1'; }
+            }
+
+            // apply
+            tmTape[tmHead] = write;
+            tmState = nextState;
+            if(move === 'R') tmHead++;
+            else tmHead--;
+            
+            // expand tape if needed
+            if(tmHead >= tmTape.length) tmTape.push('_');
+            if(tmHead < 0) {
+                // TM tapes are singly infinite in Sipser usually, but we handle just by inserting blank
+                tmTape.unshift('_');
+                tmHead = 0;
+            }
+            
+            if(tmState === 'q_accept') {
+                updateTmUI('המכונה עצרה - קבלה (ACCEPT)!', 'bg-emerald-600');
+                endRun();
+            } else if (tmState === 'q_reject') {
+                updateTmUI('המכונה עצרה - דחייה (REJECT)', 'bg-red-600');
+                endRun();
+            } else {
+                updateTmUI('בתהליך חישוב...', 'bg-blue-600');
+            }
+        }
+        
+        function endRun() {
+            clearInterval(tmInterval);
+            isTmRunning = false;
+            document.getElementById('btn-tm-step').disabled = true;
+            document.getElementById('btn-tm-step').classList.add('opacity-50');
+            document.getElementById('btn-tm-run').innerText = 'הרץ מחדש';
+        }
+
+        function tmRunAll() {
+            if(tmState === 'q_accept' || tmState === 'q_reject') {
+                tmReset();
+                return;
+            }
+            if(isTmRunning) {
+                clearInterval(tmInterval);
+                isTmRunning = false;
+                document.getElementById('btn-tm-run').innerText = 'המשך ריצה';
+            } else {
+                isTmRunning = true;
+                document.getElementById('btn-tm-run').innerText = 'השהה ריצה';
+                tmInterval = setInterval(() => {
+                    tmStep();
+                    if(tmState === 'q_accept' || tmState === 'q_reject') {
+                        clearInterval(tmInterval);
+                        isTmRunning = false;
+                        document.getElementById('btn-tm-run').innerText = 'סיים';
+                    }
+                }, 300); // 300ms per step
+            }
+        }
+
+        // Init everything
+        document.addEventListener('DOMContentLoaded', () => {
+            tmReset();
+        });
+    </script>
+<script src="questions_module_4.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_4']) {
+                const modData = window.COURSE_QUESTIONS['module_4'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-4-')) {
+                        targetKey = '4_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+<script>
+        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
+    </script>
+<!-- Toolbox Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="toolbox-modal">
+<div class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
+<!-- Modal Header -->
+<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🛠️</div>
+<div>
+<h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
+<p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
+</div>
+</div>
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeToolboxModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
+</div>
+</div>
+</div><div class="hidden" id="toolbox-data-container">
+<div id="toolbox-data-4_1">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">בניית מכונת טיורינג עם אלפבית מוגבל</h4>
+<p class="mb-4 text-slate-700">במטלות (כפי שנפוץ במבחנים) לפעמים מגבילים אותנו לאלפבית סרט מצומצם מאוד, למשל $\Gamma = \{0, \sqcup\}$. במצב כזה אי אפשר להשתמש באותיות עזר כמו $x$ כדי "לסמן" אותיות שקראנו. איך מתמודדים?</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">טריק 1: רווחים כסמנים זמניים</h4>
+<p class="text-sm text-indigo-900 mb-2">אם מותר לכתוב רק 0 או רווח ($\sqcup$), אז מחיקה של סמל פשוט הופכת אותו לרווח. הבעיה היא שזה קורע את המחרוזת לחלקים! הפתרון: המכונה צריכה לדעת "לדלג" על רצף רווחים כשהיא עוברת מימין לשמאל ולהיפך.</p>
+<h4 class="font-bold text-indigo-800 mb-2 mt-4">טריק 2: מחיקת "חצי מהאפסים" בלי סימון</h4>
+<p class="text-sm text-indigo-900">כדי לבדוק אם יש $2^n$ אפסים בלי לסמן כל 0 שני ב-$x$, אפשר לשנות אסטרטגיה: לרוץ עד סוף הרצף כדי לספור זוגיות (הלוך ושוב), ובכל מעבר פשוט <b>למחוק את המחצית הימנית</b> של האפסים. איך המכונה מוצאת את האמצע? היא זזה ימינה ושמאלה כמו מטוטלת - צעד אחד ימינה, מסמנת רווח (או נעזרת במצבים), עוברת עד סוף ה-0-ים, הופכת 0 לרווח, וחוזרת. לאט לאט האפסים הימניים נאכלים, והאפסים השמאליים נשארים. אם בכל שלב נשארנו עם מספר אי-זוגי של אפסים שגדול מ-1 – דוחים. אם נשאר 0 יחיד – מקבלים.</p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+<h4 class="font-bold text-indigo-800 mb-2">כתיבת תיאור רמה גבוהה (High-Level) למכונת טיורינג</h4>
+<ul class="list-disc list-inside space-y-1 text-sm text-indigo-900">
+<li><b>שלבים ברורים:</b> התחילו ב-"על קלט $w$:" ומספרו שלבים.</li>
+<li><b>פעולות מותרות:</b> "סרוק משמאל לימין", "סמן ב-X", "חזור לתחילה", "העתק את المحרוזת".</li>
+<li><b>ניחוש:</b> במכונות לא-דטרמיניסטיות, כתבו "נחש...".</li>
+<li><b>מונים (Enumerators):</b> בנו לולאה שמייצרת מחרוזת מילונית, רצה עליה כסאברוטינה, ומדפיסה אם התקבלה.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="toolbox-data-4_2">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">בניית וריאציות של מכונות טיורינג</h4>
+<p class="mb-4 text-slate-700">במבחנים ובממ"נים יבקשו מכם לבנות מונים, מכונות אי-דטרמיניסטיות או מרובות סרטים. הנה הכללים שחייבים לדעת:</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+<h4 class="font-bold text-indigo-800 mb-2">טריק 1: בניית מונה (Enumerator) יעיל</h4>
+<p class="text-sm text-indigo-900 mb-2">מונה מתחיל עם סרט ריק ופולט מחרוזות. אם מבקשים לבנות מונה מוגבל-מצבים לשפה כמו $\{0^{2n}\}$, עליכם לייצר "מעגל" (Loop) של מצבים שכותב ומיד מדפיס. לדוגמה: ממצב ההתחלה מדפיסים מחרוזת ריקה $\epsilon$ (הרי $n \ge 0$), ואז עוברים למעגל: לזוז ימינה, לכתוב 0, לזוז ימינה, לכתוב 0 (כעת הוספנו זוג אפסים לסרט), ללכת למצב ההדפסה $q_{print}$, ושוב לחזור ללולאה של כתיבת 00. שימו לב: במונה <b>חייבים</b> מצב הדפסה נפרד שמבצע את הפליטה למסך.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+<h4 class="font-bold text-indigo-800 mb-2">טריק 2: שימוש ב-2 סרטים לשפות תלויות</h4>
+<p class="text-sm text-indigo-900 mb-2">לשפות כמו $0^n1^n$, סרט יחיד דורש ריצה קדימה-אחורה ומחיקת תווים. עם <b>שני סרטים</b> זה פשוט בהרבה (ואפשר לחסוך מצבים): קוראים את כל ה-0-ים בסרט הראשון ומעתיקים אותם לסרט השני. כשמגיעים ל-1 הראשון בסרט הראשון, מתחילים "להריץ אחורה" את הסרט השני (תוך כדי קריאת ה-1-ים בראשון), ובדקים התאמה של 1-על-1. ככה נמנעים ממצבי סימון מרובים.</p>
+</div>
+<div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg">
+<h4 class="font-bold text-rose-800 mb-2">זהירות: השלמה במכונה אי-דטרמיניסטית (NTM)</h4>
+<p class="text-sm text-rose-900 mb-2">טעות נפוצה מאוד: אם מחליפים את $q_{accept}$ ו-$q_{reject}$ במכונת טיורינג <b>דטרמיניסטית (DTM)</b> המכריעה שפה - נקבל מכונה שמכריעה את השפה המשלימה. אבל ב-<b>NTM</b> (מכונה אי-דטרמיניסטית), זה <b>לא נכון!</b></p>
+<p class="text-sm text-rose-900 font-bold">הסיבה: ב-NTM מספיק שקיים מסלול אחד שמקבל כדי שהמכונה כולה תקבל. אם נחליף מצבים, המכונה תקבל אם קיים מסלול שבמקור דחה. אבל ייתכן שעבור אותה מילה יש מסלול (במקור) שמקבל ויש מסלול (במקור) שדוחה. במקרה כזה המכונה ההפוכה תקבל את המילה - למרות שגם המכונה המקורית קיבלה אותה! זה אומר שהשפות נחתכות ולא משלימות אחת את השנייה.</p>
+</div>
+</div>
+</div>
+<div id="toolbox-data-4_3">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שאלות תיאורטיות על תזת צ'רץ'-טיורינג</h4>
+<p class="mb-4 text-slate-700">לפעמים מציגים במבחן וריאציה מוזרה של "מכונת טיורינג" ושואלים האם היא סותרת את תזת צ'רץ'-טיורינג. הכלל המנחה תמיד קשור למושג <b>האלגוריתם</b>.</p>
+<div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg">
+<h4 class="font-bold text-amber-800 mb-2">טריק חובה: מכונות עם "כוח על" בעלות תיאור אינסופי</h4>
+<p class="text-sm text-amber-900 mb-2">דוגמה קלאסית: "מכונת טיורינג מילולית" - מכונה שפונקציית המעברים שלה מושפעת מ<b>כל</b> המילה שכתובה לה משמאל על הסרט (כלומר $\delta : Q \times \Gamma^* \to Q \times \Gamma \times \{L,R\}$).</p>
+<ul class="list-disc list-inside space-y-2 mt-2 text-sm text-amber-900">
+<li><b>למה מכונות כאלו יכולות לזהות הכל?</b> מכיוון שיש אינסוף מחרוזות שונות ב-$\Gamma^*$, פונקציית המעברים $\delta$ חייבת להיות טבלה אינסופית! אם יש אינסוף מצבי $\delta$, המשמעות היא שיש מספר לא-בן-מנייה ($\aleph$) של מכונות כאלו. ומכיוון שיש מספר לא-בן-מנייה של שפות, אנחנו יכולים ליצור מכונה כזו ספציפית לכל שפה אפשרית ביקום, אפילו לשפות שהן לא כריעות ולא ניתנות לזיהוי.</li>
+<li><b>למה זה לא סותר את תזת צ'רץ'-טיורינג?</b> תזת צ'רץ'-טיורינג מדברת על <b>אלגוריתמים מציאותיים</b>. אלגוריתם, בהגדרה, חייב להיות מיוצג על ידי טקסט סופי (קוד מחשב). מכונה עם "אינסוף חוקים" שונה לא יכולה להיות מקודדת לתוך מחשב פיזי. לכן, זוהי ישות מתמטית דמיונית, ולא מודל חישובי ממשי שמתחרה במכונת טיורינג!</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<script>
+                function openToolboxModal(sectionId) {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    const contentArea = document.getElementById('toolbox-modal-content');
+                    const dataDiv = document.getElementById('toolbox-data-' + sectionId);
+                    
+                    if (dataDiv && dataDiv.innerHTML.trim() !== '') {
+                        contentArea.innerHTML = dataDiv.innerHTML;
+                    } else {
+                        contentArea.innerHTML = `
+                            <div class="flex flex-col items-center justify-center py-16 text-slate-400">
+                                <svg class="h-16 w-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-xl font-medium">אין ארגז כלים מיוחד ליחידה זו</p>
+                                <p class="text-sm mt-2">טריקים ופרקטיקות מופיעים ביחידות רלוונטיות בלבד.</p>
+                            </div>
+                        `;
+                    }
+
+                    modal.classList.remove('hidden');
+                    modal.style.display = 'flex';
+                    
+                    // Trigger reflow
+                    void modal.offsetWidth;
+                    
+                    modal.classList.remove('opacity-0');
+                    container.classList.remove('scale-95');
+                    container.classList.add('scale-100');
+                }
+
+                function closeToolboxModal() {
+                    const modal = document.getElementById('toolbox-modal');
+                    const container = modal.querySelector('.bg-white');
+                    modal.classList.add('opacity-0');
+                    container.classList.remove('scale-100');
+                    container.classList.add('scale-95');
+                    
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+                </script>
+<!-- SINGLE SIMULATION MODAL -->
+<div id="single-sim-modal" class="fixed inset-0 bg-slate-200/80 backdrop-blur-sm z-[100] hidden items-center justify-center transition-opacity duration-300 opacity-0" style="display: none;">
+    <div id="single-sim-container" class="bg-white w-full max-w-6xl max-h-[95vh] rounded-3xl shadow-2xl flex flex-col border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-300">
+        <!-- Header -->
+        <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 relative">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl shadow-sm border border-blue-200">🧪</div>
+                <h3 id="single-sim-title" class="text-3xl font-black text-slate-800 tracking-wide">
+                    מעבדת סימולציה
+                </h3>
+            </div>
+            <button onclick="closeSingleSim()" class="text-slate-400 hover:text-slate-700 hover:bg-slate-200 p-2 rounded-xl transition-all shadow-sm">
+                <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <!-- Body -->
+        <div id="single-sim-content" class="flex-1 overflow-y-auto p-8 relative min-h-[400px]">
+            <!-- The specific sim wrapper will be moved here -->
+        </div>
+    </div>
+</div>
+
+<script>
+let currentSimWrapper = null;
+let originalSimParent = null;
+let originalSimNextSibling = null;
+
+function openSingleSim(wrapperId, title) {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+    const content = document.getElementById('single-sim-content');
+    const titleEl = document.getElementById('single-sim-title');
+    const wrapper = document.getElementById(wrapperId);
+
+    if (!wrapper) {
+        console.error("Simulation wrapper not found:", wrapperId);
+        return;
+    }
+
+    // Save original DOM location
+    originalSimParent = wrapper.parentNode;
+    originalSimNextSibling = wrapper.nextSibling;
+    currentSimWrapper = wrapper;
+
+    // Move to modal
+    content.innerHTML = '';
+    content.appendChild(wrapper);
+    
+    // Show wrapper
+    wrapper.classList.remove('hidden-sim');
+    wrapper.style.display = 'block';
+
+    // Set title
+    titleEl.innerText = title;
+
+    // Trigger specific init functions based on ID
+    setTimeout(() => {
+        if (wrapperId === 'sim-wrapper-4-1' && window.sim4_1_init) window.sim4_1_init();
+        if (wrapperId === 'sim-wrapper-4-1-loop' && window.sim4_1_loop_init) window.sim4_1_loop_init();
+        if (wrapperId === 'sim-wrapper-4-2' && window.sim4_2_multi_init) window.sim4_2_multi_init();
+        if (wrapperId === 'sim-wrapper-4-2-ntm' && window.sim4_2_ntm_init) window.sim4_2_ntm_init();
+    }, 50);
+
+    // Show modal
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        container.classList.remove('scale-95');
+    }, 10);
+}
+
+function closeSingleSim() {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+
+    modal.classList.add('opacity-0');
+    container.classList.add('scale-95');
+
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+
+        // Return wrapper to original location
+        if (currentSimWrapper && originalSimParent) {
+            currentSimWrapper.classList.add('hidden-sim');
+            currentSimWrapper.style.display = 'none';
+            if (originalSimNextSibling) {
+                originalSimParent.insertBefore(currentSimWrapper, originalSimNextSibling);
+            } else {
+                originalSimParent.appendChild(currentSimWrapper);
+            }
+        }
+        currentSimWrapper = null;
+    }, 300);
+}
+</script>
+<!-- External Simulation Scripts -->
+<script src="simulations/sim4_1_state_machine.js"></script>
+<script src="simulations/sim4_1_loop_trap.js"></script>
+<script src="simulations/sim4_2_multi_tape.js"></script>
+<script src="simulations/sim4_2_ntm_bfs_dfs.js"></script>
+</body>
+</html>
