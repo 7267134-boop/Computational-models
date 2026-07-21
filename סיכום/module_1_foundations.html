@@ -455,6 +455,7 @@
             transition: transform 0.3s ease;
         }\n</style>
 <script src="theme-manager.js"></script>
+<style>.hidden-sim { display: none !important; }</style>
 </head>
 <body class="text-slate-800 h-screen flex overflow-hidden">
 <!-- Sidebar Toggle Button -->
@@ -564,7 +565,10 @@
                             מסומנת כ-$\Sigma^*$. שפה היא פשוט תת-קבוצה $L \subseteq \Sigma^*$.
                         </p>
 </div>
-<div class="concept-box border-l-4 border-blue-500 col-span-1 md:col-span-2">
+<div class="concept-box border-l-4 border-blue-500 col-span-1 md:col-span-2 relative">
+<button onclick="openSingleSim('sim-wrapper-1', 'מעבדה 1.1.1: אנטומיה של מחרוזת')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: אנטומיה של מחרוזת">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <h3 class="text-xl font-bold text-blue-900 mb-2">חלקי מחרוזת: רישא, סיפא ותת-מילה</h3>
 <p class="text-sm text-slate-700 leading-relaxed mb-3">
                             אם $w = rs$ אז $r$ היא <b>רישא (תחילית / prefix)</b> ו-$s$ היא <b>סיפא (סופית / suffix)</b> של $w$. שימו לב שלכל מילה $w$ יש בדיוק $|w|+1$ אופנים לחלוקה לרישא וסיפא (כולל המקרה שבו הרישא או הסיפא הן המחרוזת הריקה $\varepsilon$).
@@ -583,7 +587,10 @@
                         </p>
 </div>
 </div>
-<div class="col-span-1 md:col-span-2 bg-rose-50 border-2 border-rose-300 p-6 rounded-xl mb-10 text-rose-900 leading-relaxed shadow-md">
+<div class="col-span-1 md:col-span-2 bg-rose-50 border-2 border-rose-300 p-6 rounded-xl mb-10 text-rose-900 leading-relaxed shadow-md relative">
+<button onclick="openSingleSim('sim-wrapper-2', 'מעבדה 1.1.2: קבוצה ריקה לעומת מילה ריקה')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: קבוצה ריקה לעומת מילה ריקה">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <strong class="text-lg block mb-3">⚠️ מלכודת קלאסית במבחנים: $\emptyset$ לעומת $\{\epsilon\}$</strong>
 <p class="mb-3">סטודנטים רבים מתבלבלים בין שני מושגים שנראים דומים אך שונים מהותית:</p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -603,69 +610,116 @@
 <li><b>$L^0$:</b> לכל שפה $L$ (כולל $\emptyset$), מתקיים $L^0 = \{\epsilon\}$.</li>
 </ul>
 </div>
-<!-- Simulator 1.1 -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-<div class="p-8 bg-slate-50 flex flex-col transition-all duration-500">
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-<!-- Left: Alphabet & Constraints -->
-<div class="space-y-6">
-<div>
-<label class="block text-sm font-bold text-slate-700 mb-2">1. הגדר אלפבית $\Sigma$
-                                        (תווים מופרדים בפסיק):</label>
-<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm" id="sim1-sigma" oninput="updateSim1()" type="text" value="a, b, c"/>
-<div class="mt-4 text-center text-indigo-700 font-mono text-2xl bg-indigo-50/50 p-4 border border-indigo-100 rounded-xl shadow-sm" id="sim1-sigma-display">
-                                        $\Sigma = \{ a, b, c \}$
-                                    </div>
+<!-- Simulator 1: String Anatomy Analyzer -->
+<div id="sim-wrapper-1" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-indigo-900 mb-6 flex items-center gap-3">
+            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-lg">סימולציה 1</span>
+            מעבדה מתמטית: אנטומיה של מחרוזת
+        </h3>
+        <p class="text-slate-600 mb-8">חקור כיצד מחרוזת $w$ מתפרקת לרישא $r$ וסיפא $s$. שים לב לניסוח הפורמלי ולמקרים בהם אחת מהן היא המחרוזת הריקה $\epsilon$.</p>
+        
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm mb-6">
+            <label class="block text-sm font-bold text-slate-700 mb-3">הזן מחרוזת $w$ (למשל: abcde):</label>
+            <input type="text" id="sim1-anatomy-input" value="abcde" class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-indigo-700 mb-6" dir="ltr">
+            
+            <div id="sim1-anatomy-blocks" class="flex justify-center items-center gap-1 min-h-[60px] ltr mb-8" dir="ltr">
+                <!-- Blocks generated dynamically -->
+            </div>
+            
+            <div class="px-4" dir="ltr">
+                <input type="range" id="sim1-anatomy-slider" min="0" max="5" value="3" class="w-full">
+                <div class="flex justify-between text-sm font-bold text-slate-400 mt-2" id="sim1-anatomy-ticks">
+                    <!-- Ticks generated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Math Formalism Box -->
+        <div class="bg-[#fdfbf7] border border-amber-200 p-5 rounded-xl shadow-inner relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-2 h-full bg-amber-400"></div>
+            <h4 class="text-amber-800 font-bold mb-4 border-b border-amber-200 pb-2">ניתוח מתמטי פורמלי:</h4>
+            
+            <div class="flex flex-col space-y-4 ltr text-left" dir="ltr">
+                <!-- Concatenation Equation -->
+                <div class="flex items-center gap-4 bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <div class="text-slate-500 w-24 font-bold text-right text-xs uppercase tracking-wider">Concatenation</div>
+                    <div class="text-xl font-serif italic text-slate-800" id="sim1-math-concat">
+                        w = r &nbsp;\circ&nbsp; s
+                    </div>
+                </div>
+                
+                <!-- Length Equation -->
+                <div class="flex items-center gap-4 bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                    <div class="text-slate-500 w-24 font-bold text-right text-xs uppercase tracking-wider">Length</div>
+                    <div class="text-xl font-serif italic text-slate-800" id="sim1-math-length">
+                        |w| = |r| + |s|
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contextual Explanation / Edge Case Warning -->
+            <div id="sim1-math-warning" class="mt-4 p-3 rounded-lg text-sm font-bold opacity-0 transition-opacity duration-300">
+                <!-- Warning content injected via JS -->
+            </div>
+        </div>
+    </div>
 </div>
-<div>
-<label class="block text-sm font-bold text-slate-700 mb-2">2. אורך המחרוזת הרצויה
-                                        ($|w|$):</label>
-<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-<input id="sim1-len" max="10" min="0" oninput="document.getElementById('len-val').innerText = this.value" type="range" value="5"/>
-<span class="font-mono font-black text-2xl w-8 text-center text-indigo-600" id="len-val">5</span>
-</div>
-</div>
-</div>
-<!-- Right: Generation Controls & Visual Result -->
-<div class="flex flex-col">
-<label class="block text-sm font-bold text-slate-700 mb-2">3. יצירת מילים מתוך
-                                    האלפבית:</label>
-<div class="flex gap-3 mb-4">
-<button class="bg-indigo-600 hover:bg-indigo-700 text-white flex-1 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2" onclick="generateWordVisual()">
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.381z" fill-rule="evenodd"></path>
-</svg>
-                                        יצירה אוטומטית
-                                    </button>
-<button class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-6 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center text-xl font-mono" onclick="generateEpsilonVisual()" title="צור מחרוזת ריקה">
-                                        ε
-                                    </button>
-</div>
-<div class="sim-result flex-1 flex flex-col items-center justify-center text-center overflow-hidden relative" id="sim1-word-area">
-<div class="text-slate-400 font-medium text-sm mb-2">המחרוזת $w$ תופיע כאן</div>
-<div class="flex flex-wrap justify-center min-h-[60px] ltr items-center pb-2" id="sim1-tiles-container"></div>
-<div class="mt-4 text-indigo-600 font-bold opacity-0 transition-opacity duration-300 h-8" id="sim1-math-result">
-</div>
-</div>
-</div>
-</div>
-<hr class="border-slate-200 my-8"/>
-<!-- Language Builder -->
-<div>
-<label class="block text-sm font-bold text-slate-700 mb-4">4. בניית שפה חלקה ($L$) מעל
-                                האלפבית שבחרת:</label>
-<div class="flex gap-4 items-center">
-<button class="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl font-bold transition-all shadow-md hover:shadow-lg" onclick="generateLanguageVisual()">
-                                    הצג את השפה $\Sigma^2$
-                                </button>
-<div class="text-sm text-slate-500">מציג את כל המילים באורך 2 המורכבות מהתווים שהזנת
-                                    למעלה.</div>
-</div>
-<div class="mt-6 bg-white border border-slate-200 p-6 rounded-xl shadow-sm min-h-[100px] flex flex-wrap gap-2 justify-center items-center" id="sim1-lang-result">
-<span class="text-slate-400">השפה השלמה תופיע כאן...</span>
-</div>
-</div>
-</div>
+
+<!-- Simulator 2: Empty Language vs Epsilon -->
+<div id="sim-wrapper-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-rose-900 mb-6 flex items-center gap-3">
+            <span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-lg text-lg">סימולציה 2</span>
+            מעבדה מתמטית: $\emptyset$ לעומת $\{\epsilon\}$
+        </h3>
+        <p class="text-slate-600 mb-8">כיצד שרשור מגיב לשפה ריקה לעומת שפה המכילה את המחרוזת הריקה? הזרק את השפה $L = \{a, b\}$ לתוך ההגדרות הפורמליות וראה כיצד הקבוצות נבנות.</p>
+        
+        <div class="flex justify-center mb-8">
+            <div class="bg-indigo-100 border border-indigo-300 px-6 py-3 rounded-xl shadow-sm text-center relative" id="sim2-source-lang">
+                <div class="text-xs font-bold text-indigo-500 mb-1 uppercase tracking-widest">שפת המקור</div>
+                <div class="font-serif italic text-xl font-bold text-indigo-800" dir="ltr">L = {a, b}</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative ltr" dir="ltr">
+            <!-- Box A: Empty -->
+            <div class="flex flex-col">
+                <button onclick="window.simEpsilon.runEmpty()" id="sim2-btn-empty" class="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2 rounded-xl font-bold shadow-md transition-transform hover:scale-105 mb-4 text-sm w-48 self-center">
+                    Compute $L \circ \emptyset$
+                </button>
+                <div class="bg-white border-2 border-slate-300 rounded-xl p-4 min-h-[160px] flex flex-col shadow-sm text-left">
+                    <div id="sim2-step1-empty" class="text-lg font-serif italic text-slate-800 opacity-0 transition-opacity duration-500 mb-2">
+                        <!-- Step 1 injected by JS -->
+                    </div>
+                    <div id="sim2-step2-empty" class="text-lg font-serif italic text-slate-800 opacity-0 transition-opacity duration-500 mb-4">
+                        <!-- Step 2 injected by JS -->
+                    </div>
+                    <div id="sim2-res-empty" class="mt-auto text-right font-bold text-sm bg-rose-50 text-rose-800 p-2 rounded border border-rose-200 opacity-0 transition-opacity duration-500" dir="rtl">
+                        <!-- Explanation injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Box B: Epsilon -->
+            <div class="flex flex-col">
+                <button onclick="window.simEpsilon.runEpsilon()" id="sim2-btn-epsilon" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-xl font-bold shadow-md transition-transform hover:scale-105 mb-4 text-sm w-48 self-center">
+                    Compute $L \circ \{\epsilon\}$
+                </button>
+                <div class="bg-white border-2 border-emerald-300 rounded-xl p-4 min-h-[160px] flex flex-col shadow-sm text-left">
+                    <div id="sim2-step1-epsilon" class="text-lg font-serif italic text-slate-800 opacity-0 transition-opacity duration-500 mb-2">
+                        <!-- Step 1 injected by JS -->
+                    </div>
+                    <div id="sim2-step2-epsilon" class="text-lg font-serif italic text-slate-800 opacity-0 transition-opacity duration-500 mb-4">
+                        <!-- Step 2 injected by JS -->
+                    </div>
+                    <div id="sim2-res-epsilon" class="mt-auto text-right font-bold text-sm bg-emerald-50 text-emerald-800 p-2 rounded border border-emerald-200 opacity-0 transition-opacity duration-500" dir="rtl">
+                        <!-- Explanation injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <div></div>
@@ -759,7 +813,10 @@
                             לדוגמה: אם $L = \{ab, baa\}$, אז $L^R = \{ba, aab\}$.
                         </div>
 </div>
-<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30 relative">
+<button onclick="openSingleSim('sim-wrapper-4', 'מעבדה 1.2.2: מעבדה מתמטית - סגור קליני')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: סגור קליני">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <h3 class="text-xl font-bold text-purple-900 mb-2">סגור קליני ($L^*$)</h3>
 <p class="text-sm text-slate-700 leading-relaxed">
                             איחוד כל חזקות השרשור של השפה מ-0 ועד אינסוף.
@@ -769,7 +826,10 @@
                             על שפה ריקה: $\emptyset^* = \{\epsilon\}$.
                         </p>
 </div>
-<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">
+<div class="concept-box border-l-4 border-purple-600 bg-purple-50/30 relative">
+<button onclick="openSingleSim('sim-wrapper-3', 'מעבדה 1.2.1: מטריצת שרשור')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מטריצת שרשור">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <h3 class="text-xl font-bold text-purple-900 mb-2">סגור חיובי ($L^+$)</h3>
 <p class="text-sm text-slate-700 leading-relaxed">
                             איחוד כל החזקות <b>החל מ-1</b> (ללא חזקת אפס).<br/>
@@ -779,56 +839,81 @@
                         </p>
 </div>
 </div>
-<!-- Simulator 1.2 -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-<div class="p-8 bg-white transition-all duration-500">
-<div class="bg-blue-50 border border-blue-100 text-blue-800 text-sm p-4 rounded-xl mb-8 flex items-start gap-3">
-<span class="text-xl">💡</span>
-<p>הזן מילים מופרדות בפסיק. השתמש באות <b>e</b> (או <b>ε</b>) עבור המילה הריקה. השתמש
-                                ב-<b>0</b> לשפה ריקה $\emptyset$. שימו לב לתוצאות המשתנות, במיוחד בפעולות חיתוך ושרשור
-                                מול קבוצה ריקה - אלו דקויות תיאורטיות חשובות להבנת מודלים חישוביים.</p>
+<!-- Simulator 3: Live Concatenation Matrix -->
+<div id="sim-wrapper-3" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-purple-900 mb-6 flex items-center gap-3">
+            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-lg text-lg">סימולציה 3</span>
+            מטריצת שרשור ($L_1 \circ L_2$)
+        </h3>
+        <p class="text-slate-600 mb-8">האם שרשור שפות הוא חילופי (קומוטטיבי)? הזן שתי שפות והפעל את ההכפלה כדי לראות את היווצרות הזוגות הסדורים. נסה להחליף בין הקבוצות ($L_2 \circ L_1$).</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 relative">
+            <div class="bg-white p-6 rounded-2xl border border-rose-200 shadow-sm relative">
+                <div id="sim3-l1-label" class="bg-rose-100 text-rose-700 px-3 py-1 rounded-lg text-sm font-bold shadow-sm inline-block mb-2 transition-colors">קבוצה 1 ($L_1$)</div>
+                <input class="glass-input w-full p-3 rounded-xl font-mono text-center text-xl shadow-inner border border-rose-100" id="sim3-l1" type="text" value="a, ba" dir="ltr"/>
+            </div>
+            
+            <button onclick="window.simMatrix.swapLanguages()" class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white border-2 border-slate-200 rounded-full p-3 shadow-lg hover:bg-slate-50 hover:scale-110 transition-all z-20 group">
+                <svg id="sim3-swap-icon" class="w-6 h-6 text-slate-500 group-hover:text-purple-600 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            </button>
+
+            <div class="bg-white p-6 rounded-2xl border border-blue-200 shadow-sm">
+                <div id="sim3-l2-label" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-sm font-bold shadow-sm inline-block mb-2 transition-colors">קבוצה 2 ($L_2$)</div>
+                <input class="glass-input w-full p-3 rounded-xl font-mono text-center text-xl shadow-inner border border-blue-100" id="sim3-l2" type="text" value="c, ε" dir="ltr"/>
+            </div>
+        </div>
+
+        <div class="flex justify-center mb-4">
+            <button onclick="window.simMatrix.runConcat()" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-bold shadow-md transition-transform hover:scale-105 text-lg flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                בצע הכפלה קרטיזית ושרשר
+            </button>
+        </div>
+        
+        <div id="sim3-warning-box" class="hidden mx-auto max-w-2xl bg-amber-50 border border-amber-300 text-amber-900 px-4 py-3 rounded-xl shadow-sm mb-6 text-center font-bold">
+            <!-- Warning injected by JS -->
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-inner p-6 min-h-[200px] flex items-center justify-center overflow-x-auto" dir="ltr">
+            <div id="sim3-matrix-grid" class="transition-all duration-500">
+                <span class="text-slate-400 font-medium">המטריצה תוצג כאן לאחר ההכפלה</span>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-<div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
-<label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 1</span>
-                                    $L_1 =$
-                                </label>
-<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-indigo-700" id="sim2-l1" type="text" value="ab, baa"/>
-</div>
-<div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-inner">
-<label class="block text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
-<span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-sm">קבוצה 2</span>
-                                    $L_2 =$
-                                </label>
-<input class="glass-input w-full p-4 rounded-xl font-mono text-center text-xl shadow-sm text-purple-700" id="sim2-l2" type="text" value="a, ab, e"/>
-</div>
-</div>
-<div class="bg-slate-100 rounded-2xl p-2 mb-8 inline-flex flex-wrap gap-2 justify-center w-full shadow-sm border border-slate-200">
-<button class="flex-1 min-w-[120px] bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('union')">$L_1
-                                \cup L_2$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('intersect')">$L_1
-                                \cap L_2$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-orange-50 text-slate-700 hover:text-orange-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('diff')">$L_1
-                                \setminus L_2$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-purple-50 text-slate-700 hover:text-purple-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('concat')">$L_1
-                                \circ L_2$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-pink-50 text-slate-700 hover:text-pink-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('reverse')">$L_1^R$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('power2')">$L_1^2$</button>
-<button class="flex-1 min-w-[120px] bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 py-3 rounded-xl font-bold transition-all shadow-sm border border-slate-200 text-lg hover:-translate-y-0.5" onclick="calcOpVisual('star')">$L_1^*$</button>
-</div>
-<!-- Result Display Panel -->
-<div class="relative bg-slate-800 rounded-2xl p-6 min-h-[160px] shadow-lg border border-slate-700 flex flex-col justify-center items-center overflow-hidden">
-<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
-</div>
-<div class="text-slate-400 font-mono text-sm mb-4 absolute top-4 left-4" id="sim2-op-label">
-                                ממתין לפעולה...</div>
-<div class="flex flex-wrap justify-center items-center gap-3 z-10 w-full" id="sim2-result-tiles">
-<span class="text-slate-500 font-medium text-lg">בחר פעולה מהתפריט למעלה כדי לראות את
-                                    שפת התוצאה</span>
-</div>
-</div>
-</div>
+
+<!-- Simulator 4: Kleene Layers Accelerator -->
+<div id="sim-wrapper-4" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-indigo-900 mb-6 flex items-center gap-3">
+            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-lg">סימולציה 4</span>
+            מעבדה מתמטית: מפרשים את הסגור הקליני ($L^*$)
+        </h3>
+        <p class="text-slate-600 mb-8">איך בדיוק נוצר הסגור הקליני? הגדר שפת מקור, וחשב את השכבות ($L^0, L^1, L^2$) באופן רקורסיבי, צעד אחר צעד.</p>
+        
+        <div class="flex flex-col md:flex-row gap-4 mb-8 z-10 relative">
+            <div class="flex-1 bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+                <label class="font-bold text-slate-700 whitespace-nowrap">$L = $</label>
+                <input class="w-full bg-slate-50 border border-slate-300 text-slate-800 p-2 rounded-lg font-mono text-center text-xl focus:border-indigo-500 outline-none transition-colors" id="sim4-l" type="text" value="0, 1" dir="ltr"/>
+            </div>
+            
+            <div class="flex gap-2">
+                <button id="sim4-btn-step" onclick="window.simKleene.addLayer()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition-transform hover:scale-105 flex-1 md:flex-none">
+                    חשב את $L^0$
+                </button>
+                <button onclick="window.simKleene.reset()" class="bg-slate-200 hover:bg-slate-300 text-slate-600 px-4 py-3 rounded-xl font-bold shadow-sm transition-transform hover:scale-105" title="אפס סימולציה">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Math Steps Container -->
+        <div class="bg-slate-900 rounded-xl p-6 shadow-inner min-h-[300px] flex flex-col gap-4 text-left" dir="ltr" id="sim4-math-container">
+            <div class="text-slate-500 font-serif italic text-lg mb-2 text-center" id="sim4-title">Click the button to start calculating $L^*$ recursively...</div>
+            <!-- Lines injected by JS -->
+        </div>
+    </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-basics')">
@@ -870,7 +955,10 @@
 </li>
 </ul>
 </div>
-<div class="concept-box border-l-4 border-indigo-500 bg-white shadow-md">
+<div class="concept-box border-l-4 border-indigo-500 bg-white shadow-md relative">
+<button onclick="openSingleSim('sim-wrapper-6', 'מעבדה 1.3.2: מחולל ההכלה הדו-כיוונית')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מחולל ההכלה הדו-כיוונית">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <h3 class="text-xl font-bold text-indigo-900 mb-2">דוגמה להוכחה בהכלה דו-כיוונית</h3>
 <p class="text-sm text-slate-700 leading-relaxed mb-4">
                         נוכיח שעבור כל שפה $L$, מתקיים: $L \circ \{\epsilon\} = L$.
@@ -894,9 +982,63 @@
                         </p>
 </div>
 </div>
+
+<!-- Simulation 6: Double Inclusion Pipeline -->
+<div id="sim-wrapper-6" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-emerald-900 mb-6 flex items-center gap-3">
+            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-lg">סימולציה 6</span>
+            מחולל ההכלה הדו-כיוונית (Double Inclusion)
+        </h3>
+        <p class="text-slate-600 mb-8">הוכח פורמלית ש-$L \circ \{\epsilon\} = L$. עלינו להוכיח את שני כיווני ההכלה. לחץ כדי להפיק את שלבי ההוכחה.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-4">
+            <!-- Prove A subset B -->
+            <div class="bg-white border-2 border-indigo-200 rounded-xl p-6 shadow-sm flex flex-col h-full relative">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white px-4 py-1 rounded-full font-bold shadow-md">
+                    כיוון ראשון ($\subseteq$)
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mt-4 mb-4 text-center border-b pb-2">הוכח ש- $L \circ \{\epsilon\} \subseteq L$</h4>
+                
+                <div id="sim6-proof-1-container" class="flex-1 flex flex-col gap-4 text-slate-700 min-h-[250px]" dir="ltr">
+                    <!-- Steps will be injected here -->
+                </div>
+                
+                <button id="sim6-btn-1" onclick="window.simInclusion.stepProof1()" class="w-full mt-4 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 py-3 rounded-xl font-bold transition-colors border border-indigo-300 shadow-sm">
+                    הצג צעד הבא
+                </button>
+            </div>
+            
+            <!-- Prove B subset A -->
+            <div class="bg-white border-2 border-rose-200 rounded-xl p-6 shadow-sm flex flex-col h-full relative">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-rose-600 text-white px-4 py-1 rounded-full font-bold shadow-md">
+                    כיוון שני ($\supseteq$)
+                </div>
+                <h4 class="text-lg font-bold text-slate-800 mt-4 mb-4 text-center border-b pb-2">הוכח ש- $L \subseteq L \circ \{\epsilon\}$</h4>
+                
+                <div id="sim6-proof-2-container" class="flex-1 flex flex-col gap-4 text-slate-700 min-h-[250px]" dir="ltr">
+                    <!-- Steps will be injected here -->
+                </div>
+                
+                <button id="sim6-btn-2" onclick="window.simInclusion.stepProof2()" class="w-full mt-4 bg-rose-100 hover:bg-rose-200 text-rose-800 py-3 rounded-xl font-bold transition-colors border border-rose-300 shadow-sm">
+                    הצג צעד הבא
+                </button>
+            </div>
+        </div>
+        
+        <div class="mt-8 flex justify-center">
+            <button onclick="window.simInclusion.reset()" class="text-slate-400 hover:text-slate-600 font-bold text-sm underline decoration-slate-300 hover:decoration-slate-400 transition-colors">אפס סימולציה</button>
+        </div>
+
+        <div id="sim6-final-status" class="mt-8 opacity-0 scale-90 transition-all duration-700"></div>
+    </div>
+</div>
 <!-- Induction on Strings -->
 <h3 class="text-2xl font-bold text-slate-800 mb-6 border-b-2 border-indigo-200 inline-block pb-2 mt-8">2. אינדוקציה מתמטית על מחרוזות</h3>
-<div class="theory-box">
+<div class="theory-box relative">
+<button onclick="openSingleSim('sim-wrapper-5', 'מעבדה 1.3.1: שולחן המפצלים לאינדוקציה')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: שולחן המפצלים לאינדוקציה">
+<span class="font-bold text-xl">🕹️</span>
+</button>
 <p class="mb-4">
                         אינדוקציה מתמטית משמשת להוכחת טענות עבור כל המחרוזות בשפה (הוכחה על אינסוף איברים). בקורס נשתמש לרוב באינדוקציה על <b>אורך המחרוזת</b> $|w|$.
                     </p>
@@ -911,6 +1053,55 @@
 <b class="text-indigo-700">צעד האינדוקציה:</b> מוכיחים שהטענה נכונה עבור מחרוזת באורך $n+1$. עושים זאת על ידי ייצוג המחרוזת כ-$w = x\sigma$, כאשר $x$ היא מחרוזת מאורך $n$ שעליה אפשר להפעיל את הנחת האינדוקציה, ו-$\sigma \in \Sigma$ היא אות בודדת (האות האחרונה במחרוזת).
                         </li>
 </ol>
+</div>
+
+<!-- Simulation 5: Induction Splitter Workbench -->
+<div id="sim-wrapper-5" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+    <div class="p-5 bg-slate-50 flex flex-col transition-all duration-500 relative">
+        <h3 class="text-2xl font-black text-blue-900 mb-6 flex items-center gap-3">
+            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-lg">סימולציה 5</span>
+            שולחן המפצלים ($w = x\sigma$)
+        </h3>
+        <p class="text-slate-600 mb-8">שלב 3 באינדוקציה דורש לקחת מחרוזת מופשטת $w$, ולפרק אותה לרישא באורך $n$ (נקרא לה $x$) ולאות אחרונה בודדת ($\sigma$). התנסה בכך!</p>
+        
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center">
+            <label class="block text-sm font-bold text-slate-700 mb-4">הזן מחרוזת כלשהי (אורך 1 ומעלה):</label>
+            <input type="text" id="sim5-word-input" value="hello" class="glass-input w-64 p-3 rounded-xl font-mono text-center text-2xl shadow-sm border border-slate-200 mb-8" dir="ltr">
+            
+            <div class="flex items-center justify-center mb-8 h-20" id="sim5-word-display" dir="ltr">
+                <!-- Word chars -->
+            </div>
+            
+            <div class="flex flex-col items-center gap-4 mb-8">
+                <button id="sim5-split-btn" onclick="window.simInduction.runSplit()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-full font-bold shadow-md transition-transform hover:scale-105 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l-7-7m7 7l-2 2m2-2l2-2"></path></svg>
+                    פצל לפירוק אינדוקטיבי ($w = x\sigma$)
+                </button>
+            </div>
+            
+            <div class="w-full max-w-2xl bg-slate-50 border border-slate-200 rounded-xl p-6 shadow-inner hidden" id="sim5-math-breakdown">
+                <h4 class="text-lg font-bold text-slate-700 mb-4 border-b border-slate-200 pb-2 text-center">ההצגה הפורמלית:</h4>
+                <div class="grid grid-cols-2 gap-8 w-full mt-4">
+                    <div class="bg-white border-2 border-blue-200 p-6 rounded-xl text-center relative shadow-sm">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-100 text-blue-800 text-xs font-black px-2 py-1 rounded-md border border-blue-200">הנחת האינדוקציה!</div>
+                        <div class="text-sm font-bold text-slate-500 mb-2 mt-2">מחרוזת $x$ (אורך $n$)</div>
+                        <div id="sim5-res-x" class="font-mono font-black text-3xl text-blue-600 transition-all duration-300" dir="ltr">?</div>
+                        <div class="text-xs text-slate-400 mt-2 font-mono">|x| = <span id="sim5-len-x"></span></div>
+                    </div>
+                    <div class="bg-white border-2 border-rose-200 p-6 rounded-xl text-center shadow-sm relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-rose-100 text-rose-800 text-xs font-black px-2 py-1 rounded-md border border-rose-200">האות האחרונה</div>
+                        <div class="text-sm font-bold text-slate-500 mb-2 mt-2">אות $\sigma$ (אורך 1)</div>
+                        <div id="sim5-res-sigma" class="font-mono font-black text-3xl text-rose-600 transition-all duration-300" dir="ltr">?</div>
+                        <div class="text-xs text-slate-400 mt-2 font-mono">|\sigma| = 1</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center text-xl font-serif text-slate-800 font-bold bg-white p-4 rounded-lg shadow-sm border border-slate-100" id="sim5-equation" dir="ltr">
+                    <!-- Equation injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('models-operations')">
@@ -1596,6 +1787,12 @@
         });
     </script>
 <script src="questions_module_1.js"></script>
+<script src="simulations/sim1_anatomy.js"></script>
+<script src="simulations/sim2_epsilon.js"></script>
+<script src="simulations/sim3_matrix.js"></script>
+<script src="simulations/sim4_kleene.js"></script>
+<script src="simulations/sim5_induction.js"></script>
+<script src="simulations/sim6_inclusion.js"></script>
 <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_1']) {
@@ -1630,5 +1827,109 @@
             }
         });
     </script>
+<!-- Single Simulation Modal -->
+<div class="fixed inset-0 z-[200] bg-slate-900/90 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="single-sim-modal">
+<div class="bg-slate-100 w-[95vw] md:w-[90vw] max-h-[95vh] rounded-3xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-300" id="single-sim-container">
+<!-- Close Button -->
+<button class="absolute top-6 left-6 p-3 bg-white hover:bg-rose-50 hover:text-rose-600 rounded-full transition-colors z-[60] text-slate-500 shadow-md border border-slate-200 flex items-center justify-center cursor-pointer group" onclick="closeSingleSim()">
+<svg class="h-6 w-6 transform group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+</button>
+<!-- Header -->
+<div class="px-8 py-6 border-b border-slate-200 bg-white flex items-center gap-4 z-[50] shadow-sm shrink-0">
+<div class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl shadow-inner border border-emerald-200">
+🕹️
+</div>
+<div>
+<h2 class="text-2xl font-black text-slate-800 tracking-tight" id="single-sim-title">סימולציה</h2>
+<div class="text-sm font-bold text-emerald-600 mt-1 flex items-center gap-1">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+מצב אינטראקטיבי פעיל
+</div>
+</div>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-5xl mx-auto" id="single-sim-content-area"></div>
+</div>
+</div>
+</div>
+
+<script>
+let currentSimWrapper = null;
+let currentSimParent = null;
+
+function openSingleSim(wrapperId, title) {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+    const titleEl = document.getElementById('single-sim-title');
+    const contentArea = document.getElementById('single-sim-content-area');
+    
+    const wrapper = document.getElementById(wrapperId);
+    if (!wrapper) return;
+    
+    if (currentSimWrapper && currentSimParent) {
+        currentSimParent.appendChild(currentSimWrapper);
+        currentSimWrapper.classList.add('hidden-sim');
+    }
+    
+    currentSimParent = wrapper.parentNode;
+    currentSimWrapper = wrapper;
+    titleEl.innerText = title;
+    
+    contentArea.appendChild(wrapper);
+    wrapper.classList.remove('hidden-sim');
+    wrapper.style.display = 'block';
+    
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        container.classList.remove('scale-95');
+        
+        // Find cy instances inside this wrapper and resize them
+        const cyContainers = wrapper.querySelectorAll('div');
+        cyContainers.forEach(c => {
+            if (c._cy) {
+                c._cy.resize();
+                c._cy.fit();
+            }
+        });
+        
+        // And again after transition completes for perfect centering
+        setTimeout(() => {
+            cyContainers.forEach(c => {
+                if (c._cy) {
+                    c._cy.resize();
+                    c._cy.fit();
+                }
+            });
+        }, 300);
+        
+        window.dispatchEvent(new Event('resize'));
+    }, 10);
+}
+
+function closeSingleSim() {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+    
+    modal.classList.add('opacity-0');
+    container.classList.add('scale-95');
+    
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+        
+        if (currentSimWrapper && currentSimParent) {
+            currentSimParent.appendChild(currentSimWrapper);
+            currentSimWrapper.classList.add('hidden-sim');
+            currentSimWrapper.style.display = '';
+            currentSimWrapper = null;
+            currentSimParent = null;
+        }
+    }, 300);
+}
+</script>
 </body>
 </html>

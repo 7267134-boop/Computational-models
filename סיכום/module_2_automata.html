@@ -32,6 +32,8 @@
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<!-- Cytoscape.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
 <style>
         body {
             background-color: #f4f7fb;
@@ -192,6 +194,7 @@
         .q-feedback { margin-top: 1.5rem; padding: 1.25rem; border-radius: 0.75rem; display: none; }
         .q-feedback.show-correct { display: block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
         .q-feedback.show-incorrect { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+        .hidden-sim { display: none !important; }
     #sidebar-toggle-btn {
             position: fixed;
             top: 50%;
@@ -310,7 +313,10 @@
 <p class="mb-4">בפרק הקודם למדנו מהי "שפה" מבחינה מתמטית (אוסף של מחרוזות מעל אלפבית כלשהו). כעת, אנו רוצים לבנות מודל מתמטי של <b>מחשב פשוט מאוד</b> שיוכל לקרוא מחרוזת, אות אחר אות, ולהחליט שאלה אחת ויחידה: <b>האם המחרוזת שייכת לשפה מסוימת או לא?</b></p>
 <p class="mb-4">מחשב כזה נקרא <b>אוטומט סופי</b>. המילה "סופי" (Finite) מציינת שיש לו כמות זיכרון קבועה ומוגבלת מראש, שאינה תלויה באורך הקלט שהוא הולך לקרוא. הדרך שלו "לזכור" דברים מהעבר היא על ידי שינוי ה<b>מצב</b> הפנימי שלו.</p>
 </div>
-<div class="theory-box">
+<div class="theory-box relative">
+<button onclick="openSingleSim('sim-wrapper-1', 'מעבדה 2.1.1: עדשת החמישייה')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: עדשת החמישייה">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית: חמישיית האוטומט</h3>
 <p class="mb-4">כדי שמחשב יוכל להריץ אלגוריתמים מתמטיים מדויקים, אי אפשר להסתפק ב"ציורים של עיגולים וחצים". אנו חייבים להגדיר את האוטומט באמצעות מתמטיקה טהורה. התיאוריה מגדירה כל אוטומט סופי (כמו DFA או NFA שתיכף נכיר) בעזרת חמישה איברים - "חמישייה". בואו נבין כל אחד מהם לעומק:</p>
 <ul class="list-disc list-inside space-y-4 mb-4">
@@ -321,7 +327,10 @@
 <li><strong>$F$ (קבוצת המצבים המקבלים)</strong>: תת-קבוצה של $Q$ ($F \subseteq Q$). אלו מצבי ה"ניצחון". אם בסיום קריאת המילה כולה הגענו לאחד מהמצבים הללו - האוטומט אומר "כן" (המילה מקובלת השפה).</li>
 </ul>
 </div>
-<div class="theory-box">
+<div class="theory-box relative">
+<button onclick="openSingleSim('sim-wrapper-1-2', 'מעבדה 2.1.2: הקומפיילר הדו-כיווני')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: הקומפיילר הדו-כיווני">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">כיצד קוראים טבלת מעברים?</h3>
 <p class="mb-4">בעוד שכולנו אוהבים לראות דיאגרמות (עיגולים המחוברים בעזרת חצים), מבחינה פורמלית פונקציית המעברים $\delta$ מוצגת לעיתים קרובות כ<b>טבלה</b>. חשוב מאוד לדעת איך להמיר טבלה לדיאגרמה ולהפך:</p>
 <ul class="list-disc list-inside space-y-2 mb-4 text-slate-700">
@@ -337,69 +346,65 @@
                         מצב שהאוטומט נכנס אליו ואינו יכול לצאת ממנו נקרא לעיתים <b>מצב מלכודת</b>. לרוב מדובר במצב שאינו מקבל, שנועד "ללכוד" מחרוזות שכבר ברור שלא יהיו בשפה (למשל, קראנו תו שפוסל את האפשרות לקבל את המילה). עם זאת, מצב מלכודת יכול להיות גם מצב מקבל (למשל, זיהינו תת-מחרוזת שמבטיחה קבלה, וכל מה שיבוא אחריה לא ישנה זאת). 
                     </p>
 </div>
-<!-- 2.1 Focus Simulator -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">כלי עזר: סימולטור המיפוי של החמישייה</div>
+<!-- 2.1 Focus Simulator (Quintuple Lens) -->
+<div id="sim-wrapper-1" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.1.1: עדשת החמישייה (Quintuple Lens)</div>
 <div class="p-6 bg-slate-50 border-b border-slate-200">
-<p class="text-slate-600">לחצו על הלחצנים מטה כדי לראות כיצד המושגים התיאורטיים היבשים של החמישייה הפורמלית באים לידי ביטוי גרפי בשרטוט האוטומט. הסימולטור יאיר עבורכם אך ורק את החלקים הרלוונטיים כדי לקבע את ההבנה.</p>
+<p class="text-slate-600">רחפו מעל הסימונים המתמטיים בחמישייה הפורמלית $M = (Q, \Sigma, \delta, q_0, F)$ כדי לראות את ההשתקפות שלהם בגרף האוטומט.</p>
 </div>
 <div class="flex flex-col md:flex-row items-stretch min-h-[400px]">
-<!-- Left Panel: Buttons -->
-<div class="w-full md:w-1/3 bg-slate-50 p-6 flex flex-col gap-3 border-l border-slate-200">
-<h4 class="font-bold text-slate-700 mb-2">בחרו איבר להארה:</h4>
-<button class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-Q" onclick="focusSim1('Q')">
-<span class="font-bold text-blue-600 text-lg">$Q$</span> - קבוצת המצבים
-                            </button>
-<button class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-Sigma" onclick="focusSim1('Sigma')">
-<span class="font-bold text-amber-600 text-lg">$\Sigma$</span> - האלפבית (הקלטים)
-                            </button>
-<button class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-q0" onclick="focusSim1('q0')">
-<span class="font-bold text-slate-800 text-lg">$q_0$</span> - המצב ההתחלתי
-                            </button>
-<button class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-F" onclick="focusSim1('F')">
-<span class="font-bold text-emerald-600 text-lg">$F$</span> - מצבי הקבלה
-                            </button>
-<button class="mapping-btn bg-white shadow-sm p-3 rounded text-right hover:bg-blue-50" id="btn-sim1-delta" onclick="focusSim1('delta')">
-<span class="font-bold text-purple-600 text-lg">$\delta$</span> - פונקציית המעברים
-                            </button>
-<button class="mapping-btn bg-slate-200 shadow-sm p-3 rounded text-center mt-auto font-bold" id="btn-sim1-all" onclick="focusSim1('all')">הצג את הדיאגרמה השלמה</button>
+<!-- Left Panel: Math -->
+<div class="w-full md:w-1/3 bg-slate-50 p-6 flex flex-col gap-4 border-l border-slate-200 justify-center">
+    <div class="text-center mb-4">
+        <span class="text-2xl font-serif text-slate-800">$M = ($</span>
+        <span class="math-hover text-2xl font-serif text-blue-600 font-bold cursor-pointer px-2 py-1 rounded transition-colors hover:bg-blue-100" data-target="Q">$Q$</span><span class="text-2xl font-serif">,</span>
+        <span class="math-hover text-2xl font-serif text-amber-600 font-bold cursor-pointer px-2 py-1 rounded transition-colors hover:bg-amber-100" data-target="Sigma">$\Sigma$</span><span class="text-2xl font-serif">,</span>
+        <span class="math-hover text-2xl font-serif text-purple-600 font-bold cursor-pointer px-2 py-1 rounded transition-colors hover:bg-purple-100" data-target="delta">$\delta$</span><span class="text-2xl font-serif">,</span>
+        <span class="math-hover text-2xl font-serif text-slate-800 font-bold cursor-pointer px-2 py-1 rounded transition-colors hover:bg-slate-200" data-target="q0">$q_0$</span><span class="text-2xl font-serif">,</span>
+        <span class="math-hover text-2xl font-serif text-emerald-600 font-bold cursor-pointer px-2 py-1 rounded transition-colors hover:bg-emerald-100" data-target="F">$F$</span>
+        <span class="text-2xl font-serif text-slate-800">$)$</span>
+    </div>
+    
+    <div id="math-explanation" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm min-h-[120px] text-slate-700 text-base leading-relaxed">
+        רחפו מעל אחד מאיברי החמישייה כדי לקבל הסבר מפורט ולראות כיצד הוא בא לידי ביטוי באוטומט המצויר.
+    </div>
 </div>
-<!-- Right Panel: SVG -->
-<div class="w-full md:w-2/3 bg-white relative flex items-center justify-center p-8">
-<div class="absolute top-4 right-4 bg-blue-50 text-blue-800 p-3 rounded border border-blue-200 text-sm max-w-xs opacity-0 transition-opacity" id="sim1-info"></div>
-<svg height="300" id="sim1-svg" viewbox="0 0 400 300" width="400">
-<defs>
-<marker id="arrow-sim1" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5">
-<polygon class="sim1-arrow" fill="#64748b" points="0 0, 10 3.5, 0 7"></polygon>
-</marker>
-</defs>
-<!-- Start -->
-<line class="svg-elem sim1-q0 sim1-delta" marker-end="url(#arrow-sim1)" stroke="#64748b" stroke-width="2" x1="20" x2="60" y1="150" y2="150"></line>
-<text class="svg-elem sim1-q0" fill="#64748b" font-family="sans-serif" x="20" y="140">Start</text>
-<!-- q0 -->
-<circle class="svg-elem sim1-Q sim1-q0" cx="100" cy="150" fill="#f8fafc" r="30" stroke="#334155" stroke-width="2"></circle>
-<text class="svg-elem sim1-Q sim1-q0" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" x="88" y="156">q0</text>
-<!-- q1 -->
-<circle class="svg-elem sim1-Q" cx="220" cy="80" fill="#f8fafc" r="30" stroke="#334155" stroke-width="2"></circle>
-<text class="svg-elem sim1-Q" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" x="208" y="86">q1</text>
-<!-- q2 (Accept) -->
-<circle class="svg-elem sim1-Q sim1-F" cx="340" cy="150" fill="#f8fafc" r="30" stroke="#334155" stroke-width="2"></circle>
-<circle class="svg-elem sim1-Q sim1-F" cx="340" cy="150" fill="none" r="24" stroke="#334155" stroke-width="2"></circle>
-<text class="svg-elem sim1-Q sim1-F" fill="#334155" font-family="monospace" font-size="18" font-weight="bold" x="328" y="156">q2</text>
-<!-- Transitions -->
-<!-- q0 -> q1 (a) -->
-<path class="svg-elem sim1-delta sim1-Sigma" d="M 120 130 Q 170 80 190 80" fill="none" marker-end="url(#arrow-sim1)" stroke="#64748b" stroke-width="2"></path>
-<text class="svg-elem sim1-delta sim1-Sigma" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" x="140" y="95">a</text>
-<!-- q1 -> q2 (b) -->
-<path class="svg-elem sim1-delta sim1-Sigma" d="M 245 95 Q 295 120 315 130" fill="none" marker-end="url(#arrow-sim1)" stroke="#64748b" stroke-width="2"></path>
-<text class="svg-elem sim1-delta sim1-Sigma" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" x="280" y="105">b</text>
-<!-- q0 -> q2 (c) -->
-<path class="svg-elem sim1-delta sim1-Sigma" d="M 130 150 L 300 150" fill="none" marker-end="url(#arrow-sim1)" stroke="#64748b" stroke-width="2"></path>
-<text class="svg-elem sim1-delta sim1-Sigma" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" x="210" y="140">c</text>
-<!-- q2 loop (a,b) -->
-<path class="svg-elem sim1-delta sim1-Sigma" d="M 355 125 C 400 70, 410 180, 368 165" fill="none" marker-end="url(#arrow-sim1)" stroke="#64748b" stroke-width="2"></path>
-<text class="svg-elem sim1-delta sim1-Sigma" fill="#d97706" font-family="monospace" font-size="16" font-weight="bold" x="385" y="120">a,b</text>
-</svg>
+<!-- Right Panel: Cytoscape -->
+<div class="w-full md:w-2/3 bg-white relative flex items-center justify-center p-0">
+    <div id="cy-2-1-1" class="w-full h-full min-h-[400px]"></div>
+</div>
+</div>
+</div>
+
+<!-- 2.1.2 Bi-Directional Compiler -->
+<div id="sim-wrapper-1-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.1.2: הקומפיילר הדו-כיווני ($\delta$ ↔ Graph)</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">שנו את טבלת המעברים כדי לראות את החצים מתעדכנים בגרף, ולהיפך! לחצו על כפתור "שלם DFA" כדי לראות כיצד מתווסף <b>מצב פח (Trap State)</b> עבור פונקציה חלקית.</p>
+</div>
+<div class="flex flex-col md:flex-row items-stretch min-h-[400px]">
+<!-- Left Panel: Table -->
+<div class="w-full md:w-1/2 bg-slate-50 p-6 flex flex-col gap-4 border-l border-slate-200">
+    <table class="w-full text-center border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+        <thead class="bg-slate-800 text-white">
+            <tr>
+                <th class="p-3 border border-slate-700">מצב ($Q$)</th>
+                <th class="p-3 border border-slate-700 text-amber-400">0</th>
+                <th class="p-3 border border-slate-700 text-amber-400">1</th>
+            </tr>
+        </thead>
+        <tbody id="compiler-table-body" class="text-lg">
+            <!-- Rendered by JS -->
+        </tbody>
+    </table>
+    <button id="btn-complete-dfa" class="mt-4 w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition-colors flex items-center justify-center gap-2">
+        <span>השלם ל-DFA מלא (הוסף פח)</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+    </button>
+</div>
+<!-- Right Panel: Cytoscape -->
+<div class="w-full md:w-1/2 bg-white relative p-0 border-r border-slate-200">
+    <div id="cy-2-1-2" class="w-full h-full min-h-[400px]"></div>
 </div>
 </div>
 </div>
@@ -426,7 +431,10 @@
                     </div>
 <p class="mb-4">כשאנחנו קוראים לאוטומט "דטרמיניסטי", הכוונה היא שבכל רגע נתון בחישוב שלו - יש לו מסלול אחד ויחיד להמשיך בו. מבחינה פורמלית טהורה, זה אומר שפונקציית המעברים $\delta(q, \sigma)$ מחזירה תמיד בדיוק <b>מצב יעד אחד ויחיד</b>. מכל מצב $q$, חייב לצאת חץ אחד בדיוק עבור כל אות מאלפבית האוטומט.</p>
 </div>
-<div class="theory-box">
+<div class="theory-box relative">
+<button onclick="openSingleSim('sim-wrapper-2', 'מעבדה 2.2.1: קרון הפונקציה המורחבת')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: קרון הפונקציה המורחבת">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">הפונקציה המורחבת: איך רצים על מילה שלמה?</h3>
 <p class="mb-4">הפונקציה $\delta$ הבסיסית יודעת לטפל רק ב<b>אות אחת בכל פעם</b>. אבל אנחנו רוצים להאכיל את האוטומט במילים ארוכות כמו "110". כדי לגשר על הפער בין עיבוד של אות בודדת לעיבוד של מילה שלמה, התיאוריה נזקקת לכלי עזר: <b>הפונקציה המורחבת</b>, המסומנת כ-$\hat{\delta}$ ("דלתא כובע").</p>
 <div class="bg-blue-50 border-r-4 border-blue-500 p-4 mb-4 rounded-l-lg text-slate-700">
@@ -437,12 +445,22 @@
                         $L(M) = \{w \mid \hat{\delta}(q_0, w) \in F\}$
                     </p>
 </div>
-<div class="theory-box border-emerald-300">
+<div class="theory-box border-emerald-300 relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">תכונות סגירות של שפות רגולריות</h3>
 <p class="mb-4">למדנו שמשפחת השפות הרגולריות (שהן השפות שאפשר לבנות עבורן DFA) "סגורה" תחת מספר רב של פעולות מתמטיות. במילים פשוטות, אם שתי שפות הן רגולריות, אזי גם האיחוד שלהן, החיתוך שלהן, והמשלים שלהן יהיו שפות רגולריות. איך נוכיח זאת? נבנה DFA חדש!</p>
-<h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">1. סגירות למשלים (Complement)</h4>
-<p class="mb-4">נניח שיש לנו מכונה M שמקבלת את השפה $L$. איך נבנה מכונה שמקבלת את כל מה ש-M דוחה, ודוחה את כל מה ש-M מקבלת? זה פשוט: פשוט נהפוך את כל המצבים המקבלים של M ללא-מקבלים, ואת הלא-מקבלים למקבלים. אבל זהירות: הוכחה זו נכונה <b>אך ורק ב-DFA</b>. למה? כי ב-DFA כל מחרוזת מסיימת בדיוק במצב אחד בטוח. אם הוא היה מקבל - הוא יהפוך לדוחה. ב-NFA, הטריק הזה נכשל.</p>
-<h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">2. סגירות לחיתוך ואיחוד: בניית "מכפלה קרטזית" (Product Automaton)</h4>
+</div>
+<div class="theory-box border-emerald-300 relative">
+<button onclick="openSingleSim('sim-wrapper-2-2', 'מעבדה 2.2.2: מתג המשלים')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מתג המשלים">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-lg text-emerald-800 mb-2">1. סגירות למשלים (Complement)</h4>
+<p class="mb-0">נניח שיש לנו מכונה M שמקבלת את השפה $L$. איך נבנה מכונה שמקבלת את כל מה ש-M דוחה, ודוחה את כל מה ש-M מקבלת? זה פשוט: פשוט נהפוך את כל המצבים המקבלים של M ללא-מקבלים, ואת הלא-מקבלים למקבלים. אבל זהירות: הוכחה זו נכונה <b>אך ורק ב-DFA</b>. למה? כי ב-DFA כל מחרוזת מסיימת בדיוק במצב אחד בטוח. אם הוא היה מקבל - הוא יהפוך לדוחה. ב-NFA, הטריק הזה נכשל.</p>
+</div>
+<div class="theory-box border-emerald-300 relative">
+<button onclick="openSingleSim('sim-wrapper-2-3', 'מעבדה 2.2.3: מסנתז המכפלה הקרטזית')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מסנתז המכפלה הקרטזית">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-lg text-emerald-800 mb-2">2. סגירות לחיתוך ואיחוד: בניית "מכפלה קרטזית" (Product Automaton)</h4>
 <p class="mb-4">נניח שיש לנו שתי מכונות (שתי מערכות חוקים). אנו רוצים לבנות מכונת "על" שבודקת את שני התנאים במקביל. הפתרון הוא לבנות מצבים המורכבים מזוגות של מצבים, למשל: "עכשיו אני גם במצב $q_1$ של המכונה הראשונה, וגם במצב $q_2$ של השנייה".</p>
 <div class="bg-white p-5 rounded-lg border border-emerald-200 shadow-sm mb-4">
 <strong class="text-emerald-900 block mb-3 border-b border-emerald-100 pb-2">הגדרה פורמלית של אוטומט המכפלה:</strong>
@@ -470,55 +488,84 @@
                             אוטומט המכפלה יכיל $2 \times 2 = 4$ מצבים, שייצגו את כל השילובים: (זוגי, $a$ זוגי), (זוגי, $a$ אי-זוגי), וכו'. המצב המקבל היחיד יהיה הזוג: <b>(זוגי, $a$ אי-זוגי)</b>.
                         </p>
 </div>
-<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 mb-4 rounded-l-lg text-slate-700">
+<div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 mb-0 rounded-l-lg text-slate-700">
 <b>העמקה: הוכחת בנייה והיעדר יעילות</b><br/>
                         ההוכחות לסגירות הן לרוב <b>הוכחות בנייה</b>. הראינו כיצד לבנות את האוטומט. עם זאת, אוטומט שמיוצר בצורה כזו אינו בהכרח מינימלי! למשל, הפעלת בניית המכפלה על השפה $A$ עם עצמה ($A \cup A$), תיצור אוטומט גדול ולכאורה מיותר. מטרת ההוכחה היא לשכנע אותנו בקיום האוטומט.
                     </div>
-<h4 class="font-bold text-lg text-emerald-800 mt-6 mb-2">3. סגירות לשרשור וסגור קליני: למה צריך אי-דטרמיניזם?</h4>
-<p class="mb-4">פעולת השרשור משמרת גם היא רגולריות (משפט 1.26), אבל כאן אנו נתקלים בבעיה עם DFA: אם נרצה לזהות שרשור של $A$ ו-$B$, המחרוזת אמורה להישבר למילה מ-$A$ ולמילה מ-$B$. הבעיה היא שה-DFA לא יודע "מתי" נגמרת מילה ב-$A$ ומתחילה מילה ב-$B$ במהלך קריאת הקלט! אילו היינו יודעים את נקודת השבירה, החיים היו קלים. מכיוון שאיננו יודעים, נצטרך כלי חדש שיאפשר לאוטומט "לנחש" את מקום השבירה. כאן בדיוק נכנס לתמונה המושג <b>אי-דטרמיניזם</b> שיוצג בחלק הבא.</p>
 </div>
-<!-- 2.2 Advanced DFA Runner -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
+<div class="theory-box border-emerald-300 relative">
+<h4 class="font-bold text-lg text-emerald-800 mb-2">3. סגירות לשרשור וסגור קליני: למה צריך אי-דטרמיניזם?</h4>
+<p class="mb-0">פעולת השרשור משמרת גם היא רגולריות (משפט 1.26), אבל כאן אנו נתקלים בבעיה עם DFA: אם נרצה לזהות שרשור של $A$ ו-$B$, המחרוזת אמורה להישבר למילה מ-$A$ ולמילה מ-$B$. הבעיה היא שה-DFA לא יודע "מתי" נגמרת מילה ב-$A$ ומתחילה מילה ב-$B$ במהלך קריאת הקלט! אילו היינו יודעים את נקודת השבירה, החיים היו קלים. מכיוון שאיננו יודעים, נצטרך כלי חדש שיאפשר לאוטומט "לנחש" את מקום השבירה. כאן בדיוק נכנס לתמונה המושג <b>אי-דטרמיניזם</b> שיוצג בחלק הבא.</p>
+</div>
+<!-- 2.2.1 Extended Function Train Cart -->
+<div id="sim-wrapper-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
 <div class="bg-slate-800 p-4 text-white text-center font-bold text-xl flex justify-between items-center">
-<span>כלי עזר: ריצת המכונה הדטרמיניסטית</span>
-<span class="text-sm font-normal bg-emerald-600 px-3 py-1 rounded">דוגמה ויזואלית ל-$\hat{\delta}$</span>
+<span>מעבדה 2.2.1: קרון הפונקציה המורחבת ($\hat{\delta}$)</span>
+<span class="text-sm font-normal bg-emerald-600 px-3 py-1 rounded">DFA Runner</span>
 </div>
-<div class="p-8 bg-slate-50 flex flex-col items-center">
-<p class="mb-6 text-center text-slate-600 max-w-lg">בואו נראה את הדטרמיניזם בפעולה. האוטומט למטה מזהה שפה פשוטה (כל מחרוזת שמכילה את תת-המחרוזת '01'). שימו לב כיצד מכל מצב יוצאים בדיוק 2 חצים (ל-0 ול-1), ושבכל רגע נתון רק מצב אחד דולק.</p>
-<div class="relative w-full max-w-[500px] h-48 ltr mx-auto mb-10" dir="ltr" id="dfa-sim2-canvas">
-<svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1;">
-<defs>
-<marker id="arrow2" markerheight="7" markerwidth="10" orient="auto" refx="9" refy="3.5"><polygon fill="#94a3b8" points="0 0, 10 3.5, 0 7"></polygon></marker>
-</defs>
-<!-- q0 to q0 (1) -->
-<path d="M 50 120 C 20 60, 80 60, 50 120" fill="none" marker-end="url(#arrow2)" stroke="#94a3b8" stroke-width="2"></path>
-<text fill="#3b82f6" font-family="monospace" font-weight="bold" x="45" y="55">1</text>
-<!-- q0 to q1 (0) -->
-<path d="M 80 150 L 220 150" fill="none" marker-end="url(#arrow2)" stroke="#94a3b8" stroke-width="2"></path>
-<text fill="#3b82f6" font-family="monospace" font-weight="bold" x="145" y="140">0</text>
-<!-- q1 to q1 (0) -->
-<path d="M 250 120 C 220 60, 280 60, 250 120" fill="none" marker-end="url(#arrow2)" stroke="#94a3b8" stroke-width="2"></path>
-<text fill="#3b82f6" font-family="monospace" font-weight="bold" x="245" y="55">0</text>
-<!-- q1 to q2 (1) -->
-<path d="M 280 150 L 420 150" fill="none" marker-end="url(#arrow2)" stroke="#94a3b8" stroke-width="2"></path>
-<text fill="#3b82f6" font-family="monospace" font-weight="bold" x="345" y="140">1</text>
-<!-- q2 loop (0,1) -->
-<path d="M 450 120 C 420 60, 480 60, 450 120" fill="none" marker-end="url(#arrow2)" stroke="#94a3b8" stroke-width="2"></path>
-<text fill="#3b82f6" font-family="monospace" font-weight="bold" x="435" y="55">0,1</text>
-</svg>
-<div class="node active" id="sim2-q0" style="left: 20px; top: 120px;">q0</div>
-<div class="node" id="sim2-q1" style="left: 220px; top: 120px;">q1</div>
-<div class="node accept" id="sim2-q2" style="left: 420px; top: 120px;">q2</div>
+<div class="p-8 bg-slate-50 flex flex-col md:flex-row items-center gap-6">
+    <div class="w-full md:w-1/3 flex flex-col gap-4">
+        <p class="text-slate-600">בואו נראה את הפונקציה המורחבת $\hat{\delta}$ בפעולה. האוטומט מימין מזהה מחרוזות שמכילות '01'.</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+            <label class="block text-slate-500 font-bold mb-2">הקלידו מחרוזת בינארית:</label>
+            <input class="glass-input w-full text-center text-2xl tracking-[0.3em] font-mono p-3 rounded" id="sim2-1-input" type="text" value="10010"/>
+            <div class="flex gap-2 mt-4">
+                <button class="flex-1 bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition" id="btn-run-sim2-1" onclick="runSim2_2_1()">הפעילו ריצה</button>
+            </div>
+            <div class="mt-4 h-8 font-mono font-bold text-lg text-slate-700" id="sim2-1-feed"></div>
+        </div>
+    </div>
+    <div class="w-full md:w-2/3 bg-white relative p-4 border border-slate-200 rounded-lg">
+        <div id="cy-2-2-1" class="w-full h-full min-h-[300px]"></div>
+    </div>
 </div>
-<div class="w-full max-w-md bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
-<label class="block text-slate-500 font-bold mb-2">הקלידו מחרוזת בינארית:</label>
-<input class="glass-input w-full text-center text-2xl tracking-[0.3em] font-mono p-3 rounded" id="sim2-input" type="text" value="10010"/>
-<div class="flex gap-2 mt-4">
-<button class="flex-1 bg-blue-600 text-white font-bold py-3 rounded hover:bg-blue-700 transition" id="btn-run-sim2" onclick="runSim2()">הפעילו אנימציית ריצה</button>
-<button class="bg-slate-200 text-slate-800 font-bold py-3 px-6 rounded hover:bg-slate-300 transition" onclick="resetSim2()">איפוס</button>
 </div>
-<div class="mt-4 h-8 font-mono font-bold text-lg text-slate-700" id="sim2-feed"></div>
+
+<!-- 2.2.2 Complement Toggle -->
+<div id="sim-wrapper-2-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.2.2: מתג המשלים (Complement)</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">הפכו את האוטומט כך שיקבל בדיוק את ההפך (השפה המשלימה). שימו לב שכל המצבים המקבלים הופכים לדוחים ולהיפך.</p>
 </div>
+<div class="flex flex-col md:flex-row items-stretch min-h-[300px]">
+    <div class="w-full md:w-1/3 bg-slate-50 p-6 flex flex-col gap-4 border-l border-slate-200 justify-center">
+        <button id="btn-toggle-complement" class="w-full py-4 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-lg shadow-md transition-colors text-lg flex items-center justify-center gap-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+            <span>הפעל משלים</span>
+        </button>
+        <div id="complement-status" class="text-center font-bold text-emerald-600 mt-4 text-lg">שפה מקורית $L$</div>
+    </div>
+    <div class="w-full md:w-2/3 bg-white relative p-0 border-r border-slate-200">
+        <div id="cy-2-2-2" class="w-full h-full min-h-[300px]"></div>
+    </div>
+</div>
+</div>
+
+<!-- 2.2.3 Cartesian Product -->
+<div id="sim-wrapper-2-3" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.2.3: מסנתז המכפלה הקרטזית ($M_1 \times M_2$)</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">צפו כיצד נוצר אוטומט חדש שהוא מכפלה קרטזית של שני אוטומטים. בחרו אם לחשב את <b>האיחוד</b> (OR) או את <b>החיתוך</b> (AND) כדי לראות את ההשפעה על המצבים המקבלים.</p>
+</div>
+<div class="p-4 bg-white">
+    <div class="flex flex-col md:flex-row justify-center gap-8 mb-6">
+        <div class="w-full md:w-1/3 p-4 border border-blue-200 rounded bg-blue-50/30 text-center">
+            <h4 class="font-bold text-blue-800 mb-2">$M_1$: זוגי באפסים</h4>
+            <div id="cy-2-2-3-m1" class="w-full h-[200px]"></div>
+        </div>
+        <div class="w-full md:w-1/3 p-4 border border-amber-200 rounded bg-amber-50/30 text-center">
+            <h4 class="font-bold text-amber-800 mb-2">$M_2$: מסתיים ב-'1'</h4>
+            <div id="cy-2-2-3-m2" class="w-full h-[200px]"></div>
+        </div>
+    </div>
+    <div class="text-center mb-6">
+        <button id="btn-product-union" class="px-6 py-2 bg-purple-600 text-white rounded font-bold hover:bg-purple-700 mx-2">איחוד (Union)</button>
+        <button id="btn-product-intersect" class="px-6 py-2 bg-indigo-600 text-white rounded font-bold hover:bg-indigo-700 mx-2">חיתוך (Intersection)</button>
+    </div>
+    <div class="w-full border-t border-slate-200 pt-6 text-center">
+        <h4 id="product-title" class="font-bold text-2xl text-slate-700 mb-4">המכפלה הקרטזית $M_1 \times M_2$</h4>
+        <div id="cy-2-2-3-prod" class="w-full h-[400px] border border-slate-200 rounded bg-slate-50"></div>
+    </div>
 </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
@@ -534,10 +581,13 @@
 <div class="inline-block px-4 py-1 bg-amber-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.3</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">NFA: המודל האי-דטרמיניסטי</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
+<button onclick="openSingleSim('sim-wrapper-3-1', 'מעבדה 2.3.1: פיצול יקומים ב-NFA')" class="absolute top-4 left-4 w-12 h-12 bg-amber-100 hover:bg-amber-200 text-amber-600 rounded-full flex items-center justify-center shadow-md border border-amber-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: פיצול יקומים ב-NFA">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">הפסקת עבודה ליניארית, מעבר ליקומים מקבילים</h3>
 <p class="mb-4">במודל הקודם (DFA), ראינו שהמכונה היתה "כבולה" למסלול קשיח אחד. היא לעולם לא יכלה לנחש. בפרק זה אנו מרחיבים את הגדרות המכונה ויוצרים את ה-<b>NFA</b> (אוטומט סופי לא-דטרמיניסטי). ב-NFA אנו מקלים על החוקים. לכל מצב מותר שיהיו מספר חצים שיוצאים ממנו לאותה האות. מותר גם שלא יצא אף חץ. מותר גם לחץ לא לקרוא אות בכלל (מעבר-$\epsilon$).</p>
-<p class="mb-4"><b>איך זה עובד?</b> כאשר ה-NFA נתקל בפיצול (שתי אפשרויות לאותו קלט), הוא למעשה "מתפצל" לשני יקומים במקביל. הוא מפעיל חוט מחשבה נפרד עבור כל אחת מהאפשרויות. מילה נחשבת כמתקבלת אם <b>לפחות אחד</b> מהחוטים הללו (היקומים המקבילים) מסיים את דרכו במצב מקבל.</p>
+<p class="mb-0"><b>איך זה עובד?</b> כאשר ה-NFA נתקל בפיצול (שתי אפשרויות לאותו קלט), הוא למעשה "מתפצל" לשני יקומים במקביל. הוא מפעיל חוט מחשבה נפרד עבור כל אחת מהאפשרויות. מילה נחשבת כמתקבלת אם <b>לפחות אחד</b> מהחוטים הללו (היקומים המקבילים) מסיים את דרכו במצב מקבל.</p>
 </div>
 <div class="theory-box">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">כוח חישובי מול קומפקטיות: מדוע אנו זקוקים ל-NFA?</h3>
@@ -545,42 +595,92 @@
 <p class="mb-4">התשובה למרבה הפלא היא <b>לא</b>. משפט השקילות קובע ש-DFA ו-NFA שקולים לחלוטין. לכל NFA קיים DFA שקול שמזהה בדיוק את אותה השפה. </p>
 <p class="mb-4">אם כך, מדוע המודל הזה בכלל קיים? התשובה היא קומפקטיות ואלגנטיות. NFA מאפשר לבטא שפות מורכבות בצורה קצרה מאוד ולנחש דברים ש-DFA לא יכול "לדעת". <b>למשל:</b> זיהוי שפה שבה התו השלישי מהסוף הוא '1'. DFA יצטרך לזכור את כל שלוש האותיות האחרונות שקרא בכל רגע נתון (כי הוא אף פעם לא יודע מתי הסוף מגיע). לעומתו, NFA פשוט יכול "לנחש" שהוא הגיע לתו השלישי מהסוף, לעבור למצב חדש שבודק שהתו הוא '1', ואז לאפשר קריאה של עוד בדיוק 2 תווים כלשהם לפני הסיום. תיאורטית, המרה של NFA קטן ל-DFA שקול עשויה לדרוש כמות אקספוננציאלית של מצבים (כל תת-קבוצה אפשרית ב-NFA צריכה לקבל מצב משלה ב-DFA, עד ל-$2^n$ מצבים).</p>
 </div>
-<div class="theory-box border-amber-300">
+<div class="theory-box border-amber-300 relative">
+<button onclick="openSingleSim('sim-wrapper-3-2', 'מעבדה 2.3.2: מסנתז Subset Construction')" class="absolute top-4 left-4 w-12 h-12 bg-amber-100 hover:bg-amber-200 text-amber-600 rounded-full flex items-center justify-center shadow-md border border-amber-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מסנתז Subset Construction">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">אלגוריתם המרה: Subset Construction</h3>
 <p class="mb-4">כדי להוכיח את שקילות המודלים באופן פורמלי, הקורס מלמד אלגוריתם קונסטרוקטיבי הממיר כל NFA נתון ל-DFA שקול לו. אלגוריתם זה נקרא "המרת קבוצת החזקה". הרעיון שלו פשוט וגאוני: ה-DFA שאנחנו נבנה יהיה מכונה ש"עוקבת" במדויק אחר כל המצבים הפעילים המקבילים שיש ל-NFA בכל שלב, ואורזת אותם למצב אחד בודד ב-DFA. אם ב-NFA היו $k$ מצבים, ב-DFA יכולים להיות עד $2^k$ מצבים.</p>
-<ol class="list-decimal list-inside space-y-3 text-slate-700 font-medium">
+<ol class="list-decimal list-inside space-y-3 text-slate-700 font-medium mb-0">
 <li><b>סגור אפסילון התחלתי ($\varepsilon$-closure):</b> ה-DFA החדש מתחיל באריזת מצב ההתחלה של ה-NFA יחד עם כל המצבים אליהם הוא יכול לגלוש ב"חינם" (על ידי חצי אפסילון, מבלי לקרוא קלט). </li>
 <li><b>חישוב מעברים משותף:</b> לכל אות מ-$\Sigma$, אנו בודקים עבור חבילת המצבים שלנו ב-DFA החדש לאן כל אחד מהמצבים הפנימיים יכול ללכת. אנו אוספים את כל היעדים חזרה לקבוצה אחת, ומוסיפים גם את סגור האפסילון שלהם. זה הופך להיות מצב היעד ב-DFA!</li>
 <li><b>קביעת מצבים מקבלים:</b> בסיום התהליך, מצב מקבל ב-DFA יהיה כל חבילה (תת-קבוצה) שמכילה בתוכה <b>לפחות מצב מקבל אחד</b> של ה-NFA המקורי. זה מייצג את החוק שאם חוט אחד במקביל הצליח - האוטומט כולו קיבל.</li>
 </ol>
 </div>
-<div class="concept-box border-l-4 border-amber-500 bg-amber-50/50 mt-8">
+<div class="concept-box border-l-4 border-amber-500 bg-amber-50/50 mt-8 relative">
+<button onclick="openSingleSim('sim-wrapper-3-3', 'מעבדה 2.3.3: ארגז החול להוכחות סגירות')" class="absolute top-4 left-4 w-12 h-12 bg-amber-100 hover:bg-amber-200 text-amber-600 rounded-full flex items-center justify-center shadow-md border border-amber-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: ארגז החול להוכחות סגירות">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-amber-900 mb-4">הקסם של $\varepsilon$: הוכחות סגירות בעזרת NFA</h3>
 <p class="mb-4">זוכרים שראינו כמה קשה היה להוכיח סגירות לשרשור בעזרת DFA? בעזרת NFA, ההוכחות האלו הופכות להיות כמעט טריוויאליות (משפטים 1.45, 1.47, 1.49 בספר). הרעיון הוא להשתמש במעברי $\varepsilon$ כדי לחבר מכונות קיימות ($N_1$ ו-$N_2$) למכונה חדשה:</p>
-<ul class="list-disc list-inside space-y-3 text-slate-800">
+<ul class="list-disc list-inside space-y-3 text-slate-800 mb-0">
 <li><b>איחוד (Union):</b> יוצרים מצב התחלתי חדש ומוציאים ממנו שני מעברי $\varepsilon$ - אחד למצב ההתחלתי של $N_1$ והשני למצב ההתחלתי של $N_2$. המכונה "מנחשת" לאיזו משתי השפות המילה שייכת.</li>
 <li><b>שרשור (Concatenation):</b> לוקחים את כל המצבים המקבלים של המכונה הראשונה $N_1$, הופכים אותם ללא-מקבלים, ומוציאים מכל אחד מהם חץ $\varepsilon$ אל המצב ההתחלתי של המכונה השנייה $N_2$. האוטומט "מנחש" היכן בדיוק נגמרה המילה הראשונה ומתחילה השנייה.</li>
 <li><b>כוכב-קליני (Kleene Star):</b> מוסיפים מצב התחלה חדש שהוא גם מקבל (כדי לקבל את המילה הריקה), ומוציאים ממנו חץ $\varepsilon$ למצב ההתחלה המקורי. בנוסף, מכל מצב מקבל מקורי מוציאים חץ $\varepsilon$ חזרה למצב ההתחלה המקורי, כדי לאפשר את ה"לולאה" של קריאת מילים נוספות.</li>
 </ul>
 </div>
-<!-- 2.3 NFA Tree Visualizer -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">
-                        כלי עזר: סימולטור התפצלות היקומים של ה-NFA
-                    </div>
-<div class="p-8 bg-slate-50 flex flex-col items-center">
-<p class="mb-6 text-center text-slate-600 max-w-lg">
-                            כדי להבין מה באמת קורה בתוך NFA, עלינו לראות את עץ המצבים גדל. האוטומט בדוגמה זו מחפש שהאות השניה מסוף המחרוזת תהיה תמיד '1'. הוא "מנחש" מתי הסוף מגיע. צפו מה קורה עם כל אות הנקראת. 
-                        </p>
-<div class="w-full max-w-2xl min-h-[300px] border border-dashed border-slate-300 rounded-xl bg-white p-6 relative overflow-x-auto ltr" dir="ltr" id="sim3-tree-container">
-<div class="text-center text-slate-400 font-bold pt-20" id="sim3-placeholder">הזן מחרוזת מטה ולחץ כדי לבנות את עץ החישוב המלא...</div>
+<!-- 2.3.1 NFA Parallel Universes -->
+<div id="sim-wrapper-3-1" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.3.1: פיצול יקומים ב-NFA</div>
+<div class="p-6 bg-slate-50 flex flex-col md:flex-row items-center gap-6 border-b border-slate-200">
+    <div class="w-full md:w-1/3 flex flex-col gap-4">
+        <p class="text-slate-600">צפו כיצד ה-NFA מתפצל ל"יקומים מקבילים" כאשר הוא קורא קלט. האוטומט מחפש את התת-מחרוזת '01'. בכל רגע, עשויים להיות מספר מצבים פעילים.</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+            <label class="block text-slate-500 font-bold mb-2">הקלידו מחרוזת בינארית:</label>
+            <input class="glass-input w-full text-center text-2xl tracking-[0.3em] font-mono p-3 rounded" id="sim3-1-input" type="text" value="0010"/>
+            <div class="flex gap-2 mt-4">
+                <button class="flex-1 bg-amber-500 text-white font-bold py-3 rounded hover:bg-amber-600 transition" onclick="runSim2_3_1()">הפעילו ריצה</button>
+            </div>
+            <div class="mt-4 h-8 font-mono font-bold text-lg text-slate-700" id="sim3-1-feed"></div>
+        </div>
+    </div>
+    <div class="w-full md:w-2/3 bg-white relative p-4 border border-slate-200 rounded-lg">
+        <div id="cy-2-3-1" class="w-full h-full min-h-[300px]"></div>
+    </div>
 </div>
-<div class="w-full max-w-md mt-6 text-center">
-<input class="glass-input w-full text-center text-2xl tracking-[0.2em] font-mono p-3 rounded" id="sim3-input" placeholder="רק 0 ו-1" type="text" value="010"/>
-<div class="flex gap-2 mt-4">
-<button class="flex-1 bg-amber-500 text-white font-bold py-3 rounded hover:bg-amber-600 transition" id="btn-run-sim3" onclick="runSim3()">צייר את מסלולי העץ</button>
+</div>
+
+<!-- 2.3.2 Subset Construction -->
+<div id="sim-wrapper-3-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.3.2: Subset Construction & $\varepsilon$-Closure</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">המירו NFA ל-DFA. לחצו על "המר ל-DFA" וראו כיצד אלגוריתם תת-הקבוצות אורז מצבי NFA יחד למצב DFA יחיד, כולל סגור ה-$\varepsilon$ שלהם.</p>
+</div>
+<div class="p-4 bg-white flex flex-col">
+    <div class="flex flex-col md:flex-row justify-center gap-4 min-h-[350px]">
+        <div class="w-full md:w-1/2 p-2 relative">
+            <h4 class="font-bold text-slate-700 mb-2 text-center">NFA מקורי</h4>
+            <div id="cy-2-3-2-nfa" class="w-full h-[300px] border border-slate-200 rounded bg-slate-50"></div>
+        </div>
+        <div class="hidden md:flex flex-col justify-center items-center px-4">
+            <button id="btn-run-subset" class="p-4 bg-amber-500 hover:bg-amber-600 text-white rounded-full shadow-lg transform hover:scale-105 transition-all">
+                <svg class="w-8 h-8 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+        </div>
+        <div class="w-full md:w-1/2 p-2 relative">
+            <h4 class="font-bold text-slate-700 mb-2 text-center">DFA שקול (תוצאה)</h4>
+            <div id="cy-2-3-2-dfa" class="w-full h-[300px] border border-slate-200 rounded bg-slate-50"></div>
+        </div>
+    </div>
 </div>
 </div>
+
+<!-- 2.3.3 Closure Proofs Workbench -->
+<div id="sim-wrapper-3-3" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.3.3: סדנת הוכחות סגירות עם $\varepsilon$</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">בחרו פעולה כדי לראות כיצד מעברי $\varepsilon$ מאפשרים "לתפור" אוטומטים יחד בקלות להוכחת משפטי הסגירות.</p>
+</div>
+<div class="p-4 bg-white">
+    <div class="flex justify-center gap-4 mb-6">
+        <button id="btn-closure-union" class="px-6 py-2 bg-amber-100 text-amber-800 border border-amber-300 rounded font-bold hover:bg-amber-200 transition-colors">איחוד ($N_1 \cup N_2$)</button>
+        <button id="btn-closure-concat" class="px-6 py-2 bg-amber-100 text-amber-800 border border-amber-300 rounded font-bold hover:bg-amber-200 transition-colors">שרשור ($N_1 \circ N_2$)</button>
+        <button id="btn-closure-star" class="px-6 py-2 bg-amber-100 text-amber-800 border border-amber-300 rounded font-bold hover:bg-amber-200 transition-colors">סגור קליני ($N_1^*$)</button>
+    </div>
+    <div class="w-full border-t border-slate-200 pt-6">
+        <h4 id="closure-title" class="font-bold text-xl text-center text-slate-700 mb-4">המכונות המקוריות $N_1$ ו-$N_2$</h4>
+        <div id="cy-2-3-3" class="w-full h-[400px] border border-slate-200 rounded bg-slate-50"></div>
+    </div>
 </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
@@ -596,11 +696,14 @@
 <div class="inline-block px-4 py-1 bg-rose-600 text-white rounded-full font-bold text-sm mb-4">פרק 2.4</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">ביטויים רגולריים ושקילויות</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
+<button onclick="openSingleSim('sim-wrapper-4-1', 'מעבדה 2.4.1: מנתח ביטויים רגולריים (AST Visualizer)')" class="absolute top-4 left-4 w-12 h-12 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מנתח ביטויים רגולריים">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">שפות מנקודת מבט אלגברית</h3>
 <p class="mb-4">אחרי שלמדנו לייצג שפות באמצעות "ציורים" (גרפים של מצבים ומעברים), התיאוריה מציגה לנו גישה חדשה לגמרי לייצוג שפה - הגישה האלגברית. ביטוי רגולרי (Regular Expression) הוא בעצם <b>נוסחה מתמטית</b> המתארת אילו מחרוזות חוקיות בשפה.</p>
 <p class="mb-2">ההגדרה הפורמלית של ביטוי רגולרי בנויה מ-6 תנאים רקורסיביים. $R$ הוא ביטוי רגולרי אם הוא אחד מאלה:</p>
-<ul class="list-decimal list-inside space-y-1 mb-4 text-slate-700 bg-white p-4 rounded border">
+<ul class="list-decimal list-inside space-y-1 mb-0 text-slate-700 bg-white p-4 rounded border">
 <li>$a$ עבור אות כלשהי $a \in \Sigma$</li>
 <li>$\varepsilon$ (מחרוזת ריקה)</li>
 <li>$\emptyset$ (השפה הריקה)</li>
@@ -619,37 +722,54 @@
 <li>בין כל שני מצבים פנימיים (כולל מצב לעצמו) יש <b>בדיוק חץ אחד</b> בכיוון אחד, וחץ אחד בכיוון ההפוך (אם במקור לא היה מעבר, שמים על החץ $\emptyset$).</li>
 </ul>
 </div>
-<div class="theory-box border-rose-300">
+<div class="theory-box border-rose-300 relative">
+<button onclick="openSingleSim('sim-wrapper-4-2', 'מעבדה 2.4.2: תולש הצמתים של GNFA')" class="absolute top-4 left-4 w-12 h-12 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: תולש הצמתים של GNFA">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h3 class="text-2xl font-bold text-slate-800 mb-4">הבנת ההיגיון באלגוריתם "תלישת הצמתים"</h3>
 <p class="mb-4">כאשר אנו רוצים להמיר אוטומט לביטוי רגולרי באמצעות GNFA, אנו עושים זאת על ידי סילוק הדרגתי של המצבים הפנימיים ("תלישה"). כיצד עובדת המתמטיקה של "קיזוז" צומת?</p>
 <p class="mb-4">נניח שאנו מוחקים צומת $X$ שנמצא בין צומת $A$ לצומת $B$. כדי לא לאבד מידע, עלינו לבדוק מחדש איך מגיעים מ-$A$ ל-$B$. המסלול החדש יהיה איחוד (Union) בין: (1) המסלול הקיים הישיר מ-$A$ ל-$B$ - אם היה כזה, ו-(2) המסלול העקיף שעבר דרך $X$.</p>
 <p class="mb-4 font-mono bg-slate-100 p-2 rounded text-center">R(A,B)_new = R(A,B)_old ∪ R(A,X) · R(X,X)* · R(X,B)</p>
-<p class="mb-4">שימו לב לגאונות שבנוסחה: כדי לעבור דרך $X$, אנחנו צועדים מ-$A$ ל-$X$ (זה החלק הראשון). ואז, מותר לנו להישאר על $X$ ולהסתובב בלולאות שלו כמה פעמים שנרצה - זו משמעות ה-$^*$ (החלק האמצעי). ולבסוף, אנחנו יוצאים מ-$X$ לכיוון $B$ (החלק השלישי).</p>
+<p class="mb-0">שימו לב לגאונות שבנוסחה: כדי לעבור דרך $X$, אנחנו צועדים מ-$A$ ל-$X$ (זה החלק הראשון). ואז, מותר לנו להישאר על $X$ ולהסתובב בלולאות שלו כמה פעמים שנרצה - זו משמעות ה-$^*$ (החלק האמצעי). ולבסוף, אנחנו יוצאים מ-$X$ לכיוון $B$ (החלק השלישי).</p>
 </div>
-<!-- 2.4 Regex Visualizer -->
-<div class="my-10 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">
-                        כלי עזר: מנוע התאמת ביטויים רגולריים
-                    </div>
-<div class="p-8 bg-slate-50 flex flex-col items-center">
-<p class="text-center text-slate-600 mb-6 max-w-lg">
-                            אחד האתגרים הגדולים בביטויים רגולריים הוא להבין על איזה חלק מהקלט כל חלק מהביטוי משתלט. הסימולטור הבא יקבל מכם ביטוי רגולרי ומחרוזת בוחן, ויצבע בדיוק היכן קיימת תאימות מוחלטת לשפה שיצרתם.
-                        </p>
-<div class="w-full max-w-lg space-y-4 ltr" dir="ltr">
-<div>
-<label class="block text-slate-500 font-bold mb-1 text-sm text-right">ביטוי רגולרי אלגברי (השתמשו ב-`+` או `|` עבור איחוד)</label>
-<input class="glass-input w-full font-mono text-xl p-3 rounded" id="sim4-regex" type="text" value="(0|1)*10"/>
-<div class="regex-error text-right" id="sim4-error"></div>
-</div>
-<div>
-<label class="block text-slate-500 font-bold mb-1 text-sm text-right">הקלידו מחרוזת נבדקת מלאה</label>
-<input class="glass-input w-full font-mono text-xl p-3 rounded" id="sim4-text" type="text" value="00111001"/>
-</div>
-<button class="w-full bg-rose-600 text-white font-bold py-3 rounded-lg shadow-md hover:bg-rose-700 transition" onclick="runSim4()">הפעילו חיפוש תבניות</button>
-<div class="mt-6 p-6 bg-white border border-slate-200 rounded-xl text-center min-h-[100px] flex items-center justify-center">
-<div class="font-mono text-2xl tracking-widest break-all" id="sim4-result"></div>
+<!-- 2.4.1 AST Visualizer -->
+<div id="sim-wrapper-4-1" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.4.1: מנתח ביטויים רגולריים (AST Visualizer)</div>
+<div class="p-6 bg-slate-50 flex flex-col md:flex-row items-center gap-6 border-b border-slate-200">
+    <div class="w-full md:w-1/3 flex flex-col gap-4">
+        <p class="text-slate-600">כל ביטוי רגולרי מתפרק למבנה עץ היררכי (Abstract Syntax Tree). הזינו ביטוי רגולרי (השתמשו ב-<code class="bg-slate-200 px-1 rounded">|</code> לאיחוד, <code class="bg-slate-200 px-1 rounded">*</code> לכוכב קליני, וסוגריים) כדי לראות את סדר הפעולות.</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+            <label class="block text-slate-500 font-bold mb-2">ביטוי רגולרי:</label>
+            <input class="glass-input w-full text-center text-xl font-mono p-3 rounded" id="sim4-1-input" type="text" value="(0|1)*10"/>
+            <div class="flex gap-2 mt-4">
+                <button class="flex-1 bg-rose-500 text-white font-bold py-3 rounded hover:bg-rose-600 transition" onclick="runSim2_4_1()">נתח ביטוי (Parse)</button>
+            </div>
+            <div class="mt-4 text-sm font-bold text-rose-500" id="sim4-1-feed"></div>
+        </div>
+    </div>
+    <div class="w-full md:w-2/3 bg-white relative p-4 border border-slate-200 rounded-lg">
+        <div id="cy-2-4-1" class="w-full h-full min-h-[350px]"></div>
+    </div>
 </div>
 </div>
+
+<!-- 2.4.2 GNFA Node Ripper -->
+<div id="sim-wrapper-4-2" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top mt-8">
+<div class="bg-slate-800 p-4 text-white text-center font-bold text-xl">מעבדה 2.4.2: תולש הצמתים של GNFA</div>
+<div class="p-6 bg-slate-50 border-b border-slate-200">
+<p class="text-slate-600">המירו אוטומט סופי לביטוי רגולרי! בחרו צומת לתלוש (Rip) וראו כיצד החצים מתעדכנים לפי הנוסחה: <code class="bg-slate-200 px-1 rounded text-slate-800">$R_{new} = R_{old} \cup R_{in} R_{loop}^* R_{out}$</code>.</p>
+</div>
+<div class="p-4 bg-white flex flex-col md:flex-row gap-6">
+    <div class="w-full md:w-1/4 flex flex-col gap-3 justify-center">
+        <h4 class="font-bold text-slate-700 text-center border-b pb-2">צמתים שניתן לתלוש:</h4>
+        <div id="gnfa-buttons" class="flex flex-col gap-2">
+            <!-- Buttons dynamically generated -->
+        </div>
+        <button id="btn-reset-gnfa" class="mt-4 px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded">איפוס GNFA</button>
+    </div>
+    <div class="w-full md:w-3/4 bg-slate-50 relative p-4 border border-slate-200 rounded-lg">
+        <div id="cy-2-4-2" class="w-full h-full min-h-[400px]"></div>
+    </div>
 </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
@@ -1294,5 +1414,119 @@
                     }, 300);
                 }
                 </script>
+<!-- Contextual Single Simulation Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="single-sim-modal">
+<div class="bg-white w-[90vw] md:w-[80vw] max-h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300" id="single-sim-container">
+<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeSingleSim()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🧪</div>
+<div>
+<h2 class="text-2xl font-black text-slate-800 tracking-tight" id="single-sim-title">מעבדה מתמטית</h2>
+</div>
+</div>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative">
+<div class="max-w-5xl mx-auto" id="single-sim-content-area"></div>
+</div>
+</div>
+</div>
+
+<script src="simulations/automaton_core.js"></script>
+<script src="simulations/sim2_1_quintuple_and_compiler.js"></script>
+<script src="simulations/sim2_2_dfa_features.js"></script>
+<script src="simulations/sim2_3_nfa_subset.js"></script>
+<script src="simulations/sim2_4_regex.js"></script>
+
+<script>
+let currentSimWrapper = null;
+let currentSimParent = null;
+
+function openSingleSim(wrapperId, title) {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+    const titleEl = document.getElementById('single-sim-title');
+    const contentArea = document.getElementById('single-sim-content-area');
+    
+    // Find the wrapper
+    const wrapper = document.getElementById(wrapperId);
+    if (!wrapper) return;
+    
+    // If a simulation is already open, move it back (shouldn't happen if user closes properly, but safe)
+    if (currentSimWrapper && currentSimParent) {
+        currentSimParent.appendChild(currentSimWrapper);
+        currentSimWrapper.classList.add('hidden-sim');
+    }
+    
+    // Store original parent
+    currentSimParent = wrapper.parentNode;
+    currentSimWrapper = wrapper;
+    
+    // Set title
+    titleEl.innerText = title;
+    
+    // Move to modal and remove hidden class
+    contentArea.appendChild(wrapper);
+    wrapper.classList.remove('hidden-sim');
+    wrapper.style.display = 'block'; // ensure it's visible
+    
+    // Show Modal
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    
+    // small delay for transition & resize
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        container.classList.remove('scale-95');
+        
+        // Find cy instances inside this wrapper and resize them
+        const cyContainers = wrapper.querySelectorAll('div');
+        cyContainers.forEach(c => {
+            if (c._cy) {
+                c._cy.resize();
+                c._cy.fit();
+            }
+        });
+        
+        // And again after transition completes for perfect centering
+        setTimeout(() => {
+            cyContainers.forEach(c => {
+                if (c._cy) {
+                    c._cy.resize();
+                    c._cy.fit();
+                }
+            });
+        }, 300);
+        
+        window.dispatchEvent(new Event('resize'));
+    }, 10);
+}
+
+function closeSingleSim() {
+    const modal = document.getElementById('single-sim-modal');
+    const container = document.getElementById('single-sim-container');
+    
+    modal.classList.add('opacity-0');
+    container.classList.add('scale-95');
+    
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+        
+        // Move the wrapper back to its original parent and hide it
+        if (currentSimWrapper && currentSimParent) {
+            currentSimWrapper.classList.add('hidden-sim');
+            currentSimWrapper.style.display = '';
+            currentSimParent.appendChild(currentSimWrapper);
+            currentSimWrapper = null;
+            currentSimParent = null;
+        }
+    }, 300);
+}
+</script>
 </body>
 </html>
