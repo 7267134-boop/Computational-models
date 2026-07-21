@@ -1,17 +1,17 @@
 // sim4_2_ntm_bfs_dfs.js
 // BFS vs DFS on NTM tree
 
-(function() {
+(function () {
     let cyNtm = null;
     let isRunning = false;
     let bfsTimeout = null;
     let dfsTimeout = null;
-    
+
     // NTM Tree Graph
     // Root -> L, R
     // L -> L1 -> L2 -> L3 ... (infinite)
     // R -> R1 -> R2 -> Accept
-    
+
     const nodes = [
         { data: { id: 'root', label: 'Start' } },
         { data: { id: 'L', label: '' } },
@@ -23,7 +23,7 @@
         { data: { id: 'L3', label: '...' } },
         { data: { id: 'Acc', label: 'Accept' }, classes: 'accept' }
     ];
-    
+
     const edges = [
         { data: { id: 'e1', source: 'root', target: 'L' } },
         { data: { id: 'e2', source: 'root', target: 'R' } },
@@ -36,11 +36,11 @@
     ];
 
     function initGraph() {
-        if(cyNtm) cyNtm.destroy();
-        
+        if (cyNtm) cyNtm.destroy();
+
         const container = document.getElementById('sim4-2-ntm-graph');
-        if(!container) return;
-        
+        if (!container) return;
+
         cyNtm = cytoscape({
             container: container,
             elements: { nodes: nodes, edges: edges },
@@ -127,39 +127,39 @@
         });
     }
 
-    window.sim4_2_ntm_init = function() {
-        if(bfsTimeout) clearTimeout(bfsTimeout);
-        if(dfsTimeout) clearTimeout(dfsTimeout);
-        
+    window.sim4_2_ntm_init = function () {
+        if (bfsTimeout) clearTimeout(bfsTimeout);
+        if (dfsTimeout) clearTimeout(dfsTimeout);
+
         isRunning = false;
         document.getElementById('sim4-2-btn-dfs').disabled = false;
         document.getElementById('sim4-2-btn-bfs').disabled = false;
         document.getElementById('sim4-2-ntm-status').innerHTML = '<span class="text-slate-400">מוכן. בחר אלגוריתם סימולציה.</span>';
-        
+
         initGraph();
     };
 
-    window.sim4_2_ntm_dfs = function() {
-        if(isRunning) return;
+    window.sim4_2_ntm_dfs = function () {
+        if (isRunning) return;
         isRunning = true;
         document.getElementById('sim4-2-btn-dfs').disabled = true;
         document.getElementById('sim4-2-btn-bfs').disabled = true;
-        
+
         cyNtm.elements().removeClass('active-dfs active-bfs');
         document.getElementById('sim4-2-ntm-status').innerHTML = '<span class="text-rose-400 font-bold animate-pulse">מחפש לעומק (DFS) במסלול השמאלי...</span>';
-        
+
         const path = ['root', 'e1', 'L', 'e3', 'L1', 'e5', 'L2', 'e7', 'L3'];
         let idx = 0;
-        
+
         function step() {
-            if(idx < path.length) {
+            if (idx < path.length) {
                 cyNtm.getElementById(path[idx]).addClass('active-dfs');
                 idx++;
                 dfsTimeout = setTimeout(step, 400);
             } else {
                 // Infinite loop crash
                 document.getElementById('sim4-2-ntm-status').innerHTML = '<span class="text-rose-500 font-bold drop-shadow-[0_0_8px_rgba(244,63,94,0.8)]">שגיאה: לולאה אינסופית! לעולם לא נגיע לענף הימני המקבל.</span>';
-                
+
                 // Flash the screen red
                 const container = document.getElementById('sim4-2-ntm-graph');
                 container.style.transition = 'background-color 0.2s';
@@ -172,15 +172,15 @@
         step();
     };
 
-    window.sim4_2_ntm_bfs = function() {
-        if(isRunning) return;
+    window.sim4_2_ntm_bfs = function () {
+        if (isRunning) return;
         isRunning = true;
         document.getElementById('sim4-2-btn-dfs').disabled = true;
         document.getElementById('sim4-2-btn-bfs').disabled = true;
-        
+
         cyNtm.elements().removeClass('active-dfs active-bfs');
         document.getElementById('sim4-2-ntm-status').innerHTML = '<span class="text-blue-400 font-bold animate-pulse">סורק לרוחב (BFS) רמה אחר רמה...</span>';
-        
+
         // Levels:
         // 0: root
         // 1: L, R
@@ -194,16 +194,16 @@
             ['e5', 'L2', 'e6', 'R2'],
             ['e7', 'L3', 'e8', 'Acc']
         ];
-        
+
         let levelIdx = 0;
-        
+
         function step() {
-            if(levelIdx < levels.length) {
+            if (levelIdx < levels.length) {
                 levels[levelIdx].forEach(id => {
                     cyNtm.getElementById(id).addClass('active-bfs');
                 });
-                
-                if(levelIdx === levels.length - 1) {
+
+                if (levelIdx === levels.length - 1) {
                     // Found Accept
                     setTimeout(() => {
                         document.getElementById('sim4-2-ntm-status').innerHTML = '<span class="text-emerald-400 font-bold drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]">הצלחה! מצב קבלה נמצא. ה-BFS עוקף ענפים אינסופיים.</span>';

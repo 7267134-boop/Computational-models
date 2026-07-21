@@ -1,14 +1,14 @@
 // sim4_1_state_machine.js
 // Turing Machine Simulator for 0^{2^n} with Synchronized State Graph
 
-(function() {
+(function () {
     let cyTm = null;
     let tape = [];
     let headPos = 0;
     let state = 'q1';
     let isRunning = false;
     let intervalId = null;
-    
+
     // The Turing Machine definition for 0^{2^n}
     const tmStates = [
         { data: { id: 'q1', label: 'q1\n(Start)' } },
@@ -19,24 +19,24 @@
         { data: { id: 'q_acc', label: 'q_accept' }, classes: 'accept' },
         { data: { id: 'q_rej', label: 'q_reject' }, classes: 'reject' }
     ];
-    
+
     const tmEdges = [
         { data: { id: 'e1', source: 'q1', target: 'q2', label: '0 → x, R' } },
         { data: { id: 'e2', source: 'q1', target: 'q_rej', label: '␣ → ␣, R' } },
         { data: { id: 'e3', source: 'q1', target: 'q1', label: 'x → x, R' } },
-        
+
         { data: { id: 'e4', source: 'q2', target: 'q2', label: 'x → x, R' } },
         { data: { id: 'e5', source: 'q2', target: 'q3', label: '0 → 0, R' } },
         { data: { id: 'e6', source: 'q2', target: 'q_acc', label: '␣ → ␣, R' } },
-        
+
         { data: { id: 'e7', source: 'q3', target: 'q3', label: 'x → x, R' } },
         { data: { id: 'e8', source: 'q3', target: 'q4', label: '0 → x, R' } },
         { data: { id: 'e9', source: 'q3', target: 'q5', label: '␣ → ␣, L' } },
-        
+
         { data: { id: 'e10', source: 'q4', target: 'q4', label: 'x → x, R' } },
         { data: { id: 'e11', source: 'q4', target: 'q3', label: '0 → 0, R' } },
         { data: { id: 'e12', source: 'q4', target: 'q_rej', label: '␣ → ␣, R' } },
-        
+
         { data: { id: 'e13', source: 'q5', target: 'q5', label: '0,x → L' } },
         { data: { id: 'e14', source: 'q5', target: 'q2', label: '␣ → ␣, R' } }
     ];
@@ -70,11 +70,11 @@
     };
 
     function initGraph() {
-        if(cyTm) cyTm.destroy();
-        
+        if (cyTm) cyTm.destroy();
+
         const container = document.getElementById('sim4-1-graph');
-        if(!container) return;
-        
+        if (!container) return;
+
         cyTm = cytoscape({
             container: container,
             elements: { nodes: tmStates, edges: tmEdges },
@@ -172,19 +172,19 @@
             userZoomingEnabled: false,
             userPanningEnabled: false
         });
-        
+
         updateGraphUI();
     }
-    
+
     function renderTape() {
         const container = document.getElementById('sim4-1-tape');
-        if(!container) return;
-        
+        if (!container) return;
+
         container.innerHTML = '';
-        
+
         const visibleStart = Math.max(0, headPos - 5);
         const visibleEnd = Math.max(tape.length, headPos + 5);
-        
+
         for (let i = visibleStart; i <= visibleEnd; i++) {
             const char = tape[i] || ' ';
             const div = document.createElement('div');
@@ -203,14 +203,14 @@
             div.style.margin = '0 0.2rem';
             div.style.borderRadius = '0.5rem';
             div.style.boxShadow = 'inset 0 2px 4px rgba(0,0,0,0.5)';
-            
+
             if (i === headPos) {
                 div.classList.add('ring-4', 'ring-yellow-400', 'ring-offset-2', 'ring-offset-slate-900');
                 div.style.backgroundColor = '#334155';
                 div.style.transform = 'scale(1.1)';
                 div.style.zIndex = '10';
             }
-            
+
             if (char === ' ') {
                 div.innerHTML = '<span class="text-slate-600">␣</span>';
             } else if (char === 'x') {
@@ -218,20 +218,20 @@
             } else {
                 div.innerHTML = char;
             }
-            
+
             container.appendChild(div);
         }
-        
+
         // Ensure scroll to center if needed
         container.scrollLeft = container.scrollWidth / 2 - container.clientWidth / 2;
     }
-    
+
     function updateConfigDisplay() {
         const display = document.getElementById('sim4-1-config');
-        if(!display) return;
-        
+        if (!display) return;
+
         let configStr = "";
-        for(let i = 0; i < tape.length || i <= headPos; i++) {
+        for (let i = 0; i < tape.length || i <= headPos; i++) {
             if (i === headPos) {
                 configStr += `<span class="text-yellow-400 font-bold mx-2 inline-block animate-pulse">${state}</span>`;
             }
@@ -241,87 +241,87 @@
         if (headPos >= tape.length) {
             configStr += `<span class="text-yellow-400 font-bold mx-2 inline-block animate-pulse">${state}</span><span class="text-slate-300 text-xl">␣</span>`;
         }
-        
+
         display.innerHTML = configStr;
     }
-    
+
     function updateGraphUI() {
-        if(!cyTm) return;
+        if (!cyTm) return;
         cyTm.nodes().removeClass('active');
         cyTm.edges().removeClass('active');
         cyTm.getElementById(state).addClass('active');
     }
-    
+
     function animateEdge(edgeId, callback) {
-        if(!cyTm || !edgeId) {
-            if(callback) callback();
+        if (!cyTm || !edgeId) {
+            if (callback) callback();
             return;
         }
-        
+
         const edge = cyTm.getElementById(edgeId);
-        if(edge.length > 0) {
+        if (edge.length > 0) {
             edge.addClass('active');
             setTimeout(() => {
                 edge.removeClass('active');
-                if(callback) callback();
+                if (callback) callback();
             }, 600);
         } else {
-            if(callback) callback();
+            if (callback) callback();
         }
     }
 
-    window.sim4_1_init = function() {
+    window.sim4_1_init = function () {
         const inputStr = document.getElementById('sim4-1-input').value || '0000';
         tape = inputStr.split('');
         tape.push(' ', ' ', ' ');
         headPos = 0;
         state = 'q1';
         isRunning = false;
-        if(intervalId) clearInterval(intervalId);
-        
+        if (intervalId) clearInterval(intervalId);
+
         document.getElementById('sim4-1-status').innerText = 'מוכן לפעולה';
         document.getElementById('sim4-1-status').className = 'text-white font-bold bg-slate-700 px-3 py-1 rounded-full text-sm shadow-inner';
-        
+
         document.getElementById('sim4-1-btn-step').disabled = false;
         document.getElementById('sim4-1-btn-run').disabled = false;
-        
+
         initGraph();
         renderTape();
         updateConfigDisplay();
     };
 
-    window.sim4_1_step = function() {
+    window.sim4_1_step = function () {
         if (state === 'q_acc' || state === 'q_rej') return;
-        
+
         const char = tape[headPos] || ' ';
         const trans = transitionLogic[state] && transitionLogic[state][char];
-        
+
         if (!trans) {
             state = 'q_rej';
             updateUIState();
             return;
         }
-        
+
         animateEdge(trans.edge, () => {
             tape[headPos] = trans.write;
             state = trans.nextState;
             headPos += trans.move;
-            
+
             if (headPos >= tape.length) {
                 tape.push(' ', ' ', ' ');
             } else if (headPos < 0) {
                 headPos = 0;
             }
-            
+
             updateUIState();
         });
     };
-    
+
     function updateUIState() {
         renderTape();
         updateConfigDisplay();
         updateGraphUI();
-        
+
         const statusEl = document.getElementById('sim4-1-status');
         if (state === 'q_acc') {
             statusEl.innerText = 'המילה התקבלה!';
@@ -336,17 +336,17 @@
             statusEl.className = 'text-white font-bold bg-blue-600 px-3 py-1 rounded-full text-sm shadow-[0_0_10px_rgba(37,99,235,0.5)]';
         }
     }
-    
+
     function disableButtons() {
         document.getElementById('sim4-1-btn-step').disabled = true;
         document.getElementById('sim4-1-btn-run').disabled = true;
-        if(intervalId) {
+        if (intervalId) {
             clearInterval(intervalId);
             isRunning = false;
         }
     }
 
-    window.sim4_1_run = function() {
+    window.sim4_1_run = function () {
         if (isRunning) {
             clearInterval(intervalId);
             isRunning = false;
@@ -361,8 +361,8 @@
                 } else {
                     window.sim4_1_step();
                 }
-            }, 800); 
+            }, 800);
         }
     };
-    
+
 })();

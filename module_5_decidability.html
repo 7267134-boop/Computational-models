@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 
 <html dir="rtl" lang="he">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>מודול 5: כריעות, זיהוי וגבולות החישוב - למידה מעמיקה</title>
-<!-- Google Fonts Heebo -->
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>מודול 5: כריעות, זיהוי וגבולות החישוב - למידה מעמיקה</title>
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -27,48 +29,125 @@
             }
         }
     </script>
-<!-- MathJax for rendering math symbols -->
-<script>
+    <!-- MathJax for rendering math symbols -->
+    <script>
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
-<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-<style>
+    <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
         body {
             background-color: #f4f7fb;
             background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
             background-size: 32px 32px;
         }
 
-        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
-        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
-
-        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
-
-        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
-        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
-
-        .concept-box {
-            background: #ffffff; padding: 2rem; border-radius: 1rem;
-            margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-            border-right: 4px solid #3b82f6; line-height: 1.8;
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
         }
 
-        .theory-box {
-            background: #f8fafc; border: 1px solid #e2e8f0;
-            padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border-radius: 0.5rem;
+            color: #1e293b;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .nav-btn.active-nav {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 800;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            border-right: 4px solid #3b82f6;
+        }
+
+        .concept-box {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-right: 4px solid #3b82f6;
             line-height: 1.8;
         }
 
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .theory-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
 
-        aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
-        .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .sidebar-collapsed aside {
+            width: 0 !important;
+            min-width: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         #sidebar-toggle-btn {
             position: fixed;
             top: 50%;
@@ -83,7 +162,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
             transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
             border: 1px solid #334155;
             border-right: none;
@@ -113,20 +192,99 @@
         }
 
         /* Simulator Styles */
-        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }
-        .diag-cell { transition: all 0.5s ease; cursor: pointer; border: 1px solid #cbd5e1; display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; font-weight: bold; }
-        .diag-highlight { background-color: #fef08a !important; color: #b45309 !important; border-color: #f59e0b !important; transform: scale(1.1); z-index: 10; border-radius: 0.25rem;}
-        .diag-flipped { background-color: #fca5a5 !important; color: #7f1d1d !important; border-color: #ef4444 !important; transform: scale(1.1) rotate(180deg); }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .diag-cell {
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .diag-highlight {
+            background-color: #fef08a !important;
+            color: #b45309 !important;
+            border-color: #f59e0b !important;
+            transform: scale(1.1);
+            z-index: 10;
+            border-radius: 0.25rem;
+        }
+
+        .diag-flipped {
+            background-color: #fca5a5 !important;
+            color: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            transform: scale(1.1) rotate(180deg);
+        }
 
         /* Modals */
-        .q-option { display: block; width: 100%; text-align: right; padding: 1rem; margin-bottom: 0.75rem; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; font-weight: 500; color: #334155; }
-        .q-option:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
-        .q-option.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
-        .q-option.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-        .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
-        .show-correct { display: block; background: #d1fae5; color: #065f46; }
-        .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
-    #sidebar-toggle-btn {
+        .hidden-sim {
+            display: none !important;
+        }
+
+        .q-option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .q-option:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: translateY(-1px);
+        }
+
+        .q-option.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .q-option.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .q-feedback {
+            display: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .show-correct {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .show-incorrect {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        #sidebar-toggle-btn {
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
@@ -140,7 +298,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
             transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
             border: 1px solid #64748b;
             border-right: none;
@@ -167,366 +325,625 @@
 
         #sidebar-toggle-icon {
             transition: transform 0.3s ease;
-        }\n</style>
-<script src="theme-manager.js"></script>
+        }
+
+        \n
+    </style>
+    <script src="theme-manager.js"></script>
+    <style>
+        .hidden-sim {
+            display: none !important;
+        }
+    </style>
 </head>
+
 <body class="flex h-screen overflow-hidden text-slate-800">
-<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
-<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-</svg>
-</button>
-<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
-<!-- Notebook Box -->
-<div class="p-4 bg-slate-100 border-b border-slate-300">
-<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
-<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 5: כריעות</strong>
-<span class="text-[0.8rem] leading-tight block">נחקור בעיות שאי אפשר לפתור באמצעות מחשב, כמו בעיית העצירה (Halting Problem), ונוכיח ששפות מסוימות אינן כריעות ואף אינן ניתנות לקבלה (RE).</span>
-</div>
-<!-- Back to Main Menu Strip -->
-<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
-<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>חזרה לתפריט ראשי</span>
-<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
-<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
-</svg>
-</div>
-</a>
-</div>
-<!-- Main Navigation Items -->
-<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
-<div class="space-y-1">
-<div class="nav-group-title">חלק 5: כריעות וגבולות החישוב</div>
-<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-5-1" onclick="showTab('module-5-1')" style="border: 0 !important; border-radius: 0 !important;">
-<span>✅ 5.1 בעיות כריעות באוטומטים</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('5_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('5_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('5_1')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
-<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-5-2" onclick="showTab('module-5-2')" style="border: 0 !important; border-radius: 0 !important;">
-<span>🌳 5.2 כריעות בשפות CFG</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('5_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('5_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('5_2')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
-<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-5-3" onclick="showTab('module-5-3')" style="border: 0 !important; border-radius: 0 !important;">
-<span>📉 5.3 שיטת האלכסון ובעיית העצירה</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('5_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('5_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('5_3')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
-<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-5-4" onclick="showTab('module-5-4')" style="border: 0 !important; border-radius: 0 !important;">
-<span>☯️ 5.4 שפות משלימות (co-RE)</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('5_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('5_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('5_4')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
-</div>
-</div>
-<!-- Bottom Strips -->
-<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
-<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_4_turing.html">
-<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>ליחידה הקודמת</span>
-</a>
-<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_6_reductions.html">
-<span>ליחידה הבאה</span>
-<svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</a>
-</div></aside>
-<main class="flex-1 overflow-y-auto relative">
-<div class="max-w-5xl mx-auto p-12 pb-32">
-<!-- ==============================
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+        </svg>
+    </button>
+    <aside
+        class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+        <!-- Notebook Box -->
+        <div class="p-4 bg-slate-100 border-b border-slate-300">
+            <div
+                class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+                <strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 5: כריעות</strong>
+                <span class="text-[0.8rem] leading-tight block">נחקור בעיות שאי אפשר לפתור באמצעות מחשב, כמו בעיית
+                    העצירה (Halting Problem), ונוכיח ששפות מסוימות אינן כריעות ואף אינן ניתנות לקבלה (RE).</span>
+            </div>
+            <!-- Back to Main Menu Strip -->
+            <a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="index.html">
+                <svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform"
+                    fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+                <span>חזרה לתפריט ראשי</span>
+                <div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+        <!-- Main Navigation Items -->
+        <div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+            <div class="space-y-1">
+                <div class="nav-group-title">חלק 5: כריעות וגבולות החישוב</div>
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white">
+                    <button
+                        class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-module-5-1" onclick="showTab('module-5-1')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>✅ 5.1 בעיות כריעות באוטומטים</span>
+                    </button>
+                    <div class="w-px bg-slate-200 shrink-0"></div>
+                    <div class="flex flex-col w-12 shrink-0"><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200"
+                            onclick="openModal('5_1')" title="תרגול שאלות"><span
+                                class="font-bold text-xl">?</span></button><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors"
+                            onclick="openToolboxModal('5_1')" title="ארגז כלים"><span
+                                class="font-bold text-xl">🛠️</span></button></div>
+                </div>
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-module-5-2" onclick="showTab('module-5-2')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>🌳 5.2 כריעות בשפות CFG</span>
+                    </button>
+                    <div class="w-px bg-slate-200 shrink-0"></div>
+                    <div class="flex flex-col w-12 shrink-0"><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200"
+                            onclick="openModal('5_2')" title="תרגול שאלות"><span
+                                class="font-bold text-xl">?</span></button><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors"
+                            onclick="openToolboxModal('5_2')" title="ארגז כלים"><span
+                                class="font-bold text-xl">🛠️</span></button></div>
+                </div>
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-module-5-3" onclick="showTab('module-5-3')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>📉 5.3 שיטת האלכסון ובעיית העצירה</span>
+                    </button>
+                    <div class="w-px bg-slate-200 shrink-0"></div>
+                    <div class="flex flex-col w-12 shrink-0"><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200"
+                            onclick="openModal('5_3')" title="תרגול שאלות"><span
+                                class="font-bold text-xl">?</span></button><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors"
+                            onclick="openToolboxModal('5_3')" title="ארגז כלים"><span
+                                class="font-bold text-xl">🛠️</span></button></div>
+                </div>
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-module-5-4" onclick="showTab('module-5-4')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>☯️ 5.4 שפות משלימות (co-RE)</span>
+                    </button>
+                    <div class="w-px bg-slate-200 shrink-0"></div>
+                    <div class="flex flex-col w-12 shrink-0"><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200"
+                            onclick="openModal('5_4')" title="תרגול שאלות"><span
+                                class="font-bold text-xl">?</span></button><button
+                            class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors"
+                            onclick="openToolboxModal('5_4')" title="ארגז כלים"><span
+                                class="font-bold text-xl">🛠️</span></button></div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Strips -->
+        <div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+            <a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="module_4_turing.html">
+                <svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform"
+                    fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+                <span>ליחידה הקודמת</span>
+            </a>
+            <a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="module_6_reductions.html">
+                <span>ליחידה הבאה</span>
+                <svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform"
+                    fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+            </a>
+        </div>
+    </aside>
+    <main class="flex-1 overflow-y-auto relative">
+        <div class="max-w-5xl mx-auto p-12 pb-32">
+            <!-- ==============================
                  TAB 5.1: Automata Decidability
                  ============================== -->
-<div class="tab-content active" id="module-5-1">
-<header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.1</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">בעיות כריעות באוטומטים</h2>
-</header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">מתי אנחנו תמיד נעצור?</h3>
-<p class="mb-4">בפרק הקודם הגדרנו את ההבדל בין מכונת טיורינג שרק "מזהה" שפה (ועלולה לרוץ לנצח על קלט שגוי) לבין "מכריע" (Decider) שתמיד עוצרת לכל קלט אפשרי. כעת אנו רוצים לחקור לאילו בעיות אלגוריתמיות במדעי המחשב קיים מכריע.</p>
-<p class="mb-4">נתחיל מהמודלים הפשוטים ביותר – אוטומטים סופיים דטרמיניסטיים (DFA). מתברר שלבעיות רבות הנוגעות ל-DFA יש אלגוריתם הכרעה ודאי שעוצר תמיד.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg">
-<h4 class="font-bold text-blue-900 mb-1">בעיית הקבלה ($A_{DFA}$)</h4>
-<p class="text-sm text-blue-800">האם האוטומט $B$ מקבל את המחרוזת $w$? כריעה! פשוט נסמלץ את ריצת האוטומט על הקלט. מכיוון שהקלט סופי ואוטומט סופי מתקדם אות בכל צעד, הסימולציה מובטחת לעצור.</p>
-</div>
-<div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-l-lg">
-<h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{DFA}$)</h4>
-<p class="text-sm text-teal-800">האם השפה של האוטומט ריקה ($L(A)=\emptyset$)? כריעה! הופכים את הבעיה לחיפוש גרפים (BFS) – האם קיים מסלול מהמצב ההתחלתי למצב מקבל כלשהו. אם אין מסלול, השפה ריקה.</p>
-</div>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-l-lg col-span-1 md:col-span-2">
-<h4 class="font-bold text-indigo-900 mb-1">בעיית השקילות ($EQ_{DFA}$)</h4>
-<p class="text-sm text-indigo-800 mb-2">האם שני אוטומטים מסכימים בדיוק על אותן מילים? כריעה!</p>
-<p class="text-sm text-indigo-700 bg-white/50 p-2 rounded font-mono text-left" dir="ltr">
+            <div class="tab-content active" id="module-5-1">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
+                        5.1</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">בעיות כריעות באוטומטים</h2>
+                </header>
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מתי אנחנו תמיד נעצור?</h3>
+                    <p class="mb-4">בפרק הקודם הגדרנו את ההבדל בין מכונת טיורינג שרק "מזהה" שפה (ועלולה לרוץ לנצח על קלט
+                        שגוי) לבין "מכריע" (Decider) שתמיד עוצרת לכל קלט אפשרי. כעת אנו רוצים לחקור לאילו בעיות
+                        אלגוריתמיות במדעי המחשב קיים מכריע.</p>
+                    <p class="mb-4">נתחיל מהמודלים הפשוטים ביותר – אוטומטים סופיים דטרמיניסטיים (DFA). מתברר שלבעיות
+                        רבות הנוגעות ל-DFA יש אלגוריתם הכרעה ודאי שעוצר תמיד.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg relative">
+                            <button onclick="openSingleSim('sim-wrapper-5-1-2', 'מעבדה 5.1.2: כוח גס על מרחב סופי')"
+                                class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                                title="הפעל סימולציה: מעבדה 5.1.2: כוח גס על מרחב סופי">
+                                <span class="font-bold text-xl">🕹️</span>
+                            </button>
+                            <div id="sim-wrapper-5-1-2" class="hidden-sim"></div>
+                            <h4 class="font-bold text-blue-900 mb-1">בעיית הקבלה ($A_{DFA}$)</h4>
+                            <p class="text-sm text-blue-800">האם האוטומט $B$ מקבל את המחרוזת $w$? כריעה! פשוט נסמלץ את
+                                ריצת האוטומט על הקלט. מכיוון שהקלט סופי ואוטומט סופי מתקדם אות בכל צעד, הסימולציה מובטחת
+                                לעצור.</p>
+                        </div>
+                        <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-l-lg">
+                            <h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{DFA}$)</h4>
+                            <p class="text-sm text-teal-800">האם השפה של האוטומט ריקה ($L(A)=\emptyset$)? כריעה! הופכים
+                                את הבעיה לחיפוש גרפים (BFS) – האם קיים מסלול מהמצב ההתחלתי למצב מקבל כלשהו. אם אין
+                                מסלול, השפה ריקה.</p>
+                        </div>
+                        <div
+                            class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-l-lg col-span-1 md:col-span-2 relative">
+                            <button
+                                onclick="openSingleSim('sim-wrapper-5-1-1', 'מעבדה 5.1.1: מנוע ההפרש הסימטרי (EQ_DFA)')"
+                                class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                                title="הפעל סימולציה: מעבדה 5.1.1: מנוע ההפרש הסימטרי (EQ_DFA)">
+                                <span class="font-bold text-xl">🕹️</span>
+                            </button>
+                            <div id="sim-wrapper-5-1-1" class="hidden-sim"></div>
+                            <h4 class="font-bold text-indigo-900 mb-1">בעיית השקילות ($EQ_{DFA}$)</h4>
+                            <p class="text-sm text-indigo-800 mb-2">האם שני אוטומטים מסכימים בדיוק על אותן מילים? כריעה!
+                            </p>
+                            <p class="text-sm text-indigo-700 bg-white/50 p-2 rounded font-mono text-left" dir="ltr">
                                 L(C) = (L(A) ∩ L(B)^c) ∪ (L(A)^c ∩ L(B))
                             </p>
-<p class="text-sm text-indigo-800 mt-2">אנו בונים אוטומט חדש $C$ שמקבל בדיוק את ההפרש הסימטרי. שני האוטומטים שקולים אם ורק אם $L(C)$ ריקה. כבר הראינו קודם שניתן להכריע ריקנות, ולכן הבעיה כולה כריעה!</p>
-</div>
-</div>
-</div>
-<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_4_turing.html'">
-<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>הקודם</span>
-</button>
-<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-2')">
-<span>הבא</span>
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-<!-- ==============================
+                            <p class="text-sm text-indigo-800 mt-2">אנו בונים אוטומט חדש $C$ שמקבל בדיוק את ההפרש
+                                הסימטרי. שני האוטומטים שקולים אם ורק אם $L(C)$ ריקה. כבר הראינו קודם שניתן להכריע
+                                ריקנות, ולכן הבעיה כולה כריעה!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button
+                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="window.location.href='module_4_turing.html'">
+                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button
+                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-2')">
+                        <span>הבא</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- ==============================
                  TAB 5.2: CFG Decidability
                  ============================== -->
-<div class="tab-content" id="module-5-2">
-<header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.2</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">כריעות בשפות חסרות הקשר (CFG)</h2>
-</header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">האתגר עם מחסנית ודקדוקים</h3>
-<p class="mb-4">בעוד שב-DFA קל לוודא עצירה, באוטומט מחסנית הדבר טריקי יותר – ייתכנו תנועות מעבר ללא קריאת קלט (אפסילון מעברים) שעלולות לייצר לולאות אינסופיות של PUSH ו-POP בתוך המחסנית.</p>
-<p class="mb-4">כדי להכריע את בעיית הקבלה של דקדוק ($A_{CFG}$), אנו עוברים דרך כלי מתמטי אלגנטי שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>.</p>
-<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-<span class="text-xl mr-2">💡</span>
-<strong class="text-amber-800">איך מכריעים $A_{CFG}$? (קלאסיקה של ממ"ן)</strong>
-<p class="text-amber-900 mt-2">אנו יודעים שאם דקדוק מומר ל-CNF, כל גזירה של מחרוזת באורך $n$ דורשת <b>בדיוק $2n - 1$ צעדים</b>. האלגוריתם המכריע פשוט ממיר את הדקדוק ל-CNF, ואז עובר (באופן שיטתי וסופי) על כל גזירה אפשרית בעלת אורך מוגבל זה. אין כאן סכנה של לולאות אינסופיות! ולכן הבעיה תמיד עוצרת וכריעה.</p>
-</div>
-<div class="bg-teal-50 border border-teal-200 p-4 rounded-lg mt-4 shadow-sm">
-<h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{CFG}$)</h4>
-<p class="text-sm text-teal-800 mt-2">האם השפה שיוצר הדקדוק ריקה? כריעה! האלגוריתם פועל בצורה של סימון מלמטה-למעלה: תחילה מסמנים את כל המשתנים שגוזרים ישירות טרמינלים. לאחר מכן, מסמנים כל משתנה שגוזר שרשרת של משתנים שכבר סומנו. התהליך חוזר על עצמו עד שאין יותר מה לסמן (וזה לוקח מספר סופי של שלבים כי מספר המשתנים סופי). לבסוף, בודקים האם משתנה ההתחלה $S$ סומן. אם כן, השפה אינה ריקה; אם לא, היא ריקה.</p>
-</div>
-<div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm mt-6">
-<h4 class="font-bold text-lg text-rose-700 flex items-center gap-2 mb-2">
-<span>⚠️</span> בעיות בלתי כריעות ב-CFG
+            <div class="tab-content" id="module-5-2">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
+                        5.2</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">כריעות בשפות חסרות הקשר (CFG)</h2>
+                </header>
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האתגר עם מחסנית ודקדוקים</h3>
+                    <p class="mb-4">בעוד שב-DFA קל לוודא עצירה, באוטומט מחסנית הדבר טריקי יותר – ייתכנו תנועות מעבר ללא
+                        קריאת קלט (אפסילון מעברים) שעלולות לייצר לולאות אינסופיות של PUSH ו-POP בתוך המחסנית.</p>
+                    <p class="mb-4">כדי להכריע את בעיית הקבלה של דקדוק ($A_{CFG}$), אנו עוברים דרך כלי מתמטי אלגנטי
+                        שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>.</p>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm relative">
+                        <button onclick="openSingleSim('sim-wrapper-5-2-1', 'מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)')"
+                            class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                            title="הפעל סימולציה: מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                        <div id="sim-wrapper-5-2-1" class="hidden-sim"></div>
+                        <span class="text-xl mr-2">💡</span>
+                        <strong class="text-amber-800">איך מכריעים $A_{CFG}$? (קלאסיקה של ממ"ן)</strong>
+                        <p class="text-amber-900 mt-2">אנו יודעים שאם דקדוק מומר ל-CNF, כל גזירה של מחרוזת באורך $n$
+                            דורשת <b>בדיוק $2n - 1$ צעדים</b>. האלגוריתם המכריע פשוט ממיר את הדקדוק ל-CNF, ואז עובר
+                            (באופן שיטתי וסופי) על כל גזירה אפשרית בעלת אורך מוגבל זה. אין כאן סכנה של לולאות אינסופיות!
+                            ולכן הבעיה תמיד עוצרת וכריעה.</p>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 p-4 rounded-lg mt-4 shadow-sm relative">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-5-2-2', 'מעבדה 5.2.2: חלחול טרמינלים מלמטה למעלה (E_CFG)')"
+                            class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                            title="הפעל סימולציה: מעבדה 5.2.2: חלחול טרמינלים מלמטה למעלה (E_CFG)">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                        <div id="sim-wrapper-5-2-2" class="hidden-sim"></div>
+                        <h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{CFG}$)</h4>
+                        <p class="text-sm text-teal-800 mt-2">האם השפה שיוצר הדקדוק ריקה? כריעה! האלגוריתם פועל בצורה של
+                            סימון מלמטה-למעלה: תחילה מסמנים את כל המשתנים שגוזרים ישירות טרמינלים. לאחר מכן, מסמנים כל
+                            משתנה שגוזר שרשרת של משתנים שכבר סומנו. התהליך חוזר על עצמו עד שאין יותר מה לסמן (וזה לוקח
+                            מספר סופי של שלבים כי מספר המשתנים סופי). לבסוף, בודקים האם משתנה ההתחלה $S$ סומן. אם כן,
+                            השפה אינה ריקה; אם לא, היא ריקה.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm mt-6 relative">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-5-2-3', 'מעבדה 5.2.3: כישלון השקילות (EQ_CFG) - מחסנית יחידה')"
+                            class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                            title="הפעל סימולציה: מעבדה 5.2.3: כישלון השקילות (EQ_CFG) - מחסנית יחידה">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                        <div id="sim-wrapper-5-2-3" class="hidden-sim"></div>
+                        <h4 class="font-bold text-lg text-rose-700 flex items-center gap-2 mb-2">
+                            <span>⚠️</span> בעיות בלתי כריעות ב-CFG
                         </h4>
-<p class="text-slate-700">בניגוד ל-DFA, ברגע שאנו מגיעים לדקדוקים, <b>בעיית השקילות ($EQ_{CFG}$) אינה כריעה!</b>. זאת מכיוון שמשפחת השפות חסרות הקשר אינה סגורה תחת חיתוך ומשלים, ולכן טריק ההפרש הסימטרי (שהשתמשנו בו ב-DFA) כבר לא עובד. בפרק הבא נלמד איך להוכיח שהבעיות האלו באמת בלתי אפשריות לפתרון על ידי מחשב.</p>
-</div>
-</div>
-<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-1')">
-<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>הקודם</span>
-</button>
-<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-3')">
-<span>הבא</span>
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-<!-- ==============================
+                        <p class="text-slate-700">בניגוד ל-DFA, ברגע שאנו מגיעים לדקדוקים, <b>בעיית השקילות ($EQ_{CFG}$)
+                                אינה כריעה!</b>. זאת מכיוון שמשפחת השפות חסרות הקשר אינה סגורה תחת חיתוך ומשלים, ולכן
+                            טריק ההפרש הסימטרי (שהשתמשנו בו ב-DFA) כבר לא עובד. בפרק הבא נלמד איך להוכיח שהבעיות האלו
+                            באמת בלתי אפשריות לפתרון על ידי מחשב.</p>
+                    </div>
+                </div>
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button
+                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-1')">
+                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button
+                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-3')">
+                        <span>הבא</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- ==============================
                  TAB 5.3: Diagonalization & Halting
                  ============================== -->
-<div class="tab-content" id="module-5-3">
-<header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.3</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">שיטת האלכסון ובעיית העצירה</h2>
-</header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">האם יש דברים שאי אפשר לחשב?</h3>
-<p class="mb-4">המתמטיקאי גיאורג קנטור הוכיח שקיימים אינסופים "גדולים יותר" מאינסופים אחרים. הוא עשה זאת באמצעות <b>שיטת האלכסון</b>, שבה הוא הראה שקבוצת המספרים הממשיים גדולה יותר מקבוצת הטבעיים, ולכן אי אפשר למנות אותם (Uncountable).</p>
-<p class="mb-4">במדעי המחשב, משמעות הדבר היא רעידת אדמה: קבוצת כל מכונות הטיורינג האפשריות היא קבוצה בת-מנייה (אפשר לקודד כל מכונה למחרוזת טקסט סופית). מנגד, קבוצת כל השפות האפשריות (קבוצת החזקה של כל המחרוזות) אינה בת-מנייה. המסקנה המיידית: <b>יש הרבה יותר שפות מאשר מחשבים בעולם!</b> ולכן, חייבות להיות שפות (בעיות) שאף מכונת טיורינג לא מסוגלת אפילו לזהות.</p>
-</div>
-<!-- Diagonalization Simulator -->
-<div class="theory-box relative overflow-hidden bg-slate-900 text-white border-none shadow-2xl p-8 rounded-2xl mb-8">
-<div class="absolute top-0 right-0 w-32 h-32 bg-rose-500 rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
-<h3 class="text-2xl font-bold text-white mb-2 relative z-10">סימולטור: טבלת האלכסון של קנטור / טיורינג</h3>
-<p class="text-slate-400 mb-6 relative z-10">בטבלה מוצגת התנהגות מכונות הטיורינג ($M_1, M_2...$) על כל קלט אפישרי ($w_1, w_2...$). לחץ על כפתור "הפעל אלכסון" כדי לראות כיצד טיורינג בנה מכונה $D$ שתמיד שונה מכל מכונה אחרת ברשימה, ולכן לא יכולה להיות ברשימה!</p>
-<div class="glass-panel p-6 rounded-xl relative z-10 mb-6 max-w-xl mx-auto overflow-x-auto">
-<table class="w-full text-center border-collapse">
-<thead>
-<tr>
-<th class="p-2 border border-slate-700 bg-slate-800 text-slate-300"></th>
-<th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_1$</th>
-<th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_2$</th>
-<th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_3$</th>
-<th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">$w_4$</th>
-</tr>
-</thead>
-<tbody class="font-mono text-lg bg-slate-50 text-slate-800" id="diag-table-body">
-<!-- JS Injected -->
-</tbody>
-</table>
-</div>
-<div class="flex justify-center gap-4">
-<button class="px-6 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-all transform hover:scale-105 font-bold shadow-lg shadow-rose-500/30" id="btn-diag" onclick="runDiagonalization()">1. חשוף אלכסון (ההתנהגות של M על עצמה)</button>
-<button class="px-6 py-3 rounded-lg bg-slate-600 text-slate-300 cursor-not-allowed transition-all font-bold opacity-50" disabled="" id="btn-flip" onclick="flipDiagonalization()">2. בנה מכונה הפוכה (D)</button>
-<button class="px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-all font-bold" id="btn-reset" onclick="resetDiagonalization()">אפס טבלה</button>
-</div>
-<div class="mt-6 text-center text-rose-300 font-bold hidden opacity-0 transition-opacity duration-500" id="diag-feedback">
-                        הידד! יצרנו התנהגות ששונה מכל שורה אחרת בטבלה. המכונה החדשה עושה בדיוק ההיפך ממה שכל מכונה אחרת עושה על הקלט של עצמה. זהו הבסיס לפרדוקס בעיית העצירה!
+            <div class="tab-content" id="module-5-3">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
+                        5.3</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">שיטת האלכסון ובעיית העצירה</h2>
+                </header>
+                <div class="concept-box relative">
+                    <button onclick="openSingleSim('sim-wrapper-5-3-3', 'סימולטור: טבלת האלכסון של קנטור / טיורינג')"
+                        class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                        title="הפעל סימולציה: טבלת האלכסון של קנטור / טיורינג">
+                        <span class="font-bold text-xl">🕹️</span>
+                    </button>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האם יש דברים שאי אפשר לחשב?</h3>
+                    <p class="mb-4">המתמטיקאי גיאורג קנטור הוכיח שקיימים אינסופים "גדולים יותר" מאינסופים אחרים. הוא עשה
+                        זאת באמצעות <b>שיטת האלכסון</b>, שבה הוא הראה שקבוצת המספרים הממשיים גדולה יותר מקבוצת הטבעיים,
+                        ולכן אי אפשר למנות אותם (Uncountable).</p>
+                    <p class="mb-4">במדעי המחשב, משמעות הדבר היא רעידת אדמה: קבוצת כל מכונות הטיורינג האפשריות היא קבוצה
+                        בת-מנייה (אפשר לקודד כל מכונה למחרוזת טקסט סופית). מנגד, קבוצת כל השפות האפשריות (קבוצת החזקה של
+                        כל המחרוזות) אינה בת-מנייה. המסקנה המיידית: <b>יש הרבה יותר שפות מאשר מחשבים בעולם!</b> ולכן,
+                        חייבות להיות שפות (בעיות) שאף מכונת טיורינג לא מסוגלת אפילו לזהות.</p>
+                </div>
+                <!-- Diagonalization Simulator -->
+                <div id="sim-wrapper-5-3-3" class="hidden-sim">
+                    <div
+                        class="theory-box relative overflow-hidden bg-slate-900 text-white border-none shadow-2xl p-8 rounded-2xl mb-8">
+                        <div
+                            class="absolute top-0 right-0 w-32 h-32 bg-rose-500 rounded-full blur-[80px] opacity-20 pointer-events-none">
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2 relative z-10">סימולטור: טבלת האלכסון של קנטור /
+                            טיורינג</h3>
+                        <p class="text-slate-400 mb-6 relative z-10">בטבלה מוצגת התנהגות מכונות הטיורינג ($M_1, M_2...$)
+                            על כל קלט אפישרי ($w_1, w_2...$). לחץ על כפתור "הפעל אלכסון" כדי לראות כיצד טיורינג בנה
+                            מכונה $D$ שתמיד שונה מכל מכונה אחרת ברשימה, ולכן לא יכולה להיות ברשימה!</p>
+                        <div class="glass-panel p-6 rounded-xl relative z-10 mb-6 max-w-xl mx-auto overflow-x-auto">
+                            <table class="w-full text-center border-collapse">
+                                <thead>
+                                    <tr>
+                                        <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300"></th>
+                                        <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">
+                                            $w_1$</th>
+                                        <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">
+                                            $w_2$</th>
+                                        <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">
+                                            $w_3$</th>
+                                        <th class="p-2 border border-slate-700 bg-slate-800 text-slate-300 font-mono">
+                                            $w_4$</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="font-mono text-lg bg-slate-50 text-slate-800" id="diag-table-body">
+                                    <!-- JS Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-center gap-4 flex-wrap">
+                            <button
+                                class="px-6 py-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition-all transform hover:scale-105 font-bold shadow-lg shadow-rose-500/30"
+                                id="btn-diag" onclick="runDiagonalization()">1. חשוף אלכסון (ההתנהגות של M על
+                                עצמה)</button>
+                            <button
+                                class="px-6 py-3 rounded-lg bg-slate-600 text-slate-300 cursor-not-allowed transition-all font-bold opacity-50"
+                                disabled="" id="btn-flip" onclick="flipDiagonalization()">2. בנה מכונה הפוכה
+                                (D)</button>
+                            <button
+                                class="px-4 py-3 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition-all font-bold"
+                                id="btn-reset" onclick="resetDiagonalization()">אפס טבלה</button>
+                        </div>
+                        <div class="mt-6 text-center text-rose-300 font-bold hidden opacity-0 transition-opacity duration-500"
+                            id="diag-feedback">
+                            הידד! יצרנו התנהגות ששונה מכל שורה אחרת בטבלה. המכונה החדשה עושה בדיוק ההיפך ממה שכל מכונה
+                            אחרת עושה על הקלט של עצמה. זהו הבסיס לפרדוקס בעיית העצירה!
+                        </div>
                     </div>
-</div>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-4">
-<h4 class="font-bold text-xl text-indigo-900 mb-3">בעיית העצירה ($A_{TM}$)</h4>
-<p class="text-indigo-800 mb-3">בעיית העצירה שואלת: <b>בהינתן קוד של מכונה $M$ וקלט $w$, האם $M$ תקבל את $w$?</b></p>
-<p class="text-indigo-800">
-                        באמצעות שיטת האלכסון, מניחים בשלילה שקיים מכריע לבעיה זו, וקוראים לו $H$. כעת, בונים מכונה פרדוקסלית $D$, שנעזרת ב-$H$.
-                        כאשר $D$ מקבלת קוד של מכונה $M$, היא שואלת את $H$ מה $M$ עושה על עצמה, ועושה <b>בדיוק את ההיפך!</b>
-                        ומה יקרה כשנריץ את $D$ על הקוד של עצמה? סתירה מוחלטת ("אני אקבל אם ורק אם אני אדחה"). הסתירה מוכיחה ש-$H$ פשוט אינו יכול להיות קיים. הבעיה בלתי כריעה!
+                </div>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-4 relative">
+                    <div class="absolute top-4 left-4 flex gap-2 z-10">
+                        <button onclick="openSingleSim('sim-wrapper-5-3-1', 'מעבדה 5.3.1: מעגל הפרדוקס (A_TM)')"
+                            class="w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110"
+                            title="הפעל סימולציה: מעבדה 5.3.1: מעגל הפרדוקס (A_TM)">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                        <button onclick="openSingleSim('sim-wrapper-5-3-2', 'מעבדה 5.3.2: שבירת הפרדוקס עם קלט שונה')"
+                            class="w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110"
+                            title="הפעל סימולציה: מעבדה 5.3.2: שבירת הפרדוקס עם קלט שונה">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                    </div>
+                    <div id="sim-wrapper-5-3-1" class="hidden-sim"></div>
+                    <div id="sim-wrapper-5-3-2" class="hidden-sim"></div>
+                    <h4 class="font-bold text-xl text-indigo-900 mb-3 mt-8">בעיית העצירה ($A_{TM}$)</h4>
+                    <p class="text-indigo-800 mb-3">בעיית העצירה שואלת: <b>בהינתן קוד של מכונה $M$ וקלט $w$, האם $M$
+                            תקבל את $w$?</b></p>
+                    <p class="text-indigo-800">
+                        באמצעות שיטת האלכסון, מניחים בשלילה שקיים מכריע לבעיה זו, וקוראים לו $H$. כעת, בונים מכונה
+                        פרדוקסלית $D$, שנעזרת ב-$H$.
+                        כאשר $D$ מקבלת קוד של מכונה $M$, היא שואלת את $H$ מה $M$ עושה על עצמה, ועושה <b>בדיוק את
+                            ההיפך!</b>
+                        ומה יקרה כשנריץ את $D$ על הקוד של עצמה? סתירה מוחלטת ("אני אקבל אם ורק אם אני אדחה"). הסתירה
+                        מוכיחה ש-$H$ פשוט אינו יכול להיות קיים. הבעיה בלתי כריעה!
                     </p>
-</div>
-<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-2')">
-<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>הקודם</span>
-</button>
-<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-4')">
-<span>הבא</span>
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-<!-- ==============================
+                </div>
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button
+                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-2')">
+                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button
+                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-4')">
+                        <span>הבא</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- ==============================
                  TAB 5.4: Complement Languages & co-RE
                  ============================== -->
-<div class="tab-content" id="module-5-4">
-<header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 5.4</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">שפות משלימות ($co\text{-}RE$)</h2>
-</header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">המשפט החשוב ביותר להוכחת "אפילו לא ניתן לזיהוי"</h3>
-<p class="mb-4">הבנו ש-$A_{TM}$ (בעיית הקבלה) אינה כריעה. יחד עם זאת, <b>היא כן ניתנת לזיהוי</b>. למה? כי אם מכונה פשוט תסמלץ ריצה (מכונת טיורינג אוניברסלית), ואם הקלט מקובל, הסימולציה מתישהו תעצור ותקבל.</p>
-<p class="mb-4">אבל מה לגבי השפה המשלימה, $\overline{A_{TM}}$? האם היא מזוהה?</p>
-<div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6">
-<span class="text-3xl font-black text-blue-700 tracking-wider">משפט מפתח 4.22</span>
-<p class="text-xl mt-4 font-mono dir-ltr">$A \text{ is decidable} \iff A \text{ is Turing-recognizable} \land \overline{A} \text{ is Turing-recognizable}$</p>
-</div>
-<p class="mb-4">אם השפה גם מזוהה וגם השלילה שלה מזוהה - פשוט נריץ את שתי המכונות במקביל (בשיטת Dovetailing, צעד פה צעד שם). בוודאות אחת מהן תעצור ותחזיר תשובה. ולכן השפה כריעה!</p>
-<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
-<span class="text-xl mr-2">💡</span>
-<strong class="text-amber-800">היישום במבחן לממ"ן 14:</strong>
-<p class="text-amber-900 mt-2">מכיוון שאנו יודעים ש-$A_{TM}$ ניתנת לזיהוי אך <b>לא</b> כריעה, נובע מיד ממשפט זה שהשפה המשלימה $\overline{A_{TM}}$ <b>אינה ניתנת לזיהוי כלל!</b> כל הוכחה שמבקשת מכם להוכיח ששפה אינה מזוהה-טיורינג, לרוב תדרוש מכם להראות שהמשלימה שלה אינה כריעה אך כן מזוהה, ולכן היא נדחית אל מחוץ למעגל הזיהוי.</p>
-</div>
-</div>
-<div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm">
-<h3 class="text-xl font-bold text-slate-800 mb-2">📋 טבלת סגירות אוניברסלית — כל משפחות השפות</h3>
-<p class="text-sm text-slate-600 mb-4">טבלה זו מרכזת את תכונות הסגירות של כל משפחות השפות שלמדנו. <b>✅</b> = סגורה, <b>❌</b> = לא סגורה.</p>
-<div class="overflow-x-auto">
-<table class="w-full text-sm text-center border-collapse">
-<thead>
-<tr class="bg-slate-200 text-slate-800">
-<th class="p-3 border border-slate-300 font-bold text-right">משפחה</th>
-<th class="p-3 border border-slate-300 font-bold">איחוד</th>
-<th class="p-3 border border-slate-300 font-bold">חיתוך</th>
-<th class="p-3 border border-slate-300 font-bold">משלים</th>
-<th class="p-3 border border-slate-300 font-bold">שרשור</th>
-<th class="p-3 border border-slate-300 font-bold">כוכב</th>
-</tr>
-</thead>
-<tbody>
-<tr class="bg-blue-50">
-<td class="p-2 border border-slate-300 font-bold text-right text-blue-800">Regular</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-</tr>
-<tr class="bg-violet-50">
-<td class="p-2 border border-slate-300 font-bold text-right text-violet-800">DCFL</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">❌</td>
-</tr>
-<tr class="bg-amber-50">
-<td class="p-2 border border-slate-300 font-bold text-right text-amber-800">CFL</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-</tr>
-<tr class="bg-emerald-50">
-<td class="p-2 border border-slate-300 font-bold text-right text-emerald-800">R (כריעות)</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-</tr>
-<tr class="bg-rose-50">
-<td class="p-2 border border-slate-300 font-bold text-right text-rose-800">RE</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">❌</td>
-<td class="p-2 border border-slate-300">✅</td>
-<td class="p-2 border border-slate-300">✅</td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="text-xs text-slate-500 mt-3"><b>הערה:</b> CFL סגורה לחיתוך עם שפות <i>רגולריות</i> (למרות שאינה סגורה לחיתוך כללי). DCFL סגורה לחיתוך עם שפות רגולריות.</p>
-</div>
-<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-5-3')">
-<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>הקודם</span>
-</button>
-<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_6_reductions.html'">
-<span>הבא</span>
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-<!-- Unified Toolbox -->
-</main>
-<!-- Modal for American Questions -->
-<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
-<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
-<!-- Modal Header -->
-<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
-<div>
-<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא</div>
-<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
-</div>
-<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-</svg>
-</button>
-</div>
-<!-- Modal Content (Scrollable) -->
-<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
-<div class="max-w-3xl mx-auto">
-<div class="flex items-center gap-4 mb-8">
-<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
-<div class="flex-1 flex gap-2" id="q-dots">
-<!-- Dots injected by JS -->
-</div>
-</div>
-<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content">
-<!-- Question and options injected by JS -->
-</div>
-</div>
-</div>
-<!-- Modal Footer -->
-<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
-<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
-<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
-</div>
-</div>
-</div>
-<!-- Scripts -->
-<script>
+            <div class="tab-content" id="module-5-4">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
+                        5.4</div>
+                    <h2 class="text-5xl font-black text-slate-800 mb-4">שפות משלימות ($co\text{-}RE$)</h2>
+                </header>
+                <div class="concept-box">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">המשפט החשוב ביותר להוכחת "אפילו לא ניתן לזיהוי"
+                    </h3>
+                    <p class="mb-4">הבנו ש-$A_{TM}$ (בעיית הקבלה) אינה כריעה. יחד עם זאת, <b>היא כן ניתנת לזיהוי</b>.
+                        למה? כי אם מכונה פשוט תסמלץ ריצה (מכונת טיורינג אוניברסלית), ואם הקלט מקובל, הסימולציה מתישהו
+                        תעצור ותקבל.</p>
+                    <p class="mb-4">אבל מה לגבי השפה המשלימה, $\overline{A_{TM}}$? האם היא מזוהה?</p>
+                    <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6 relative">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-5-4-1', 'מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)')"
+                            class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                            title="הפעל סימולציה: מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)">
+                            <span class="font-bold text-xl">🕹️</span>
+                        </button>
+                        <div id="sim-wrapper-5-4-1" class="hidden-sim"></div>
+                        <span class="text-3xl font-black text-blue-700 tracking-wider">משפט מפתח 4.22</span>
+                        <p class="text-xl mt-4 font-mono dir-ltr">$A \text{ is decidable} \iff A \text{ is
+                            Turing-recognizable} \land \overline{A} \text{ is Turing-recognizable}$</p>
+                    </div>
+                    <p class="mb-4">אם השפה גם מזוהה וגם השלילה שלה מזוהה - פשוט נריץ את שתי המכונות במקביל (בשיטת
+                        Dovetailing, צעד פה צעד שם). בוודאות אחת מהן תעצור ותחזיר תשובה. ולכן השפה כריעה!</p>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+                        <span class="text-xl mr-2">💡</span>
+                        <strong class="text-amber-800">היישום במבחן לממ"ן 14:</strong>
+                        <p class="text-amber-900 mt-2">מכיוון שאנו יודעים ש-$A_{TM}$ ניתנת לזיהוי אך <b>לא</b> כריעה,
+                            נובע מיד ממשפט זה שהשפה המשלימה $\overline{A_{TM}}$ <b>אינה ניתנת לזיהוי כלל!</b> כל הוכחה
+                            שמבקשת מכם להוכיח ששפה אינה מזוהה-טיורינג, לרוב תדרוש מכם להראות שהמשלימה שלה אינה כריעה אך
+                            כן מזוהה, ולכן היא נדחית אל מחוץ למעגל הזיהוי.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm relative">
+                    <button onclick="openSingleSim('sim-wrapper-5-4-2', 'מעבדה 5.4.2: פס הייצור של משפחות שפות')"
+                        class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                        title="הפעל סימולציה: מעבדה 5.4.2: פס הייצור של משפחות שפות">
+                        <span class="font-bold text-xl">🕹️</span>
+                    </button>
+                    <div id="sim-wrapper-5-4-2" class="hidden-sim"></div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">📋 טבלת סגירות אוניברסלית — כל משפחות השפות</h3>
+                    <p class="text-sm text-slate-600 mb-4">טבלה זו מרכזת את תכונות הסגירות של כל משפחות השפות שלמדנו.
+                        <b>✅</b> = סגורה, <b>❌</b> = לא סגורה.</p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-center border-collapse">
+                            <thead>
+                                <tr class="bg-slate-200 text-slate-800">
+                                    <th class="p-3 border border-slate-300 font-bold text-right">משפחה</th>
+                                    <th class="p-3 border border-slate-300 font-bold">איחוד</th>
+                                    <th class="p-3 border border-slate-300 font-bold">חיתוך</th>
+                                    <th class="p-3 border border-slate-300 font-bold">משלים</th>
+                                    <th class="p-3 border border-slate-300 font-bold">שרשור</th>
+                                    <th class="p-3 border border-slate-300 font-bold">כוכב</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-blue-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-right text-blue-800">Regular
+                                    </td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                </tr>
+                                <tr class="bg-violet-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-right text-violet-800">DCFL
+                                    </td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                </tr>
+                                <tr class="bg-amber-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-right text-amber-800">CFL</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                </tr>
+                                <tr class="bg-emerald-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-right text-emerald-800">R
+                                        (כריעות)</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                </tr>
+                                <tr class="bg-rose-50">
+                                    <td class="p-2 border border-slate-300 font-bold text-right text-rose-800">RE</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">❌</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                    <td class="p-2 border border-slate-300">✅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3"><b>הערה:</b> CFL סגורה לחיתוך עם שפות <i>רגולריות</i> (למרות
+                        שאינה סגורה לחיתוך כללי). DCFL סגורה לחיתוך עם שפות רגולריות.</p>
+                </div>
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button
+                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-5-3')">
+                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                    <button
+                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="window.location.href='module_6_reductions.html'">
+                        <span>הבא</span>
+                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Unified Toolbox -->
+    </main>
+    <!-- Modal for American Questions -->
+    <div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0"
+        id="questions-modal">
+        <div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300"
+            id="modal-container">
+            <!-- Modal Header -->
+            <div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+                <div>
+                    <div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">נושא
+                    </div>
+                    <h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+                </div>
+                <button
+                    class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors"
+                    onclick="closeModal()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Content (Scrollable) -->
+            <div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+                        <div class="flex-1 flex gap-2" id="q-dots">
+                            <!-- Dots injected by JS -->
+                        </div>
+                    </div>
+                    <div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content">
+                        <!-- Question and options injected by JS -->
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+                <button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors"
+                    id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+                <button
+                    class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm"
+                    id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script>
         // Tab Management
         function showTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => {
@@ -660,7 +1077,7 @@
             currentQuestionIndex = 0;
             const modal = document.getElementById('questions-modal');
             const container = document.getElementById('modal-container');
-            
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             void modal.offsetWidth; // force reflow
@@ -673,7 +1090,7 @@
         function closeModal() {
             const modal = document.getElementById('questions-modal');
             const container = document.getElementById('modal-container');
-            
+
             modal.classList.add('opacity-0');
             container.classList.add('scale-95');
 
@@ -690,10 +1107,10 @@
             document.getElementById('modal-subtitle').innerText = data.subtitle;
 
             document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
-            
+
             const dotsContainer = document.getElementById('q-dots');
             dotsContainer.innerHTML = '';
-            for(let i = 0; i < data.questions.length; i++) {
+            for (let i = 0; i < data.questions.length; i++) {
                 const dot = document.createElement('div');
                 dot.className = `w-2 h-2 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-300'}`;
                 dotsContainer.appendChild(dot);
@@ -701,9 +1118,9 @@
 
             const qData = data.questions[currentQuestionIndex];
             const content = document.getElementById('q-content');
-            
+
             let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${qData.q}</h3><div class="space-y-3" id="options-container">`;
-            
+
             if (qData.type === 'deep_dive') {
                 html += `<button class="w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-3 px-4 rounded-xl transition-colors border border-indigo-200 shadow-sm flex justify-center items-center gap-2" onclick="showDeepDiveAnswer()"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> הצג הסבר מעמיק</button>`;
             } else {
@@ -715,7 +1132,7 @@
                 });
             }
             html += `</div><div id="q-feedback" class="q-feedback"></div>`;
-            
+
             content.innerHTML = html;
 
             document.getElementById('btn-modal-prev').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
@@ -730,7 +1147,7 @@
                 nextBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-blue-700');
             }
 
-            if(window.MathJax) {
+            if (window.MathJax) {
                 MathJax.typesetPromise([content]).catch(e => console.log(e));
             }
         }
@@ -742,7 +1159,7 @@
             const clickedBtn = document.getElementById('opt-' + selectedIndex);
             let specificFeedback = qData.exps[selectedIndex];
 
-            if(isCorrect) {
+            if (isCorrect) {
                 clickedBtn.classList.remove('incorrect');
                 clickedBtn.classList.add('correct');
                 feedbackEl.className = 'q-feedback show-correct';
@@ -753,8 +1170,8 @@
                 feedbackEl.className = 'q-feedback show-incorrect';
                 feedbackEl.innerHTML = `<strong>שגוי:</strong> ${specificFeedback}`;
             }
-            
-            if(window.MathJax) {
+
+            if (window.MathJax) {
                 MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
             }
         }
@@ -766,14 +1183,14 @@
             isQuestionAnswered = true;
             feedbackEl.className = 'q-feedback show-correct';
             feedbackEl.innerHTML = `<strong class="text-indigo-800 flex items-center gap-2 mb-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>הסבר העומק:</strong>${qData.exp}`;
-            if(window.MathJax) {
+            if (window.MathJax) {
                 MathJax.typesetPromise([feedbackEl]).catch(e => console.log(e));
             }
         }
 
         function nextQuestion() {
             const data = questionsData[currentSectionId];
-            if(currentQuestionIndex < data.questions.length - 1) {
+            if (currentQuestionIndex < data.questions.length - 1) {
                 currentQuestionIndex++;
                 renderQuestion();
             } else {
@@ -782,7 +1199,7 @@
         }
 
         function prevQuestion() {
-            if(currentQuestionIndex > 0) {
+            if (currentQuestionIndex > 0) {
                 currentQuestionIndex--;
                 renderQuestion();
             }
@@ -797,7 +1214,7 @@
             ['M3', 'Reject', 'Reject', 'Reject', 'Accept'],
             ['M4', 'Accept', 'Reject', 'Accept', 'Accept']
         ];
-        
+
         function renderDiagTable() {
             const body = document.getElementById('diag-table-body');
             body.innerHTML = '';
@@ -807,36 +1224,36 @@
                 th.className = 'p-2 border border-slate-300 bg-slate-100 font-bold';
                 th.innerText = row[0];
                 tr.appendChild(th);
-                
-                for(let cIdx=1; cIdx<=4; cIdx++) {
+
+                for (let cIdx = 1; cIdx <= 4; cIdx++) {
                     let td = document.createElement('td');
                     td.className = 'p-2 border border-slate-300 relative';
-                    
+
                     let span = document.createElement('span');
                     span.className = 'diag-cell rounded';
-                    span.id = `cell-${rIdx}-${cIdx-1}`;
+                    span.id = `cell-${rIdx}-${cIdx - 1}`;
                     span.innerText = row[cIdx] === 'Accept' ? 'A' : 'R';
-                    
-                    if(row[cIdx] === 'Accept') {
+
+                    if (row[cIdx] === 'Accept') {
                         span.classList.add('text-emerald-700', 'bg-emerald-50');
                     } else {
                         span.classList.add('text-rose-700', 'bg-rose-50');
                     }
-                    
+
                     td.appendChild(span);
                     tr.appendChild(td);
                 }
                 body.appendChild(tr);
             });
         }
-        
+
         function runDiagonalization() {
             // highlight diagonal elements
-            for(let i=0; i<4; i++) {
+            for (let i = 0; i < 4; i++) {
                 setTimeout(() => {
                     const cell = document.getElementById(`cell-${i}-${i}`);
                     cell.classList.add('diag-highlight');
-                    if(i===3) {
+                    if (i === 3) {
                         document.getElementById('btn-flip').disabled = false;
                         document.getElementById('btn-flip').classList.remove('cursor-not-allowed', 'opacity-50');
                         document.getElementById('btn-flip').classList.add('bg-indigo-600', 'hover:bg-indigo-500', 'text-white');
@@ -844,19 +1261,19 @@
                 }, i * 400);
             }
         }
-        
+
         function flipDiagonalization() {
-            for(let i=0; i<4; i++) {
+            for (let i = 0; i < 4; i++) {
                 setTimeout(() => {
                     const cell = document.getElementById(`cell-${i}-${i}`);
                     cell.classList.remove('diag-highlight');
                     cell.classList.add('diag-flipped');
-                    
+
                     // flip text
-                    if(cell.innerText === 'A') cell.innerText = 'R';
+                    if (cell.innerText === 'A') cell.innerText = 'R';
                     else cell.innerText = 'A';
-                    
-                    if(i===3) {
+
+                    if (i === 3) {
                         const feedback = document.getElementById('diag-feedback');
                         feedback.classList.remove('hidden');
                         setTimeout(() => {
@@ -866,12 +1283,12 @@
                 }, i * 400);
             }
         }
-        
+
         function resetDiagonalization() {
             renderDiagTable();
             document.getElementById('btn-flip').disabled = true;
             document.getElementById('btn-flip').className = "px-6 py-3 rounded-lg bg-slate-600 text-slate-300 cursor-not-allowed transition-all font-bold opacity-50";
-            
+
             const feedback = document.getElementById('diag-feedback');
             feedback.classList.add('opacity-0');
             setTimeout(() => {
@@ -884,8 +1301,8 @@
             renderDiagTable();
         });
     </script>
-<script src="questions_module_5.js"></script>
-<script>
+    <script src="questions_module_5.js"></script>
+    <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_5']) {
                 const modData = window.COURSE_QUESTIONS['module_5'];
@@ -894,7 +1311,7 @@
                     if (key.startsWith('module-5-')) {
                         targetKey = '5_' + key.split('-')[2];
                     }
-                    
+
                     if (!questionsData[targetKey]) {
                         questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
                     }
@@ -924,86 +1341,120 @@
             }
         });
     </script>
-<script>
+    <script>
         function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
     </script>
-<!-- Toolbox Modal -->
-<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="toolbox-modal">
-<div class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
-<!-- Modal Header -->
-<div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
-<div class="flex items-center gap-4">
-<div class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🛠️</div>
-<div>
-<h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
-<p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
-</div>
-</div>
-<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeToolboxModal()">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<!-- Modal Body -->
-<div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
-<div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
-</div>
-</div>
-</div><div class="hidden" id="toolbox-data-container">
-<div id="toolbox-data-5_1">
-<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שפות כריעות באוטומטים עם אורך מוגבל</h4>
-<p class="mb-4 text-slate-700">במבחנים ובמטלות, נפוץ מאוד לבקש להוכיח כריעות של שפות שמערבות DFA והגבלות על אורך המילים. לדוגמה: שפת כל ה-DFA-ים שמקבלים "את כל המילים שאורכן קטן או שווה ל-$n$". הנה הכלל הפשוט ביותר לפתרון בעיות אלו:</p>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-<h4 class="font-bold text-indigo-800 mb-2">טריק הסימולציה המוגבלת (Brute Force)</h4>
-<p class="text-sm text-indigo-900 mb-2">כאשר התכונה הנדרשת מה-DFA מוגבלת לאורך כלשהו $n$ נתון מראש (למשל, מועבר כפרמטר בקלט $ \langle A, n \rangle $), אין צורך באלגוריתמים מסובכים על גרפים. מספיק להבין שקבוצת כל המילים מעל אלפבית סופי $\Sigma$ שאורכן עד $n$ היא <b>קבוצה סופית</b>.</p>
-<ul class="list-disc list-inside space-y-2 mt-2 text-sm text-indigo-900">
-<li><b>איך בונים מכריע?</b> מתארים מכונת טיורינג $M$ שמייצרת באופן סדרתי (למשל סדר מילוני) את כל המחרוזות ב-$\Sigma^*$ שאורכן $\le n$.</li>
-<li>עבור כל מחרוזת שיוצרה, $M$ מסמלצת את ריצת ה-DFA על המחרוזת הזו (פעולה שכמובן מסתיימת לאחר מספר צעדים שווה לאורך המחרוזת).</li>
-<li>אם ה-DFA לא מתנהג כמצופה (למשל אמור לקבל ודוחה, או ההיפך) - המכריע עוצר ודוחה מיד!</li>
-<li>אם הלולאה סיימה לבדוק את <b>כל</b> המילים האפשריות (שהן סופיות במספרן), המכריע עוצר ומקבל. מובטח עצירה תמיד, ולכן זוהי שפה כריעה.</li>
-</ul>
-</div>
-</div>
-</div>
-<div id="toolbox-data-5_3">
-<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-<h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שינויים בשיטת האלכסון</h4>
-<p class="mb-4 text-slate-700">שאלות רבות בוחנות את ההבנה שלכם את משפט 4.11 (אי כריעות של $A_{TM}$). לרוב הן עושות זאת על ידי שינוי האופן שבו המכונה $D$ קוראת למכריע המדומה $H$.</p>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
-<h4 class="font-bold text-indigo-800 mb-2">טריק 1: שינוי הקלט ל-$H$ </h4>
-<p class="text-sm text-indigo-900 mb-2">נניח ש-$D$ מריצה את $H$ על קלט מוזר במקום $\langle M, \langle M \rangle \rangle$. למשל: $\langle M, \langle M \rangle^R \rangle$ (המחרוזת ההפוכה). האם ההוכחה עדיין עובדת?</p>
-<ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
-<li>כדי שההוכחה תעבוד, אנו <b>חייבים</b> שכשנריץ את $D(\langle D \rangle)$, המכונה $D$ תשאל את $H$ את השאלה המדויקת הבאה: "האם המכונה $D$ עוצרת/מקבלת את הקלט $\langle D \rangle$?".</li>
-<li>אם $D$ הופכת את המחרוזת השנייה, היא שואלת את $H$: "האם $M$ מקבלת את $\langle M \rangle^R$?".</li>
-<li>נציב במקום $M$ את $D$ בעצמה. $D$ תשאל את $H$: "האם $D$ מקבלת את $\langle D \rangle^R$?".</li>
-<li><b>הבעיה:</b> אם $D$ שואלת את $H$ מה היא עצמה תעשה על קלט <b>אחר</b> ($\langle D \rangle^R$), אין כאן שום פרדוקס! אם התשובה היא כן, אז $D$ דוחה את $\langle D \rangle$. אבל זה לא סותר את זה ש-$D$ מקבלת את $\langle D \rangle^R$. כדי שייווצר פרדוקס, הרישא והסיפא חייבים להיות בדיוק על אותו קלט. לכן ההוכחה <b>נופלת</b>.</li>
-</ul>
-</div>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-<h4 class="font-bold text-indigo-800 mb-2">טריק 2: הוכחת אי-כריעות ישירות באמצעות האלכסון </h4>
-<p class="text-sm text-indigo-900 mb-2">אם מבקשים מכם להוכיח ששפה אינה כריעה <b>ללא</b> רדוקציה אלא באמצעות שיטת האלכסון (למשל, לשפה $SELF-HALT$), הנה המתכון:</p>
-<ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
-<li>מניחים בשלילה שהשפה כריעה, ולכן קיים מכריע $H$ עבורה. (למשל, $H$ מקבלת $\langle M \rangle$ אם $M$ עוצרת על $\langle M \rangle$, ודוחה אחרת).</li>
-<li>בונים מכונה חדשה $D$. $D$ מקבלת קלט $\langle M \rangle$, ומריצה את $H$ על $\langle M \rangle$.</li>
-<li>אם $H$ קיבלה, $D$ נכנסת ללולאה אינסופית. אם $H$ דחתה, $D$ עוצרת. (הופכים את התוצאות ביחס ל<b>תכונה הנבדקת</b> - אם התכונה היא "עוצרת", $D$ עושה את ההיפך ולא תעצור!).</li>
-<li>מריצים את $D$ על $\langle D \rangle$. שואלים: מה קורה במצב כזה?</li>
-<li>מגיעים מיד לסתירה: $D$ עוצרת על $\langle D \rangle$ $\iff$ $H$ דוחה את $\langle D \rangle$ $\iff$ $D$ לא עוצרת על $\langle D \rangle$. הסתירה מוכיחה ש-$H$ לא קיים, ולכן השפה לא כריעה.</li>
-</ol>
-</div>
-</div>
-</div>
-</div>
-<script>
-                function openToolboxModal(sectionId) {
-                    const modal = document.getElementById('toolbox-modal');
-                    const container = modal.querySelector('.bg-white');
-                    const contentArea = document.getElementById('toolbox-modal-content');
-                    const dataDiv = document.getElementById('toolbox-data-' + sectionId);
-                    
-                    if (dataDiv && dataDiv.innerHTML.trim() !== '') {
-                        contentArea.innerHTML = dataDiv.innerHTML;
-                    } else {
-                        contentArea.innerHTML = `
+    <!-- Toolbox Modal -->
+    <div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0 pointer-events-none"
+        id="toolbox-modal" style="display: none;">
+        <div
+            class="bg-white w-[95vw] md:w-[85vw] h-[90vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">
+                        🛠️</div>
+                    <div>
+                        <h2 class="text-3xl font-black text-slate-800 tracking-tight">ארגז כלים מרוכז למבחן</h2>
+                        <p class="text-slate-500 font-medium">ריכוז טריקים, פרקטיקות ושיטות עבודה</p>
+                    </div>
+                </div>
+                <button
+                    class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer"
+                    onclick="closeToolboxModal()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-y-auto p-8 bg-slate-50/50 dark-scroll relative">
+                <div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
+            </div>
+        </div>
+    </div>
+    <div class="hidden" id="toolbox-data-container">
+        <div id="toolbox-data-5_1">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שפות כריעות באוטומטים עם אורך
+                    מוגבל</h4>
+                <p class="mb-4 text-slate-700">במבחנים ובמטלות, נפוץ מאוד לבקש להוכיח כריעות של שפות שמערבות DFA והגבלות
+                    על אורך המילים. לדוגמה: שפת כל ה-DFA-ים שמקבלים "את כל המילים שאורכן קטן או שווה ל-$n$". הנה הכלל
+                    הפשוט ביותר לפתרון בעיות אלו:</p>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                    <h4 class="font-bold text-indigo-800 mb-2">טריק הסימולציה המוגבלת (Brute Force)</h4>
+                    <p class="text-sm text-indigo-900 mb-2">כאשר התכונה הנדרשת מה-DFA מוגבלת לאורך כלשהו $n$ נתון מראש
+                        (למשל, מועבר כפרמטר בקלט $ \langle A, n \rangle $), אין צורך באלגוריתמים מסובכים על גרפים. מספיק
+                        להבין שקבוצת כל המילים מעל אלפבית סופי $\Sigma$ שאורכן עד $n$ היא <b>קבוצה סופית</b>.</p>
+                    <ul class="list-disc list-inside space-y-2 mt-2 text-sm text-indigo-900">
+                        <li><b>איך בונים מכריע?</b> מתארים מכונת טיורינג $M$ שמייצרת באופן סדרתי (למשל סדר מילוני) את כל
+                            המחרוזות ב-$\Sigma^*$ שאורכן $\le n$.</li>
+                        <li>עבור כל מחרוזת שיוצרה, $M$ מסמלצת את ריצת ה-DFA על המחרוזת הזו (פעולה שכמובן מסתיימת לאחר
+                            מספר צעדים שווה לאורך המחרוזת).</li>
+                        <li>אם ה-DFA לא מתנהג כמצופה (למשל אמור לקבל ודוחה, או ההיפך) - המכריע עוצר ודוחה מיד!</li>
+                        <li>אם הלולאה סיימה לבדוק את <b>כל</b> המילים האפשריות (שהן סופיות במספרן), המכריע עוצר ומקבל.
+                            מובטח עצירה תמיד, ולכן זוהי שפה כריעה.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="toolbox-data-5_3">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">שינויים בשיטת האלכסון</h4>
+                <p class="mb-4 text-slate-700">שאלות רבות בוחנות את ההבנה שלכם את משפט 4.11 (אי כריעות של $A_{TM}$).
+                    לרוב הן עושות זאת על ידי שינוי האופן שבו המכונה $D$ קוראת למכריע המדומה $H$.</p>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mb-4">
+                    <h4 class="font-bold text-indigo-800 mb-2">טריק 1: שינוי הקלט ל-$H$ </h4>
+                    <p class="text-sm text-indigo-900 mb-2">נניח ש-$D$ מריצה את $H$ על קלט מוזר במקום $\langle M,
+                        \langle M \rangle \rangle$. למשל: $\langle M, \langle M \rangle^R \rangle$ (המחרוזת ההפוכה). האם
+                        ההוכחה עדיין עובדת?</p>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                        <li>כדי שההוכחה תעבוד, אנו <b>חייבים</b> שכשנריץ את $D(\langle D \rangle)$, המכונה $D$ תשאל את
+                            $H$ את השאלה המדויקת הבאה: "האם המכונה $D$ עוצרת/מקבלת את הקלט $\langle D \rangle$?".</li>
+                        <li>אם $D$ הופכת את המחרוזת השנייה, היא שואלת את $H$: "האם $M$ מקבלת את $\langle M \rangle^R$?".
+                        </li>
+                        <li>נציב במקום $M$ את $D$ בעצמה. $D$ תשאל את $H$: "האם $D$ מקבלת את $\langle D \rangle^R$?".
+                        </li>
+                        <li><b>הבעיה:</b> אם $D$ שואלת את $H$ מה היא עצמה תעשה על קלט <b>אחר</b> ($\langle D
+                            \rangle^R$), אין כאן שום פרדוקס! אם התשובה היא כן, אז $D$ דוחה את $\langle D \rangle$. אבל
+                            זה לא סותר את זה ש-$D$ מקבלת את $\langle D \rangle^R$. כדי שייווצר פרדוקס, הרישא והסיפא
+                            חייבים להיות בדיוק על אותו קלט. לכן ההוכחה <b>נופלת</b>.</li>
+                    </ul>
+                </div>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
+                    <h4 class="font-bold text-indigo-800 mb-2">טריק 2: הוכחת אי-כריעות ישירות באמצעות האלכסון </h4>
+                    <p class="text-sm text-indigo-900 mb-2">אם מבקשים מכם להוכיח ששפה אינה כריעה <b>ללא</b> רדוקציה אלא
+                        באמצעות שיטת האלכסון (למשל, לשפה $SELF-HALT$), הנה המתכון:</p>
+                    <ol class="list-decimal list-inside space-y-2 text-sm text-indigo-900">
+                        <li>מניחים בשלילה שהשפה כריעה, ולכן קיים מכריע $H$ עבורה. (למשל, $H$ מקבלת $\langle M \rangle$
+                            אם $M$ עוצרת על $\langle M \rangle$, ודוחה אחרת).</li>
+                        <li>בונים מכונה חדשה $D$. $D$ מקבלת קלט $\langle M \rangle$, ומריצה את $H$ על $\langle M
+                            \rangle$.</li>
+                        <li>אם $H$ קיבלה, $D$ נכנסת ללולאה אינסופית. אם $H$ דחתה, $D$ עוצרת. (הופכים את התוצאות ביחס
+                            ל<b>תכונה הנבדקת</b> - אם התכונה היא "עוצרת", $D$ עושה את ההיפך ולא תעצור!).</li>
+                        <li>מריצים את $D$ על $\langle D \rangle$. שואלים: מה קורה במצב כזה?</li>
+                        <li>מגיעים מיד לסתירה: $D$ עוצרת על $\langle D \rangle$ $\iff$ $H$ דוחה את $\langle D \rangle$
+                            $\iff$ $D$ לא עוצרת על $\langle D \rangle$. הסתירה מוכיחה ש-$H$ לא קיים, ולכן השפה לא כריעה.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function openToolboxModal(sectionId) {
+            const modal = document.getElementById('toolbox-modal');
+            const container = modal.querySelector('.bg-white');
+            const contentArea = document.getElementById('toolbox-modal-content');
+            const dataDiv = document.getElementById('toolbox-data-' + sectionId);
+
+            if (dataDiv && dataDiv.innerHTML.trim() !== '') {
+                contentArea.innerHTML = dataDiv.innerHTML;
+            } else {
+                contentArea.innerHTML = `
                             <div class="flex flex-col items-center justify-center py-16 text-slate-400">
                                 <svg class="h-16 w-16 mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1012,87 +1463,175 @@
                                 <p class="text-sm mt-2">טריקים ופרקטיקות מופיעים ביחידות רלוונטיות בלבד.</p>
                             </div>
                         `;
+            }
+
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden');
+            modal.classList.remove('pointer-events-none');
+            modal.classList.add('pointer-events-auto');
+
+            // Trigger reflow
+            void modal.offsetWidth;
+
+            modal.classList.remove('opacity-0');
+            container.classList.remove('scale-95');
+            container.classList.add('scale-100');
+        }
+
+        function closeToolboxModal() {
+            const modal = document.getElementById('toolbox-modal');
+            const container = modal.querySelector('.bg-white');
+            modal.classList.add('opacity-0');
+            modal.classList.remove('pointer-events-auto');
+            modal.classList.add('pointer-events-none');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }, 300);
+        }
+    </script>
+    <!-- Single Simulation Modal -->
+    <div class="fixed inset-0 z-[200] bg-slate-900/90 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0 pointer-events-none"
+        id="single-sim-modal" style="display: none;">
+        <div class="bg-slate-100 w-[95vw] md:w-[90vw] max-h-[95vh] rounded-3xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-300"
+            id="single-sim-container">
+            <!-- Close Button -->
+            <button
+                class="absolute top-6 left-6 p-3 bg-white hover:bg-rose-50 hover:text-rose-600 rounded-full transition-colors z-[60] text-slate-500 shadow-md border border-slate-200 flex items-center justify-center cursor-pointer group"
+                onclick="closeSingleSim()">
+                <svg class="h-6 w-6 transform group-hover:rotate-90 transition-transform duration-300" fill="none"
+                    stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                    </path>
+                </svg>
+            </button>
+            <!-- Header -->
+            <div class="px-8 py-6 border-b border-slate-200 bg-white flex items-center gap-4 z-[50] shadow-sm shrink-0">
+                <div
+                    class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl shadow-inner border border-emerald-200">
+                    🕹️
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight" id="single-sim-title">סימולציה</h2>
+                    <div class="text-sm font-bold text-emerald-600 mt-1 flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        מצב אינטראקטיבי פעיל
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative">
+                <div class="max-w-5xl mx-auto" id="single-sim-content-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSimWrapper = null;
+
+        function openSingleSim(wrapperId, title) {
+            const modal = document.getElementById('single-sim-modal');
+            const container = document.getElementById('single-sim-container');
+            const titleEl = document.getElementById('single-sim-title');
+            const contentArea = document.getElementById('single-sim-content-area');
+
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+
+            if (currentSimWrapper && currentSimWrapper !== wrapper) {
+                if (currentSimWrapper._originalParent) {
+                    currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                }
+                currentSimWrapper.classList.add('hidden-sim');
+                currentSimWrapper.style.display = 'none';
+            }
+
+            if (!wrapper._originalParent) {
+                wrapper._originalParent = wrapper.parentNode;
+                wrapper._originalNextSibling = wrapper.nextSibling;
+            }
+
+            currentSimWrapper = wrapper;
+            if (titleEl) titleEl.innerText = title;
+
+            contentArea.appendChild(wrapper);
+            wrapper.classList.remove('hidden-sim');
+            wrapper.style.display = 'block';
+
+            modal.style.display = 'flex';
+            modal.classList.remove('hidden', 'pointer-events-none');
+            modal.classList.add('pointer-events-auto');
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+            }, 10);
+
+            setTimeout(() => {
+                wrapper.querySelectorAll('*').forEach(el => {
+                    if (el._cy) {
+                        try {
+                            el._cy.resize();
+                            el._cy.fit();
+                        } catch (e) { }
                     }
+                });
+                window.dispatchEvent(new Event('resize'));
+            }, 50);
 
-                    modal.classList.remove('hidden');
-                    modal.style.display = 'flex';
-                    
-                    // Trigger reflow
-                    void modal.offsetWidth;
-                    
-                    modal.classList.remove('opacity-0');
-                    container.classList.remove('scale-95');
-                    container.classList.add('scale-100');
+            setTimeout(() => {
+                wrapper.querySelectorAll('*').forEach(el => {
+                    if (el._cy) {
+                        try {
+                            el._cy.resize();
+                            el._cy.fit();
+                        } catch (e) { }
+                    }
+                });
+                window.dispatchEvent(new Event('resize'));
+            }, 320);
+        }
+
+        function closeSingleSim() {
+            const modal = document.getElementById('single-sim-modal');
+            const container = document.getElementById('single-sim-container');
+
+            modal.classList.add('opacity-0');
+            modal.classList.remove('pointer-events-auto');
+            modal.classList.add('pointer-events-none');
+            container.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+
+                if (currentSimWrapper) {
+                    if (currentSimWrapper._originalParent) {
+                        currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                    }
+                    currentSimWrapper.classList.add('hidden-sim');
+                    currentSimWrapper.style.display = 'none';
+                    currentSimWrapper = null;
                 }
+            }, 300);
+        }
+    </script>
 
-                function closeToolboxModal() {
-                    const modal = document.getElementById('toolbox-modal');
-                    const container = modal.querySelector('.bg-white');
-                    modal.classList.add('opacity-0');
-                    container.classList.remove('scale-100');
-                    container.classList.add('scale-95');
-                    
-                    setTimeout(() => {
-                        modal.classList.add('hidden');
-                        modal.style.display = 'none';
-                    }, 300);
-                }
-                </script>
-<!-- Simulations Modal -->
-<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="simulations-modal">
-<div class="bg-white w-[90vw] md:w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300" id="sim-modal-container">
-<button class="absolute top-4 left-4 p-2 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors z-20 text-slate-500 hover:text-slate-800 cursor-pointer" onclick="closeSimulationsModal()">
-<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-<!-- Modal Header -->
-<div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
-<div class="flex items-center gap-4">
-<div class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🧪</div>
-<div>
-<h2 class="text-2xl font-black text-slate-800 tracking-tight" id="sim-modal-title">מעבדת סימולציות אינטראקטיבית</h2>
-<div class="inline-block bg-slate-800 text-white px-3 py-1 mt-1 rounded-md text-sm font-bold shadow-sm" id="sim-modal-subtitle">פרק X</div>
-</div>
-</div>
-</div>
-<!-- Modal Body (Scrollable) -->
-<div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative" id="simulations-modal-body">
-<div class="text-center mt-20 text-slate-500">
-    <div class="text-6xl mb-4">🚧</div>
-    <h3 class="text-xl font-bold">בבנייה</h3>
-    <p>מעבדת הסימולציות לפרק זה תתווסף בקרוב.</p>
-</div>
-</div>
-</div>
-</div>
-
-<script>
-function openSimulationsModal(chapterKey) {
-    const modal = document.getElementById('simulations-modal');
-    const container = document.getElementById('sim-modal-container');
-    const subtitle = document.getElementById('sim-modal-subtitle');
-    
-    subtitle.innerText = "חלק " + chapterKey.replace('_', '.');
-    
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        container.classList.remove('scale-95');
-    }, 10);
-}
-
-function closeSimulationsModal() {
-    const modal = document.getElementById('simulations-modal');
-    const container = document.getElementById('sim-modal-container');
-    
-    modal.classList.add('opacity-0');
-    container.classList.add('scale-95');
-    
-    setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.style.display = 'none';
-    }, 300);
-}
-</script>
+    <script src="simulations/sim5_1_eq_dfa.js"></script>
+    <script src="simulations/sim5_1_brute_force.js"></script>
+    <script src="simulations/sim5_2_acfg.js"></script>
+    <script src="simulations/sim5_2_ecfg.js"></script>
+    <script src="simulations/sim5_2_eq_cfg.js"></script>
+    <script src="simulations/sim5_3_atm_paradox.js"></script>
+    <script src="simulations/sim5_3_break_diag.js"></script>
+    <script src="simulations/sim5_4_dovetailing.js"></script>
+    <script src="simulations/sim5_4_closure_factory.js"></script>
 </body>
+
 </html>

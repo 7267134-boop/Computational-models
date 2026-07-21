@@ -1,7 +1,7 @@
 // sim4_1_loop_trap.js
 // Decider vs Recognizer infinite loop split screen
 
-(function() {
+(function () {
     let cyDecider = null;
     let cyRecognizer = null;
     let stateDec = 'q0';
@@ -10,7 +10,7 @@
     let isRunning = false;
     let intervalId = null;
     let fastIntervalId = null;
-    
+
     // Decider Graph (Simple halting path)
     const decNodes = [
         { data: { id: 'q0', label: 'Start' } },
@@ -21,7 +21,7 @@
         { data: { id: 'e1', source: 'q0', target: 'q1', label: 'read 0' } },
         { data: { id: 'e2', source: 'q1', target: 'q_rej', label: 'invalid' } }
     ];
-    
+
     // Recognizer Graph (Infinite loop path)
     const recNodes = [
         { data: { id: 'q0', label: 'Start' } },
@@ -35,14 +35,14 @@
     ];
 
     function initGraphs() {
-        if(cyDecider) cyDecider.destroy();
-        if(cyRecognizer) cyRecognizer.destroy();
-        
+        if (cyDecider) cyDecider.destroy();
+        if (cyRecognizer) cyRecognizer.destroy();
+
         const decContainer = document.getElementById('sim4-1-decider-graph');
         const recContainer = document.getElementById('sim4-1-recognizer-graph');
-        
-        if(!decContainer || !recContainer) return;
-        
+
+        if (!decContainer || !recContainer) return;
+
         const commonStyle = [
             {
                 selector: 'node',
@@ -114,7 +114,7 @@
                 }
             }
         ];
-        
+
         cyDecider = cytoscape({
             container: decContainer,
             elements: { nodes: decNodes, edges: decEdges },
@@ -122,7 +122,7 @@
             layout: { name: 'grid', rows: 1 },
             userZoomingEnabled: false, userPanningEnabled: false
         });
-        
+
         cyRecognizer = cytoscape({
             container: recContainer,
             elements: { nodes: recNodes, edges: recEdges },
@@ -130,35 +130,35 @@
             layout: { name: 'circle' },
             userZoomingEnabled: false, userPanningEnabled: false
         });
-        
+
         cyDecider.getElementById('q0').addClass('active');
         cyRecognizer.getElementById('q0').addClass('active');
     }
 
-    window.sim4_1_loop_init = function() {
-        if(intervalId) clearInterval(intervalId);
-        if(fastIntervalId) clearInterval(fastIntervalId);
-        
+    window.sim4_1_loop_init = function () {
+        if (intervalId) clearInterval(intervalId);
+        if (fastIntervalId) clearInterval(fastIntervalId);
+
         stateDec = 'q0';
         stateRec = 'q0';
         stepCount = 0;
         isRunning = false;
-        
+
         document.getElementById('sim4-1-loop-step').innerText = '0';
         document.getElementById('sim4-1-decider-status').innerHTML = '<span class="text-slate-400">מוכן להרצה</span>';
         document.getElementById('sim4-1-rec-status').innerHTML = '<span class="text-slate-400">מוכן להרצה</span>';
-        
+
         document.getElementById('sim4-1-loop-btn-run').disabled = false;
         document.getElementById('sim4-1-loop-btn-rescue').disabled = true;
-        
+
         initGraphs();
     };
 
-    window.sim4_1_loop_run = function() {
-        if(isRunning) return;
+    window.sim4_1_loop_run = function () {
+        if (isRunning) return;
         isRunning = true;
         document.getElementById('sim4-1-loop-btn-run').disabled = true;
-        
+
         // Decider sequence
         setTimeout(() => {
             cyDecider.getElementById('q0').removeClass('active');
@@ -167,7 +167,7 @@
                 cyDecider.getElementById('e1').removeClass('active');
                 cyDecider.getElementById('q1').addClass('active');
                 stateDec = 'q1';
-                
+
                 setTimeout(() => {
                     cyDecider.getElementById('q1').removeClass('active');
                     cyDecider.getElementById('e2').addClass('active');
@@ -179,7 +179,7 @@
                 }, 1000);
             }, 500);
         }, 500);
-        
+
         // Recognizer sequence
         setTimeout(() => {
             cyRecognizer.getElementById('q0').removeClass('active');
@@ -191,14 +191,14 @@
                 stepCount++;
                 document.getElementById('sim4-1-loop-step').innerText = stepCount;
                 document.getElementById('sim4-1-rec-status').innerHTML = '<span class="text-yellow-400 font-bold animate-pulse">Running...</span>';
-                
+
                 // Enter infinite loop
                 intervalId = setInterval(() => {
-                    if(stateRec === 'q1') {
+                    if (stateRec === 'q1') {
                         cyRecognizer.getElementById('q1').removeClass('active');
                         cyRecognizer.getElementById('e2').addClass('active');
                         setTimeout(() => {
-                            if(cyRecognizer) {
+                            if (cyRecognizer) {
                                 cyRecognizer.getElementById('e2').removeClass('active');
                                 cyRecognizer.getElementById('q2').addClass('active');
                                 stateRec = 'q2';
@@ -208,7 +208,7 @@
                         cyRecognizer.getElementById('q2').removeClass('active');
                         cyRecognizer.getElementById('e3').addClass('active');
                         setTimeout(() => {
-                            if(cyRecognizer) {
+                            if (cyRecognizer) {
                                 cyRecognizer.getElementById('e3').removeClass('active');
                                 cyRecognizer.getElementById('q1').addClass('active');
                                 stateRec = 'q1';
@@ -216,27 +216,27 @@
                         }, 200);
                     }
                 }, 500);
-                
+
                 // Fast counter to show time passing
                 fastIntervalId = setInterval(() => {
                     stepCount += Math.floor(Math.random() * 50) + 10;
                     const el = document.getElementById('sim4-1-loop-step');
-                    if(el) el.innerText = stepCount.toLocaleString();
-                    
-                    if(stepCount > 5000) {
+                    if (el) el.innerText = stepCount.toLocaleString();
+
+                    if (stepCount > 5000) {
                         document.getElementById('sim4-1-loop-btn-rescue').disabled = false;
                     }
                 }, 100);
-                
+
             }, 500);
         }, 500);
     };
 
-    window.sim4_1_loop_rescue = function() {
+    window.sim4_1_loop_rescue = function () {
         const btn = document.getElementById('sim4-1-loop-btn-rescue');
         btn.innerText = "מנסה לחלץ...";
         btn.classList.replace('bg-emerald-600', 'bg-rose-600');
-        
+
         setTimeout(() => {
             btn.innerText = "שגיאה: אי אפשר לעצור!";
             btn.classList.add('animate-shake');
