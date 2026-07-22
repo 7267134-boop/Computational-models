@@ -962,8 +962,10 @@
             // Show Drawer
             drawer.classList.remove('drawer-closed');
             drawer.classList.add('drawer-open');
-            overlay.classList.remove('opacity-0', 'pointer-events-none');
-            overlay.classList.add('opacity-100', 'pointer-events-auto');
+            overlay.classList.remove('opacity-0');
+            overlay.classList.remove('pointer-events-none');
+            overlay.classList.add('opacity-100');
+            overlay.classList.add('pointer-events-auto');
         }
 
         function closeDrawer() {
@@ -973,8 +975,10 @@
 
             drawer.classList.remove('drawer-open');
             drawer.classList.add('drawer-closed');
-            overlay.classList.remove('opacity-100', 'pointer-events-auto');
-            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.remove('pointer-events-auto');
+            overlay.classList.add('opacity-0');
+            overlay.classList.add('pointer-events-none');
         }
 
         function enterUnit() {

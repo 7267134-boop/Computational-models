@@ -34,6 +34,8 @@
         MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
     </script>
     <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <!-- Cytoscape.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
     <style>
         body {
             background-color: #f4f7fb;
@@ -1763,8 +1765,14 @@
 
     <script>
         let currentSimWrapper = null;
+        let closeSimTimeout = null;
 
         function openSingleSim(wrapperId, title) {
+            if (closeSimTimeout) {
+                clearTimeout(closeSimTimeout);
+                closeSimTimeout = null;
+            }
+
             const modal = document.getElementById('single-sim-modal');
             const container = document.getElementById('single-sim-container');
             const titleEl = document.getElementById('single-sim-title');
@@ -1775,7 +1783,9 @@
 
             if (currentSimWrapper && currentSimWrapper !== wrapper) {
                 if (currentSimWrapper._originalParent) {
-                    currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                    try {
+                        currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                    } catch (e) { }
                 }
                 currentSimWrapper.classList.add('hidden-sim');
                 currentSimWrapper.style.display = 'none';
@@ -1794,7 +1804,8 @@
             wrapper.style.display = 'block';
 
             modal.style.display = 'flex';
-            modal.classList.remove('hidden', 'pointer-events-none');
+            modal.classList.remove('hidden');
+            modal.classList.remove('pointer-events-none');
             modal.classList.add('pointer-events-auto');
 
             setTimeout(() => {
@@ -1836,20 +1847,38 @@
             modal.classList.add('pointer-events-none');
             container.classList.add('scale-95');
 
-            setTimeout(() => {
+            const closingWrapper = currentSimWrapper;
+
+            if (closeSimTimeout) clearTimeout(closeSimTimeout);
+
+            closeSimTimeout = setTimeout(() => {
                 modal.classList.add('hidden');
                 modal.style.display = 'none';
 
-                if (currentSimWrapper) {
-                    if (currentSimWrapper._originalParent) {
-                        currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                if (closingWrapper) {
+                    if (closingWrapper._originalParent && closingWrapper.parentNode === document.getElementById('single-sim-content-area')) {
+                        try {
+                            closingWrapper._originalParent.insertBefore(closingWrapper, closingWrapper._originalNextSibling || null);
+                        } catch (e) { }
                     }
-                    currentSimWrapper.classList.add('hidden-sim');
-                    currentSimWrapper.style.display = 'none';
+                    closingWrapper.classList.add('hidden-sim');
+                    closingWrapper.style.display = 'none';
+                }
+                if (currentSimWrapper === closingWrapper) {
                     currentSimWrapper = null;
                 }
+                closeSimTimeout = null;
             }, 300);
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.hidden-sim').forEach(wrapper => {
+                if (!wrapper._originalParent) {
+                    wrapper._originalParent = wrapper.parentNode;
+                    wrapper._originalNextSibling = wrapper.nextSibling;
+                }
+            });
+        });
     </script>
 
 
