@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_1_brute_force() {
     const wrapperId = 'sim-wrapper-5-1-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -154,4 +154,4 @@
     }
 
     document.getElementById('btn-start-bf').onclick = startBruteForce;
-})();
+}

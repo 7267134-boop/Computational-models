@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_4_lba_graph() {
     const wrapperId = 'sim-wrapper-6-4-4';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -192,4 +192,4 @@
     }
 
     render();
-})();
+}

@@ -486,7 +486,7 @@
                         רבות הנוגעות ל-DFA יש אלגוריתם הכרעה ודאי שעוצר תמיד.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                         <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg relative">
-                            <button onclick="openSingleSim('sim-wrapper-5-1-2', 'מעבדה 5.1.2: כוח גס על מרחב סופי')"
+                            <button onclick="openSingleSim('sim-wrapper-5-1-2', 'מעבדה 5.1.2: כוח גס על מרחב סופי'); setTimeout(function(){ if(typeof initSim_sim5_1_brute_force === 'function') initSim_sim5_1_brute_force(); }, 100);"
                                 class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                                 title="הפעל סימולציה: מעבדה 5.1.2: כוח גס על מרחב סופי">
                                 <span class="font-bold text-xl">🕹️</span>
@@ -506,7 +506,7 @@
                         <div
                             class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-l-lg col-span-1 md:col-span-2 relative">
                             <button
-                                onclick="openSingleSim('sim-wrapper-5-1-1', 'מעבדה 5.1.1: מנוע ההפרש הסימטרי (EQ_DFA)')"
+                                onclick="openSingleSim('sim-wrapper-5-1-1', 'מעבדה 5.1.1: מנוע ההפרש הסימטרי (EQ_DFA)'); setTimeout(function(){ if(typeof initSim_sim5_1_eq_dfa === 'function') initSim_sim5_1_eq_dfa(); }, 100);"
                                 class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                                 title="הפעל סימולציה: מעבדה 5.1.1: מנוע ההפרש הסימטרי (EQ_DFA)">
                                 <span class="font-bold text-xl">🕹️</span>
@@ -564,7 +564,7 @@
                     <p class="mb-4">כדי להכריע את בעיית הקבלה של דקדוק ($A_{CFG}$), אנו עוברים דרך כלי מתמטי אלגנטי
                         שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>.</p>
                     <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm relative">
-                        <button onclick="openSingleSim('sim-wrapper-5-2-1', 'מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)')"
+                        <button onclick="openSingleSim('sim-wrapper-5-2-1', 'מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)'); setTimeout(function(){ if(typeof initSim_sim5_2_acfg === 'function') initSim_sim5_2_acfg(); }, 100);"
                             class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה: מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)">
                             <span class="font-bold text-xl">🕹️</span>
@@ -579,7 +579,7 @@
                     </div>
                     <div class="bg-teal-50 border border-teal-200 p-4 rounded-lg mt-4 shadow-sm relative">
                         <button
-                            onclick="openSingleSim('sim-wrapper-5-2-2', 'מעבדה 5.2.2: חלחול טרמינלים מלמטה למעלה (E_CFG)')"
+                            onclick="openSingleSim('sim-wrapper-5-2-2', 'מעבדה 5.2.2: חלחול טרמינלים מלמטה למעלה (E_CFG)'); setTimeout(function(){ if(typeof initSim_sim5_2_ecfg === 'function') initSim_sim5_2_ecfg(); }, 100);"
                             class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה: מעבדה 5.2.2: חלחול טרמינלים מלמטה למעלה (E_CFG)">
                             <span class="font-bold text-xl">🕹️</span>
@@ -594,7 +594,7 @@
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm mt-6 relative">
                         <button
-                            onclick="openSingleSim('sim-wrapper-5-2-3', 'מעבדה 5.2.3: כישלון השקילות (EQ_CFG) - מחסנית יחידה')"
+                            onclick="openSingleSim('sim-wrapper-5-2-3', 'מעבדה 5.2.3: כישלון השקילות (EQ_CFG) - מחסנית יחידה'); setTimeout(function(){ if(typeof initSim_sim5_2_eq_cfg === 'function') initSim_sim5_2_eq_cfg(); }, 100);"
                             class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה: מעבדה 5.2.3: כישלון השקילות (EQ_CFG) - מחסנית יחידה">
                             <span class="font-bold text-xl">🕹️</span>
@@ -711,12 +711,12 @@
                 </div>
                 <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-4 relative">
                     <div class="absolute top-4 left-4 flex gap-2 z-10">
-                        <button onclick="openSingleSim('sim-wrapper-5-3-1', 'מעבדה 5.3.1: מעגל הפרדוקס (A_TM)')"
+                        <button onclick="openSingleSim('sim-wrapper-5-3-1', 'מעבדה 5.3.1: מעגל הפרדוקס (A_TM)'); setTimeout(function(){ if(typeof initSim_sim5_3_atm_paradox === 'function') initSim_sim5_3_atm_paradox(); }, 100);"
                             class="w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110"
                             title="הפעל סימולציה: מעבדה 5.3.1: מעגל הפרדוקס (A_TM)">
                             <span class="font-bold text-xl">🕹️</span>
                         </button>
-                        <button onclick="openSingleSim('sim-wrapper-5-3-2', 'מעבדה 5.3.2: שבירת הפרדוקס עם קלט שונה')"
+                        <button onclick="openSingleSim('sim-wrapper-5-3-2', 'מעבדה 5.3.2: שבירת הפרדוקס עם קלט שונה'); setTimeout(function(){ if(typeof initSim_sim5_3_break_diag === 'function') initSim_sim5_3_break_diag(); }, 100);"
                             class="w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110"
                             title="הפעל סימולציה: מעבדה 5.3.2: שבירת הפרדוקס עם קלט שונה">
                             <span class="font-bold text-xl">🕹️</span>
@@ -778,7 +778,7 @@
                     <p class="mb-4">אבל מה לגבי השפה המשלימה, $\overline{A_{TM}}$? האם היא מזוהה?</p>
                     <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6 relative">
                         <button
-                            onclick="openSingleSim('sim-wrapper-5-4-1', 'מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)')"
+                            onclick="openSingleSim('sim-wrapper-5-4-1', 'מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)'); setTimeout(function(){ if(typeof initSim_sim5_4_dovetailing === 'function') initSim_sim5_4_dovetailing(); }, 100);"
                             class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה: מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)">
                             <span class="font-bold text-xl">🕹️</span>
@@ -800,7 +800,7 @@
                     </div>
                 </div>
                 <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm relative">
-                    <button onclick="openSingleSim('sim-wrapper-5-4-2', 'מעבדה 5.4.2: פס הייצור של משפחות שפות')"
+                    <button onclick="openSingleSim('sim-wrapper-5-4-2', 'מעבדה 5.4.2: פס הייצור של משפחות שפות'); setTimeout(function(){ if(typeof initSim_sim5_4_closure_factory === 'function') initSim_sim5_4_closure_factory(); }, 100);"
                         class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                         title="הפעל סימולציה: מעבדה 5.4.2: פס הייצור של משפחות שפות">
                         <span class="font-bold text-xl">🕹️</span>

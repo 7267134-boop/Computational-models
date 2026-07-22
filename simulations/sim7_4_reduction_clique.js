@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim7_4_reduction_clique() {
     const wrapperId = 'sim-wrapper-7-4';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -171,4 +171,4 @@
     }
 
     render();
-})();
+}

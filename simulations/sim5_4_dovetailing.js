@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_4_dovetailing() {
     const wrapperId = 'sim-wrapper-5-4-1';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -196,4 +196,4 @@
     });
     document.getElementById('btn-play-dove').addEventListener('click', toggleAuto);
     document.getElementById('btn-reset-dove').addEventListener('click', reset);
-})();
+}

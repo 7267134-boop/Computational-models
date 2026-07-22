@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_3_atm_paradox() {
     const wrapperId = 'sim-wrapper-5-3-1';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -174,4 +174,4 @@
     }
 
     document.getElementById('btn-run-d').addEventListener('click', runParadox);
-})();
+}

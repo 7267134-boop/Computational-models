@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_1_embedded_machine() {
     const wrapperId = 'sim-wrapper-6-1-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -277,4 +277,4 @@
     }
 
     render();
-})();
+}

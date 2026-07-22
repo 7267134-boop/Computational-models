@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim7_2_np_verifier() {
     const wrapperId = 'sim-wrapper-7-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -206,4 +206,4 @@
     }
 
     render();
-})();
+}

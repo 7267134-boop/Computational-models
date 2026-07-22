@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_2_acfg() {
     const wrapperId = 'sim-wrapper-5-2-1';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -268,4 +268,4 @@
     }
 
     loadCytoscape(initGraph);
-})();
+}

@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_3_mpcp_interleaving() {
     const wrapperId = 'sim-wrapper-6-3-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -283,4 +283,4 @@
     }
 
     render();
-})();
+}

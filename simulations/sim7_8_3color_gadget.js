@@ -3,7 +3,7 @@ function initSim7_8() {
     if (!wrapper) return;
 
     wrapper.innerHTML = `
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col h-full font-sans">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col min-h-[600px] h-full font-sans">
             <div class="bg-slate-800 p-4 text-white flex justify-between items-center z-10">
                 <div>
                     <h3 class="text-xl font-bold flex items-center gap-2">
@@ -11,7 +11,7 @@ function initSim7_8() {
                         פאזל הרדוקציה: ארכיטקטורת הגאדג'ט ב-3COLOR
                     </h3>
                     <p class="text-slate-300 text-sm mt-1">
-                        זהו תת-הגרף (Gadget) המייצג פסוקית $(x \vee y \vee z)$. נסו לצבוע אותו!
+                        זהו תת-הגרף (Gadget) המייצג פסוקית $(x \\vee y \\vee z)$. נסו לצבוע אותו!
                     </p>
                 </div>
                 <div class="flex items-center gap-3">
@@ -176,6 +176,7 @@ function initSim7_8() {
         userPanningEnabled: false,
         boxSelectionEnabled: false
     });
+    cyContainer._cy = cy;
 
     cy.on('tap', 'node', function(evt){
         const node = evt.target;
@@ -192,6 +193,7 @@ function initSim7_8() {
             let nextIdx = (order.indexOf(currentType) + 1) % order.length;
             node.data('cType', order[nextIdx]);
         }
+        node.style('background-color', COLOR_MAP[node.data('cType')]);
         
         checkConflicts();
     });
@@ -244,13 +246,22 @@ function initSim7_8() {
             if (n.data('fixed')) return;
             if (n.data('isLiteral')) n.data('cType', 'T');
             else n.data('cType', 'U');
+            n.style('background-color', COLOR_MAP[n.data('cType')]);
         });
         checkConflicts();
         statusDiv.classList.add('hidden');
     });
 
-    // Fit on load
-    setTimeout(() => {
-        cy.fit(cy.elements(), 30);
-    }, 100);
+    if (window.MathJax) {
+        MathJax.typesetPromise([wrapper]).catch(() => {});
+    }
+
+    // Fit on load and resize
+    const ro = new ResizeObserver(() => {
+        if (cyContainer.clientWidth > 0) {
+            cy.resize();
+            cy.fit(cy.elements(), 30);
+        }
+    });
+    ro.observe(cyContainer);
 }

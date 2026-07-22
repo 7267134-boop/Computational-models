@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim7_3_sat_circuit() {
     const wrapperId = 'sim-wrapper-7-3';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -130,4 +130,4 @@
     }
 
     render();
-})();
+}

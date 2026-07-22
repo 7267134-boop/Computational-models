@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_4_closure_factory() {
     const wrapperId = 'sim-wrapper-5-4-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -229,4 +229,4 @@
     }
 
     document.getElementById('btn-run-cf').addEventListener('click', runFactory);
-})();
+}

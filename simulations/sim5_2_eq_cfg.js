@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_2_eq_cfg() {
     const wrapperId = 'sim-wrapper-5-2-3';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -193,4 +193,4 @@
     }
 
     document.getElementById('btn-run-eqcfg').addEventListener('click', runSimulation);
-})();
+}

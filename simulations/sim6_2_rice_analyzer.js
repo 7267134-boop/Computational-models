@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_2_rice_analyzer() {
     const wrapperId = 'sim-wrapper-6-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -265,4 +265,4 @@
     }
 
     render();
-})();
+}

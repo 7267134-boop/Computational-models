@@ -3,7 +3,7 @@ function initSim7_9() {
     if (!wrapper) return;
 
     wrapper.innerHTML = `
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col h-full font-sans">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col min-h-[600px] h-full font-sans">
             <div class="bg-slate-800 p-4 text-white flex justify-between items-center z-10">
                 <div>
                     <h3 class="text-xl font-bold flex items-center gap-2">
@@ -142,6 +142,7 @@ function initSim7_9() {
                 userZoomingEnabled: false,
                 userPanningEnabled: true
             });
+            cyContainerRegular._cy = cyRegular;
         }
         if (!cyCommitted) {
             cyCommitted = cytoscape({
@@ -152,6 +153,7 @@ function initSim7_9() {
                 userZoomingEnabled: false,
                 userPanningEnabled: true
             });
+            cyContainerCommitted._cy = cyCommitted;
         }
     }
 
@@ -162,7 +164,7 @@ function initSim7_9() {
 
         function build(d, x, y, xOffset) {
             const id = 'r' + idCounter++;
-            nodes.push({ data: { id: id }, position: { x: x, y: y }, d: d });
+            nodes.push({ data: { id: id, d: d }, position: { x: x, y: y } });
             
             if (d < depth) {
                 const left = build(d + 1, x - xOffset, y + 50, xOffset / 2);
@@ -183,7 +185,7 @@ function initSim7_9() {
         let idCounter = 0;
 
         const rootId = 'c' + idCounter++;
-        nodes.push({ data: { id: rootId }, position: { x: 200, y: 30 }, d: 0 });
+        nodes.push({ data: { id: rootId, d: 0 }, position: { x: 200, y: 30 } });
 
         const xStep = 100;
         const startX = 200 - ((branches - 1) * xStep) / 2;
@@ -194,7 +196,7 @@ function initSim7_9() {
             
             for (let d = 1; d <= depth; d++) {
                 const id = 'c' + idCounter++;
-                nodes.push({ data: { id: id }, position: { x: branchX, y: 30 + d * 50 }, d: d });
+                nodes.push({ data: { id: id, d: d }, position: { x: branchX, y: 30 + d * 50 } });
                 edges.push({ data: { source: prevId, target: id } });
                 prevId = id;
             }
@@ -214,12 +216,14 @@ function initSim7_9() {
         cyRegular.elements().remove();
         cyRegular.add(regData.nodes);
         cyRegular.add(regData.edges);
+        cyRegular.resize();
         cyRegular.fit(cyRegular.elements(), 20);
 
         const comData = buildCommittedTree(DEPTH, 4); // 4 bounded branches
         cyCommitted.elements().remove();
         cyCommitted.add(comData.nodes);
         cyCommitted.add(comData.edges);
+        cyCommitted.resize();
         cyCommitted.fit(cyCommitted.elements(), 20);
     }
 
@@ -272,5 +276,9 @@ function initSim7_9() {
     setTimeout(() => {
         initGraphs();
         reset();
-    }, 100);
+    }, 350);
+
+    if (window.MathJax) {
+        MathJax.typesetPromise([wrapper]).catch(() => {});
+    }
 }

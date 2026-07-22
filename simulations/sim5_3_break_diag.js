@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_3_break_diag() {
     const wrapperId = 'sim-wrapper-5-3-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -192,4 +192,4 @@
     }
 
     document.getElementById('btn-run-break').addEventListener('click', runSimulation);
-})();
+}

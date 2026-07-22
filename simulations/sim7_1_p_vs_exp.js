@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim7_1_p_vs_exp() {
     const wrapperId = 'sim-wrapper-7-1';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -276,4 +276,4 @@
     }
 
     render();
-})();
+}

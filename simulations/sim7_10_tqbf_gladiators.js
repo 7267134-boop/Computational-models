@@ -3,7 +3,7 @@ function initSim7_10() {
     if (!wrapper) return;
 
     wrapper.innerHTML = `
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col h-full font-sans">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col min-h-[600px] h-full font-sans">
             <div class="bg-slate-800 p-4 text-white flex justify-between items-center z-10">
                 <div>
                     <h3 class="text-xl font-bold flex items-center gap-2">
@@ -240,6 +240,7 @@ function initSim7_10() {
             userPanningEnabled: false,
             boxSelectionEnabled: false
         });
+        cyContainer._cy = cy;
 
         cy.on('tap', 'node', function(evt){
             if (!isGameActive) return;
@@ -275,13 +276,13 @@ function initSim7_10() {
         
         if (type === 'exists') {
             // User's turn
-            turnIndicator.textContent = \`התור שלך (∃ x\${node.data('level')+1})\`;
+            turnIndicator.textContent = `התור שלך (∃ x${node.data('level')+1})`;
             turnIndicator.className = 'text-xl font-black py-2 rounded bg-blue-100 text-blue-800 border-2 border-blue-400 transition-colors shadow-inner';
             
             children.addClass('playable');
         } else if (type === 'forall') {
             // AI's turn
-            turnIndicator.textContent = \`תור המחשב (∀ x\${node.data('level')+1})\`;
+            turnIndicator.textContent = `תור המחשב (∀ x${node.data('level')+1})`;
             turnIndicator.className = 'text-xl font-black py-2 rounded bg-red-100 text-red-800 border-2 border-red-400 transition-colors shadow-inner';
             
             isGameActive = false;
@@ -291,7 +292,7 @@ function initSim7_10() {
 
     function makeMove(targetId) {
         // Find edge
-        const edge = cy.edges(\`[source = "\${currentNodeId}"][target = "\${targetId}"]\`);
+        const edge = cy.edges(`[source = "${currentNodeId}"][target = "${targetId}"]`);
         edge.addClass('taken');
         
         currentNodeId = targetId;
@@ -386,5 +387,9 @@ function initSim7_10() {
     setTimeout(() => {
         initCy();
         resetGame();
-    }, 100);
+    }, 350);
+
+    if (window.MathJax) {
+        MathJax.typesetPromise([wrapper]).catch(() => {});
+    }
 }

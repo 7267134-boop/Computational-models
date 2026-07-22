@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_4_invalid_history() {
     const wrapperId = 'sim-wrapper-6-4-3';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -312,4 +312,4 @@
     }
 
     render();
-})();
+}

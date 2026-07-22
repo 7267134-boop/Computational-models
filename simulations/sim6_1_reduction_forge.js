@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_1_reduction_forge() {
     const wrapperId = 'sim-wrapper-6-1';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -272,4 +272,4 @@
     }
 
     render();
-})();
+}

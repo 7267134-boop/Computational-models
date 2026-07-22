@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_4_all_cfg() {
     const wrapperId = 'sim-wrapper-6-4-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -178,4 +178,4 @@
     }
 
     render();
-})();
+}

@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim6_3_pcp_bridge() {
     const wrapperId = 'sim-wrapper-6-3';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -154,12 +154,6 @@
         `;
     }
 
-        if (window.MathJax) {
-            MathJax.typesetPromise([wrapper]);
-        }
-        attachEvents();
-    }
-
     function attachEvents() {
         wrapper.querySelectorAll('[data-action="set-phase"]').forEach(b => {
             b.addEventListener('click', (e) => {
@@ -238,4 +232,4 @@
     }
 
     render();
-})();
+}

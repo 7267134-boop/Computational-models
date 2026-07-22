@@ -1,4 +1,4 @@
-(function() {
+function initSim_sim5_2_ecfg() {
     const wrapperId = 'sim-wrapper-5-2-2';
     const wrapper = document.getElementById(wrapperId);
     if (!wrapper) return;
@@ -163,4 +163,4 @@
     btnStep.addEventListener('click', nextStep);
     btnReset.addEventListener('click', reset);
 
-})();
+}

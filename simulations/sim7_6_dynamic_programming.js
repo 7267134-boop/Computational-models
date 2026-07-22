@@ -3,7 +3,7 @@ function initSim7_6() {
     if (!wrapper) return;
 
     wrapper.innerHTML = `
-        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col h-full font-sans">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col min-h-[600px] h-full font-sans">
             <!-- Header -->
             <div class="bg-slate-800 p-4 text-white flex justify-between items-center z-10">
                 <div>
@@ -136,6 +136,7 @@ function initSim7_6() {
             userPanningEnabled: true,
             boxSelectionEnabled: false
         });
+        container._cy = cy;
     }
 
     function generateGrid(N) {
@@ -146,9 +147,9 @@ function initSim7_6() {
             const numCells = N - row; 
             for (let c = 0; c < numCells; c++) {
                 const cell = document.createElement('div');
-                cell.id = \`dp-cell-\${row}-\${c}\`;
+                cell.id = `dp-cell-${row}-${c}`;
                 cell.className = 'w-6 h-6 sm:w-8 sm:h-8 rounded border border-emerald-200 bg-white flex items-center justify-center text-[10px] sm:text-xs text-slate-300 font-mono transition-colors';
-                cell.title = \`Word[\${c}:\${c+row+1}]\`;
+                cell.title = `Word[${c}:${c+row+1}]`;
                 rowDiv.appendChild(cell);
             }
             gridContainer.appendChild(rowDiv);
@@ -180,7 +181,7 @@ function initSim7_6() {
 
         function buildTree(i, j, depth) {
             const myId = 'n' + idCounter++;
-            let node = { data: { id: myId, label: \`\${j-i}\` }, depth: depth, i: i, j: j };
+            let node = { data: { id: myId, label: `${j-i}` }, depth: depth, i: i, j: j };
             nodes.push(node);
 
             let childrenWidth = 0;
@@ -329,7 +330,7 @@ function initSim7_6() {
             for (let c = 0; c < numCells; c++) {
                 if (!isRunning) return;
                 
-                const cell = document.getElementById(\`dp-cell-\${row}-\${c}\`);
+                const cell = document.getElementById(`dp-cell-${row}-${c}`);
                 cell.classList.remove('border-emerald-200', 'text-slate-300');
                 cell.classList.add('bg-emerald-200', 'border-emerald-500', 'text-emerald-900', 'scale-125', 'z-10', 'font-bold');
                 
@@ -365,5 +366,9 @@ function initSim7_6() {
     setTimeout(() => {
         if (!cy) initCy();
         reset();
-    }, 100);
+    }, 350);
+
+    if (window.MathJax) {
+        MathJax.typesetPromise([wrapper]).catch(() => {});
+    }
 }
