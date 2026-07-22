@@ -753,7 +753,7 @@
 <strong class="text-purple-800 font-black text-lg block mb-2">חיבור מילונים</strong>
                     "שפה" במודלים חישוביים היא בסך הכל קבוצה (אוסף) של מילים. לכן, הפעולות הכי טבעיות שאפשר לעשות על שפות הן פעולות של "תורת הקבוצות" הבסיסית. במקום לעבוד עם קבוצות של מספרים, אנחנו עובדים עם קבוצות של מילים. "איחוד" פירושו לקחת שני מילונים ולשפוך אותם לספר אחד ענק. "חיתוך" פירושו למצוא אילו מילים בדיוק מופיעות במקביל בשני המילונים. פשוט וקל!
                 </div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
 <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
 <h3 class="text-xl font-bold text-purple-900 mb-2">איחוד שפות ($L_1 \cup L_2$)</h3>
 <p class="text-sm text-slate-700 leading-relaxed">
@@ -772,11 +772,19 @@
                         </p>
 </div>
 <div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
-<h3 class="text-xl font-bold text-purple-900 mb-2">הפרש שפות ($L_1 \setminus L_2$)</h3>
+<h3 class="text-xl font-bold text-purple-900 mb-2">הפרש שפות (חיסור) ($L_1 \setminus L_2$)</h3>
 <p class="text-sm text-slate-700 leading-relaxed">
-                            שפה המכילה את כל המילים שנמצאות ב-$L_1$ <b>אך לא</b> נמצאות ב-$L_2$.
+                            שפה המכילה את כל המילים שנמצאות ב-$L_1$ <b>אך לא</b> נמצאות ב-$L_2$. שקול מתמטית לחיתוך עם המשלים: $L_1 \cap \overline{L_2}$.
                             <br/><br/>
                             $L_1 \setminus L_2 = \{ w \mid w \in L_1 \text{ and } w \notin L_2 \}$
+                        </p>
+</div>
+<div class="concept-box border-l-4 border-purple-500 bg-white shadow-md">
+<h3 class="text-xl font-bold text-purple-900 mb-2">משלים ($\overline{L}$)</h3>
+<p class="text-sm text-slate-700 leading-relaxed">
+                            שפה המכילה את <b>כל</b> המילים האפשריות מעל האלפבית (כלומר $\Sigma^*$) ש<b>אינן</b> שייכות ל-$L$.
+                            <br/><br/>
+                            $\overline{L} = \{ w \in \Sigma^* \mid w \notin L \}$
                         </p>
 </div>
 </div>
@@ -796,10 +804,17 @@
                             $L_1 \circ L_2 = \{ w_1 w_2 \mid w_1 \in L_1, w_2 \in L_2 \}$
                         </p>
 <div class="bg-white p-3 rounded-lg mt-3 border border-purple-200 shadow-sm">
-<ul class="list-disc list-inside text-sm text-purple-800 font-medium">
+<ul class="list-disc list-inside text-sm text-purple-800 font-medium mb-3">
 <li>$L \circ \{\epsilon\} = L$ (איבר ניטרלי)</li>
 <li>$L \circ \emptyset = \emptyset$ (איפוס)</li>
 </ul>
+<div class="bg-amber-50 p-3 rounded-lg border border-amber-200 shadow-sm text-amber-900 text-sm">
+<strong class="block mb-1">⚠️ זהירות: שרשור אינו מתפלג מעל חיתוך!</strong>
+בעוד ששרשור מתפלג מעל איחוד ($(L_1 \cup L_2) \circ L_3 = (L_1 \circ L_3) \cup (L_2 \circ L_3)$), הוא <b>אינו</b> מתפלג מעל חיתוך.<br/>
+<b>דוגמה נגדית:</b> יהיו $L_1=\{a\}, L_2=\{aa\}, L_3=\{a, aa\}$.<br/>
+$L_1 \cap L_2 = \emptyset$, ולכן $(L_1 \cap L_2) \circ L_3 = \emptyset$.<br/>
+אבל מצד שני: $L_1 \circ L_3 = \{aa, aaa\}$ ו-$L_2 \circ L_3 = \{aaa, aaaa\}$, ולכן החיתוך $(L_1 \circ L_3) \cap (L_2 \circ L_3)$ נותן את $\{aaa\}$, שאינו קבוצה ריקה!
+</div>
 </div>
 </div>
 <div class="concept-box border-l-4 border-purple-600 bg-purple-50/30">

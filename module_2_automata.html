@@ -312,6 +312,10 @@
 <h3 class="text-2xl font-bold text-slate-800 mb-4">שלום וברוכים הבאים לעולם האוטומטים!</h3>
 <p class="mb-4">בפרק הקודם למדנו מהי "שפה" מבחינה מתמטית (אוסף של מחרוזות מעל אלפבית כלשהו). כעת, אנו רוצים לבנות מודל מתמטי של <b>מחשב פשוט מאוד</b> שיוכל לקרוא מחרוזת, אות אחר אות, ולהחליט שאלה אחת ויחידה: <b>האם המחרוזת שייכת לשפה מסוימת או לא?</b></p>
 <p class="mb-4">מחשב כזה נקרא <b>אוטומט סופי</b>. המילה "סופי" (Finite) מציינת שיש לו כמות זיכרון קבועה ומוגבלת מראש, שאינה תלויה באורך הקלט שהוא הולך לקרוא. הדרך שלו "לזכור" דברים מהעבר היא על ידי שינוי ה<b>מצב</b> הפנימי שלו.</p>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 mb-4 rounded-lg">
+    <strong class="text-blue-800 font-bold block mb-1">הגדרה חשובה: שפה רגולרית (Regular Language)</strong>
+    שפה נקראת <b>רגולרית</b> אם ורק אם <u>קיים אוטומט סופי שמזהה אותה</u>. בהמשך נראה שלפעמים קל לבנות אוטומט כזה, אך אם נוכיח שלעולם לא יכול להיות קיים אוטומט כזה עבור שפה מסוימת - הרי שהיא אינה רגולרית.
+</div>
 </div>
 <div class="theory-box relative">
 <button onclick="openSingleSim('sim-wrapper-1', 'מעבדה 2.1.1: עדשת החמישייה')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: עדשת החמישייה">
@@ -710,6 +714,13 @@
 <li>$(R_1 \cup R_2)$ כאשר $R_1$ ו-$R_2$ הם ביטויים רגולריים (איחוד)</li>
 <li>$(R_1 \circ R_2)$ כאשר $R_1$ ו-$R_2$ הם ביטויים רגולריים (שרשור)</li>
 <li>$(R_1^*)$ כאשר $R_1$ הוא ביטוי רגולרי (סגור קליני)</li>
+</ul>
+</div>
+<div class="concept-box border-l-4 border-rose-500 bg-rose-50/30">
+<h4 class="text-xl font-bold text-rose-900 mb-2">דוגמאות לביטויים רגולריים</h4>
+<ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+<li><b>האות $b$ הראשונה:</b> $a^*b$ - השפה של כל המחרוזות שמתחילות ברצף (אולי ריק) של $a$ ואחריו מגיע $b$. זו יכולה להתפרש כשפה שמתארת את "המילה עד ה-$b$ הראשון (כולל)".</li>
+<li><b>שפה שלא מתחילה ומסתיימת באותה האות:</b><br/>$\varepsilon \cup a \cup b \cup (a\Sigma^*b \cup b\Sigma^*a)$<br/>שימו לב שהיינו צריכים לטפל במיוחד במקרים של מחרוזות קצרות באורך 0 או 1, ובשאר המקרים לחייב שהאות הראשונה והאחרונה יהיו שונות.</li>
 </ul>
 </div>
 <div class="theory-box">

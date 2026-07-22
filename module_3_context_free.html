@@ -419,6 +419,13 @@
 <b>דוגמה קלאסית:</b> השפה $L = \{a^i b^j c^k \mid \text{if } i=1 \text{ then } j=k\}$ מקיימת את למת הניפוח (ניתן תמיד לנפח את חלק ה-$a$), אך אינה רגולרית! במקרים כאלה, <b>חייבים להשתמש בתכונות סגירות</b> (למשל חיתוך עם שפה רגולרית אחרת) כדי להוכיח שהשפה אינה רגולרית.
                     </div>
 </div>
+<div class="bg-rose-50 border-2 border-rose-300 p-5 rounded-xl mt-4 text-rose-900 shadow-md">
+<strong class="text-lg block mb-2">⚠️ אזהרה קריטית נוספת: איחוד אינסופי</strong>
+<p class="text-sm mb-3">משפחת השפות הרגולריות סגורה תחת איחוד <b>סופי</b> (ניתן לבנות אוטומט מכפלה סופי). אולם, איחוד של כמות <b>אינסופית</b> של שפות רגולריות <b>אינו בהכרח</b> נותן שפה רגולרית!</p>
+<div class="bg-white p-4 rounded-lg border border-rose-200 text-sm">
+<b>דוגמה קלאסית:</b> השפה הלא-רגולרית $L = \{0^n 1^n \mid n \ge 0\}$ יכולה להירשם כאיחוד אינסופי של אינסוף שפות בודדות: $L = \{ \epsilon \} \cup \{01\} \cup \{0011\} \cup \dots$ <br/>כל שפה כזו (המכילה מילה בודדת) היא טריוויאלית רגולרית, אך האיחוד האינסופי שלהן אינו רגולרי.
+</div>
+</div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_2_automata.html'">
 <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -461,6 +468,16 @@
 <li><strong>$R$ (כללי גזירה - Rules)</strong>: אוסף של חוקים שמגדירים מה אפשר להחליף במה. כל חוק הוא מהצורה $A \rightarrow w$, כאשר בצד שמאל חייב להיות משתנה אחד בודד (זה משמעות ה"חסר-הקשר", לא משנה מה סביבו), ובצד ימין יכול להיות שילוב כלשהו של משתנים וטרמינלים.</li>
 <li><strong>$S$ (משתנה התחלתי)</strong>: המשתנה $S \in V$ שממנו תמיד מתחילים את תהליך הגזירה.</li>
 </ul>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-6 text-slate-700 shadow-sm">
+<h4 class="font-bold text-indigo-900 mb-2">מיפוי DFA ל-CFG (למה CFL מכילה את הרגולריות?)</h4>
+<p class="text-sm">כל שפה רגולרית היא גם חסרת הקשר, וההוכחה פשוטה - נמיר את ה-DFA לדקדוק:</p>
+<ul class="list-disc list-inside text-sm mt-2 space-y-1">
+<li>כל <b>מצב</b> ב-DFA הופך ל<b>משתנה</b> בדקדוק (מצב ההתחלה $q_0$ הופך למשתנה $S$).</li>
+<li>כל <b>מעבר</b> $\delta(q_i, a) = q_j$ הופך לכלל גזירה: $q_i \rightarrow a q_j$.</li>
+<li>כל <b>מצב מקבל</b> $q_f \in F$ מקבל את כלל העצירה: $q_f \rightarrow \epsilon$.</li>
+</ul>
+<p class="text-sm mt-2">כך הדקדוק פשוט "מסמלץ" צעד-אחר-צעד את הריצה של האוטומט, ומוכיח ש- $\text{Regular} \subseteq \text{CFL}$.</p>
+</div>
 </div>
 <div class="concept-box">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">עצי גזירה (Parse Trees) ודו-משמעיות (Ambiguity)</h3>
@@ -485,6 +502,11 @@
 <li>$A \rightarrow BC$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק שני משתנים)</span></li>
 <li>$A \rightarrow a$ <span class="text-sm font-sans text-slate-600">(משתנה גוזר בדיוק טרמינל אחד בודד)</span></li>
 </ol>
+<div class="bg-blue-50 border-r-4 border-blue-500 p-4 mb-6 rounded-l-lg text-slate-700">
+<h4 class="font-bold text-lg mb-1 text-blue-900">למה זה כל כך חשוב? (היתרון העיקרי של CNF)</h4>
+היתרון העצום של צורה זו הוא השליטה המוחלטת על אורך תהליך הגזירה ומבנה העץ. עץ הגזירה ב-CNF הוא <b>תמיד עץ בינארי</b> (לכל משתנה יש בדיוק שני בנים, או שהוא גוזר עלה בודד). כתוצאה מכך מתקיימת תכונה מדהימה: 
+כדי לגזור כל מילה באורך $n$ (עבור $n>0$), נדרשים <b>בדיוק $2n-1$ שלבי גזירה</b>, לא משנה איזה מסלול נבחר! אורך הגזירה החסום והקבוע מאפשר לנו לבנות אלגוריתמים יעילים לזיהוי שפות חסרות הקשר (כמו אלגוריתם CYK).
+</div>
 <h4 class="font-bold text-lg mb-3">5 שלבי ההמרה ל-CNF:</h4>
 <div class="space-y-4 text-sm">
 <div class="p-3 border border-slate-200 rounded-lg hover:border-blue-400 transition-colors">
@@ -639,6 +661,20 @@
 <li><strong>דחיפה - Push (c):</strong> איזו אות אני דוחף כעת לראש המחסנית במקום מה שהוצאתי?</li>
 </ul>
 <p class="mt-4 text-sm text-slate-500">הערה: ניתן להשתמש ב-$\epsilon$ בכל אחד מהשלבים. למשל $a, \epsilon \rightarrow c$ אומר: קרא a, אל תשלוף כלום, ותדחוף c.</p>
+<div class="bg-amber-50 border-2 border-amber-300 p-5 rounded-xl mt-6 text-amber-900 shadow-sm">
+<strong class="block mb-2">💡 הבחנה חשובה: PDA דטרמיניסטי (DPDA) לעומת אי-דטרמיניסטי</strong>
+<p class="text-sm">באוטומטים סופיים ראינו ש-DFA ו-NFA שקולים בכוחם. <b>זה אינו המצב באוטומטי מחסנית!</b><br/>
+אוטומט מחסנית דטרמיניסטי (<b>DPDA</b>) מזהה משפחה מצומצמת יותר של שפות הנקראת שפות חסרות הקשר דטרמיניסטיות (<b>DCFL</b>). כדי לזהות את כלל השפות חסרות ההקשר (CFL) <b>חייבים</b> מודל אי-דטרמיניסטי.<br/>
+מדוע אי אפשר להמיר PDA ל-DPDA? בניגוד לאוטומט סופי בו ניתן לבנות קבוצת חזקה (Subset Construction), באוטומט מחסנית ישנם אינסוף מצבי מחסנית אפשריים המונעים המרה שכזו.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-6 text-slate-700 shadow-sm">
+<h4 class="font-bold text-indigo-900 mb-2">משפט השקילות: PDA שקול לחלוטין ל-CFG</h4>
+<p class="text-sm mb-2">כל שפה שניתנת לתיאור ע"י דקדוק CFG ניתנת לזיהוי ע"י PDA, ולהיפך.</p>
+<ul class="list-disc list-inside text-sm space-y-2">
+<li><b>מ-CFG ל-PDA (בניית Top-Down):</b> האוטומט דוחף את סימן התחתית $\$$ ואז את משתנה ההתחלה $S$. בכל צעד הוא משתמש ב-$\epsilon$-מעברים כדי <b>לנחש</b> איזה כלל גזירה להפעיל (מחליף משתנה בראש המחסנית בתוצר שלו), וכאשר מופיע טרמינל בראש המחסנית הוא משווה אותו מול קריאה מקלט.</li>
+<li><b>מ-PDA ל-CFG:</b> לכל זוג מצבים $p,q$ מגדירים משתנה חדש $A_{pq}$ שמשמעותו "השפה שמורכבת מכל המילים שמעבירות את האוטומט ממצב $p$ למצב $q$ עם מחסנית ריקה". מהמשתנים הללו נבנה דקדוק ענק שמדמה במדויק את כל מסלולי המחסנית האפשריים.</li>
+</ul>
+</div>
 </div>
 <!-- Removed big button for sim-wrapper-3 -->
 <div id="sim-wrapper-3" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top relative w-full flex flex-col p-8">
@@ -843,6 +879,14 @@
 </div>
 <div class="bg-violet-50 border-r-4 border-violet-500 p-4 rounded-lg">
 <p class="text-sm text-violet-900"><b>תכונה קריטית של DCFL:</b> שפות חסרות-הקשר דטרמיניסטיות <b>סגורות תחת משלים</b> (משפט 2.42 בספר). זו תכונה ש-CFL הכללית <b>לא מקיימת!</b> דוגמה: $\Sigma^* \setminus \{ww^R\}$ היא CFL (אפשר לנחש מיקום שגוי), אבל $\{ww^R\}$ עצמה היא CFL שמשלימה אינה DCFL. ההיררכיה היא: Regular $\subset$ DCFL $\subset$ CFL.</p>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4 shadow-sm">
+<h4 class="font-bold text-indigo-900 mb-2">תכונות מתקדמות של ה-DCFL</h4>
+<ul class="list-disc list-inside text-sm text-indigo-900 space-y-2">
+<li><b>קריאת כל הקלט:</b> בשונה מ-PDA שעלול להיתקע בענפים מתים, הוכח שלכל DPDA קיים DPDA שקול שתמיד קורא את כל הקלט עד תומו (מבלי להיתקע בלולאות $\epsilon$ אינסופיות).</li>
+<li><b>שקילות ל-DCFG:</b> כפי ש-PDA שקול ל-CFG הכללי, ה-DPDA שקול למחלקה מוקפדת של דקדוקים הנקראת <b>DCFG</b> (דקדוק חסר-הקשר דטרמיניסטי).</li>
+<li><b>שפות LR(k):</b> משפחת ה-DCFL זהה לחלוטין למשפחת השפות שניתנות לניתוח תחבירי ע"י משפחת הקומפיילרים מסוג LR(k), מה שהופך אותה לשימושית ביותר במדעי המחשב המעשיים.</li>
+</ul>
 </div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
@@ -1066,6 +1110,13 @@
                                 חיתוך עם שפה רגולרית
                             </h4>
 <p class="text-sm text-blue-900 mt-2">אף שחיתוך של שתי שפות חסרות-הקשר אינו בהכרח חסר-הקשר, <b>חיתוך של שפה חסרת-הקשר עם שפה רגולרית יניב תמיד שפה חסרת-הקשר</b>. מוכיחים זאת על ידי בניית "אוטומט מכפלה" המשלב את המצבים של אוטומט המחסנית (עבור ה-CFL) יחד עם המצבים של האוטומט הסופי (DFA, עבור השפה הרגולרית), תוך כדי שימוש באותה מחסנית יחידה.</p>
+</div>
+<div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-lg mt-4 shadow-sm">
+<h4 class="font-bold text-amber-800 flex items-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+שימוש בתכונות הסגירות להפרכה
+</h4>
+<p class="text-sm text-amber-900 mt-2">פעמים רבות קשה להשתמש ישירות בלמת הניפוח כדי להוכיח ששפה אינה חסרת הקשר. במקום זאת, מניחים בשלילה שהיא כן CFL, ומפעילים עליה פעולות שמשמרות סגירות (כמו חיתוך עם שפה רגולרית חכמה). אם התוצאה היא שפה ש<b>ידועה</b> כלא-CFL (כמו $a^n b^n c^n$), הרי שקיבלנו סתירה, והשפה המקורית חייבת להיות מחוץ למחלקת ה-CFL.</p>
 </div>
 </div>
 </div>

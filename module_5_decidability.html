@@ -724,6 +724,14 @@
                     </div>
                     <div id="sim-wrapper-5-3-1" class="hidden-sim w-full min-h-[400px]"></div>
                     <div id="sim-wrapper-5-3-2" class="hidden-sim w-full min-h-[400px]"></div>
+                    <div class="bg-rose-50 border-r-4 border-rose-500 p-6 rounded-l-lg mb-4 mt-8">
+                        <h4 class="font-bold text-xl text-rose-900 mb-2">שפת האלכסון ($L_d$)</h4>
+                        <p class="text-rose-800 mb-2">שפת האלכסון היא הדוגמה הקלאסית ביותר לשפה ש<b>אינה ניתנת לזיהוי כלל (Not RE)</b>. השפה מוגדרת כך:</p>
+                        <p class="text-sm text-rose-700 bg-white/50 p-2 rounded font-mono text-left mb-2" dir="ltr">
+                            L_d = \{ w_i \mid w_i \notin L(M_i) \}
+                        </p>
+                        <p class="text-rose-800">היא מכילה את כל המחרוזות שהמכונה התואמת להן (לפי המספור בטבלה) אינה מקבלת אותן. אם הייתה קיימת מכונה $M_k$ שמזהה את השפה הזו, היינו מקבלים סתירה בדיוק על התא האלכסוני $(k,k)$ בטבלה: האם המילה $w_k$ שייכת ל-$L(M_k)$? אם כן, לפי ההגדרה היא לא אמורה להיות ב-$L_d$, ואם לא - אז היא כן אמורה להיות ב-$L_d$. מסקנה: לשפה זו פשוט לא קיימת שום מכונת טיורינג אפילו כדי לזהות אותה!</p>
+                    </div>
                     <h4 class="font-bold text-xl text-indigo-900 mb-3 mt-8">בעיית העצירה ($A_{TM}$)</h4>
                     <p class="text-indigo-800 mb-3">בעיית העצירה שואלת: <b>בהינתן קוד של מכונה $M$ וקלט $w$, האם $M$
                             תקבל את $w$?</b></p>
