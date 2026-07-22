@@ -125,6 +125,9 @@
         .graph-edge.hidden { opacity: 0; pointer-events: none; }
 
         /* Modals */
+        .hidden-sim {
+            display: none !important;
+        }
         .q-option { display: block; width: 100%; text-align: right; padding: 1rem; margin-bottom: 0.75rem; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; font-weight: 500; color: #334155; }
         .q-option:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
         .q-option.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
@@ -208,16 +211,16 @@
 <div class="nav-group-title">חלק 7: סיבוכיות ו-NP שלמות</div>
 <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-1" onclick="showTab('module-7-1')" style="border: 0 !important; border-radius: 0 !important;">
 <span>⏱️ 7.1 המחלקה P</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('7_1')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
 <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-2" onclick="showTab('module-7-2')" style="border: 0 !important; border-radius: 0 !important;">
 <span>🔮 7.2 המחלקה NP ומוודאים</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('7_2')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_2')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_2')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
 <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-3" onclick="showTab('module-7-3')" style="border: 0 !important; border-radius: 0 !important;">
 <span>🥇 7.3 משפט קוק-לוין (SAT)</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('7_3')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_3')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_3')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
 <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-7-4" onclick="showTab('module-7-4')" style="border: 0 !important; border-radius: 0 !important;">
 <span>🕸️ 7.4 ספריית ה-NPC</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('7_4')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
+</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('7_4')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('7_4')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div></div>
 <div class="flex gap-2 items-stretch mb-2 mt-4">
 <button class="nav-btn flex-1 !mb-0 !pr-4" id="btn-module-7-5" onclick="showTab('module-7-5')">
 <span>🌌 7.5 סיבוכיות מקום ומשפט סביץ'</span>
@@ -250,10 +253,13 @@
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.1</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות זמן והמחלקה P</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">מדידת זמן ריצה של אלגוריתם (סיבוכיות)</h3>
 <p class="mb-4">כדי לדעת עד כמה אלגוריתם יעיל, אנו מודדים את הזמן שלוקח לו לרוץ (מספר הצעדים) כפונקציה של אורך הקלט $n$. אנו משתמשים ב<b>סימון האסימפטוטי</b> $O$ ("או גדול") כדי לתאר את החסם העליון במקרה הגרוע ביותר (Worst-Case), תוך התעלמות מקבועים כפליים ואיברים מסדר נמוך.</p>
-<div class="bg-slate-50 border-r-4 border-slate-500 p-4 rounded-lg mb-6">
+<div class="bg-slate-50 border-r-4 border-slate-500 p-6 rounded-lg mb-6 relative">
+<button onclick="if(typeof initSim7_1 === 'function') initSim7_1(); openSingleSim('sim-wrapper-7-1', 'מעבדה 7.1: מרוץ סרטי הטיורינג')" class="absolute top-4 left-4 w-12 h-12 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-full flex items-center justify-center shadow-md border border-blue-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: מרוץ סרטי הטיורינג">
+    <span class="text-2xl">🕹️</span>
+</button>
 <h4 class="font-bold text-slate-800 mb-2">דוגמה קלאסית: איך מכונת טיורינג מזהה $A = \{0^k 1^k \mid k \ge 0\}$?</h4>
 <ul class="list-decimal list-inside space-y-3 text-slate-700 text-sm">
 <li><b>הגישה הבסיסית ($M_1$):</b> המכונה רצה הלוך ושוב, ומוחקת אפס אחד ואז אחד אחד. מספר המחיקות חסום ב-$n/2$, וכל סריקה לוקחת $O(n)$ צעדים. סה"כ זמן ריצה: $O(n^2)$.</li>
@@ -302,6 +308,18 @@
 </ul>
 <p class="text-sm text-slate-600"><b>לעומת זאת,</b> לגבי $NP$: ידוע שסגורה תחת איחוד, חיתוך, שרשור וכוכב — אך <b>לא ידוע אם סגורה למשלים</b>. אם $NP$ הייתה סגורה למשלים, אז $NP = coNP$, מה שהוא שאלה פתוחה.</p>
 </div>
+<div class="bg-rose-50 border border-rose-200 p-6 rounded-xl mt-8 shadow-sm relative">
+<button onclick="if(typeof initSim7_6 === 'function') initSim7_6(); openSingleSim('sim-wrapper-7-6', 'מעבדה 7.6: סגירות P - רקורסיה מול תכנות דינמי')" class="absolute top-4 left-4 w-12 h-12 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: סגירות P">
+    <span class="text-2xl">🕹️</span>
+</button>
+<div class="flex items-center gap-3 mb-4">
+    <div class="text-3xl">💻</div>
+    <h3 class="text-xl font-bold text-rose-900 pr-12">שאלות מתקדמות: סגירות P תחת פעולות בעזרת תכנות דינמי</h3>
+</div>
+<p class="text-sm text-rose-800 mb-3">כיצד נוכיח ש-P סגורה לשרשור וכוכב קליני למרות שכמות החלוקות האפשריות של מילה היא אקספוננציאלית? אם ננסה לפתור זאת באמצעות גישה רקורסיבית (לבדוק כל נקודת חיתוך אפשרית, ואז להמשיך לחתוך את החלק הנותר), אנו ניצור עץ קריאות שהולך ומתפצל בצורה מעריכית — וזמן הריצה יחרוג מהתחום הפולינומי!</p>
+<p class="text-sm text-rose-800 mb-4">הפתרון מגיע מעולם ה<b>תכנות הדינמי (Dynamic Programming)</b>. במקום לבדוק שוב ושוב את אותן תת-מחרוזות, נבנה טבלה. נתחיל מבדיקת כל תת-המחרוזות באורך 1 (האם הן שייכות לשפה). לאחר מכן, נבדוק תת-מחרוזות באורך 2 על ידי הסתמכות על התוצאות שכבר שמרנו בטבלה, וכן הלאה עד שנגיע לאורך המילה כולה $n$. בצורה כזו, מילוי כל תא בטבלה לוקח זמן פולינומי, ויש $n^2$ תאים, כך שסך הזמן נשאר ב-$P$.</p>
+<p class="text-sm text-rose-800 mb-4 font-bold">היכנסו למעבדה כדי לראות המחשה חזותית של ההבדל התהומי בין חיפוש בעץ רקורסיבי (שמתפוצץ ככל שהמילה גדלה) לבין סריקת טבלת תכנות דינמי יעילה.</p>
+</div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_6_reductions.html'">
 <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -325,11 +343,14 @@
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.2</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">המחלקה NP: ניחוש מוצלח או אימות מהיר?</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">קשה לפתור, קל לבדוק</h3>
 <p class="mb-4">הרבה מהבעיות שאנו מנסים לפתור במציאות (כמו תכנון מסלול שליחויות אופטימלי, סידור מערכת שעות ללא התנגשויות) נראות קשות מאוד. אם אין לנו מושג איך למצוא פתרון יעיל, אנו שואלים שאלה חלופית: <b>בהינתן פתרון מוצע ("עדות" או Certificate), האם לפחות קל לנו לבדוק שהוא נכון?</b></p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl text-center">
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl text-center relative col-span-full md:col-span-1">
+<button onclick="if(typeof initSim7_2 === 'function') initSim7_2(); openSingleSim('sim-wrapper-7-2', 'מעבדה 7.2: הדו-קרב - מוודא מול מחפש')" class="absolute top-4 left-4 w-12 h-12 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: הדו-קרב">
+    <span class="text-2xl">🕹️</span>
+</button>
 <div class="text-4xl mb-4">🔮</div>
 <h4 class="font-bold text-lg text-indigo-900 mb-2">ההגדרה האי-דטרמיניסטית</h4>
 <p class="text-sm text-indigo-800">NP היא מחלקת השפות הניתנות להכרעה על ידי מכונת טיורינג <b>אי-דטרמיניסטית (NTM)</b> בזמן פולינומיאלי (Nondeterministic Polynomial time).</p>
@@ -345,6 +366,17 @@
 <span class="text-xl mr-2">💡</span>
 <strong class="text-amber-800">למה זה חשוב למבחן?</strong>
 <p class="text-amber-900 mt-2">רבים טועים לחשוב ש-NP אומר "Non-Polynomial" (לא פולינומי). זה שגוי! $P \subseteq NP$, מכיוון שכל בעיה ב-P יכולה להיות מאומתת בקלות (המוודא פשוט יפתור אותה בעצמו ויתעלם מהעדות). השאלה הפתוחה הגדולה ביותר במדעי המחשב היא $P \overset{?}{=} NP$. האם "קל לבדוק" שקול ל"קל לפתור"? מרבית המדענים מאמינים שלא.</p>
+</div>
+<div class="bg-teal-50 border border-teal-200 p-6 rounded-xl mt-8 shadow-sm relative">
+<button onclick="if(typeof initSim7_7 === 'function') initSim7_7(); openSingleSim('sim-wrapper-7-7', 'מעבדה 7.7: דו-קרב חוקרים - NP מול coNP')" class="absolute top-4 left-4 w-12 h-12 bg-teal-100 hover:bg-teal-200 text-teal-600 rounded-full flex items-center justify-center shadow-md border border-teal-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: NP מול coNP">
+    <span class="text-2xl">🕹️</span>
+</button>
+<div class="flex items-center gap-3 mb-4">
+    <div class="text-3xl">⚖️</div>
+    <h3 class="text-xl font-bold text-teal-900 pr-12">שאלות מתקדמות: המחלקה $NP \cap coNP$</h3>
+</div>
+<p class="text-sm text-teal-800 mb-4">שפות שבהן ניתן לתת עדות "חיובית" וגם עדות "שלילית" קצרות שייכות לחיתוך של שתי המחלקות. דוגמה בולטת היא בדיקת ראשוניות (פירוק לגורמים).</p>
+<p class="text-sm text-teal-800 font-bold mb-2">הסימולציה מאפשרת לנו להיכנס לנעליים של "מוודא חיובי" (המקבל עדות שמספר פריק) ושל "מוודא שלילי" (המקבל עדות שמספר הוא ראשוני). בדרך זו, ניתן להרגיש כיצד בעיות שנראות קשות מאוד לפתרון, קלות מאוד לבדיקה מרגע שהעדות הנכונה מונחת לפנינו.</p>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-1')">
@@ -369,7 +401,7 @@
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.3</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">משפט קוק-לוין והבעיה הראשונה שהיא NP-שלמה</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">מלכת כל הבעיות הקשות</h3>
 <p class="mb-4">ב-1971 הוכיח סטיבן קוק (ובהמשך, במקביל, ליאוניד לוין) שקיימת בעיה ב-NP שהיא "קשה כמו כל בעיה אחרת ב-NP". כלומר, אם נמצא אלגוריתם פולינומי לבעיה הזו, נוכל לפתור *כל* בעיה ב-NP בזמן פולינומיאלי!</p>
 <p class="mb-4">לבעיה הזו קוראים $SAT$ (ספיקות של נוסיחים בוליאניים), או בצורתה המצומצמת $3SAT$.</p>
@@ -381,6 +413,30 @@
 </ul>
 </div>
 <p class="mb-4">הוכחת משפט קוק-לוין היא בניית "נוסחת על" ארוכה (אך באורך פולינומי) המדמה כל מעבר מצב בטבלת ההיסטוריה של מכונת טיורינג הלא-דטרמיניסטית שפותרת בעיה כלשהי ב-NP. הנוסחה תהיה ספיקה אם ורק אם המכונה מקבלת את הקלט בענף חישוב כלשהו.</p>
+</div>
+<div class="bg-purple-50 border-r-4 border-purple-500 p-6 rounded-lg mb-6 relative">
+<button onclick="if(typeof initSim7_3 === 'function') initSim7_3(); openSingleSim('sim-wrapper-7-3', 'מעבדה 7.3: חלון ה-2x3 של משפט קוק-לוין')" class="absolute top-4 left-4 w-12 h-12 bg-purple-100 hover:bg-purple-200 text-purple-600 rounded-full flex items-center justify-center shadow-md border border-purple-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: קוק-לוין">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-slate-800 mb-2 pr-12">רעיון ההוכחה: טבלת ההיסטוריה וחלונות 2x3</h4>
+<p class="text-sm text-slate-700 mb-3">ההוכחה מבוססת על קידוד מלא של מסלול הריצה של ה-NTM לתוך "טבלת היסטוריה" (Tableau) שבה כל שורה מתארת צעד אחד של המכונה.</p>
+<p class="text-sm text-slate-700 mb-3">מכיוון שמעברים של מכונת טיורינג הם "מקומיים" לחלוטין ומושפעים רק מהתא הנוכחי וסביבתו המיידית (שלושה תאים רצופים בשורה מעל), נוכל לבדוק את החוקיות של כל תא בטבלה באמצעות "חלון עריצה" של 2x3 תאים.</p>
+<p class="text-sm text-slate-700 mb-2 font-bold text-purple-800">הפסוקיות בנוסחת $SAT$ מתעדות כל חלון כזה, והנוסחה הסופית ספיקה אם ורק אם קיים מסלול חוקי המגיע למצב קבלה. היכנסו לסימולציה כדי לגרור חלונות ולראות בעיניים כיצד בדיקה מקומית (של חלון קטן) מאמתת חישוב גלובלי מסובך!</p>
+</div>
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl mt-8 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+    <div class="text-3xl">🧩</div>
+    <h3 class="text-xl font-bold text-indigo-900">הנדסת גאדג'טים (Gadgets) ברדוקציות</h3>
+</div>
+<p class="text-sm text-indigo-800 mb-4">לאחר ש-SAT הוכחה כ-NP-שלמה, ניתן להראות בעיות אחרות בעזרת רדוקציות ממנה. בבעיות גרפים (כמו 3COLOR), עושים זאת באמצעות בניית תת-גרפים קטנים ("גאדג'טים") שמדמים פעולות לוגיות ברמת הפסוקית.</p>
+<div id="sim-wrapper-7-8" class="w-full hidden mb-4"></div>
+<div id="sim-prompt-7-8" class="flex flex-col items-center justify-center bg-white p-6 rounded-xl shadow-sm border border-indigo-100 mb-4">
+    <button onclick="if(typeof initSim7_8 === 'function') initSim7_8(); document.getElementById('sim-wrapper-7-8').classList.remove('hidden'); document.getElementById('sim-prompt-7-8').classList.add('hidden');" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold shadow-md transition-transform hover:scale-105 flex items-center gap-3">
+        <span class="text-2xl">🕹️</span>
+        מעבדה 7.8: ארכיטקטורת הגאדג'טים ב-3COLOR
+    </button>
+    <p class="text-sm text-slate-500 mt-3 font-medium">המחשה אינטראקטיבית כיצד משולש מדמה שער OR בגרף</p>
+</div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-2')">
@@ -405,38 +461,51 @@
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.4</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">ספריית ה-NPC ורדוקציות גרפים</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">התפשטות הרדוקציות</h3>
 <p class="mb-4">ברגע שקוק-לוין הוכיחו ש-3SAT היא NP-שלמה, נוצר אפקט דומינו. חוקרים מצאו עשרות (וכיום אלפי) בעיות אחרות שהן NP-שלמות על ידי הוכחת <b>רדוקציה פולינומיאלית מ-3SAT אליהן</b> (ישירות או בעקיפין). אם $3SAT \leq_P CLIQUE$, אזי גם $CLIQUE$ היא NPC.</p>
 </div>
-<!-- Interactive Graph Engine -->
-<div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8">
-<h3 class="text-2xl font-bold text-white mb-2">מנוע גרפים: רדוקציה מ-3SAT ל-CLIQUE / VERTEX-COVER</h3>
-<p class="text-slate-400 mb-6">לחץ על הכפתורים כדי לראות את המחשת הקשר בין הבעיות (ויזואליזציה פשוטה המדגימה "קליקה" ו"כיסוי קודקודים").</p>
-<div class="glass-panel p-6 rounded-xl text-center">
-<div class="flex justify-center gap-4 mb-6 relative z-10">
-<button class="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold transition" onclick="drawGraph('clique')">הצג בעיית CLIQUE (קליקה בגודל 4)</button>
-<button class="px-6 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded font-bold transition" onclick="drawGraph('vc')">הצג בעיית VERTEX-COVER (כיסוי ב-3 קודקודים)</button>
+
+<div class="bg-rose-50 border-r-4 border-rose-500 p-6 rounded-lg mb-6 relative">
+<button onclick="if(typeof initSim7_4 === 'function') initSim7_4(); openSingleSim('sim-wrapper-7-4', 'מעבדה 7.4: פס הייצור של רדוקציה מ-3SAT ל-CLIQUE')" class="absolute top-4 left-4 w-12 h-12 bg-rose-100 hover:bg-rose-200 text-rose-600 rounded-full flex items-center justify-center shadow-md border border-rose-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: רדוקצית פס הייצור">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-rose-900 mb-2 text-lg pr-12">הגאונות בבניית גאדג'טים (Gadgets) לרדוקציות</h4>
+<p class="text-sm text-teal-900 mb-2">כדי להוכיח ש-$CLIQUE$ היא בעיה קשה (NP-שלמה), עלינו "להלביש" כל נוסיח של $3SAT$ בצורה של גרף קודקודים וקשתות, כך שהגרף יכיל קליקה (חבורה מקושרת היטב) <b>אם ורק אם</b> הנוסחה ניתנת לסיפוק.</p>
+<ul class="list-disc list-inside text-sm text-teal-800 space-y-1 mb-2">
+<li>אנו ממירים כל פסוקית במשולש של שלושה קודקודים. כל קודקוד במשולש מייצג השמה לליטרל (למשל, 'T' ל-$x_1$).</li>
+<li>אנו מחברים קשת בין שני קודקודים <b>מפסוקיות שונות</b> כל עוד הם לא סותרים זה את זה (כלומר לא נחבר את $x_1$ ל-$\neg x_1$).</li>
+<li>כעת, קליקה בגודל מספר הפסוקיות משמעותה בדיוק בחירה עקבית של ליטרל אחד (אמיתי) מכל פסוקית!</li>
+</ul>
+<p class="text-sm text-rose-800 font-bold">היכנסו למעבדה כדי לגרור ולהרכיב בעצמכם את הפסוקיות לתוך הגרף, ולראות איך פתרון בעולם הלוגי מתורגם באופן מושלם לגיאומטריה ולמבנה רשת הקשרים של ה-CLIQUE!</p>
 </div>
-<div class="relative w-full h-[300px] border border-slate-700 rounded-lg bg-slate-800 overflow-hidden mx-auto max-w-2xl">
-<!-- SVG Canvas -->
-<svg height="100%" id="graph-svg" width="100%" xmlns="http://www.w3.org/2000/svg">
-<!-- Edge definitions -->
-<defs>
-<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="5" refy="5" viewbox="0 0 10 10">
-<path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"></path>
-</marker>
-</defs>
-<!-- Elements injected by JS -->
-</svg>
-</div>
-<div class="text-slate-300 font-bold mt-4 h-12" id="graph-desc"></div>
-</div>
-</div>
-<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm">
+<div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm mb-6">
 <span class="text-xl mr-2">💡</span>
 <strong class="text-amber-800">הטריק של $CLIQUE$ ו-$VERTEX-COVER$:</strong>
 <p class="text-amber-900 mt-2">רדוקציה נפוצה במבחנים! גרף $G$ מכיל קליקה (תת-גרף שכולם מחוברים לכולם) בגודל $k$, <b>אם ורק אם</b> בגרף המשלים $\overline{G}$ יש כיסוי קודקודים (קבוצת קודקודים שנוגעת בכל קשת) בגודל $V-k$.</p>
+</div>
+
+<div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm relative">
+<button onclick="if(typeof initSim7_8 === 'function') initSim7_8(); openSingleSim('sim-wrapper-7-8', 'מעבדה 7.8: ארכיטקטורת הגאדג\'ט ב-3COLOR')" class="absolute top-4 left-4 w-12 h-12 bg-slate-200 hover:bg-slate-300 text-slate-600 rounded-full flex items-center justify-center shadow-md border border-slate-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: 3COLOR">
+    <span class="text-2xl">🕹️</span>
+</button>
+<div class="flex items-center gap-3 mb-4">
+    <div class="text-3xl">🎨</div>
+    <h3 class="text-xl font-bold text-slate-900 pr-12">שאלות מתקדמות: רדוקציה בעזרת גאדג'טים ב-3COLOR</h3>
+</div>
+<p class="text-sm text-slate-800 mb-4">רדוקציות רבות מסתמכות על בניית "גאדג'ט" (Gadget) - תת-גרף קטן שמתנהג כמו רכיב לוגי. הוכחת ה-NP-שלמות של 3COLOR (צביעת גרף ב-3 צבעים) מתבססת על גאדג'ט מחוכם המדמה פסוקית $OR$ מבעיית 3SAT.</p>
+<p class="text-sm text-slate-800 font-bold mb-2">כיצד ניתן לאלץ קודקוד יציאה להיצבע בצבע "אמת" אם ורק אם לפחות אחד משלושת קודקודי הכניסה צבוע ב"אמת"? היכנסו למעבדה כדי לנסות לצבוע בעצמכם את צומתי הגאדג'ט ולגלות את הסוד הגיאומטרי המבטיח שלא ניתן לצבוע בצורה חוקית אם כל הכניסות שליליות!</p>
+</div>
+<div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl mt-8 shadow-sm relative">
+<button onclick="if(typeof initSim7_9 === 'function') initSim7_9(); openSingleSim('sim-wrapper-7-9', 'מעבדה 7.9: NTM מוגבלת ענפים מול כאוס')" class="absolute top-4 left-4 w-12 h-12 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: NTM מוגבל">
+    <span class="text-2xl">🕹️</span>
+</button>
+<div class="flex items-center gap-3 mb-4">
+    <div class="text-3xl">🛤️</div>
+    <h3 class="text-xl font-bold text-indigo-900 pr-12">שאלות מתקדמות: ניתוח מודלים מוגבלים של NTM</h3>
+</div>
+<p class="text-sm text-indigo-800 mb-4">מכונת טיורינג לא-דטרמיניסטית מוגבלת (Bounded NTM) היא מכונה שמותר לה לבצע רק מספר קבוע וקטן מאוד (למשל, 3) של "פיצולים" במהלך כל הריצה שלה, לעומת מכונת NTM רגילה היכולה להתפצל אינספור פעמים (מה שיוצר חסם אקספוננציאלי).</p>
+<p class="text-sm text-indigo-800 mb-4 font-bold">מכיוון שכמות הענפים הכוללת במכונה מוגבלת נשארת חסומה על ידי קבוע, קל מאוד לסמלץ אותה באופן דטרמיניסטי. היכנסו לסימולציה כדי להשוות ויזואלית בין ההתפוצצות הכאוטית של עץ ה-NTM הכללי לבין העץ הדליל והרזה של המכונה המוגבלת - ותראו בעיניים מדוע בעיות שנפתרות על ידה נופלות ישירות לתוך המחלקה P!</p>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-3')">
@@ -461,7 +530,7 @@
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 7.5</div>
 <h2 class="text-5xl font-black text-slate-800 mb-4">סיבוכיות מקום ומשפט סביץ' (Savitch)</h2>
 </header>
-<div class="concept-box">
+<div class="concept-box relative">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">מעבר לזמן: המחלקה PSPACE</h3>
 <p class="mb-4">עד כה התמקדנו בזמן ריצה. כעת אנו בוחנים את <b>סיבוכיות המקום (Space Complexity)</b>, כלומר כמות תאי הזיכרון (הסרט) המקסימלית שמכונת הטיורינג דורשת כפונקציה של אורך הקלט.</p>
 <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-6">
@@ -470,13 +539,27 @@
 </div>
 <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">משפט סביץ' (Savitch's Theorem)</h3>
 <p class="mb-4 text-slate-700">בזמן ריצה, המעבר ממכונה אי-דטרמיניסטית (NTM) למכונה דטרמיניסטית (DTM) מניב קנס שייתכן והוא אקספוננציאלי. אבל בזיכרון, התמונה שונה לחלוטין!</p>
-<div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center mb-6 shadow-sm">
-<div class="text-2xl font-black text-emerald-800 mb-2">NPSPACE = PSPACE</div>
-<p class="text-emerald-700 text-sm">משפט סביץ' קובע כי כל בעיה שניתנת לפתרון בסיבוכיות מקום $f(n)$ במכונה אי-דטרמיניסטית, ניתנת לפתרון בסיבוכיות מקום $O(f^2(n))$ במכונה דטרמיניסטית. לכן המחלקות הפולינומיאליות שלהן מתלכדות לחלוטין!</p>
+<div class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center mb-6 shadow-sm relative">
+<button onclick="if(typeof initSim7_5 === 'function') initSim7_5(); openSingleSim('sim-wrapper-7-5', 'מעבדה 7.5: משפט סביץ ועץ הרקורסיה CANYIELD')" class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: משפט סביץ">
+    <span class="text-2xl">🕹️</span>
+</button>
+<div class="text-2xl font-black text-emerald-800 mb-2 mt-4">NPSPACE = PSPACE</div>
+<p class="text-emerald-800 text-sm mb-3">משפט סביץ' קובע כי כל בעיה שניתנת לפתרון בסיבוכיות מקום $f(n)$ במכונה אי-דטרמיניסטית, ניתנת לפתרון בסיבוכיות מקום $O(f^2(n))$ במכונה דטרמיניסטית (כאשר $f(n) \ge n$). המשמעות היא שהמחלקות PSPACE ו-NPSPACE זהות לחלוטין!</p>
+<p class="text-emerald-800 text-sm mb-3 font-bold">כיצד ניתן למצוא מסלול ארוך מאוד בעץ החישוב העצום, מבלי לאחסן את כל העץ בזיכרון במקביל?</p>
+<p class="text-emerald-800 text-sm mb-2">משפט סביץ' משתמש באלגוריתם המבריק <b>CANYIELD</b> המבוסס על "הפרד ומשול". במקום לחפש מקצה לקצה או להחזיק את העץ כולו, האלגוריתם פשוט בודק את קיומה של "נקודת אמצע" $m$, ושואל רקורסיבית אם ניתן להגיע מנקודת ההתחלה אליה, וממנה אל נקודת הסיום. בעזרת הרקורסיה, עלינו לשמור רק את המסלול מהשורש ועד לצומת הנוכחי. עומק הרקורסיה הנדרש קטן ביותר (לוגריתמי ביחס לאורך המסלול). היכנסו לסימולציה כדי לבצע את צעדי הרקורסיה, לראות את עץ החיפוש נבנה ונמחק, ולהבין כיצד פתרנו בעיה מורכבת במקום כמעט אפסי!</p>
 </div>
 <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">הבעיה הקשה מכולן: TQBF</h3>
 <p class="mb-4 text-slate-700">בדיוק כפי ש-3SAT היא האם-של כל הבעיות ה-NP-שלמות, קיימת בעיה המייצגת את הקושי המקסימלי במחלקת PSPACE. זוהי בעיית ה-<b>TQBF</b> (True Quantified Boolean Formulas), שהיא הכללה של SAT עם כמתים ($\forall, \exists$) על המשתנים הבוליאניים.</p>
 <p class="mb-4 text-slate-700">הוכח ש-TQBF היא <b>PSPACE-Complete</b> (PSPACE-שלמה). יתרה מזאת, ידוע כי $NP \subseteq PSPACE$, מה שאומר שמחלקה זו רחבה וחזקה יותר מ-NP ויכולה לפתור כל בעיה ב-NP בקלות (ואפילו לחשב אסטרטגיה מנצחת למשחקי לוח).</p>
+<div class="bg-slate-50 border border-slate-200 p-6 rounded-xl text-center mb-6 shadow-sm relative">
+<button onclick="if(typeof initSim7_10 === 'function') initSim7_10(); openSingleSim('sim-wrapper-7-10', 'מעבדה 7.10: משחק הכמתים TQBF')" class="absolute top-4 left-4 w-12 h-12 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-full flex items-center justify-center shadow-md border border-slate-400 transition-transform hover:scale-110 z-10" title="הפעל סימולציה: משחק TQBF">
+    <span class="text-2xl">🕹️</span>
+</button>
+<h4 class="font-bold text-slate-800 mb-3 text-xl pr-12 mt-4">עץ המשחק האולטימטיבי של TQBF</h4>
+<p class="text-slate-600 text-sm w-11/12 mx-auto mb-3">בעוד שבעיות NP דורשות רק ניחוש מוצלח אחד מצידנו (כמו מציאת שביל בטוח ביער), בעיות PSPACE כמו <b>TQBF</b> מתארות דינמיקה קשה בהרבה הדורשת ניצחון מול יריב אקטיבי שמשחק נגדנו.</p>
+<p class="text-slate-600 text-sm w-11/12 mx-auto mb-3">הנוסחה מאלצת אותנו לבחור ערך אמת למשתנה כמת "קיים" ($\exists$), אך מיד לאחר מכן "הטבע" בוחר את הערך למשתנה מסוג "לכל" ($\forall$), ומנסה להכשיל אותנו. מטרתנו להוכיח שהנוסחה הסופית תמיד מסתכמת ל"אמת", לא משנה מה היריב יעשה.</p>
+<p class="text-slate-600 font-bold text-sm w-11/12 mx-auto">בסימולציה המצורפת, אתם משחקים כגלדיאטורים של המחלקה - עליכם לבחור צמתים בעץ קבלת ההחלטות המוכיחים כי יש בידיכם אסטרטגיה מנצחת כנגד כל תרחיש. המחשה זו מציגה בצורה יפהפיה מדוע PSPACE היא מחלקה עוצמתית שיכולה לפתור גם אסטרטגיות למשחקי לוח פשוטים!</p>
+</div>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-4')">
@@ -882,7 +965,8 @@
 <div class="max-w-4xl mx-auto pb-10 flex flex-col gap-6" id="toolbox-modal-content"></div>
 </div>
 </div>
-</div><div class="hidden" id="toolbox-data-container">
+</div>
+<div class="hidden" id="toolbox-data-container">
 <div id="toolbox-data-7_1">
 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
 <h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">הוכחת שייכות ל-P</h4>
@@ -906,6 +990,7 @@
 <li>המספר $\binom{5}{k-1}$ הוא <b>קבוע חסום</b>. מכאן שזמן הריצה הכולל הוא $n$ כפול קבוע, כלומר $O(n)$, וזו סיבוכיות פולינומית!</li>
 </ul>
 </div>
+
 </div>
 </div>
 </div>
@@ -922,16 +1007,7 @@
 <li><b>המלכודת:</b> האם קיים מוודא שרץ <b>בזמן פולינומי</b> לקלט $⟨M⟩$? לא! אין שום ערובה שמכונה תעצור בתוך זמן פולינומי. אם היא רצה $2^{1000}$ צעדים לפני שהיא מקבלת, המוודא ייאלץ לרוץ כמות צעדים עצומה. זו בדיוק הסיבה ששפות רבות הקשורות ל-TM אינן ב-NP (הן לא כריעות, או שאין להן עדות פולינומית).</li>
 </ul>
 </div>
-<div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
-<h4 class="font-bold text-teal-800 mb-2">המחלקה $NP \cap coNP$ (למשל פירוק לגורמים ראשוניים)</h4>
-<p class="text-sm text-teal-900 mb-2">בשאלה 5 בודקים מספר $n$ שהוא מכפלה של שני ראשוניים $p, q$. שפות שבהן ניתן לתת עדות "חיובית" (כן, מצאתי!) וגם עדות "שלילית" (לא, בוודאות אי אפשר) שייכות לחיתוך של שתי המחלקות.</p>
-<ul class="list-disc list-inside text-sm text-teal-800 space-y-1">
-<li><b>עדות לקיום (שייכות ל-NP):</b> נותנים את הגורמים $p, q$. המוודא בודק ש- $p \cdot q = n$, ושניהם ראשוניים (בדיקת ראשוניות היא פולינומית לפי משפט AKS!).</li>
-<li><b>עדות לאי-קיום (שייכות ל-coNP):</b> איך נוכיח ש-$n$ *אינו* מכפלה של שני ראשוניים? הרי יש לו פירוק יחיד לגורמים! נספק פשוט את הפירוק המלא לגורמים ראשוניים של $n$.</li>
-<li>המוודא בודק שכל הגורמים שסופקו הם אכן ראשוניים, שמכפלתם שווה ל-$n$, ואז פשוט סופר כמה גורמים יש. אם יש יותר מ-2 גורמים (או גורם אחד בלבד שאינו $n$), אזי המספר *אינו* מורכב מ-2 ראשוניים בדיוק, והמוודא של המשלים יקבל.</li>
-<li>מכיוון שהמספר המקסימלי של גורמים למספר $n$ חסום על ידי $\log_2 n$ (פולינומי באורך הקלט!), זוהי עדות קצרה הניתנת לאימות מהיר.</li>
-</ul>
-</div>
+
 </div>
 </div>
 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
@@ -950,30 +1026,14 @@
 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
 <h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">ניתוח מודלים מוגבלים</h4>
 <p class="mb-4 text-slate-700">בשאלה 4 מציגים "מכונה מתחייבת", שהיא מודל שמתפצל (אי-דטרמיניסטית) פעם אחת, ומאותו רגע ואילך, תמיד בוחר באותו ענף במצב דומה. כיצד ננתח מודלים כאלה שכביכול יש להם כוח של NTM אך מוגבל?</p>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-<h4 class="font-bold text-indigo-800 mb-2">סימולציה של מספר ענפים חסום</h4>
-<ul class="list-disc list-inside text-sm text-indigo-900 space-y-2">
-<li>מכונת טיורינג אי-דטרמיניסטית רגילה שרצה זמן $t(n)$ יוצרת עץ חישוב עם בערך $O(c^{t(n)})$ ענפים, ולכן סימולציה דטרמיניסטית רגילה דורשת זמן אקספוננציאלי.</li>
-<li>במכונה ה"מתחייבת", ברגע שנעשתה הבחירה הראשונה הלא-דטרמיניסטית – היא קובעת את המשך הריצה לכל השלבים הבאים. משמעות הדבר היא <b>שאין עץ חישוב ענקי</b>! מספר הענפים הכולל (כלומר, סך כל ה"אסטרטגיות" של המכונה) חסום על ידי מספר המצבים כפול מספר סמלי הסרט, שהוא גודל <b>קבוע</b>!</li>
-<li><b>הטריק להוכחת P:</b> אם מספר הפיצולים (ענפי החישוב) הכולל של ה-NTM חסום על ידי קבוע או על ידי פולינום, אפשר פשוט להריץ סימולציה דטרמיניסטית של כל אחד מהענפים בזה אחר זה!</li>
-<li>זמן הריצה של הסימולציה יהיה: (מספר הענפים) $\times$ (זמן הריצה של כל ענף). אם שניהם פולינומים (או קבוע ופולינום), התוצאה היא <b>זמן ריצה פולינומי</b>, והשפה שייכת ל-P.</li>
-</ul>
-</div>
+
 </div>
 </div>
 <div id="toolbox-data-7_3">
 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
 <h4 class="font-bold text-indigo-800 mb-2 border-b border-indigo-100 pb-1">רדוקציות מ-3SAT</h4>
 <div class="space-y-4">
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg">
-<h4 class="font-bold text-indigo-800 mb-2">טריק הגאדג'טים (Gadgets) ל-3COLOR</h4>
-<p class="text-sm text-indigo-900 mb-2">בשאלה 6 נדרשת רדוקציה מ-3SAT לבעיית צביעת גרף ב-3 צבעים. איך הופכים פסוקית לוליאנית לצמתים בגרף?</p>
-<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
-<li><b>משתנים כצמתים:</b> על כל משתנה $x_i$, יוצרים צומת עבורו ועבור השלילה שלו $\overline{x_i}$. מחברים אותם בקשת כדי להבטיח שייצבעו בצבעים שונים (True/False). בנוסף יש קודקוד עזר "Base" שמחובר לשניהם, כך שהם חייבים להיצבע רק ב-2 מתוך 3 הצבעים.</li>
-<li><b>פסוקיות כמשולשים (Gadget):</b> לכל פסוקית $(l_1 \vee l_2 \vee l_3)$ בונים תת-גרף קטן שמחבר את הצמתים המייצגים את הליטרלים. המבנה חייב להיות כזה שניתן לצבוע אותו <b>אם ורק אם</b> לפחות אחד מ-3 הליטרלים מקבל צבע שמוגדר כ-True.</li>
-<li><b>זמן הרדוקציה:</b> מכיוון שעל כל משתנה ועל כל פסוקית אנו מוסיפים מספר <b>קבוע</b> של צמתים וקשתות, בניית הגרף לוקחת זמן $O(n+m)$ והיא כמובן פולינומית!</li>
-</ul>
-</div>
+
 <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-lg">
 <h4 class="font-bold text-teal-800 mb-2">אוטומטים ופסוקיות (למשל חיתוך $k$ אוטומטים)</h4>
 <p class="text-sm text-teal-900 mb-2">בשאלה 7 יש להבחין בין חיתוך של 2 אוטומטים (שפתיר פולינומית) לחיתוך של $k$ אוטומטים כשהמספר לא קבוע.</p>
@@ -1089,5 +1149,183 @@ function closeSimulationsModal() {
     }, 300);
 }
 </script>
+
+    <!-- Single Simulation Modal -->
+    <div class="fixed inset-0 z-[200] bg-slate-900/90 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0 pointer-events-none"
+        id="single-sim-modal">
+        <div class="bg-slate-100 w-[95vw] md:w-[90vw] max-h-[95vh] rounded-3xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-300"
+            id="single-sim-container">
+            <!-- Close Button -->
+            <button
+                class="absolute top-6 left-6 p-3 bg-white hover:bg-rose-50 hover:text-rose-600 rounded-full transition-colors z-[60] text-slate-500 shadow-md border border-slate-200 flex items-center justify-center cursor-pointer group"
+                onclick="closeSingleSim()">
+                <svg class="h-6 w-6 transform group-hover:rotate-90 transition-transform duration-300" fill="none"
+                    stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+                    </path>
+                </svg>
+            </button>
+            <!-- Header -->
+            <div class="px-8 py-6 border-b border-slate-200 bg-white flex items-center gap-4 z-[50] shadow-sm shrink-0">
+                <div
+                    class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center font-black text-2xl shadow-inner border border-emerald-200">
+                    🕹️
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight" id="single-sim-title">סימולציה</h2>
+                    <div class="text-sm font-bold text-emerald-600 mt-1 flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        מצב אינטראקטיבי פעיל
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Body -->
+            <div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative">
+                <div class="max-w-5xl mx-auto" id="single-sim-content-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSimWrapper = null;
+        let closeSimTimeout = null;
+
+        function openSingleSim(wrapperId, title) {
+            if (closeSimTimeout) {
+                clearTimeout(closeSimTimeout);
+                closeSimTimeout = null;
+            }
+
+            const modal = document.getElementById('single-sim-modal');
+            const container = document.getElementById('single-sim-container');
+            const titleEl = document.getElementById('single-sim-title');
+            const contentArea = document.getElementById('single-sim-content-area');
+
+            const wrapper = document.getElementById(wrapperId);
+            if (!wrapper) return;
+
+            if (currentSimWrapper && currentSimWrapper !== wrapper) {
+                if (currentSimWrapper._originalParent) {
+                    try {
+                        currentSimWrapper._originalParent.insertBefore(currentSimWrapper, currentSimWrapper._originalNextSibling || null);
+                    } catch (e) {
+                        currentSimWrapper._originalParent.appendChild(currentSimWrapper);
+                    }
+                }
+                currentSimWrapper.classList.add('hidden-sim');
+            }
+
+            if (!wrapper._originalParent) {
+                wrapper._originalParent = wrapper.parentNode;
+                wrapper._originalNextSibling = wrapper.nextSibling;
+            }
+
+            currentSimWrapper = wrapper;
+            if (titleEl) titleEl.innerText = title;
+
+            contentArea.appendChild(wrapper);
+            wrapper.classList.remove('hidden-sim');
+
+            modal.style.display = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.classList.remove('pointer-events-none');
+            modal.classList.add('pointer-events-auto');
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+            }, 10);
+
+            const triggerResize = () => {
+                wrapper.querySelectorAll('*').forEach(el => {
+                    if (el._cy) {
+                        try {
+                            el._cy.resize();
+                            el._cy.fit();
+                        } catch (e) { }
+                    }
+                });
+                window.dispatchEvent(new Event('resize'));
+            };
+
+            setTimeout(triggerResize, 50);
+            setTimeout(triggerResize, 150);
+            setTimeout(triggerResize, 350);
+        }
+
+        function closeSingleSim() {
+            const modal = document.getElementById('single-sim-modal');
+            const container = document.getElementById('single-sim-container');
+
+            modal.classList.add('opacity-0');
+            modal.classList.remove('pointer-events-auto');
+            modal.classList.add('pointer-events-none');
+            container.classList.add('scale-95');
+
+            const closingWrapper = currentSimWrapper;
+
+            if (closeSimTimeout) clearTimeout(closeSimTimeout);
+
+            closeSimTimeout = setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+
+                if (closingWrapper) {
+                    if (closingWrapper._originalParent && closingWrapper.parentNode === document.getElementById('single-sim-content-area')) {
+                        try {
+                            closingWrapper._originalParent.insertBefore(closingWrapper, closingWrapper._originalNextSibling || null);
+                        } catch (e) {
+                            closingWrapper._originalParent.appendChild(closingWrapper);
+                        }
+                    }
+                    closingWrapper.classList.add('hidden-sim');
+                }
+                if (currentSimWrapper === closingWrapper) {
+                    currentSimWrapper = null;
+                }
+                closeSimTimeout = null;
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.hidden-sim').forEach(wrapper => {
+                if (!wrapper._originalParent) {
+                    wrapper._originalParent = wrapper.parentNode;
+                    wrapper._originalNextSibling = wrapper.nextSibling;
+                }
+            });
+        });
+    </script>
+    
+    <!-- Hidden Wrappers for Simulations -->
+    <div id="sim-wrapper-7-1" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-2" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-3" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-4" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-5" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-6" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-7" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-8" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-9" class="hidden-sim min-h-[400px]"></div>
+    <div id="sim-wrapper-7-10" class="hidden-sim min-h-[400px]"></div>
+
+    <!-- Simulations Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
+    <script src="simulations/sim7_1_tm_race.js?v=2"></script>
+    <script src="simulations/sim7_2_ntm_vs_verifier.js?v=2"></script>
+    <script src="simulations/sim7_3_cook_levin_tableau.js?v=2"></script>
+    <script src="simulations/sim7_4_reduction_pipeline.js?v=2"></script>
+    <script src="simulations/sim7_5_savitch_canyield.js?v=2"></script>
+    
+    <!-- Advanced Simulations Scripts -->
+    <script src="simulations/sim7_6_dynamic_programming.js?v=2"></script>
+    <script src="simulations/sim7_7_conp_witness.js?v=2"></script>
+    <script src="simulations/sim7_8_3color_gadget.js?v=2"></script>
+    <script src="simulations/sim7_9_bounded_ntm.js?v=2"></script>
+    <script src="simulations/sim7_10_tqbf_gladiators.js?v=2"></script>
 </body>
 </html>

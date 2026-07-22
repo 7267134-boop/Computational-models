@@ -549,12 +549,20 @@
                     <h2 class="text-5xl font-black text-slate-800 mb-4">רדוקציות מיפוי ומינוף ידע קודם</h2>
                 </header>
                 <div class="concept-box relative">
-                    <button
-                        onclick="openSingleSim('sim-wrapper-6-1', 'מעבדה 6.1: מעבדת בניית הרדוקציות (The Reduction Forge)')"
-                        class="absolute top-4 left-4 w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all z-10"
-                        title="הפעל סימולטור">
-                        <span class="text-xl">🕹️</span>
-                    </button>
+                    <div class="absolute top-4 left-4 flex gap-2 z-10">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-1', 'מעבדה 6.1: מעבדת בניית הרדוקציות (The Reduction Forge)')"
+                            class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 1">
+                            <span class="text-xl">🕹️</span>
+                        </button>
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-1-2', 'מעבדה 6.1: הנדסת המכונות המשובצות (Embedded Machine Architect)')"
+                            class="w-10 h-10 bg-rose-500 hover:bg-rose-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 2">
+                            <span class="text-xl">⚙️</span>
+                        </button>
+                    </div>
                     <h3 class="text-2xl font-bold text-slate-800 mb-4">אל תמציא את הגלגל מחדש</h3>
                     <p class="mb-4">במודול הקודם עבדנו קשה מאוד עם שיטת האלכסון כדי להוכיח שבעיה אחת בודדת (בעיית הקבלה,
                         $A_{TM}$) אינה כריעה. אבל מה אם נרצה להוכיח שבעיית העצירה ($HALT_{TM}$) אינה כריעה? או בעיית
@@ -728,12 +736,20 @@
                     <h2 class="text-5xl font-black text-slate-800 mb-4">משפט רייס (Rice's Theorem)</h2>
                 </header>
                 <div class="concept-box relative">
-                    <button
-                        onclick="openSingleSim('sim-wrapper-6-2', 'מעבדה 6.2: מנתח התכונות ומכונת משפט רייס (Rice Analyzer)')"
-                        class="absolute top-4 left-4 w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all z-10"
-                        title="הפעל סימולטור">
-                        <span class="text-xl">🕹️</span>
-                    </button>
+                    <div class="absolute top-4 left-4 flex gap-2 z-10">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-2', 'מעבדה 6.2: מנתח התכונות ומכונת משפט רייס (Rice Analyzer)')"
+                            class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 1">
+                            <span class="text-xl">🕹️</span>
+                        </button>
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-2-2', 'מעבדה 6.2: ארגז חול להבניית הוכחת משפט רייס (Rice Proof Sandbox)')"
+                            class="w-10 h-10 bg-amber-500 hover:bg-amber-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 2">
+                            <span class="text-xl">🏖️</span>
+                        </button>
+                    </div>
                     <h3 class="text-2xl font-bold text-slate-800 mb-4">כלי הנשק החזק ביותר במדעי המחשב</h3>
                     <p class="mb-4">הנרי רייס הוכיח משפט מדהים ב-1953 שעושה חיים קלים במבחנים: <b>כל תכונה לא טריוויאלית
                             של שפות הניתנות לזיהוי-טיורינג, היא בלתי כריעה.</b></p>
@@ -829,11 +845,18 @@
                     <h2 class="text-5xl font-black text-slate-800 mb-4">בעיית ההתאמה של פוסט (PCP)</h2>
                 </header>
                 <div class="concept-box relative">
-                    <button onclick="openSingleSim('sim-wrapper-6-3', 'מעבדה 6.3: הגשר בין טיורינג לדומינו (PCP)')"
-                        class="absolute top-4 left-4 w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all z-10"
-                        title="הפעל סימולטור">
-                        <span class="text-xl">🕹️</span>
-                    </button>
+                    <div class="absolute top-4 left-4 flex gap-2 z-10">
+                        <button onclick="openSingleSim('sim-wrapper-6-3', 'מעבדה 6.3: הגשר בין טיורינג לדומינו (PCP)')"
+                            class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 1">
+                            <span class="text-xl">🕹️</span>
+                        </button>
+                        <button onclick="openSingleSim('sim-wrapper-6-3-2', 'מעבדה 6.3: מטריצת התרגום מ-MPCP ל-PCP (Interleaving Simulator)')"
+                            class="w-10 h-10 bg-teal-500 hover:bg-teal-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 2">
+                            <span class="text-xl">🧩</span>
+                        </button>
+                    </div>
                     <h3 class="text-2xl font-bold text-slate-800 mb-4">חידות דומינו בלתי פתירות</h3>
                     <p class="mb-4">רדוקציות בדרך כלל נעשות בין בעיות של מכונות טיורינג. אך החוקר אמיל פוסט המציא בעיה
                         שנראית כמו חידה לילדים: <b>בעיית הדומינו</b>. באופן מדהים, החידה הזו אינה כריעה!</p>
@@ -927,12 +950,20 @@
                     <h2 class="text-5xl font-black text-slate-800 mb-4">היסטוריות חישוב ומודל ה-LBA</h2>
                 </header>
                 <div class="concept-box relative">
-                    <button
-                        onclick="openSingleSim('sim-wrapper-6-4-1', 'מעבדה 6.4: לוכד הלולאות החסום (LBA Loop Catcher)')"
-                        class="absolute top-4 left-4 w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all z-10"
-                        title="הפעל סימולטור">
-                        <span class="text-xl">🕹️</span>
-                    </button>
+                    <div class="absolute top-4 left-4 flex gap-2 z-10">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-4-1', 'מעבדה 6.4: לוכד הלולאות החסום (LBA Loop Catcher)')"
+                            class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 1">
+                            <span class="text-xl">🕹️</span>
+                        </button>
+                        <button
+                            onclick="openSingleSim('sim-wrapper-6-4-4', 'מעבדה 6.4: מחולל גרף הקונפיגורציות של ה-LBA')"
+                            class="w-10 h-10 bg-sky-500 hover:bg-sky-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                            title="הפעל סימולטור 2">
+                            <span class="text-xl">🕸️</span>
+                        </button>
+                    </div>
                     <h3 class="text-2xl font-bold text-slate-800 mb-4">כשהזיכרון חסום: Linear Bounded Automaton</h3>
                     <p class="mb-4">עד עכשיו דיברנו על מכונת טיורינג עם סרט אינסופי. אבל המחשבים במציאות מוגבלים
                         בזיכרון. מודל ה-<b>LBA</b> (אוטומט חסום ליניארית) הוא מכונת טיורינג שהסרט שלה <b>מוגבל באורכו
@@ -963,12 +994,20 @@
                                 קיימת), ולכן תהיה לא ריקה <b>אם ורק אם</b> $M$ קיבלה את $w$.</p>
                         </div>
                         <div class="bg-white border-t-4 border-purple-500 p-5 rounded-lg shadow-sm relative">
-                            <button
-                                onclick="openSingleSim('sim-wrapper-6-4-2', 'מעבדה 6.4: רשת ההיסטוריה ודקדוקים (ALL_CFG Visualizer)')"
-                                class="absolute top-4 left-4 w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all z-10"
-                                title="הפעל סימולטור">
-                                <span class="text-xl">🕹️</span>
-                            </button>
+                            <div class="absolute top-4 left-4 flex gap-2 z-10">
+                                <button
+                                    onclick="openSingleSim('sim-wrapper-6-4-2', 'מעבדה 6.4: רשת ההיסטוריה ודקדוקים (ALL_CFG Visualizer)')"
+                                    class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                                    title="הפעל סימולטור 1">
+                                    <span class="text-xl">🕹️</span>
+                                </button>
+                                <button
+                                    onclick="openSingleSim('sim-wrapper-6-4-3', 'מעבדה 6.4: מפרק ההיסטוריות הלא-חוקיות (Invalid History NPDA)')"
+                                    class="w-10 h-10 bg-pink-500 hover:bg-pink-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
+                                    title="הפעל סימולטור 2">
+                                    <span class="text-xl">🔍</span>
+                                </button>
+                            </div>
                             <h4 class="font-bold text-lg text-purple-800 mb-2">ההפתעה של $ALL_{CFG}$</h4>
                             <p class="text-sm text-slate-700 mb-2">בפרק 5 למדנו ש-$E_{CFG}$ (האם דקדוק יוצר שפה ריקה)
                                 היא בעיה <b>כריעה</b>. ניתן היה לחשוב שגם שאלת ה"האם הדקדוק יוצר את <b>כל</b> המחרוזות
@@ -1820,17 +1859,27 @@
 
 
     <div id="sim-wrapper-6-1" class="hidden-sim"></div>
+    <div id="sim-wrapper-6-1-2" class="hidden-sim"></div>
     <div id="sim-wrapper-6-2" class="hidden-sim"></div>
+    <div id="sim-wrapper-6-2-2" class="hidden-sim"></div>
     <div id="sim-wrapper-6-3" class="hidden-sim"></div>
+    <div id="sim-wrapper-6-3-2" class="hidden-sim"></div>
     <div id="sim-wrapper-6-4-1" class="hidden-sim"></div>
     <div id="sim-wrapper-6-4-2" class="hidden-sim"></div>
+    <div id="sim-wrapper-6-4-3" class="hidden-sim"></div>
+    <div id="sim-wrapper-6-4-4" class="hidden-sim"></div>
 
 
     <script src="simulations/sim6_1_reduction_forge.js"></script>
+    <script src="simulations/sim6_1_embedded_machine.js"></script>
     <script src="simulations/sim6_2_rice_analyzer.js"></script>
+    <script src="simulations/sim6_2_rice_sandbox.js"></script>
     <script src="simulations/sim6_3_pcp_bridge.js"></script>
+    <script src="simulations/sim6_3_mpcp_interleaving.js"></script>
     <script src="simulations/sim6_4_lba_loop.js"></script>
     <script src="simulations/sim6_4_all_cfg.js"></script>
+    <script src="simulations/sim6_4_invalid_history.js"></script>
+    <script src="simulations/sim6_4_lba_graph.js"></script>
 </body>
 
 </html>
