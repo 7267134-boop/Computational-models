@@ -418,26 +418,53 @@
                  ============================== -->
             <div class="tab-content active" id="module-4-1">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        4.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">מכונת טיורינג (Turing Machine) וקונפיגורציות
-                    </h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 4.1
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מכונת טיורינג וקונפיגורציות <span class="text-blue-600">🤖</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            במודולים הקודמים שיחקנו עם זיכרון מוגבל: האוטומט הסופי זכר רק את המצב הנוכחי שלו, ואוטומט המחסנית זכר כמות בלתי מוגבלת, אך בצורה מגבילה ביותר של LIFO (נכנס אחרון, יוצא ראשון). כעת אנו שואלים את שאלת השאלות: <b>מה אם היינו נותנים לאוטומט גישה חופשית לכל נקודה בזיכרון הבלתי מוגבל שלו?</b> האם זה סוף סוף המחשב ה"אמיתי"?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
                     <button
                         onclick="openSingleSim('sim-wrapper-4-1', 'סינכרון מוח וזיכרון: מכונת טיורינג המזהה 0^{2^n}')"
                         class="absolute top-4 left-4 w-12 h-12 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-full flex items-center justify-center shadow-md border border-blue-300 transition-transform hover:scale-110 z-10"
                         title="הפעל סימולציה">
                         <span class="text-2xl">🕹️</span>
                     </button>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מה זה בעצם מחשב?</h3>
-                    <p class="mb-4">במודולים הקודמים ראינו שהאוטומט הסופי זוכר רק את המצב הנוכחי שלו, ואוטומט המחסנית
-                        זוכר כמות לא מוגבלת של מידע אך בצורה מוגבלת של LIFO (נכנס אחרון, יוצא ראשון). כעת אנו שואלים:
-                        <b>מה אם היינו נותנים לאוטומט גישה חופשית לכל נקודה בזיכרון הבלתי מוגבל שלו?</b>
-                    </p>
-                    <p class="mb-4">אלן טיורינג ענה על השאלה הזו ב-1936. הוא המציא מודל תיאורטי שבו יש לאוטומט סרט
-                        אינסופי, ויש לו <b>ראש קורא/כותב (Read/Write Head)</b>. בכל צעד, המכונה יכולה לקרוא את התו שתחת
-                        הראש, לכתוב תו חדש, לזוז ימינה או שמאלה, ולשנות מצב.</p>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-blue-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            אלן טיורינג מצא את התשובה ב-1936, לפני שהיו בכלל מחשבים. הוא דמיין מתמטיקאי יושב מול סרט נייר אינסופי המחולק למשבצות. למתמטיקאי הזה יש <b>ראש קורא/כותב</b> (כמו עט ועין), והוא יכול לזוז צעד אחד ימינה או שמאלה בכל פעם.
+                            <br><br>
+                            בכל צעד, המכונה מבצעת החלטה משולשת המבוססת על המצב הפנימי שלה והתו שהיא כרגע קוראת: היא <b>כותבת</b> תו חדש במשבצת, <b>זזה</b> משבצת אחת (ימינה או שמאלה), ו<b>עוברת</b> למצב פנימי חדש. בניגוד לאוטומט סופי שרק מתקדם קדימה, מכונת טיורינג יכולה לחזור אחורה, למחוק, לתקן, ולעשות טיוטות על פני הסרט האינסופי, בדיוק כפי שתוכנית מחשב עושה בזיכרון RAM.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-blue-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg mb-4 text-blue-900">
                         <strong>הגדרה פורמלית - שביעייה:</strong><br />
                         מכונת טיורינג היא שביעייה $M = (Q, \Sigma, \Gamma, \delta, q_0, q_{accept}, q_{reject})$ כאשר:
@@ -532,6 +559,20 @@
                 </div>
                 <p class="text-sm text-slate-500 bg-slate-100 p-3 rounded border border-slate-200">הערה: כל שפה כריעה
                     היא כמובן גם ניתנת לזיהוי. כפי שנלמד במודול הבא, ישנן שפות הניתנות לזיהוי אך אינן כריעות!</p>
+
+                <div class="bg-blue-50/50 border border-blue-200 p-6 rounded-xl mt-8">
+                    <h3 class="text-xl font-bold text-blue-900 mb-3">תיאור אלגוריתמי (High-Level) למכונת טיורינג</h3>
+                    <p class="text-sm text-slate-700 mb-4">במקום לשרטט גרפי מעברים מסובכים, פעמים רבות נתאר את פעולת המכונה כאלגוריתם מילולי (כמו בתיאור תוכנית מחשב). נדגים זאת על השפה $A = \{0^{2^n} \mid n \ge 0\}$ (מילים המורכבות ממספר אפסים שהוא חזקה של 2):</p>
+                    <ol class="list-decimal list-inside space-y-2 text-sm text-slate-800">
+                        <li><strong>קלט:</strong> המחרוזת $w$.</li>
+                        <li>סרוק את הסרט משמאל לימין כדי לוודא שכל התווים הם $0$. אם יש תו אחר - <strong>דחה</strong>. חזור להתחלה.</li>
+                        <li>רוץ משמאל לימין ומחק כל $0$ שני (החלף אותו ב-$x$).</li>
+                        <li>אם הגענו לסוף הסרט ונשאר בדיוק $0$ יחיד - <strong>קבל</strong> (Accept).</li>
+                        <li>אם יש יותר מ-$0$ יחיד, ומספר ה-$0$-ים שקראנו כעת הוא אי-זוגי (וגדול מ-1) - <strong>דחה</strong> (Reject).</li>
+                        <li>חזור לשלב 3.</li>
+                    </ol>
+                    <p class="text-xs text-slate-500 mt-4">הערה הנדסית: כדי למנוע זיהוי בטעות של רצף אי-זוגי חלקי, לעיתים המכונה תבצע בדיקת זוגיות ראשונית עוד לפני מחיקת החצאים.</p>
+                </div>
 
                 <!-- Phase 2: אסטרטגיות חישוב מתקדמות -->
                 <div class="theory-box mt-6 mb-8 relative">
@@ -790,15 +831,52 @@
                  ============================== -->
             <div class="tab-content" id="module-4-2">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        4.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">שקילות מודלים וחוסן (Robustness)</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 4.2
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">שקילות מודלים וחוסן (Robustness) <span class="text-emerald-600">🏋️</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            לאורך ההיסטוריה ראינו שכל שדרוג למכונה הוסיף לה כוח חישובי: הוספת מחסנית הפכה אוטומט סופי ל-PDA חזק יותר. טבעי לשאול: האם הוספת מחסנית שנייה, סרט שני, או מנגנון קוונטי כלשהו תהפוך את מכונת הטיורינג שלנו לעוד יותר חזקה? האם נוכל לפתור בעיות שאי אפשר לפתור כרגע?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האם אפשר להמציא מודל חזק יותר?</h3>
-                    <p class="mb-4">אחת התכונות המדהימות של מכונת טיורינג היא ה<b>חוסן</b> שלה. מתברר שגם אם נוסיף לה
-                        לכאורה "כוחות על", הכוח החישובי שלה לא משתנה - היא תחלק את השפות בדיוק לאותן שתי קטגוריות: שפות
-                        הניתנות לזיהוי, ושפות שלא.</p>
+
+                <div class="relative bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-emerald-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            התשובה המפתיעה היא <b>לא!</b> אחת התכונות המדהימות ביותר של מכונת טיורינג היא ה<b>חוסן</b> (Robustness) המוחלט שלה. 
+                            <br><br>
+                            מתברר שגם אם ניתן לה לכאורה "כוחות על" כמו 10 סרטים במקביל, או יכולת אי-דטרמיניסטית לנחש, הכוח החישובי המוחלט שלה לא ישתנה כלל. היא עדיין תחלק את כל הבעיות בעולם בדיוק לאותן שתי קטגוריות: משימות שאפשר לחשב, וכאלו שלעולם לא. כוחות העל הללו אולי יהפכו אותה ל<b>מהירה</b> יותר, אבל היא לא תוכל לפתור שום בעיה חדשה שהמכונה המקורית של טיורינג (עם סרט בודד) לא יכלה לפתור עם קצת יותר זמן. זוהי הוכחה לכך שהגענו ל"תקרת הזכוכית" של החישוב.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-emerald-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">שקילות מודלים (Model Equivalence)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        שני מודלים חישוביים נקראים שקולים אם הם יכולים לזהות או להכריע בדיוק את אותה מחלקת שפות. במקרה של מכונות טיורינג, אנו מוכיחים שקילות על ידי סימולציה: מראים שניתן לתכנת את המכונה הסטנדרטית (בעלת סרט יחיד, דטרמיניסטית) כדי לדמות צעד-אחר-צעד את פעולתה של מכונה מורכבת ומשוכללת יותר, ללא איבוד כוח חישובי.
+                    </p>
+                </div>
                     <div class="space-y-6 mt-6">
                         <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm relative">
                             <button
@@ -814,6 +892,7 @@
                                 שקילות על ידי הדמייתה באמצעות מכונה בעלת סרט יחיד. הסרט היחיד מאחסן את התוכן של כל $k$
                                 הסרטים, כשהוא מפריד ביניהם בעזרת תו מיוחד (למשל #), ומסמן באמצעות נקודה עלית (למשל
                                 $\dot{a}$) את המיקום של כל אחד מ-$k$ הראשים ההיפותטיים.</p>
+                            <p class="text-xs text-blue-900 bg-blue-100/50 p-2 rounded mt-2"><b>דוגמה קלאסית ליתרון:</b> זיהוי השפה $ww^R$ בסרט אחד דורש תנועת "מטוטלת" ומחיקות ($O(n^2)$), אבל ב-2 סרטים אפשר פשוט להעתיק את הקלט לסרט השני, להריץ ראש אחד קדימה וראש שני אחורה ולזהות ב-$O(n)$ בלבד!</p>
 
                             <div id="sim-wrapper-4-2"
                                 class="hidden-sim mt-6 bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
@@ -891,6 +970,7 @@
                             </h4>
                             <p class="text-slate-700">מכונה שבה לכל מצב עשויות להיות מספר פעולות אפשריות במקביל (היוצרות
                                 עץ חישוב). מכונת טיורינג דטרמיניסטית יכולה לסמלץ אותה!</p>
+                            <p class="text-xs text-rose-800 bg-rose-100/50 p-2 rounded mt-2 mb-2"><b>למה זה שימושי?</b> לדוגמה בבעיית פירוק לגורמים ראשוניים: האם מספר הוא פריק (מכפלת $X, Y \ge 2$)? במכונה דטרמיניסטית נצטרך לסרוק את כל המספרים, אבל NTM יכולה <i>לנחש</i> (אי-דטרמיניסטית) את התשובה ולבדוק בצעד אחד!</p>
 
                             <div id="sim-wrapper-4-2-ntm"
                                 class="hidden-sim mt-6 bg-slate-900 rounded-2xl shadow-xl border border-slate-700 overflow-hidden w-full flex flex-col transform scale-[0.95] origin-top">
@@ -948,12 +1028,17 @@
                     </div>
                     <div class="bg-white border border-slate-200 p-5 rounded-lg shadow-sm">
                         <h4 class="font-bold text-lg text-emerald-700 flex items-center gap-2 mb-2">
-                            <span>🖨️</span> מונה (Enumerator)
+                            <span>🖨️</span> מונה (Enumerator) והגבלת צעדים
                         </h4>
-                        <p class="text-slate-700">זוהי מכונת טיורינג המחוברת ל"מדפסת" קסומה. במקום לקבל קלט ולהחליט אם
-                            הוא חוקי, היא פשוט פועלת ללא קלט (או עם קלט ריק), ופולטת למדפסת מילים. <b>משפט:</b> שפה היא
-                            מזהה-טיורינג (Turing-recognizable) אם ורק אם קיים מונה המדפיס בדיוק את המילים שבשפה (אולי עם
-                            כפילויות, ואולי לא לפי הסדר).</p>
+                        <p class="text-slate-700 mb-2">זוהי מכונת טיורינג המחוברת ל"מדפסת" קסומה. במקום לקבל קלט ולהחליט אם הוא חוקי, היא פשוט פועלת ללא קלט ופולטת למדפסת מילים. המשפט אומר: <b>שפה היא מזהה-טיורינג (RE) $\iff$ קיים מונה המדפיס בדיוק את מילותיה.</b></p>
+                        <p class="text-sm text-slate-600 mb-2 bg-slate-50 p-2 rounded"><b>האתגר בהוכחת המונה $\implies$ מזהה:</b> נניח שיש לנו מכונה מזהה $M$. איך נבנה מונה שידפיס את כל המילים ש-$M$ מקבלת? אם פשוט נריץ את $M$ על מילה $w_1$, ואם היא תתקבל נדפיס אותה ונעבור ל-$w_2$, נהיה <b>בבעיה חמורה!</b> מה אם על $w_1$ המכונה $M$ נכנסת ללולאה אינסופית? המונה שלנו ייתקע לנצח, ולעולם לא ידפיס את $w_2$, שאולי כן שייכת לשפה.</p>
+                        <p class="text-sm text-slate-800 font-bold mb-1">הפתרון: שיטת שתי-וערב (Dovetailing) / הגבלת צעדים:</p>
+                        <ul class="list-disc list-inside text-sm text-slate-700 mb-2 space-y-1">
+                            <li>בשלב 1: נריץ את $M$ על המילה ה-1 למשך צעד 1.</li>
+                            <li>בשלב 2: נריץ את $M$ על 2 המילים הראשונות למשך 2 צעדים.</li>
+                            <li>בשלב $k$: נריץ את $M$ על $k$ המילים הראשונות למשך $k$ צעדים כל אחת!</li>
+                        </ul>
+                        <p class="text-xs text-slate-500 font-bold bg-emerald-50 p-2 rounded">אם מילה $w$ נמצאת בשפה, $M$ תקבל אותה אחרי מספר סופי של $t$ צעדים. כאשר נגיע לשלב המקסימלי בין $t$ לבין המיקום של $w$ בסידור הלקסיקוגרפי, המונה יריץ אותה מספיק צעדים כדי לראות שהיא התקבלה, וידפיס אותה! אף לולאה אינסופית על מילה אחרת לא תתקע את המונה, כי בכל שלב אנו מריצים מספר סופי של צעדים.</p>
                     </div>
                 </div>
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
@@ -980,46 +1065,95 @@
                     </button>
                 </div>
             </div>
-        </div>
         <!-- ==============================
                  TAB 4.3: Advanced Models
                  ============================== -->
         <div class="tab-content" id="module-4-3">
             <header class="mb-12 border-b pb-6">
-                <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 4.3
+                <div class="inline-block px-4 py-1 bg-gradient-to-r from-fuchsia-600 to-fuchsia-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    פרק 4.3
                 </div>
-                <h2 class="text-5xl font-black text-slate-800 mb-4">מודלים מתקדמים ושקולים</h2>
+                <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מודלים מתקדמים ושקולים <span class="text-fuchsia-600">🚀</span></h2>
+                
+                <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                    </div>
+                    <p class="text-xl text-slate-600 leading-relaxed font-light">
+                        ראינו שמכונת טיורינג עמידה בפני שדרוגים מתוכה (כמו הוספת סרטים). אבל מה אם נשווה אותה למודלים שפועלים בצורה שונה <b>לחלוטין</b>, כמו שפות תכנות מודרניות או מודלים אבסטרקטיים אחרים בפיזיקה ומתמטיקה? האם יש שפה תכנות מודרנית (כמו פייתון או C) שיכולה לחשב משהו שמכונת טיורינג לא יכולה?
+                    </p>
+                </div>
             </header>
-            <div class="concept-box">
-                <h3 class="text-2xl font-bold text-slate-800 mb-4">לעלות מדרגה אל ה-RAM</h3>
-                <p class="mb-4">מעבר לווריאציות הישירות על מכונת טיורינג, המדענים הוכיחו שקילות של מכונת טיורינג גם
-                    למודלים שנראים אחרת לחלוטין. זה מוכיח את ה<b>אוניברסליות</b> של תזת צ'רץ'-טיורינג: "כל תהליך חישובי
-                    אינטואיטיבי (אלגוריתם) ניתן לחישוב על ידי מכונת טיורינג".</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+
+            <div class="relative bg-gradient-to-br from-fuchsia-50 to-pink-50 border border-fuchsia-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-fuchsia-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-fuchsia-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-black text-fuchsia-950">הסבר אינטואיטיבי</h3>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed">
+                        מעבר לווריאציות הישירות על מכונת טיורינג, המדענים הוכיחו שקילות של מכונת טיורינג גם למודלים שנראים אחרת לחלוטין. למשל, אוטומט עם שתי מחסניות נראה שונה מאוד מסרט, אך מתברר שהוא בדיוק באותו כוח (מחסנית אחת משמשת כ"שמאל" של הסרט, והשנייה כ"ימין").
+                        <br><br>
+                        המודל החשוב ביותר להשוואה הוא ה-<b>RAM (Random Access Machine)</b> – המודל התאורטי שמדמה את המחשב האמיתי שאתם קוראים ממנו כעת, בו לכל תא זיכרון יש "כתובת" ואפשר לקפוץ אליו מיידית. למרות שלמחשב האמיתי יש זיכרון גישה אקראית ומכונת טיורינג זזה "לאט" כמו קלטת שמע, מבחינת <b>כושר החישוב המוחלט</b> - הם שקולים לחלוטין! כל מה שפייתון יכולה לחשב, המכונה של טיורינג מ-1936 יכלה לחשב בעזרת סרט הנייר שלה והעט.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                    <span class="font-serif italic text-xl">f(x)</span>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+            </div>
+
+            <div class="concept-box border-l-4 border-fuchsia-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+                <h3 class="text-xl font-bold text-fuchsia-900 mb-2">תזת צ'רץ'-טיורינג (Church-Turing Thesis)</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    התזה (שאינה משפט מתמטי הניתן להוכחה, אלא אקסיומה על טבעו של החישוב בעולם הפיזיקלי) קובעת כי: <b>כל תהליך חישובי אינטואיטיבי (אלגוריתם) ניתן לחישוב על ידי מכונת טיורינג</b>. היא מבוססת על העובדה שכל המודלים החישוביים החזקים ביותר שהוצעו במאה ה-20 (תחשיב למדא של צ'רץ', פונקציות רקורסיביות, מכונת טיורינג, מודל ה-RAM) הוכחו כולם כשקולים זה לזה.
+                </p>
+            </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                    <!-- 1. Stay (S) -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl relative">
+                        <h4 class="font-bold text-xl text-slate-800 mb-2">ראש שיכול להישאר במקום (Stay)</h4>
+                        <p class="text-slate-700 mb-4">במודל הרגיל, הראש חייב לזוז $L$ או $R$. מה אם נאפשר לו להישאר במקום ($S$)? מתברר שזה לא מוסיף כוח!</p>
+                        <p class="text-sm text-slate-600 bg-white/50 p-3 rounded"><b>איך מדמים?</b> במקום לכתוב פקודה של $S$, פשוט מורים למכונה לעשות צעד אחד ימינה ($R$), ומיד לעשות צעד אחד שמאלה ($L$) בלי לשנות את התו. חזרנו בדיוק לאותו המקום!</p>
+                    </div>
+
+                    <!-- 2. Doubly Infinite -->
+                    <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl relative">
+                        <h4 class="font-bold text-xl text-slate-800 mb-2">סרט אינסופי לשני הכיוונים</h4>
+                        <p class="text-slate-700 mb-4">הסרט הסטנדרטי חסום שמאלה, ואם ננסה ללכת שמאלה נשאר במקום. מה אם הסרט יהיה אינסופי גם לשמאל וגם לימין?</p>
+                        <p class="text-sm text-slate-600 bg-white/50 p-3 rounded"><b>איך מדמים?</b> נדמה זאת על סרט חסום רגיל ש"מקופל" לשניים כמו ספר. כל תא בסרט שלנו יכיל <i>שני</i> תווים (Track עליון לימין, Track תחתון לשמאל), וכך נוכל לרוץ על שני ה"חצאים" במקביל תוך מעקב אחרי המיקום באמצעות מצבי המכונה.</p>
+                    </div>
+
+
+
+                    <!-- 5. Two Stack PDA -->
                     <div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl relative">
                         <button
                             onclick="openSingleSim('sim-wrapper-4-3-twostack', 'אשליית הסרט המפוצל (PDA שקול ל-TM)')"
                             class="absolute top-4 left-4 w-10 h-10 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה"><span class="text-xl">🕹️</span></button>
                         <h4 class="font-bold text-xl text-indigo-900 mb-2">אוטומט עם 2 מחסניות</h4>
-                        <p class="text-indigo-800 mb-4">אוטומט עם מחסנית אחת מוגבל לשפות חסרות הקשר (CFL). אבל מה אם
-                            נוסיף לו עוד מחסנית? מתברר שאוטומט כזה <b>שקול למכונת טיורינג!</b></p>
-                        <p class="text-sm text-indigo-700 bg-white/50 p-3 rounded"><b>איך זה עובד?</b> שתי המחסניות
-                            מדמות יחד סרט אינסופי. מחסנית אחת מחזיקה את כל מה שמימין לראש המכונה, והשנייה את כל מה
-                            שמשמאל לראש. כשהראש זז ימינה, הוא עושה POP מהמחסנית הימנית ו-PUSH למחסנית השמאלית.</p>
+                        <p class="text-indigo-800 mb-4">אוטומט עם מחסנית אחת מוגבל ל-CFL. נוסיף עוד מחסנית, והוא <b>שקול למכונת טיורינג!</b></p>
+                        <p class="text-sm text-indigo-700 bg-white/50 p-3 rounded"><b>איך זה עובד?</b> שתי המחסניות מדמות יחד סרט אינסופי. כשהראש של TM זז ימינה, הוא עושה POP מהמחסנית הימנית ו-PUSH לשמאלית.</p>
                     </div>
+
+                    <!-- 6. RAM -->
                     <div class="bg-teal-50 border border-teal-200 p-6 rounded-xl relative">
                         <button onclick="openSingleSim('sim-wrapper-4-3-ram', 'מרוץ העוצמה ($O(1)$ מול $O(n)$)')"
                             class="absolute top-4 left-4 w-10 h-10 bg-teal-100 hover:bg-teal-200 text-teal-600 rounded-full flex items-center justify-center shadow-md border border-teal-300 transition-transform hover:scale-110 z-10"
                             title="הפעל סימולציה"><span class="text-xl">🕹️</span></button>
                         <h4 class="font-bold text-xl text-teal-900 mb-2">מודל RAM (מחשב אמיתי)</h4>
-                        <p class="text-teal-800 mb-4">Random Access Machine הוא מודל תיאורטי של המחשב שאתה יושב עליו
-                            כעת. יש לו משתנים ויכולת לקפוץ לכל כתובת זיכרון ב-$O(1)$ בלי "לטייל" לאורך סרט ארוך.</p>
-                        <p class="text-sm text-teal-700 bg-white/50 p-3 rounded"><b>המסקנה המדהימה:</b> מכונת טיורינג,
-                            המודל הפרימיטיבי של סרט אינסופי וזחל ימינה-שמאלה, חזק בדיוק כמו המחשב הכי משוכלל בעולם
-                            (במונחי <i>מה אפשר לחשב</i>, לא כמה מהר).</p>
+                        <p class="text-teal-800 mb-4">Random Access Machine יכול לקפוץ לכל כתובת זיכרון ב-$O(1)$ בלי "לטייל" לאורך סרט ארוך.</p>
+                        <p class="text-sm text-teal-700 bg-white/50 p-3 rounded"><b>המסקנה המדהימה:</b> המודל הפרימיטיבי של סרט אינסופי, חזק בדיוק כמו המחשב הכי משוכלל בעולם (במונחי <i>מה אפשר לחשב</i>).</p>
                     </div>
-                    </div>
+                </div>
                 </div>
                 <div class="bg-purple-50 border border-purple-200 p-6 rounded-xl mt-6 relative">
                     <h4 class="font-bold text-xl text-purple-900 mb-2">מכונת טיורינג אוניברסלית (UTM) - הולדת התוכנה</h4>
@@ -1211,7 +1345,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
             <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                 <button
                     class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
@@ -1235,6 +1368,7 @@
                     </svg>
                 </button>
             </div>
+        </div>
         </div>
         <!-- Unified Toolbox -->
     </main>

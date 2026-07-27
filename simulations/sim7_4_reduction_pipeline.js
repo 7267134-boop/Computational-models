@@ -119,7 +119,7 @@ function initSim7_4() {
 
                         <!-- Graph Canvas -->
                         <div class="w-full lg:w-2/3 bg-slate-800 rounded-2xl shadow-inner relative flex justify-center items-center overflow-hidden min-h-[300px]">
-                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LD 255LCAyNTUsIDAuMSkiLz48L3N2Zz4=')] opacity-20"></div>
+                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LCAyNTUsIDI1NSwgMC4xKSIvPjwvc3ZnPg==')] opacity-20 pointer-events-none"></div>
                             
                             ${state.phase > 0 ? `
                                 <svg width="100%" height="100%" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid meet" class="absolute inset-0 m-auto">
@@ -153,7 +153,7 @@ function initSim7_4() {
                                                     class="${state.phase >= 2 && !isInvalid ? 'cursor-pointer hover:stroke-indigo-400' : ''}"
                                                     data-node-id="${n.id}"
                                                     opacity="${isInvalid ? 0.3 : 1}" />
-                                                <text x="0" y="4" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="white" pointer-events="none">${formatLiteral(n.literal)}</text>
+                                                <text x="0" y="4" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="white" pointer-events="none">${formatLiteral(n.literal, true)}</text>
                                             </g>
                                         `;
                                     }).join('')}
@@ -190,8 +190,11 @@ function initSim7_4() {
         attachEvents();
     }
 
-    function formatLiteral(lit) {
-        if (lit.startsWith('!')) return `<span class="overline">${lit.substring(1)}</span>`;
+    function formatLiteral(lit, isSvg = false) {
+        if (lit.startsWith('!')) {
+            if (isSvg) return `<tspan text-decoration="overline">${lit.substring(1)}</tspan>`;
+            return `<span class="overline">${lit.substring(1)}</span>`;
+        }
         return lit;
     }
 

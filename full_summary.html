@@ -173,6 +173,7 @@
                             <li><a href="#zoo-4" class="text-slate-600 hover:text-blue-600 block rounded px-2 py-1 transition">4. צביעת גרפים</a></li>
                         </ul>
                     </li>
+                    <li><a href="#space-complexity" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">סיבוכיות מקום, משפט סביץ' ו-PSPACE</a></li>
                     <li><a href="#conclusion" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-1 transition font-medium">סוף דבר ואסטרטגיות מודרניות</a></li>
                 </ul>
             </div>
@@ -818,6 +819,35 @@
                         </table>
                     </div>
 
+                </div>
+            </section>
+
+            <!-- סיבוכיות מקום ומשפט סביץ' -->
+            <div class="border-b-4 border-emerald-400 pb-4 mb-8 mt-12" id="space-complexity">
+                <h2 class="text-2xl font-black text-emerald-800 font-heading">סיבוכיות מקום, משפט סביץ' ו-PSPACE</h2>
+            </div>
+            <section class="mb-12 scroll-mt-6">
+                <div class="p-2 md:p-4 text-slate-700">
+                    <p class="mb-6">עד כה התמקדנו בסיבוכיות זמן, אך משאב קריטי נוסף בחישוב הוא הזיכרון (Space). בניגוד לזמן שחולף ואינו חוזר, זיכרון ניתן למחזור: המחשב יכול להשתמש באותם תאים מחדש למסלולי חישוב שונים (כמו בסריקת עץ לעומק DFS). עובדה זו מאפשרת לפתור בעיות אדירות במקום קטן יחסית.</p>
+
+                    <div class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-emerald-800 mb-2">המחלקה PSPACE</h3>
+                        <p class="mb-4">אנו מגדירים את <strong>SPACE(f(n))</strong> כאוסף השפות הניתנות להכרעה על ידי מכונת טיורינג דטרמיניסטית המשתמשת לכל היותר ב-$f(n)$ תאי זיכרון (בנוסף לקלט). המחלקה <strong>PSPACE</strong> היא אוסף כל הבעיות הניתנות להכרעה בזיכרון פולינומי ($O(n^k)$). באופן מפתיע, PSPACE מכילה בתוכה את כל הבעיות ב-NP, שכן ניתן פשוט לבדוק את כל העדויות האפשריות ברצף, תוך מיחזור המקום.</p>
+                    </div>
+
+                    <div class="mb-8 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-emerald-800 mb-2">משפט סביץ' (Savitch's Theorem)</h3>
+                        <p class="mb-2">בעוד שבסיבוכיות זמן המעבר מאי-דטרמיניזם לדטרמיניזם עשוי לעלות לנו בזמן אקספוננציאלי, משפט סביץ' מוכיח שבזיכרון "הקנס" הוא ריבועי בלבד! המשפט קובע שעבור כל פונקציה $f(n) \ge n$ מתקיים:</p>
+                        <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-lg my-4 text-center font-bold text-emerald-900 text-xl font-serif">
+                            $NSPACE(f(n)) \subseteq SPACE(f^2(n))$
+                        </div>
+                        <p class="mb-2">מכאן נובעת מסקנה מרעישה: <strong>NPSPACE = PSPACE</strong>. ההוכחה מבוססת על אלגוריתם "הפרד ומשול" (CANYIELD) שמוצא מסלול קבלה בעץ חישוב אי-דטרמיניסטי עצום על ידי חיפוש נקודת אמצע ברקורסיה שעומקה לוגריתמי מזמן הריצה המקסימלי האפשרי.</p>
+                    </div>
+
+                    <div class="mb-4 scroll-mt-6">
+                        <h3 class="text-xl font-bold text-emerald-800 mb-2">TQBF כפסגת הקושי ב-PSPACE</h3>
+                        <p class="mb-4">בדומה ל-SAT המייצגת את NP, הבעיה המייצגת את PSPACE-Complete היא <strong>TQBF</strong> (נוסחאות בוליאניות מכומתות). היא מרחיבה את SAT בכך שהיא מתירה כמתים מסוג "לכל" ($\forall$) ו"קיים" ($\exists$). הדבר מקביל למשחק בין שני יריבים (אסטרטגיה מנצחת במשחק לוח), בו נדרש לסקור עץ עמוק של תגובות היריב. מורכבות משחקים זו מציבה את TQBF מעבר ל-NP, בפסגת סיבוכיות הזיכרון.</p>
+                    </div>
                 </div>
             </section>
 

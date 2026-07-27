@@ -542,13 +542,52 @@
             <!-- ==============================
                  TAB 6.1: Reductions
                  ============================== -->
+            <!-- ==============================
+                 TAB 6.1: Reductions
+                 ============================== -->
             <div class="tab-content active" id="module-6-1">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        6.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">רדוקציות מיפוי ומינוף ידע קודם</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 6.1
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">רדוקציות מיפוי ומינוף ידע קודם <span class="text-blue-600">🔗</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            במודול הקודם עבדנו קשה מאוד עם שיטת האלכסון כדי להוכיח שבעיה אחת בודדת (בעיית הקבלה, $A_{TM}$) אינה כריעה. אבל מה אם נרצה להוכיח שבעיות נוספות אינן כריעות? האם נצטרך לכתוב הוכחת אלכסון מסובכת מאפס לכל בעיה חדשה שנפגוש? הגיע הזמן ללמוד איך ממחזרים ידע ומעבירים קושי מבעיה אחת לאחרת, בלי להמציא את הגלגל מחדש.
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-sky-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-blue-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            תארו לעצמכם שאתם לא יודעים לפתור משוואה ממעלה שנייה, אבל יש לכם חבר שמומחה בזה. אם תיתקלו בבעיה בגיאומטריה, ובמקום לפתור אותה ישירות תצליחו <b>להמיר</b> (למפות) אותה למשוואה ממעלה שנייה, תוכלו לתת אותה לחבר שלכם לפתור, ואז להשתמש בתשובה שלו. הרעיון הזה נקרא "רדוקציה" (המרת בעיה לבעיה אחרת).
+                            <br><br>
+                            אבל במדעי המחשב אנחנו משתמשים ברדוקציות דווקא בכיוון ההפוך (השלילי). אנחנו חושבים כך: "אם אני יודע שבעיית העצירה בלתי ניתנת לפתרון, ואני מצליח לקחת כל מופע של בעיית העצירה <b>ולהמיר</b> אותו לבעיה החדשה שלי... אז רגע! אם מישהו יצליח לפתור את הבעיה החדשה שלי, זה אומר שהוא בעצם מצא פתרון לבעיית העצירה! וזה בלתי אפשרי!". מסקנה: הבעיה החדשה שלי חייבת להיות קשה לפחות כמו בעיית העצירה (כלומר, בלתי אפשרית לפתרון בעצמה).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-blue-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <div class="absolute top-4 left-4 flex gap-2 z-10">
                         <button
                             onclick="openSingleSim('sim-wrapper-6-1', 'מעבדה 6.1: מעבדת בניית הרדוקציות (The Reduction Forge)'); setTimeout(function(){ if(typeof initSim_sim6_1_reduction_forge === 'function') initSim_sim6_1_reduction_forge(); }, 100);"
@@ -563,14 +602,15 @@
                             <span class="text-xl">⚙️</span>
                         </button>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">אל תמציא את הגלגל מחדש</h3>
-                    <p class="mb-4">במודול הקודם עבדנו קשה מאוד עם שיטת האלכסון כדי להוכיח שבעיה אחת בודדת (בעיית הקבלה,
-                        $A_{TM}$) אינה כריעה. אבל מה אם נרצה להוכיח שבעיית העצירה ($HALT_{TM}$) אינה כריעה? או בעיית
-                        הריקנות ($E_{TM}$)? האם נצטרך לעשות שיטת אלכסון מסובכת לכל אחת מהן?</p>
-                    <p class="mb-4">כאן נכנסות לתמונה ה<b>רדוקציות</b> (Reductions). רעיון פשוט: "אם אני יכול להפוך את
-                        הבעיה שלי לבעיה שפתרת הרגע - אז כנראה ששתי הבעיות קשורות". פורמלית, רדוקציית מיפוי $A \leq_m B$
-                        אומרת שקיימת פונקציה חשיבה $f$ שמעבירה קלטים מ-$A$ לקלטים של $B$, כך ש- $w \in A \iff f(w) \in
-                        B$.</p>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">רדוקציית מיפוי (Mapping Reduction, $A \leq_m B$)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        פונקציה חשיבה (Computable Function) $f: \Sigma^* \to \Sigma^*$ נקראת רדוקציית מיפוי משפה $A$ לשפה $B$, אם לכל מחרוזת $w$ מתקיים: 
+                        <br>
+                        $w \in A \iff f(w) \in B$.
+                        <br><br>
+                        אם קיימת רדוקציה כזו, נאמר ש-$A$ ניתנת לרדוקציית מיפוי ל-$B$, ונסמן $A \leq_m B$. המשמעות היא שהשפה $B$ "קשה לפחות כמו" $A$. אם $A$ אינה כריעה, גם $B$ אינה כריעה (העברת קושי).
+                    </p>
+                </div>
                     <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6">
                         <span class="text-xl font-black text-blue-800 tracking-wider">כלל האצבע של רדוקציות: "העברת
                             המחלה"</span>
@@ -587,55 +627,85 @@
                             להגדיר פונקציה הלוקחת מכונה $M$ וקלט $w$, ומייצרת מכונה חדשה $M'$ שתקיים את תנאי השפה $L$
                             בדיוק כאשר $M$ עוצרת/מקבלת את $w$.</p>
                     </div>
+
+
                 </div>
                 <div class="theory-box mt-10 mb-8">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-6">4 הרדוקציות הקלאסיות (חובה להכיר!)</h3>
-                    <p class="mb-4 text-slate-700">בספר הלימוד מודגמות רדוקציות מ-$A_{TM}$ לארבע בעיות מרכזיות הנוגעות
-                        למכונות טיורינג. הבנת הבניות האלו היא מפתח לפתרון שאלות במבחן.</p>
-                    <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">סוגי הרדוקציות: טיורינג מול מיפוי</h3>
+                    <p class="mb-4 text-slate-700">בספר הלימוד מודגמות רדוקציות מ-$A_{TM}$ לבעיות מרכזיות אחרות כדי להוכיח שהן אינן כריעות. בניגוד למה שנהוג לחשוב בתחילת הדרך, קיימים שני סוגים מרכזיים של רדוקציות, והבחנה ביניהם קריטית להבנה אקדמית עמוקה.</p>
+                    
+                    <h4 class="font-bold text-xl text-indigo-900 mb-4 border-b border-indigo-200 pb-2">חלק א': רדוקציות טיורינג (Turing Reductions)</h4>
+                    <p class="mb-4 text-slate-700">ברדוקציית טיורינג, אנחנו פותרים בעיה אחת בעזרת בעיה אחרת על ידי שימוש בפתרון שלה כ<b>תת-שגרה (Subroutine)</b>. כלומר, המכונה שלנו $S$ יכולה "להפעיל" את המכריע המדומה $Q$ מספר פעמים, להשתמש בתשובה שלו, לעשות לה "NOT", או להשתמש בה כדי להמשיך את החישוב. <b>רוב ההוכחות הראשונות בספר נעשות באמצעות רדוקציות טיורינג!</b></p>
+                    <div class="space-y-6 mb-8">
                         <!-- HALT_TM -->
                         <div class="bg-white border-r-4 border-rose-500 p-5 rounded-lg shadow-sm">
                             <h4 class="font-bold text-lg text-rose-800 mb-2">1. בעיית העצירה ($HALT_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם מכונה $M$ עוצרת על קלט $w$ (בלי קשר
-                                אם היא מקבלת או דוחה)?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($A_{TM} \leq_m HALT_{TM}$):</b> בהינתן
-                                $\langle M, w \rangle$, נבנה מכונה חדשה $M'$ שפועלת כך על קלט $x$: מריצה את $M$ על $x$.
-                                אם $M$ מקבלת, $M'$ מקבלת ועוצרת. אם $M$ דוחה, $M'$ נכנסת ל<b>לולאה אינסופית</b>.
-                                <br />כעת, $M'$ עוצרת על $w$ <b>אם ורק אם</b> $M$ קיבלה את $w$!</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם מכונה $M$ עוצרת על קלט $w$ (בלי קשר אם היא מקבלת או דוחה)?</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>הוכחה (רדוקציית טיורינג מ-$A_{TM}$):</b> נניח בשלילה ש-$HALT_{TM}$ כריעה על ידי מכונה $Q$. נבנה מכונה $S$ שמכריעה את $A_{TM}$ בעזרת $Q$: על קלט $\langle M, w \rangle$, $S$ מריצה את $Q$ על $\langle M, w \rangle$. אם $Q$ דוחה (כלומר $M$ נתקעת בלולאה), $S$ מיד <b>דוחה</b>. אם $Q$ מקבלת (כלומר $M$ עוצרת), בטוח להריץ את $M$ על $w$ עד לעצירה. אם $M$ קיבלה, $S$ תקבל, ואם דחתה, $S$ תדחה. כיוון ש-$A_{TM}$ לא כריעה, סתירה לקיום $Q$.</p>
                         </div>
                         <!-- E_TM -->
                         <div class="bg-white border-r-4 border-orange-500 p-5 rounded-lg shadow-sm">
                             <h4 class="font-bold text-lg text-orange-800 mb-2">2. בעיית הריקנות ($E_{TM}$)</h4>
                             <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמכונה $M$ מזהה היא ריקה?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> בהינתן $\langle M, w \rangle$, נבנה
-                                מכונה $M_1$ שמתעלמת מהקלט שלה $x$, אלא אם כן $x = w$. אם $x \neq w$, היא דוחה. אם $x =
-                                w$, היא מריצה את $M$ על $w$.<br />
-                                התוצאה: אם $M$ מקבלת את $w$, השפה של $M_1$ היא $\{w\}$ (לא ריקה). אם $M$ אינה מקבלת,
-                                השפה של $M_1$ ריקה ($\emptyset$). זהו טריק עוצמתי שנקרא <b>הפיכת הקלט לחלק מקידוד
-                                    המכונה</b>.</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>הוכחה (רדוקציית טיורינג):</b> נניח בשלילה ש-$E_{TM}$ כריעה על ידי $R$. נבנה מכונה $S$ שמכריעה את $A_{TM}$. על קלט $\langle M, w \rangle$, נבנה מכונה חדשה $M_1$ (מכונת הדמי) שדוחה כל קלט שאינו $w$, ועל $w$ מריצה את $M$. <br/>
+                            <span class="bg-amber-100 px-1">💡 הסבר פדגוגי:</span> שים לב ש-$S$ <b>לא מריצה</b> את $M_1$! היא רק <b>בונה את הקוד</b> שלה ונותנת אותו ל-$R$. אם $R$ מקבלת את $\langle M_1 \rangle$ (השפה ריקה), זה אומר ש-$M$ לא מקבלת את $w$. אם $R$ דוחה, $M$ כן מקבלת. פתרנו את $A_{TM}$ בעזרת $R$.</p>
                         </div>
                         <!-- EQ_TM -->
                         <div class="bg-white border-r-4 border-blue-500 p-5 rounded-lg shadow-sm">
                             <h4 class="font-bold text-lg text-blue-800 mb-2">3. בעיית השקילות ($EQ_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם שתי מכונות $M_1, M_2$ מקבלות בדיוק
-                                את אותה שפה?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה ($E_{TM} \leq_m EQ_{TM}$):</b> קל מאוד!
-                                בהינתן מכונה $M$, נבנה מכונת דמי $M_{reject}$ שדוחה כל קלט. כעת פשוט נשאל את $EQ_{TM}$
-                                האם $M$ שקולה ל-$M_{reject}$. הן שקולות אם ורק אם $L(M)$ ריקה.</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם שתי מכונות $M_1, M_2$ מקבלות בדיוק את אותה שפה?</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>הוכחה:</b> רדוקציית טיורינג קלה מאוד מ-$E_{TM}$. בהינתן מכונה $M$, נבנה מכונת דמי $M_{reject}$ שדוחה כל קלט. כעת פשוט נפעיל את המכריע המדומה של $EQ_{TM}$ על הזוג $\langle M, M_{reject} \rangle$. הן שקולות אם ורק אם $L(M)$ ריקה.</p>
                         </div>
-                        <!-- REGULAR_TM -->
-                        <div class="bg-white border-r-4 border-emerald-500 p-5 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-lg text-emerald-800 mb-2">4. בעיית הרגולריות ($REGULAR_{TM}$)</h4>
-                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמזהה $M$ היא שפה רגולרית?</p>
-                            <p class="text-sm text-slate-700 mb-2"><b>הרדוקציה:</b> נבנה $M_2$ שעבור קלט $x$: אם $x$
-                                מהצורה $0^n1^n$ (שפה לא רגולרית), היא מקבלת אותו. אם $x$ לא מהצורה הזו, היא מריצה את $M$
-                                על $w$ ואם $M$ מקבלת, $M_2$ מקבלת גם.<br />
-                                מה קיבלנו? אם $M$ מקבלת את $w$, $M_2$ מקבלת את <b>כל</b> המחרוזות ($\Sigma^*$, שהיא שפה
-                                רגולרית!). אם $M$ לא מקבלת, $M_2$ מקבלת רק את $\{0^n1^n\}$ (שאינה רגולרית). זו בדיוק
-                                ההוכחה שבעיה זו אינה כריעה.</p>
+                    </div>
+
+                    <h4 class="font-bold text-xl text-teal-900 mb-4 border-b border-teal-200 pb-2">חלק ב': רדוקציות מיפוי ($\leq_m$)</h4>
+                    <p class="mb-4 text-slate-700">בניגוד לרדוקציית טיורינג הפותרת בעיה אחת בעזרת אחרת (כמו סוברוטינה), <b>רדוקציית מיפוי</b> רק ממירה את הקלט. פונקציה חשיבה $f$ לוקחת קלט של בעיה A וממירה אותו לקלט של בעיה B, כך שהתשובה נשמרת. <b>אסור לבצע היפוך לוגי (NOT) על התשובה.</b></p>
+                    <div class="space-y-6">
+                        <!-- L5 Mapping -->
+                        <div class="bg-white border-r-4 border-teal-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-teal-800 mb-2">דוגמה קלאסית: שפת 5 המילים ($L_5$)</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם השפה שמזהה $M$ מכילה בדיוק 5 מילים?</p>
+                            <p class="text-sm text-slate-700 mb-2"><b>רדוקציית מיפוי ($\overline{A_{TM}} \leq_m L_5$):</b> כדי להוכיח ש-$L_5$ <b>אינה ניתנת לזיהוי</b>, נבנה פונקציית מיפוי $f(\langle M, w \rangle)$ המחזירה תיאור מכונה $M'$. המכונה $M'$ תפעל כך: עבור 5 המילים הראשונות ב-$\Sigma^*$, $M'$ תמיד מקבלת. עבור כל קלט אחר $x$, $M'$ מריצה את $M$ על $w$. ואם $M$ מקבלת את $w$, גם $M'$ מקבלת את $x$.</p>
+                            <p class="text-sm text-teal-900 font-bold bg-teal-50 p-2 rounded">
+                                כעת, אם $M$ <b>לא</b> מקבלת את $w$ (כלומר בזוג של $\overline{A_{TM}}$), המכונה $M'$ תקבל בדיוק 5 מילים (לכן $\langle M' \rangle \in L_5$). אם היא כן מקבלת, $M'$ תקבל הכל (אינסוף מילים, ולכן לא ב-$L_5$). המיפוי מושלם, והראינו העברת תכונת "אי-זיהוי" מ-$\overline{A_{TM}}$!
+                            </p>
                         </div>
                     </div>
                 </div>
+
+                <!-- Deep Dive Exercises -->
+                <div class="theory-box mt-10 mb-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">תרגילים ודוגמאות הוכחה (Deep Dive)</h3>
+                    <p class="mb-4 text-slate-700">במבחן תידרשו לא פעם להוכיח אי-כריעות או להפריך טענות. להלן דוגמאות מייצגות הבוחנות הבנה עמוקה של מנגנוני הרדוקציה:</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Trap 1 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">תרגיל 1: המלכודת של שפות רגולריות</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>שאלה:</b> נתון ש-$A \le_m B$, וידוע ש-$B$ היא שפה רגולרית. האם $A$ בהכרח שפה רגולרית?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה: לא בהכרח.</b> פונקציית המיפוי $f$ יכולה לבצע חישובים מסובכים מאוד לפני הוצאת הפלט. נניח ש-$B = \{1\}$ (ברור שהיא רגולרית). נבחר את $A = \{0^n 1^n \mid n \ge 0\}$ (ידועה כלא רגולרית). נגדיר את הפונקציה $f$: לכל $w$, אם $w \in A$ הפונקציה מחזירה "1", ואם לא, מחזירה "0". התנאי $w \in A \iff f(w) \in B$ מתקיים, אך $A$ אינה רגולרית.</p>
+                        </div>
+                        
+                        <!-- Trap 2 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">תרגיל 2: כיווניות ברדוקציות מיפוי</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>שאלה:</b> הוכיחו שלא ניתן לבנות רדוקציית מיפוי $A_{TM} \le_m E_{TM}$.</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> נניח בשלילה שקיימת רדוקציה כזו (באמצעות פונקציה $f$). לפי "משפט המשלים" של רדוקציות מיפוי, אותה פונקציה בדיוק תקפה גם למשלימים: $\overline{A_{TM}} \le_m \overline{E_{TM}}$. אך זוהי סתירה מוחלטת! השפה $\overline{E_{TM}}$ ("השפה אינה ריקה") <b>כן ניתנת לזיהוי</b> ע"י מ"ט, ואילו $\overline{A_{TM}}$ <b>אינה ניתנת לזיהוי</b>. רדוקציית מיפוי אינה יכולה להמיר שפה לא-מזוהה לשפה מזוהה.</p>
+                        </div>
+
+                        <!-- Independent Reductions -->
+                        <div class="bg-white border-r-4 border-amber-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-amber-800 mb-2">תרגילים 3-5: בניית רדוקציות עצמאיות במבחן</h4>
+                            <ul class="list-disc list-inside text-sm text-slate-700 space-y-3">
+                                <li><b>השפה $A\epsilon_{TM}$ (האם מ"ט מקבלת את המילה הריקה):</b> כדי להראות שאינה כריעה, נבצע רדוקציה מ-$A_{TM}$. פונקציית המיפוי תייצר מכונה $M_2$ שעל קלט $x$, אם $x \neq \epsilon$ היא דוחה, ואם $x = \epsilon$ היא מריצה את $M$ על $w$ (ומקבלת אם ורק אם $M$ קיבלה). כך קשרנו את גורל המילה הריקה ב-$M_2$ לקבלת $w$ ב-$M$.</li>
+                                <li><b>השפה $USELESS_{TM}$ (האם מצב $q$ הוא "סרק"):</b> רדוקציה חכמה מבעיית השפה הריקה ($E_{TM}$). מצב הקבלה במכונה ($q_{accept}$) הוא "מצב סרק" שלעולם לא מבקרים בו, <b>אם ורק אם</b> השפה של המכונה היא ריקה לחלוטין!</li>
+                                <li><b>השפה $S_{TM}$ (אם מקבלת $w$, בהכרח מקבלת $w^R$):</b> נבצע רדוקציה מ-$A_{TM}$. נייצר מכונה $M_2$ המקבלת בצורה קשיחה שפה א-סימטרית (למשל $00^*11^*$). על כל קלט אחר, נתנה את הקבלה בכך ש-$M$ מקבלת את $w$.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
                 <div class="bg-slate-50 border border-slate-200 p-6 rounded-xl mt-8 shadow-sm">
                     <h3 class="text-xl font-bold text-slate-800 mb-4">📋 טבלת סיכום: סטטוס כריעות/זיהוי של בעיות מרכזיות
                     </h3>
@@ -702,6 +772,9 @@
                         </table>
                     </div>
                 </div>
+
+
+
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button
                         class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
@@ -731,11 +804,47 @@
                  ============================== -->
             <div class="tab-content" id="module-6-2">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        6.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">משפט רייס (Rice's Theorem)</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 6.2
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">משפט רייס (Rice's Theorem) <span class="text-purple-600">🍚</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            עד כה, כדי להוכיח שבעיה מסוימת הקשורה למכונות טיורינג אינה כריעה, נאלצנו לבנות רדוקציית מיפוי ספציפית ומסובכת מבעיית העצירה. האם לא קיים "חוק טבע" אוניברסלי שיכול להגיד לנו מראש אילו בעיות אינן ניתנות לפתרון, ויחסוך לנו את העבודה הקשה של המצאת הוכחה חדשה לכל שאלה?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-fuchsia-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-purple-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            הנרי רייס הוכיח משפט מדהים ב-1953 שמשמש כנשק יום הדין להוכחת אי-כריעות. הוא חקר שאלות על תוכניות מחשב והבחין בין שני סוגי שאלות. הסוג הראשון הוא שאלות על <b>אופן הביצוע</b> (למשל: "האם הקוד מכיל יותר מ-50 שורות?" או "האם התוכנית יוצאת מהלולאה תוך 10 צעדים?"). שאלות כאלו קל למחשב אחר לבדוק.
+                            <br><br>
+                            הסוג השני הוא שאלות על <b>התוצאה / הפונקציונליות</b>, כלומר על השפה שהתוכנית מקבלת (למשל: "האם התוכנית עושה פעולת חיבור נכונה?", "האם התוכנית מקבלת את הקלט '000'?"). רייס הוכיח שאלא אם כן התשובה לשאלה זו היא תמיד "כן לכולם" או "לא לאף אחד" (תכונה טריוויאלית) – אז <b>אי אפשר לכתוב אלגוריתם כללי שיענה על השאלה הזו!</b> כלומר, כל ניסיון לבדוק אוטומטית מה תוכנית באמת <b>עושה בסופו של דבר</b> הוא בעיה בלתי כריעה. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-purple-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <div class="absolute top-4 left-4 flex gap-2 z-10">
                         <button
                             onclick="openSingleSim('sim-wrapper-6-2', 'מעבדה 6.2: מנתח התכונות ומכונת משפט רייס (Rice Analyzer)'); setTimeout(function(){ if(typeof initSim_sim6_2_rice_analyzer === 'function') initSim_sim6_2_rice_analyzer(); }, 100);"
@@ -750,13 +859,13 @@
                             <span class="text-xl">🏖️</span>
                         </button>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כלי הנשק החזק ביותר במדעי המחשב</h3>
-                    <p class="mb-4">הנרי רייס הוכיח משפט מדהים ב-1953 שעושה חיים קלים במבחנים: <b>כל תכונה לא טריוויאלית
-                            של שפות הניתנות לזיהוי-טיורינג, היא בלתי כריעה.</b></p>
-                    <p class="mb-4">במילים פשוטות: אי אפשר לכתוב תוכנית שתקרא קוד של תוכנית אחרת, ותוכל להגיד באופן כללי
-                        משהו על "מה היא עושה" (למשל: האם היא מקבלת קלטים זוגיים? האם היא מקבלת שפה סופית? האם היא שקולה
-                        ל-Java?). כל שאלה שקשורה <b>לשפה (הפונקציונליות)</b> ולא לדרך המימוש (כמה שורות קוד יש), היא
-                        חסרת פתרון כללי.</p>
+                    <h3 class="text-xl font-bold text-purple-900 mb-2">תכונות לא טריוויאליות של שפות RE</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        תהי $P$ קבוצה של שפות הניתנות לזיהוי-טיורינג (RE). אנו אומרים ש-$P$ היא "תכונה" של שפות RE. תכונה $P$ נקראת <b>טריוויאלית</b> אם היא מכילה את כל שפות ה-RE או אינה מכילה אף שפה RE. 
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <b>משפט רייס:</b> כל תכונה <b>לא טריוויאלית</b> של שפות הניתנות לזיהוי-טיורינג היא <b>בלתי כריעה</b>. הפורמליזציה של השפה היא $L_P = \{ \langle M \rangle \mid L(M) \in P \}$. אם $P$ לא טריוויאלית, אז $L_P$ אינה כריעה. 
+                    </p>
                 </div>
                 <!-- Rice's Theorem Clinic -->
                 <div class="theory-box relative overflow-hidden bg-slate-50 border-purple-200 p-8 rounded-2xl mb-8">
@@ -840,11 +949,47 @@
                  ============================== -->
             <div class="tab-content" id="module-6-3">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        6.3</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">בעיית ההתאמה של פוסט (PCP)</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-teal-600 to-teal-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 6.3
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">בעיית ההתאמה של פוסט (PCP) <span class="text-teal-600">🧩</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            עד עכשיו עסקנו במכונות טיורינג. אבל מה אם נרצה להוכיח שבעיה "תמימה" לחלוטין, שלא קשורה למחשבים בכלל – למשל חידת הרכבה לילדים – היא בעצם בלתי ניתנת לפתרון? בעיית ההתאמה של פוסט משמשת כ"גשר" הקסם שמאפשר להעביר את אי-הכריעות מעולם מכונות הטיורינג המסובך לעולם הפשוט של דקדוקים, טקסטים ומחרוזות.
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-teal-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-teal-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            תארו לעצמכם משחק עם אבני דומינו מיוחדות: על כל אבן מודפסת מחרוזת קצרה למעלה, ומחרוזת קצרה למטה. אפשר להשתמש בכל סוג אבן כמה פעמים שרוצים. המטרה: לסדר את האבנים בשורה כך שאם קוראים את כל המחרוזות למעלה, מקבלים <b>בדיוק את אותו הטקסט</b> כמו כשקוראים את כל המחרוזות למטה.
+                            <br><br>
+                            במבט ראשון זו נראית כמו חידת היגיון חביבה שאפשר לפתור עם תוכנת מחשב פשוטה. אבל באופן מדהים, החידה הזו <b>אינה כריעה!</b> מתברר שאפשר לבנות אוסף אבני דומינו כזה שידמה בדיוק את שלבי החישוב של כל מכונת טיורינג שרק נרצה. התאמה בין הטקסט העליון לתחתון תהיה אפשרית <b>אך ורק אם</b> המכונה עוצרת ומקבלת את הקלט. ומכיוון שבעיית העצירה בלתי כריעה – כך גם חידת הדומינו שלנו!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-teal-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <div class="absolute top-4 left-4 flex gap-2 z-10">
                         <button onclick="openSingleSim('sim-wrapper-6-3', 'מעבדה 6.3: הגשר בין טיורינג לדומינו (PCP)'); setTimeout(function(){ if(typeof initSim_sim6_3_pcp_bridge === 'function') initSim_sim6_3_pcp_bridge(); }, 100);"
                             class="w-10 h-10 bg-indigo-500 hover:bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-md hover:shadow-lg transition-all"
@@ -857,12 +1002,14 @@
                             <span class="text-xl">🧩</span>
                         </button>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">חידות דומינו בלתי פתירות</h3>
-                    <p class="mb-4">רדוקציות בדרך כלל נעשות בין בעיות של מכונות טיורינג. אך החוקר אמיל פוסט המציא בעיה
-                        שנראית כמו חידה לילדים: <b>בעיית הדומינו</b>. באופן מדהים, החידה הזו אינה כריעה!</p>
-                    <p class="mb-4"><b>הבעיה:</b> מקבלים אוסף של סוגי אבני דומינו (כל אחת מכילה מחרוזת למעלה ומחרוזת
-                        למטה). מותר להשתמש בכל אבן כמה פעמים שרוצים. השאלה: האם אפשר לסדר שורת אבנים, כך שהמילה שנוצרת
-                        מקריאת החלק העליון תהיה <b>זהה לחלוטין</b> למילה שנוצרת מקריאת החלק התחתון?</p>
+                    <h3 class="text-xl font-bold text-teal-900 mb-2">בעיית ה-PCP (Post Correspondence Problem)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        אוסף אריחים מוגדר כקבוצה של אבני דומינו: $\{ \left[ \frac{t_1}{b_1} \right], \left[ \frac{t_2}{b_2} \right], \dots, \left[ \frac{t_k}{b_k} \right] \}$. התאמה (Match) היא רצף אינדקסים $i_1, i_2, \dots, i_l$ כך שהמחרוזת העליונה שווה לתחתונה: 
+                        <br>
+                        $t_{i_1} t_{i_2} \dots t_{i_l} = b_{i_1} b_{i_2} \dots b_{i_l}$.
+                        <br><br>
+                        השפה $PCP = \{ \langle P \rangle \mid \text{P is a collection of dominoes with a match} \}$ היא <b>בלתי כריעה</b>.
+                    </p>
                 </div>
                 <!-- PCP Domino Simulator -->
                 <div
@@ -945,11 +1092,47 @@
                  ============================== -->
             <div class="tab-content" id="module-6-4">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        6.4</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">היסטוריות חישוב ומודל ה-LBA</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-cyan-600 to-cyan-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 6.4
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">היסטוריות חישוב ומודל ה-LBA <span class="text-cyan-600">📜</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            עד עכשיו דיברנו על מכונות טיורינג עם סרט "אינסופי", כלומר זיכרון בלתי מוגבל. אבל המחשבים שיש לנו במציאות (כמו הטלפון או הלפטופ שלכם) מוגבלים בזיכרון שלהם. מה קורה אם אנחנו מגבילים את מכונת הטיורינג להשתמש אך ורק בזיכרון בגודל הקלט שניתן לה בהתחלה? האם הבעיות הקשות פתאום הופכות להיות פתירות?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-cyan-50 to-sky-50 border border-cyan-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-cyan-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-sky-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-cyan-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-cyan-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            מודל כזה נקרא LBA (אוטומט חסום ליניארית). מכיוון שהזיכרון שלו חסום וסופי, גם מספר ה"מצבים" הכולל שהמחשב יכול להיות בו (זיכרון + מיקום + מצב פנימי) הוא סופי בהחלט! זה אומר שאם נריץ אותו מספיק זמן, הוא חייב או לעצור – או לחזור על עצמו (להיכנס ללולאה אינסופית). לכן, <b>בעיית העצירה / קבלה עבור LBA היא כריעה!</b> אפשר פשוט להריץ סימולציה עד שהוא מקבל, דוחה, או עובר את מקסימום הצעדים האפשרי.
+                            <br><br>
+                            אבל רגע, אי-הכריעות מתחבאת במקומות אחרים. אם נרצה לדעת האם ה-LBA שלנו פותר משהו <b>בכלל</b> (בעיית הריקנות, האם יש קלט אחד לפחות שהוא מקבל?) – זה כבר <b>בלתי כריע!</b> אנחנו מוכיחים את זה בעזרת טריק שנקרא "היסטוריות חישוב": אנחנו בודקים האם ה-LBA יכול לאמת רישום מדויק של כל שלבי הריצה של מכונת טיורינג רגילה. ה-LBA מסוגל לעשות זאת כי בדיקת החוקיות דורשת רק הסתכלות מקומית על הסרט.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-cyan-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <div class="absolute top-4 left-4 flex gap-2 z-10">
                         <button
                             onclick="openSingleSim('sim-wrapper-6-4-1', 'מעבדה 6.4: לוכד הלולאות החסום (LBA Loop Catcher)'); setTimeout(function(){ if(typeof initSim_sim6_4_lba_loop === 'function') initSim_sim6_4_lba_loop(); }, 100);"
@@ -964,10 +1147,14 @@
                             <span class="text-xl">🕸️</span>
                         </button>
                     </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">כשהזיכרון חסום: Linear Bounded Automaton</h3>
-                    <p class="mb-4">עד עכשיו דיברנו על מכונת טיורינג עם סרט אינסופי. אבל המחשבים במציאות מוגבלים
-                        בזיכרון. מודל ה-<b>LBA</b> (אוטומט חסום ליניארית) הוא מכונת טיורינג שהסרט שלה <b>מוגבל באורכו
-                            לאורך הקלט המקורי בלבד</b> (או לפרופורציה ליניארית אליו).</p>
+                    <h3 class="text-xl font-bold text-cyan-900 mb-2">מודל ה-LBA והיסטוריות חישוב</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        <b>LBA (Linear Bounded Automaton):</b> מכונת טיורינג שבה סרט החישוב חסום באורכו לאורך הקלט. כיוון שיש רק $|Q| \times |\Gamma|^n \times n$ קונפיגורציות אפשריות לקלט באורך $n$, בעיית הקבלה ($A_{LBA}$) היא כריעה.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <b>היסטוריית חישוב מקבלת:</b> רצף קונפיגורציות $C_1 \# C_2 \# \dots \# C_l$ שבו $C_1$ היא קונפיגורציית ההתחלה, $C_l$ היא קונפיגורציה מקבלת, וכל מעבר מ-$C_i$ ל-$C_{i+1}$ הוא חוקי לפי פונקציית המעברים של המכונה. משמש ברדוקציות כדי להוכיח ש-$E_{LBA}$, $ALL_{CFG}$, ו-$PCP$ אינן כריעות.
+                    </p>
+                </div>
                     <div class="bg-indigo-50 border border-indigo-200 p-6 rounded-lg text-center mb-6">
                         <p class="text-xl font-bold text-indigo-900 mb-2">בעיית הקבלה ב-LBA היא כריעה!</p>
                         <p class="text-indigo-800">בניגוד למכונת טיורינג מלאה, ל-LBA יש מספר סופי של קונפיגורציות
@@ -1579,6 +1766,42 @@
                         תקבל רק את המילים שעברו את השלב הראשון ($0^n1^n$), שהיא שפה שהיא CFL (או ההיפך בתלות בניסוח).
                         שחקו עם הסדר ועם השפות בשלבים 1-2 כדי לקבל את המקרים הרצויים!</p>
                 </div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+<h4 class="font-bold text-indigo-800 mb-2">מה רדוקציית מיפוי באמת משמרת?</h4>
+<p class="text-sm text-indigo-900 mb-2">סטודנטים רבים מתבלבלים לגבי מה משתמע מ-$A \leq_m B$. הנה הכללים שחובה לזכור:</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><strong class="text-indigo-900">רדוקציות משמרות רק "מחלקות כבדות":</strong> רדוקציית מיפוי (המתבצעת על ידי פונקציה חשיבה-טיורינג, כלומר ע"י מכונת טיורינג שפועלת בזמן סופי) מבטיחה רק שמירה על מחלקות <b>$R$ ו-$RE$</b> (וגם $coRE$).</li>
+<li><strong class="text-indigo-900">רדוקציות לא משמרות מחלקות של חומסקי!</strong> אם $B$ היא שפה רגולרית, ו-$A \leq_m B$, זה <b>לא</b> אומר ש-$A$ היא רגולרית. למשל, אפשר לעשות רדוקציה מ-$a^n b^n$ אל $\{0\}$ באמצעות מכונת טיורינג שסופרת $a,b$ ואז מדפיסה 0 אם הכמות שווה. השפה היעד היא רגולרית, אך שפת המקור היא חסרת הקשר!</li>
+<li><strong class="text-indigo-900">רדוקציות טריוויאליות:</strong> כל שפה שהיא ב-$R$ (כריעה) ניתנת לרדוקציה לכל שפה אחרת (מלבד $\emptyset$ ו-$\Sigma^*$). המכונה המחשבת פשוט "פותרת" את הבעיה בעצמה, ואז פולטת מילה ספציפית ששייכת או לא שייכת לשפת היעד. לכן $A \leq_m B$ לא מעידה ש-$B$ מורכבת מ-$A$ אם השפות כבר ב-$R$.</li>
+</ul>
+</div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+<h4 class="font-bold text-indigo-800 mb-2">ארכיטקטורת מכונות עזר (Helper Machines)</h4>
+<p class="text-sm text-indigo-900 mb-2">ברדוקציות מ-$A_{TM}$ לבעיות על שפות (כמו ריקנות, הפיכה, רגולריות), אנו תמיד בונים <b>מכונת עזר $M_x$</b> שבתוכה משובצת המכונה המקורית $M$. התבנית המנצחת לבניית $M_x$ היא:</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><strong class="text-indigo-900">1. השהיית קלט:</strong> $M_x$ לא מתחילה מיד לעבד את הקלט שלה! היא קודם בודקת תנאי מקדים על הקלט שלה (האם הוא שייך למטרה או לא).</li>
+<li><strong class="text-indigo-900">2. תבנית "מקבל הכל" / "דוחה הכל":</strong> לרוב, אם $M$ מקבלת את $w$, נרצה ש-$M_x$ <b>תקבל את כל הקלטים</b> ($\Sigma^*$). אם $M$ דוחה או נתקעת, נרצה ש-$M_x$ <b>תדחה הכל</b> ($\emptyset$). </li>
+<li><strong class="text-indigo-900">3. מבנה הקוד של $M_x$:</strong> <br>
+<code>M_x(input y):</code><br>
+<code>  if (y עומד בתנאי בסיס כלשהו - לעיתים אין תנאי כזה):</code><br>
+<code>     return ACCEPT</code><br>
+<code>  else:</code><br>
+<code>     run M on w</code><br>
+<code>     if M accepts: return ACCEPT</code><br>
+<code>     if M rejects: return REJECT</code>
+</li>
+<li><strong class="text-indigo-900">הסבר:</strong> הריצה של $M$ על $w$ מתבצעת כ"בדיקה פנימית" שמכריעה אם להמשיך או להיתקע/לדחות. כך השפה של $M_x$ מותנית לחלוטין בתוצאה של $M(w)$.</li>
+</ul>
+</div>
+<div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-lg mt-4">
+<h4 class="font-bold text-rose-800 mb-2">מלכודת השפה הכלואה (Bounded Language Trap)</h4>
+<p class="text-sm text-rose-900 mb-2">שאלת נכון/לא נכון קלאסית: "אם נתונות שפות $L_1, L_2$ כריעות, וידוע ש-$L_1 \subseteq L \subseteq L_2$, האם $L$ בהכרח כריעה?"</p>
+<ul class="list-disc list-inside text-sm text-rose-800 space-y-1">
+<li><strong class="text-rose-900">התשובה היא תמיד לא!</strong> שפות שחוסמות שפה אחרת מלמעלה ומלמטה לא אומרות כלום על רמת הסיבוכיות של השפה הכלואה ביניהן.</li>
+<li><strong class="text-rose-900">דוגמה נגדית מוחצת:</strong> ניקח את $L_1 = \emptyset$ (השפה הריקה, כריעה טריוויאלית) ואת $L_2 = \Sigma^*$ (שפת כל המילים, כריעה טריוויאלית).</li>
+<li><strong class="text-rose-900">המסקנה:</strong> <b>כל שפה בטבע</b> מוכלת בין השפה הריקה לשפת כל המילים! $\emptyset \subseteq HALT_{TM} \subseteq \Sigma^*$. לכן העובדה ש-$L$ "כלואה" בין שתי שפות קלות לא הופכת אותה לקלה. (אותו העיקרון תקף לגבי מחלקות חומסקי נמוכות).</li>
+</ul>
+</div>
             </div>
         </div>
         <div id="toolbox-data-6_2">

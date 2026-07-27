@@ -243,14 +243,50 @@
                  ============================== -->
 <div class="tab-content active" id="module-3-1">
 <header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.1</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">גבולות הכוח: מתי אוטומט סופי נשבר?</h2>
+<div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+    פרק 3.1
+</div>
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">גבולות הכוח: מתי אוטומט סופי נשבר? <span class="text-blue-600">🎈</span></h2>
+<div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+    <div class="flex items-center gap-2 mb-3">
+        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+    </div>
+    <p class="text-xl text-slate-600 leading-relaxed font-light">
+        עד כה נדמה היה שאוטומטים סופיים כל-יכולים ויכולים לתאר כל שפה בעולם. אבל מה קורה כשצריך <b>לספור</b>? המעבר לעולם הלא-רגולרי מתחיל מההבנה הפשוטה שמחשב עם זיכרון סופי קבוע מראש, לעולם לא יוכל לזכור כמות מידע שגדלה לאינסוף. בפרק זה נלמד להוכיח מתי משימה היא באמת "בלתי אפשרית" עבור אוטומט סופי.
+    </p>
+</div>
 </header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">המעבר לעולם הלא-רגולרי</h3>
-<p class="mb-4">עד כה, היינו בטוחים שאוטומטים סופיים (DFA, NFA) וביטויים רגולריים (RE) מסוגלים לתאר המון שפות: מילים שמסתיימות ב-"101", מילים עם מספר זוגי של אפסים, וכדומה. אבל האם יש משימות שמחשב כזה <b>פשוט לא מסוגל</b> לעשות?</p>
-<p class="mb-4">כן. זיכרו שאוטומט סופי חייב לכלול כמות <b>סופית</b> וקבועה מראש של מצבים. הוא אינו יכול "לספור" עד אינסוף. תחשבו על שפה פשוטה כמו: <b>$L = \{0^n 1^n \mid n \ge 0\}$</b> (כמות מסוימת של אפסים, ואחריה <b>בדיוק</b> אותה כמות של אחדות).</p>
-<p>אם היינו מנסים לבנות DFA לשפה הזו, האוטומט היה חייב "לזכור" כמה אפסים הוא קרא כדי לוודא שיופיעו בדיוק אותו מספר אחדות. מכיוון ש-$n$ יכול להיות עצום (נניח מליארד אפסים), האוטומט יזדקק למיליארד מצבים. ואם $n$ הוא שתי מיליארד? נצטרך יותר. מכיוון שזיכרון האוטומט הוא סופי ו-$n$ אינו חסום, אי אפשר לפתור זאת באמצעות DFA. זוהי <b>שפה שאינה רגולרית</b>.</p>
+
+<div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-black text-blue-950">הסבר אינטואיטיבי</h3>
+        </div>
+        <p class="text-lg text-slate-700 leading-relaxed">
+            תחשבו על שפה פשוטה מאוד: רצף של אפסים, ואחריו <b>בדיוק</b> אותו מספר של אחדות.
+            <br><br>
+            כדי שאוטומט יצליח לוודא שיש בדיוק את אותה כמות, הוא חייב "לספור" את האפסים ולשמור את התוצאה בזיכרון (במצבים שלו). אבל מה אם יש מיליארד אפסים? נצטרך מיליארד מצבים. מה אם יש 2 מיליארד אפסים? לאוטומט סופי יש תמיד כמות סופית וקבועה של מצבים שהוא לא יכול לחרוג ממנה. ברגע שהקלט ארוך ממספר המצבים, האוטומט מתחיל להסתובב במעגלים ולמחזר מצבים (לולאה). זה הסוד של <b>למת הניפוח</b>: ברגע שהאוטומט נכנס ללולאה, אפשר "לנפח" אותה (לחזור עליה עוד פעמים) ולהונות אותו לחשוב שהמחרוזת חוקית, למרות שהיא לא.
+        </p>
+    </div>
+</div>
+
+<div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+        <span class="font-serif italic text-xl">f(x)</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+</div>
+
+<div class="concept-box border-l-4 border-blue-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+    <h3 class="text-xl font-bold text-blue-900 mb-2">הגדרת השפה $0^n 1^n$</h3>
+    <p class="text-sm text-slate-700 leading-relaxed">
+        השפה שוברת-הרגולריות הקלאסית מוגדרת כך: $L = \{0^n 1^n \mid n \ge 0\}$. שפה זו מכילה מילים כגון $\varepsilon, 01, 0011, 000111$ וכך הלאה (החזקה $n$ מסמנת שרשור של האות לעצמה $n$ פעמים). שפה זו <b>אינה רגולרית</b>, ונוכיח זאת באופן מוחלט בעזרת למת הניפוח בהמשך הפרק.
+    </p>
 </div>
 <div class="theory-box">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">למת הניפוח לשפות רגולריות (Pumping Lemma)</h3>
@@ -446,18 +482,52 @@
                  ============================== -->
 <div class="tab-content" id="module-3-2">
 <header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.2</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">שפות חסרות הקשר ודקדוקים (CFG)</h2>
+<div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+    פרק 3.2
+</div>
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">שפות חסרות הקשר ודקדוקים (CFG) <span class="text-emerald-600">🌳</span></h2>
+<div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+    <div class="flex items-center gap-2 mb-3">
+        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+    </div>
+    <p class="text-xl text-slate-600 leading-relaxed font-light">
+        ראינו שאי אפשר לבנות אוטומט סופי לשפה כמו $0^n1^n$. אבל אם אנחנו לא יכולים לכתוב <b>מכונה</b> שבודקת מילים, אולי נמצא דרך <b>לתאר מתמטית</b> את החוקיות שלהן? במקום לחפש מכונה ש"קוראת ומאשרת", בואו נחשוב על מפעל ש"מייצר ומרכיב" מילים. כך נולד הרעיון של <b>דקדוק (Grammar)</b>. הדקדוק מעניק לנו את היכולת לתאר תלות פנימית ומבנה היררכי בשפה (כמו למשל לוודא שכל פתיחת סוגריים מקבלת גם סגירה).
+    </p>
+</div>
 </header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">איך מתארים שפה בלי מכונה?</h3>
-<p class="mb-4">ראינו שאי אפשר לבנות אוטומט סופי לשפה $0^n1^n$. אבל האם יש דרך אחרת <b>לתאר</b> אותה? כן, במקום לחשוב על "מכונה שקוראת מילה ומאשרת", בואו נחשוב על "מכונת דפוס שמייצרת מילים". מנגנון כזה נקרא <b>דקדוק (Grammar)</b>.</p>
-<p class="mb-4">בדקדוק חסר-הקשר (Context-Free Grammar), יש לנו משתנים שיכולים להפוך למחרוזות אחרות. למשל, משתנה $S$ שיכול להפוך ל-$0S1$ או למילה הריקה $\epsilon$.</p>
-<div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-lg font-mono text-center text-lg">
-                        S → 0S1<br/>
-                        S → ε
-                    </div>
-<p class="mt-4">אם נפעיל את הכלל הראשון 3 פעמים, נקבל $000S111$, ואז נפעיל את הכלל השני ונקבל בדיוק את המילה $000111$. כך למעשה הדקדוק <b>סופר בשבילנו</b> במקביל!</p>
+
+<div class="relative bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-black text-emerald-950">הסבר אינטואיטיבי</h3>
+        </div>
+        <p class="text-lg text-slate-700 leading-relaxed">
+            תחשבו על <b>דקדוק חסר-הקשר (CFG)</b> כמו על משחק של חיפוש והחלפה. יש לנו אותיות סופיות רגילות (טרמינלים), ויש לנו "משתנים" מסתוריים שיכולים להפוך לדברים אחרים. אנחנו תמיד מתחילים ממשתנה התחלתי שנקרא $S$.
+            <br><br>
+            למשל, נניח שיש לנו כלל שאומר: המשתנה $S$ יכול להפוך ל-$0$ ואחריו עוד פעם $S$ ואז $1$ (כלומר: $S \rightarrow 0S1$). יש לנו גם כלל פשוט שאומר ש-$S$ יכול להפוך לכלום ($S \rightarrow \varepsilon$).
+            <br>
+            אם ניקח את $S$, נהפוך אותו ל-$0S1$, ואת ה-$S$ הפנימי שוב נהפוך ל-$0S1$, נקבל $00S11$. אם עכשיו נהפוך את ה-$S$ לכלום, נישאר עם $0011$. תראו איזה קסם! החוקיות הפשוטה הזאת <b>מאלצת</b> אותנו לייצר תמיד כמות שווה של אפסים ואחדות! היא עוקפת את הצורך בזיכרון של מחשב, ומשתמשת במבנה רקורסיבי.
+        </p>
+    </div>
+</div>
+
+<div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+        <span class="font-serif italic text-xl">f(x)</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+</div>
+
+<div class="concept-box border-l-4 border-emerald-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+    <h3 class="text-xl font-bold text-emerald-900 mb-2">דקדוק חסר-הקשר (Context-Free Grammar)</h3>
+    <p class="text-sm text-slate-700 leading-relaxed">
+        דקדוק חסר-הקשר מוגדר מתמטית כדי להראות יצירת שפות מעבר לרגולריות. "חסר-הקשר" פירושו שכאשר אנו מחליפים משתנה $A$ במחרוזת מסוימת (למשל בעזרת הכלל $A \rightarrow w$), מותר לנו לעשות זאת <b>תמיד</b>, בלי שום קשר לאותיות או למשתנים שנמצאים לפני או אחרי $A$. אין צורך לבדוק את ה"הקשר" (Context) מסביב למשתנה.
+    </p>
 </div>
 <div class="theory-box">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">הגדרה פורמלית של CFG (רביעייה)</h3>
@@ -492,6 +562,9 @@
 <strong class="block mb-2">💡 הבחנה חשובה: דקדוק דו-משמעי לעומת שפה דו-משמעית מיסודה</strong>
 <p class="text-sm">אם מצאנו שדקדוק מסוים הוא דו-משמעי, ייתכן שנוכל <b>לתקן</b> אותו — לכתוב דקדוק אחר לאותה שפה שהוא חד-משמעי (לדוגמה: להוסיף עדיפות לכפל על חיבור). אולם קיימות שפות שהן <b>דו-משמעיות מיסודן (Inherently Ambiguous)</b> — לא קיים <i>שום</i> דקדוק חד-משמעי שיגדיר אותן. דוגמה קלאסית: $\{a^i b^j c^k \mid i=j \text{ or } j=k\}$.</p>
 </div>
+
+
+
 <div class="theory-box relative overflow-hidden">
 <button onclick="openSingleSim('sim-wrapper-2', 'בונה העצים ומגרסת ה-CNF')" class="absolute top-4 left-4 w-12 h-12 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-full flex items-center justify-center shadow-md border border-blue-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
     <span class="text-2xl">🕹️</span>
@@ -635,14 +708,50 @@
                  ============================== -->
 <div class="tab-content" id="module-3-3">
 <header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.3</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">אוטומט מחסנית (PDA)</h2>
+<div class="inline-block px-4 py-1 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+    פרק 3.3
+</div>
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">אוטומט מחסנית (PDA) <span class="text-purple-600">🥞</span></h2>
+<div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+    <div class="flex items-center gap-2 mb-3">
+        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+    </div>
+    <p class="text-xl text-slate-600 leading-relaxed font-light">
+        דקדוקים (CFG) הם כלי נהדר כדי לתאר שפה, אבל הם לא נותנים לנו <b>אלגוריתם אוטומטי</b> (מכונה) שקורא קלט ומחליט אם המילה חוקית או לא. אנו רוצים לחזור למודל המכונה (כמו ה-DFA), אך לתת לו שדרוג עצום שיאפשר לו "לספור" עד אינסוף כדי לנצח שפות כמו $0^n1^n$. התשובה למגבלה של הזיכרון הסופי היא לחבר למכונה <b>טיוטה אינסופית</b>.
+    </p>
+</div>
 </header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">השדרוג: זיכרון לטווח ארוך</h3>
-<p class="mb-4">ראינו שדקדוק (CFG) יכול לתאר את השפה $0^n1^n$. אבל אם אנחנו רוצים לחזור למודל של <b>מכונה</b> (כמו ה-DFA) - מה חסר לה כדי להצליח לספור? התשובה היא: <b>טיוטה!</b></p>
-<p class="mb-4">נוסיף לאוטומט שלנו רכיב זיכרון מיוחד שנקרא <b>מחסנית (Stack)</b>. המחסנית עובדת בשיטת <b>LIFO</b> (Last In, First Out). זה כמו ערימת צלחות במסעדה: הצלחת האחרונה ששמנו בערימה, היא הראשונה שניקח משם.</p>
-<p>כדי לפתור את $0^n1^n$, האוטומט החדש יעשה דבר פשוט: על כל "0" שהוא קורא בקלט, הוא <b>ידחוף</b> מטבע למחסנית. כשהוא יתחיל לקרוא "1", על כל "1" הוא <b>ישלוף</b> מטבע מהמחסנית. בסוף, אם המחסנית התרוקנה בדיוק כשהקלט נגמר - סימן שהיו בדיוק אותו מספר אפסים ואחדות!</p>
+
+<div class="relative bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-fuchsia-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-black text-purple-950">הסבר אינטואיטיבי</h3>
+        </div>
+        <p class="text-lg text-slate-700 leading-relaxed">
+            נוסיף לאוטומט רכיב זיכרון מיוחד שנקרא <b>מחסנית (Stack)</b>. המחסנית עובדת בשיטת <b>LIFO</b> (Last In, First Out). זה בדיוק כמו להערים פנקייקים על צלחת: הפנקייק האחרון ששמנו בערימה, הוא הראשון שניקח משם. אי אפשר לשלוף פנקייק מהתחתית בלי להוציא קודם את כל אלו שמעליו.
+            <br><br>
+            כדי לפתור את השפה $0^n1^n$, האוטומט שלנו יעשה קסם: על כל אפס שהוא קורא מהקלט, הוא <b>ידחוף</b> (Push) אסימון למחסנית. כשהוא יתחיל לקרוא אחדות, על כל אחד הוא <b>ישלוף</b> (Pop) אסימון מהמחסנית. בסוף, נבדוק את הקלט ואת המחסנית. אם המחסנית התרוקנה בדיוק באותו הרגע שהקלט נגמר — סימן שהיו בדיוק אותו מספר אפסים ואחדות! ככה למעשה האוטומט "סופר" מבלי להזדקק לאינסוף מצבים.
+        </p>
+    </div>
+</div>
+
+<div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+        <span class="font-serif italic text-xl">f(x)</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+</div>
+
+<div class="concept-box border-l-4 border-purple-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+    <h3 class="text-xl font-bold text-purple-900 mb-2">אוטומט מחסנית (Pushdown Automaton)</h3>
+    <p class="text-sm text-slate-700 leading-relaxed">
+        אוטומט מחסנית הוא למעשה NFA (אי-דטרמיניסטי) אשר הורחב עם רכיב מחסנית. המעברים בו תלויים לא רק באות הנקראת מהקלט, אלא גם באות הנמצאת בראש המחסנית. בכל מעבר הוא יכול גם לדחוף אותיות חדשות למחסנית. זה מאפשר לו לשמור זיכרון בלתי-מוגבל מבחינת כמות, אך הגישה לזיכרון זה מוגבלת לראש המחסנית בלבד (LIFO).
+    </p>
 </div>
 <div class="theory-box relative">
 <button onclick="openSingleSim('sim-wrapper-3', 'מעבדת הזיכרון העמוק (PDA)')" class="absolute top-4 left-4 w-12 h-12 bg-purple-100 hover:bg-purple-200 text-purple-600 rounded-full flex items-center justify-center shadow-md border border-purple-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
@@ -661,20 +770,7 @@
 <li><strong>דחיפה - Push (c):</strong> איזו אות אני דוחף כעת לראש המחסנית במקום מה שהוצאתי?</li>
 </ul>
 <p class="mt-4 text-sm text-slate-500">הערה: ניתן להשתמש ב-$\epsilon$ בכל אחד מהשלבים. למשל $a, \epsilon \rightarrow c$ אומר: קרא a, אל תשלוף כלום, ותדחוף c.</p>
-<div class="bg-amber-50 border-2 border-amber-300 p-5 rounded-xl mt-6 text-amber-900 shadow-sm">
-<strong class="block mb-2">💡 הבחנה חשובה: PDA דטרמיניסטי (DPDA) לעומת אי-דטרמיניסטי</strong>
-<p class="text-sm">באוטומטים סופיים ראינו ש-DFA ו-NFA שקולים בכוחם. <b>זה אינו המצב באוטומטי מחסנית!</b><br/>
-אוטומט מחסנית דטרמיניסטי (<b>DPDA</b>) מזהה משפחה מצומצמת יותר של שפות הנקראת שפות חסרות הקשר דטרמיניסטיות (<b>DCFL</b>). כדי לזהות את כלל השפות חסרות ההקשר (CFL) <b>חייבים</b> מודל אי-דטרמיניסטי.<br/>
-מדוע אי אפשר להמיר PDA ל-DPDA? בניגוד לאוטומט סופי בו ניתן לבנות קבוצת חזקה (Subset Construction), באוטומט מחסנית ישנם אינסוף מצבי מחסנית אפשריים המונעים המרה שכזו.</p>
-</div>
-<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-6 text-slate-700 shadow-sm">
-<h4 class="font-bold text-indigo-900 mb-2">משפט השקילות: PDA שקול לחלוטין ל-CFG</h4>
-<p class="text-sm mb-2">כל שפה שניתנת לתיאור ע"י דקדוק CFG ניתנת לזיהוי ע"י PDA, ולהיפך.</p>
-<ul class="list-disc list-inside text-sm space-y-2">
-<li><b>מ-CFG ל-PDA (בניית Top-Down):</b> האוטומט דוחף את סימן התחתית $\$$ ואז את משתנה ההתחלה $S$. בכל צעד הוא משתמש ב-$\epsilon$-מעברים כדי <b>לנחש</b> איזה כלל גזירה להפעיל (מחליף משתנה בראש המחסנית בתוצר שלו), וכאשר מופיע טרמינל בראש המחסנית הוא משווה אותו מול קריאה מקלט.</li>
-<li><b>מ-PDA ל-CFG:</b> לכל זוג מצבים $p,q$ מגדירים משתנה חדש $A_{pq}$ שמשמעותו "השפה שמורכבת מכל המילים שמעבירות את האוטומט ממצב $p$ למצב $q$ עם מחסנית ריקה". מהמשתנים הללו נבנה דקדוק ענק שמדמה במדויק את כל מסלולי המחסנית האפשריים.</li>
-</ul>
-</div>
+
 </div>
 <!-- Removed big button for sim-wrapper-3 -->
 <div id="sim-wrapper-3" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top relative w-full flex flex-col p-8">
@@ -864,6 +960,9 @@
 </div>
 </div>
 </div>
+
+
+
 <div class="concept-box border-l-4 border-violet-500 bg-violet-50/40 mt-8">
 <h3 class="text-2xl font-bold text-violet-900 mb-4">DPDA ו-DCFL: כשלא-דטרמיניזם באמת עושה הבדל</h3>
 <p class="mb-4">זוכרים שב-DFA מול NFA, הלא-דטרמיניזם לא הוסיף כוח חישובי? ב-PDA המצב <b>שונה לחלוטין!</b></p>
@@ -909,14 +1008,50 @@
                  ============================== -->
 <div class="tab-content" id="module-3-4">
 <header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 3.4</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">מגבלות ה-PDA והיררכיית חומסקי</h2>
+<div class="inline-block px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+    פרק 3.4
+</div>
+<h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">מגבלות ה-PDA והיררכיית חומסקי <span class="text-indigo-600">👑</span></h2>
+<div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+    <div class="flex items-center gap-2 mb-3">
+        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+    </div>
+    <p class="text-xl text-slate-600 leading-relaxed font-light">
+        הוספנו למכונה שלנו מחסנית אינסופית, ופתאום היא מסוגלת "לספור" עד אינסוף! האם זה אומר שפתרנו את כל הבעיות בעולם ויש לנו עכשיו מחשב מושלם? כדי להבין את הגבולות של מחסנית בודדת, אנחנו צריכים לאתגר אותה עם שפה שדורשת זיכרון שלא נמחק אחרי שמשתמשים בו פעם אחת.
+    </p>
+</div>
 </header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">האם המחסנית פותרת הכל?</h3>
-<p class="mb-4">ראינו שבעזרת מחסנית (PDA) הצלחנו לפתור את בעיית הספירה של השפה $0^n1^n$. אבל האם אוטומט מחסנית מסוגל לחשב <b>הכל</b>? כדי להבין את הגבולות שלו, חשבו על השפה הבאה: <b>$L = \{a^n b^n c^n \mid n \ge 0\}$</b>.</p>
-<p class="mb-4">איך נבנה PDA לשפה הזו? נוכל לדחוף $a$-ים למחסנית, ואז לשלוף אותם כשנקרא $b$-ים כדי לוודא שכמות ה-$a$ שווה לכמות ה-$b$. <b>אבל אז המחסנית מתרוקנת!</b> לא נשאר לנו זיכרון כדי לבדוק שכמות ה-$c$ שווה גם היא. מכיוון שמחסנית מאבדת מידע כאשר שולפים ממנה (כדי להשוות), אי אפשר לבצע השוואה משולשת.</p>
-<p>מסקנה: <b>שפות הדורשות ספירה של יותר משני אלמנטים אינן חסרות-הקשר (Not CFL)</b>.</p>
+
+<div class="relative bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+    <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-violet-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+    <div class="relative z-10">
+        <div class="flex items-center gap-3 mb-4">
+            <div class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            </div>
+            <h3 class="text-2xl font-black text-indigo-950">הסבר אינטואיטיבי</h3>
+        </div>
+        <p class="text-lg text-slate-700 leading-relaxed">
+            ראינו שמחסנית (LIFO) היא טיוטה נהדרת להשוואת כמויות של שני דברים, כמו $0^n1^n$. אבל דמיינו שאנחנו צריכים להשוות כמויות של <b>שלושה דברים</b>, למשל השפה: $a^n b^n c^n$.
+            <br><br>
+            איך האוטומט יתמודד עם זה? נוכל לדחוף $a$-ים למחסנית, ואז לשלוף אותם כשנקרא $b$-ים כדי לוודא שכמות ה-$a$ שווה לכמות ה-$b$. <b>אבל אז המחסנית שלנו מתרוקנת לחלוטין!</b> איבדנו את ספירת ה-$n$. לא נשאר לנו שום זיכרון או דרך לבדוק שכמות ה-$c$-ים שמגיעה עכשיו תהיה גם היא באותה כמות. הזיכרון במחסנית נהרס ברגע ששולפים ממנו. מסקנה עגומה: <b>שפות הדורשות השוואה מרובה אינן חסרות-הקשר</b>.
+        </p>
+    </div>
+</div>
+
+<div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+        <span class="font-serif italic text-xl">f(x)</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+</div>
+
+<div class="concept-box border-l-4 border-indigo-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+    <h3 class="text-xl font-bold text-indigo-900 mb-2">השפה השוברת $a^n b^n c^n$</h3>
+    <p class="text-sm text-slate-700 leading-relaxed">
+        השפה $L = \{a^n b^n c^n \mid n \ge 0\}$ מהווה הוכחה קלאסית לשפה שהיא תלוית-הקשר (Context-Sensitive) אך אינה חסרת-הקשר (Not CFL). כיוון ש-PDA אינו מסוגל להתמודד עימה, עלינו לפתח כלים מתמטיים מורכבים יותר (כגון למת הניפוח לשפות חסרות הקשר) כדי להוכיח זאת באופן פורמלי.
+    </p>
 </div>
 <div class="theory-box relative">
 <button onclick="openSingleSim('sim-wrapper-4', 'המשאבה הכפולה (למת הניפוח ל-CFL)')" class="absolute top-4 left-4 w-12 h-12 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10" title="הפעל סימולציה">
@@ -933,7 +1068,7 @@
 </ol>
 </div>
 </div>
-<!-- NEW: Pumping Lemma Game -->
+
 <!-- Removed big button for sim-wrapper-4 -->
 <div id="sim-wrapper-4" class="my-4 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden hidden-sim text-sm transform scale-[0.95] origin-top relative w-full flex flex-col p-8">
     <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-100 rounded-full blur-[80px] opacity-60 pointer-events-none"></div>
@@ -1086,6 +1221,34 @@
 </div>
 </div>
 </div>
+
+<div class="theory-box relative bg-indigo-50/40 border-l-4 border-indigo-500 mt-8">
+<h4 class="font-bold text-indigo-900 text-xl mb-3">דוגמאות הוכחה קלאסיות נוספות (ממבחנים)</h4>
+<div class="space-y-6">
+    <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+        <h5 class="font-bold text-lg text-slate-800 mb-2">1. שפת הכפילויות $L = \{ww \mid w \in \{a,b\}^*\}$</h5>
+        <p class="text-sm text-slate-700 mb-2">בשונה משפת הפלינדרומים ($ww^R$) שהיא כן חופשית-הקשר, שפת הכפילויות <b>אינה</b> כזו. מכיוון שהמחסנית הופכת את הסדר (LIFO), אי אפשר להשוות חצי ראשון לחצי שני באותו כיוון.</p>
+        <p class="text-sm text-slate-700 mb-2"><b>ההוכחה:</b> נבחר את המילה $z = a^p b^p a^p b^p$ (באורך $4p \ge p$). לפי הלמה, קיים פירוק שבו $|vxy| \le p$.</p>
+        <ul class="list-disc list-inside text-sm text-slate-600 space-y-1">
+            <li>אם החלון $vxy$ נופל כולו בחצי הראשון (ה-$a^p b^p$ השמאלי), ניפוח ישנה את אורכו ומבנהו של החצי הראשון, כך שהוא לעולם לא יהיה שווה לחצי השני (שנשאר ללא שינוי).</li>
+            <li>אותו כנ"ל אם החלון נופל כולו בחצי השני.</li>
+            <li>אם החלון נופל בדיוק "על התפר" שבין שני החצאים (כלומר על ה-$b^p a^p$ שבאמצע), עדיין $|vxy| \le p$, ולכן הניפוח ישנה או את כמות ה-$b$ בסוף החצי הראשון, או את כמות ה-$a$ בתחילת החצי השני, וישבור את הסימטריה המחייבת של $ww$.</li>
+        </ul>
+        <p class="text-sm font-bold text-rose-700 mt-2">בכל מקרה עבור $i=2$, המילה המנופחת אינה בשפה. סתירה!</p>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl border border-indigo-100 shadow-sm">
+        <h5 class="font-bold text-lg text-slate-800 mb-2">2. שפת החזקות השלישיות $L = \{a^{n^3} \mid n \ge 0\}$</h5>
+        <p class="text-sm text-slate-700 mb-2">כאן נדרש "טריק" מתמטי כדי להראות שניפוח יכלא את אורך המילה בין שתי חזקות שלישיות חוקיות.</p>
+        <p class="text-sm text-slate-700 mb-2"><b>ההוכחה:</b> נבחר מילה $z = a^{p^3}$ כך שמתקיים $|z| \ge p$.</p>
+        <p class="text-sm text-slate-700 mb-2">לפי הלמה קיים פירוק שבו חלק הניפוח $vy$ הוא באורך $t$, כאשר $1 \le t \le p$ (הוא חסום על ידי $p$ כי $|vxy| \le p$).</p>
+        <p class="text-sm text-slate-700 mb-2">אם ננפח ב-$i=2$, נוסיף בדיוק $t$ אותיות $a$. אורך המילה החדשה יהיה בדיוק $p^3 + t$.</p>
+        <p class="text-sm text-slate-700 mb-2 font-mono bg-slate-50 p-2 rounded">מכיוון ש-$t \le p$, מתקיים: $p^3 < p^3 + t \le p^3 + p < (p+1)^3$</p>
+        <p class="text-sm text-slate-700 mt-2">הביטוי $(p+1)^3 = p^3 + 3p^2 + 3p + 1$, שהוא גדול משמעותית מ-$p^3+p$ עבור $p>0$.<br>לכן, אורך המילה החדשה <b>כלוא ממש</b> בין שתי חזקות שלישיות עוקבות! הוא אינו יכול להיות חזקה שלישית בעצמו, ולכן המילה החדשה $a^{p^3+t} \notin L$. סתירה!</p>
+    </div>
+</div>
+</div>
+
 <div class="theory-box mt-16">
 <h3 class="text-2xl font-bold text-slate-800 mb-4">תכונות סגירות של שפות חסרות-הקשר (CFL)</h3>
 <p class="mb-4 text-slate-700">בדיוק כפי שלמדנו שלשפות רגולריות יש תכונות סגירות (הן סגורות תחת איחוד, חיתוך, משלים, שרשור וכוכב קלין), כך גם נרצה לחקור את תכונות הסגירות של <b>השפות חסרות-הקשר</b>. מתברר שהתנהגותן שונה ומעניינת:</p>
@@ -1984,6 +2147,15 @@
 <p class="text-sm text-emerald-900">כדי לאפשר עוד "זבל" מסביב לפלינדרום או ביניהם (כלומר, $v$ הוא רק <i>תת-מחרוזת</i> בתוך $u$), נוסיף משתנים שגוזרים את $\Sigma^*$ בסוף או בהתחלה. לדוגמה לחוק שמייצר פלינדרום שבמרכזו "זבל" $C$: ייראה כמו $P \to aPa \mid bPb \mid C$, כאשר $C \to aC \mid bC \mid \epsilon$.</p>
 </div>
 </div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+<h4 class="font-bold text-indigo-800 mb-2">חקירת גזירות בדקדוק</h4>
+<p class="text-sm text-indigo-900 mb-2">כאשר מבקשים ממך להוכיח תכונות של דקדוק, כדאי לזכור:</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><strong class="text-indigo-900">גזירה שמאלית (Leftmost Derivation):</strong> גזירה שבה תמיד בוחרים להחליף את המשתנה השמאלי ביותר. כל עץ גזירה מתאים <b>בדיוק לגזירה שמאלית אחת</b>. לכן, להראות שני עצי גזירה שונים שקול להראות שתי גזירות שמאליות שונות.</li>
+<li><strong class="text-indigo-900">משתנים מיותרים:</strong> תמיד כדאי לבדוק קודם אלו משתנים אינם יצרניים (לא גוזרים מילה של טרמינלים) ורק אז אלו משתנים אינם ישיגים מ-$S$. הפיכת הסדר עלולה להשאיר משתנים לא ישיגים!</li>
+<li><strong class="text-indigo-900">הסרת כללי יחידה ($A \to B$):</strong> מבוצעת <b>אחרי</b> הסרת כללי-$\epsilon$, כדי למנוע מצב שבו כלל $\epsilon$ מסתתר בשרשרת כללי יחידה ארוכה.</li>
+</ul>
+</div>
 </div>
 </div>
 <div id="toolbox-data-3_3">
@@ -2021,6 +2193,18 @@
 <li>ציינו במפורש: "מכיוון ש-<code class="bg-white px-1">|vwx| ≤ p</code>, המחרוזת לא יכולה להכיל את כל סוגי האותיות".</li>
 </ul>
 </div>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4 col-span-full">
+<h4 class="font-bold text-indigo-800 mb-2">בניית PDA ו-CFG מתקדמים</h4>
+<p class="text-sm text-indigo-900 mb-2">איך ניגשים לבניית PDA או CFG לשפות מסובכות שמופיעות במבחנים?</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><strong class="text-indigo-900">מעבר פאזה ב-PDA:</strong> כשצריך לספור דבר אחד, לאפס, ואז לספור משהו אחר, ה-PDA משתמש בתחתית המחסנית ($\$$) כדי לזהות שהספירה התאפסה. כאן עוברים למצב הפנימי הבא! תמיד זכרו שניתן להתנות את המעבר מ-$q_1$ ל-$q_2$ בקריאת $\$$ בראש המחסנית.</li>
+<li><strong class="text-indigo-900">ניחוש אי-דטרמיניסטי:</strong> השתמשו במסלולים מקבילים (מספר קשתות $\epsilon$ היוצאות מההתחלה) כדי "לנחש" מה מבנה הקלט. למשל בשפה $L = \{w \mid w \neq ww\}$, האוטומט יכול פשוט "לנחש" היכן חצייה של המילה, והיכן יש שתי אותיות שלא תואמות במרחק $n/2$ (הוא מנחש אות $a$, מונה למחסנית את הצעדים לאמצע, מוודא שבאמצע יש $b$).</li>
+<li><strong class="text-indigo-900">בניית דקדוק על ידי סילוק ה-"או" (OR):</strong> התייחסו לתנאים הניתנים ב-"או" כשפות נפרדות. בנו CFG נפרד לכל תנאי ב-"או", ואז אחראו אותם עם חוק-על $S \to S_1 | S_2$.</li>
+<li><strong class="text-indigo-900">התמודדות עם יחסים לא שווים:</strong> אל תנסו למקם את התו החריג במקום מדויק. השתמשו בכלל שגוזר את כל האפשרויות הסידוריות (למשל $S \to S0S0S1S \mid S0S1S0S \mid S1S0S0S \mid \epsilon$).</li>
+<li><strong class="text-indigo-900">יחס ממוצע מורכב במחסנית:</strong> השתמשו במחסנית כזיכרון עזר חכם: למשל לכל 2 אותיות נקראות, נדחוף רק סימן אחד למחסנית כדי לספור יחס של 2:1.</li>
+<li><strong class="text-indigo-900">בניית משתנה שעושה Kleene Star:</strong> עבור שפה $A^*$, צרו משתנה חדש $R$ והגדירו: $R \to S R \mid \epsilon$.</li>
+</ul>
+</div>
 </div>
 </div>
 <div id="toolbox-data-3_4">
@@ -2043,6 +2227,14 @@
 <h4 class="font-bold text-rose-800 mb-2">2. טריק "נחש את הטעות" (עבור שפת ההשלמה)</h4>
 <p class="text-sm text-rose-900 mb-2">שאלה קלאסית במבחן מבקשת לבנות PDA לשפה של מילים ש<b>אינן</b> בצורה מסוימת (למשל מילים שאינן $ww$ או אינן $(a^n b)^n$). ברור שהשפה המקורית (ללא השלילה) לא חסרת-הקשר, אבל המשלימה שלה כן!</p>
 <p class="text-sm text-rose-900">כיצד PDA "מוכיח" שהמילה פגומה? בזכות האי-דטרמיניזם. אם המילה אמורה להיות מורכבת מבלוקים שווים, האוטומט יכול "לנחש" (בלחיצת קסם של $\epsilon$-מעבר) איזה בלוק הוא זה שיהרוס את הסדרה, לספור את גודלו, ואז להשוות מול הבלוק הבא כדי להוכיח שהם לא שווים. אם הניחוש היה נכון – המילה מתקבלת (כי הוכחנו שהיא פגומה!).</p>
+<div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4 col-span-full">
+<h4 class="font-bold text-indigo-800 mb-2">אומנות ניפוח ה-CFL</h4>
+<p class="text-sm text-indigo-900 mb-2">בחירת המילה המנצחת להפרכת CFL היא אומנות. אם תבחרו חכם - השד ייכנע מהר. הנה שיטות להתמודדות עם מפלצות:</p>
+<ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
+<li><strong class="text-indigo-900">פולינומים וחזקות - $0^j 1^k$ עבור $k > j^2$:</strong> בחרו את הערך הגבולי! קחו $j=p$ ואז $k = p^2+1$. כך כל ניפוח הכי קטן יוציא אותנו מהתחום המותר. בחירת ערך גדול מדי (כמו $p^4$) תשאיר לנו יותר מדי "מרווח טעות" בו הניפוח אולי ישמור את התנאי תקף.</li>
+<li><strong class="text-indigo-900">שכפולים דומים - $ww^R w$:</strong> שפות מורכבות מצריכות מילים עם מבנה פנימי קשיח. ניקח למשל $w = 0^p 1^p$. המילה שלנו תהיה מורכבת מ-3 רצפים (שלישים). אם הניפוח קורה כולו בשליש הראשון - נפמפם "למעלה" והוא לא יתאים לשלישים האחרים. אם הניפוח קורה בדיוק על הגבול (למשל מנפח גם אפסים וגם אחדות), נאבד את הצורה המסודרת של $0...01...1$. נסו תמיד לייצר חלוקה ברורה לאזורים שמחייבת שוויון ביניהם!</li>
+<li><strong class="text-indigo-900">הטיפ הזהב:</strong> זכרו שה"חלון" הניתן לניפוח הוא צר במיוחד ($|vxy| \le p$). נצלו את זה כדי ליצור "מרחקים" (רצפים של אותיות זהות) שהם לפחות באורך $p$, כך שהשד בחיים לא יוכל לגעת בשני מאפיינים רחוקים במקביל!</li>
+</ul>
 </div>
 </div>
 </div>
@@ -2127,6 +2319,11 @@
         const titleEl = document.getElementById('single-sim-title');
         
         if (!wrapper) return;
+        
+        // Ensure modal is at body level so it's not trapped in hidden containers
+        if (modal && modal.parentNode !== document.body) {
+            document.body.appendChild(modal);
+        }
         
         // If there's an already active sim, put it back
         if (currentSimWrapper && currentSimParent) {

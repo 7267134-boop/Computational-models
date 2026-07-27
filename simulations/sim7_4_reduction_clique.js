@@ -6,7 +6,7 @@ function initSim_sim7_4_reduction_clique() {
     // 3SAT Formula: C1 AND C2
     // C1: x1 v x2 v ~x3
     // C2: ~x1 v x2 v x3
-    
+
     const nodes = [
         // Clause 1
         { id: 0, label: 'x₁', clause: 1, cx: 150, cy: 100 },
@@ -40,7 +40,7 @@ function initSim_sim7_4_reduction_clique() {
     }
 
     function drawEdges() {
-        if(state.phase !== 0) return;
+        if (state.phase !== 0) return;
         state.phase = 1;
         state.animating = true;
         render();
@@ -51,7 +51,7 @@ function initSim_sim7_4_reduction_clique() {
     }
 
     function findClique() {
-        if(state.phase !== 1) return;
+        if (state.phase !== 1) return;
         state.phase = 2;
         state.animating = true;
         render();
@@ -67,18 +67,18 @@ function initSim_sim7_4_reduction_clique() {
             validEdges.forEach(e => {
                 const n1 = nodes[e[0]];
                 const n2 = nodes[e[1]];
-                
+
                 // If phase 2, highlight a specific clique. 
                 // A valid clique is 1 and 4 (x2=T). Both are 'x2'.
                 let isClique = state.phase === 2 && ((e[0] === 1 && e[1] === 4) || (e[0] === 4 && e[1] === 1));
-                
+
                 let edgeClass = isClique ? 'stroke-rose-500 stroke-[6px] drop-shadow-[0_0_8px_rgba(244,63,94,0.8)] z-20' : 'stroke-slate-300 stroke-[3px] z-0';
-                
-                edgesHTML += \`
-                    <line x1="\${n1.cx}" y1="\${n1.cy}" x2="\${n2.cx}" y2="\${n2.cy}" 
-                          class="\${edgeClass} transition-all duration-1000"
-                          style="stroke-dasharray: 1000; stroke-dashoffset: \${state.phase === 1 && state.animating ? 1000 : 0}; animation: \${state.phase === 1 && state.animating ? 'dash 1s forwards' : 'none'};" />
-                \`;
+
+                edgesHTML += `
+                    <line x1="${n1.cx}" y1="${n1.cy}" x2="${n2.cx}" y2="${n2.cy}" 
+                          class="${edgeClass} transition-all duration-1000"
+                          style="stroke-dasharray: 1000; stroke-dashoffset: ${state.phase === 1 && state.animating ? 1000 : 0}; animation: ${state.phase === 1 && state.animating ? 'dash 1s forwards' : 'none'};" />
+                `;
             });
         }
 
@@ -86,16 +86,16 @@ function initSim_sim7_4_reduction_clique() {
         nodes.forEach(n => {
             let isClique = state.phase === 2 && (n.id === 1 || n.id === 4);
             let bgClass = isClique ? 'bg-rose-500 border-rose-200 text-white shadow-[0_0_20px_rgba(244,63,94,0.8)]' : 'bg-white border-slate-300 text-slate-700 shadow-sm';
-            
-            nodesHTML += \`
-                <div class="absolute w-16 h-16 -ml-8 -mt-8 rounded-full border-4 flex items-center justify-center font-bold text-xl z-10 transition-all duration-1000 \${bgClass}" 
-                     style="left: \${n.cx}px; top: \${n.cy}px;">
-                     \${n.label}
+
+            nodesHTML += `
+                <div class="absolute w-16 h-16 -ml-8 -mt-8 rounded-full border-4 flex items-center justify-center font-bold text-xl z-10 transition-all duration-1000 ${bgClass}" 
+                     style="left: ${n.cx}px; top: ${n.cy}px;">
+                     ${n.label}
                 </div>
-            \`;
+            `;
         });
 
-        wrapper.innerHTML = \`
+        wrapper.innerHTML = `
             <style>
                 @keyframes dash {
                     to { stroke-dashoffset: 0; }
@@ -128,9 +128,9 @@ function initSim_sim7_4_reduction_clique() {
 
                     <div class="relative w-full h-[350px] bg-slate-50 border border-slate-200 rounded-xl overflow-hidden mb-6 mx-auto" style="max-width: 900px;">
                         <svg width="100%" height="100%" class="absolute inset-0 z-0">
-                            \${edgesHTML}
+                            ${edgesHTML}
                         </svg>
-                        \${nodesHTML}
+                        ${nodesHTML}
                         
                         <!-- Triangles BG -->
                         <svg width="100%" height="100%" class="absolute inset-0 z-0 opacity-20 pointer-events-none">
@@ -140,30 +140,30 @@ function initSim_sim7_4_reduction_clique() {
                     </div>
 
                     <div class="flex justify-center gap-4">
-                        <button class="px-8 py-3 font-bold rounded-xl shadow transition \${state.phase === 0 ? 'bg-indigo-600 text-white hover:bg-indigo-500' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}" onclick="drawEdges()" \${state.phase !== 0 ? 'disabled' : ''}>
+                        <button class="px-8 py-3 font-bold rounded-xl shadow transition ${state.phase === 0 ? 'bg-indigo-600 text-white hover:bg-indigo-500' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}" id="btn-draw-edges" ${state.phase !== 0 ? 'disabled' : ''}>
                             שלב 1: מתח קשתות (ללא סתירות)
                         </button>
-                        <button class="px-8 py-3 font-bold rounded-xl shadow transition \${state.phase === 1 ? 'bg-rose-600 text-white hover:bg-rose-500' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}" onclick="findClique()" \${state.phase !== 1 ? 'disabled' : ''}>
+                        <button class="px-8 py-3 font-bold rounded-xl shadow transition ${state.phase === 1 ? 'bg-rose-600 text-white hover:bg-rose-500' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}" id="btn-find-clique" ${state.phase !== 1 ? 'disabled' : ''}>
                             שלב 2: חפש קליקה בגודל k=2
                         </button>
-                        <button class="px-6 py-3 bg-slate-600 text-white font-bold rounded-xl hover:bg-slate-500 transition shadow" onclick="reset()">
+                        <button class="px-6 py-3 bg-slate-600 text-white font-bold rounded-xl hover:bg-slate-500 transition shadow" id="btn-reset">
                             איפוס
                         </button>
                     </div>
 
-                    \${state.phase === 2 && !state.animating ? \`
+                    ${state.phase === 2 && !state.animating ? `
                         <div class="mt-6 text-center animate-fade-in bg-rose-50 text-rose-800 p-4 rounded-lg font-bold">
                             קליקה נמצאה! ההשמה $x_2 = True$ מספקת את שתי הפסוקיות ללא סתירה.
                         </div>
-                    \` : ''}
+                    ` : ''}
 
                 </div>
             </div>
-        \`;
+        `;
 
-        window.drawEdges = drawEdges;
-        window.findClique = findClique;
-        window.reset = reset;
+        wrapper.querySelector('#btn-draw-edges')?.addEventListener('click', drawEdges);
+        wrapper.querySelector('#btn-find-clique')?.addEventListener('click', findClique);
+        wrapper.querySelector('#btn-reset')?.addEventListener('click', reset);
 
         if (window.MathJax) {
             MathJax.typesetPromise([wrapper]);

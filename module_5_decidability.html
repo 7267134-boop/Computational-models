@@ -473,17 +473,52 @@
                  ============================== -->
             <div class="tab-content active" id="module-5-1">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        5.1</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">בעיות כריעות באוטומטים</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 5.1
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">בעיות כריעות באוטומטים <span class="text-blue-600">✅</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            עד עכשיו בנינו מודלים חישוביים שונים (אוטומטים, PDA, מכונות טיורינג) כדי לחקור אילו שפות הם יכולים לזהות. כעת, אנחנו הופכים את הקערה על פיה: המודלים עצמם הופכים ל<b>קלט</b> של אלגוריתמים! נשאל שאלות כמו: האם אפשר לכתוב תוכנית שתקבל קוד של תוכנית אחרת (אוטומט) ותוודא שהיא עושה את מה שהיא אמורה לעשות?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">מתי אנחנו תמיד נעצור?</h3>
-                    <p class="mb-4">בפרק הקודם הגדרנו את ההבדל בין מכונת טיורינג שרק "מזהה" שפה (ועלולה לרוץ לנצח על קלט
-                        שגוי) לבין "מכריע" (Decider) שתמיד עוצרת לכל קלט אפשרי. כעת אנו רוצים לחקור לאילו בעיות
-                        אלגוריתמיות במדעי המחשב קיים מכריע.</p>
-                    <p class="mb-4">נתחיל מהמודלים הפשוטים ביותר – אוטומטים סופיים דטרמיניסטיים (DFA). מתברר שלבעיות
-                        רבות הנוגעות ל-DFA יש אלגוריתם הכרעה ודאי שעוצר תמיד.</p>
+
+                <div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-blue-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            בפרק הקודם הגדרנו את ההבדל בין מכונת טיורינג שרק "מזהה" שפה (ועלולה לרוץ לנצח על קלט שגוי) לבין "מכריע" (Decider) שתמיד עוצרת לכל קלט אפשרי. כעת אנו חוקרים לאילו בעיות במדעי המחשב קיים מכריע - דהיינו, אלגוריתם שתמיד יענה כן/לא ולא יתקע.
+                            <br><br>
+                            נתחיל מהמודלים הפשוטים ביותר – אוטומטים סופיים (DFA). מכיוון ש-DFA הוא מודל פשוט ומוגבל ללא זיכרון ארוך-טווח שעלול לייצר לולאות מורכבות, מתברר שלבעיות רבות הנוגעות אליו יש אלגוריתם הכרעה ודאי שעוצר תמיד. אנחנו יכולים לבנות אלגוריתמים שיבדקו האם ה-DFA מקבל מילה ספציפית, האם השפה שלו ריקה, ואפילו האם שני אוטומטים שונים עושים בדיוק את אותו הדבר!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-blue-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">תורת הכריעות לאוטומטים</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        ניסוח בעיות חישוביות כשפות: אם ברצוננו לשאול "האם אוטומט $B$ מקבל מחרוזת $w$?", ננסח זאת כזיהוי השפה $A_{DFA} = \{\langle B, w \rangle \mid \text{B is a DFA that accepts } w\}$. השפה $A_{DFA}$ (בעיית הקבלה) מוגדרת ככריעה אם קיימת מכונת טיורינג שעוצרת לכל קלט ומקבלת את השפה. אותו הדבר נכון עבור $E_{DFA}$ (בעיית הריקנות) ו-$EQ_{DFA}$ (בעיית השקילות).
+                    </p>
+                </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                         <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg relative">
                             <button onclick="openSingleSim('sim-wrapper-5-1-2', 'מעבדה 5.1.2: כוח גס על מרחב סופי'); setTimeout(function(){ if(typeof initSim_sim5_1_brute_force === 'function') initSim_sim5_1_brute_force(); }, 100);"
@@ -493,9 +528,10 @@
                             </button>
                             <div id="sim-wrapper-5-1-2" class="hidden-sim w-full min-h-[400px]"></div>
                             <h4 class="font-bold text-blue-900 mb-1">בעיית הקבלה ($A_{DFA}$)</h4>
-                            <p class="text-sm text-blue-800">האם האוטומט $B$ מקבל את המחרוזת $w$? כריעה! פשוט נסמלץ את
+                            <p class="text-sm text-blue-800 mb-2">האם האוטומט $B$ מקבל את המחרוזת $w$? כריעה! פשוט נסמלץ את
                                 ריצת האוטומט על הקלט. מכיוון שהקלט סופי ואוטומט סופי מתקדם אות בכל צעד, הסימולציה מובטחת
                                 לעצור.</p>
+                            <p class="text-xs text-blue-900 bg-white/50 p-2 rounded"><b>ומה לגבי NFA או ביטוי רגולרי?</b> הבעיות $A_{NFA}$ ו-$A_{REX}$ גם הן כריעות. פשוט נמיר קודם את ה-NFA או ה-RE ל-DFA שקול (בעזרת אלגוריתם המרת קבוצות), ואז נריץ את המכריע של $A_{DFA}$!</p>
                         </div>
                         <div class="bg-teal-50 border-r-4 border-teal-500 p-4 rounded-l-lg">
                             <h4 class="font-bold text-teal-900 mb-1">בעיית הריקנות ($E_{DFA}$)</h4>
@@ -523,6 +559,8 @@
                                 ריקנות, ולכן הבעיה כולה כריעה!</p>
                         </div>
                     </div>
+
+
                 </div>
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button
@@ -551,18 +589,57 @@
             <!-- ==============================
                  TAB 5.2: CFG Decidability
                  ============================== -->
+            <!-- ==============================
+                 TAB 5.2: CFG Decidability
+                 ============================== -->
             <div class="tab-content" id="module-5-2">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        5.2</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">כריעות בשפות חסרות הקשר (CFG)</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 5.2
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">כריעות בשפות חסרות הקשר (CFG) <span class="text-emerald-600">🌳</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            לאחר שראינו שבעיות כריעות רבות פתירות עבור אוטומטים סופיים (DFA), אנו עולים שלב בהיררכיה ובוחנים שפות חסרות הקשר ודקדוקים (CFG). האם אלגוריתמים יכולים לנתח קוד של שפות מורכבות יותר, כמו HTML או שפות תכנות (שהן שפות חסרות הקשר), ולקבוע בוודאות אם קוד מסוים תקין תחבירית או אם דקדוק מסוים מסוגל לייצר טקסט כלשהו?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האתגר עם מחסנית ודקדוקים</h3>
-                    <p class="mb-4">בעוד שב-DFA קל לוודא עצירה, באוטומט מחסנית הדבר טריקי יותר – ייתכנו תנועות מעבר ללא
-                        קריאת קלט (אפסילון מעברים) שעלולות לייצר לולאות אינסופיות של PUSH ו-POP בתוך המחסנית.</p>
-                    <p class="mb-4">כדי להכריע את בעיית הקבלה של דקדוק ($A_{CFG}$), אנו עוברים דרך כלי מתמטי אלגנטי
-                        שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>.</p>
+
+                <div class="relative bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-emerald-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            בעוד שב-DFA קל לוודא עצירה כי תמיד קוראים אות בכל צעד, באוטומט מחסנית הדבר טריקי יותר – ייתכנו "אפסילון מעברים" (תנועות ללא קריאת קלט) שעלולות לייצר לולאות אינסופיות של דחיפה והוצאה מהמחסנית. לכן, כדי להוכיח כריעות, נוח יותר לעבוד עם הייצוג השקול: דקדוקים.
+                            <br><br>
+                            כדי להכריע האם מחרוזת שייכת לדקדוק, אנו עוקפים את סכנת הלולאה האינסופית דרך טריק מתמטי שלמדנו קודם: <b>הצורה הנורמלית של חומסקי (CNF)</b>. כיוון שבדקדוק בצורת CNF אורך הגזירה תמיד חסום כפונקציה של אורך הקלט, אנו יודעים בדיוק מתי "להרים ידיים" ולהכריז שמחרוזת אינה שייכת.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-emerald-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">בעיות כריעות בדקדוקים</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        בדומה ל-DFA, אנו מגדירים את הבעיות התואמות לדקדוקים. השפה $A_{CFG} = \{\langle G, w \rangle \mid \text{G is a CFG that generates } w\}$ (בעיית הקבלה) היא <b>כריעה</b>. כך גם השפה $E_{CFG} = \{\langle G \rangle \mid \text{G is a CFG and } L(G) = \emptyset\}$ (בעיית הריקנות). עם זאת, הבעיה $EQ_{CFG}$ המבררת אם שני דקדוקים שקולים היא, באופן מפתיע, <b>לא כריעה!</b>
+                    </p>
+                </div>
                     <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm relative">
                         <button onclick="openSingleSim('sim-wrapper-5-2-1', 'מעבדה 5.2.1: צמיחת עץ גזירה חסום (A_CFG)'); setTimeout(function(){ if(typeof initSim_sim5_2_acfg === 'function') initSim_sim5_2_acfg(); }, 100);"
                             class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
@@ -608,6 +685,8 @@
                             טריק ההפרש הסימטרי (שהשתמשנו בו ב-DFA) כבר לא עובד. בפרק הבא נלמד איך להוכיח שהבעיות האלו
                             באמת בלתי אפשריות לפתרון על ידי מחשב.</p>
                     </div>
+
+
                 </div>
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button
@@ -638,24 +717,63 @@
                  ============================== -->
             <div class="tab-content" id="module-5-3">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        5.3</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">שיטת האלכסון ובעיית העצירה</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-rose-600 to-rose-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 5.3
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">שיטת האלכסון ובעיית העצירה <span class="text-rose-600">📉</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            עד כה עסקנו בגבולות של מה מחשבים <b>כן</b> יכולים לעשות. אבל השאלה הגדולה באמת היא: האם יש בעיות שאי אפשר לפתור? האם יש שאלות (שפות) ששום תוכנית, חכמה ככל תהיה, לא תוכל לכתוב להן אלגוריתם שיענה נכונה תמיד?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box relative">
+
+                <div class="relative bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-rose-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-rose-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-rose-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            כדי לענות על כך, טיורינג השתמש ברעיון מבריק שהמציא המתמטיקאי גיאורג קנטור. קנטור רצה להראות שיש אינסופים "גדולים יותר" מאינסופים אחרים (למשל, שיש יותר שברים עשרוניים מאשר מספרים שלמים), ועשה זאת בעזרת "שיטת האלכסון" – בניית יצור חדש שתמיד שונה מכל מה שקיים ברשימה.
+                            <br><br>
+                            במדעי המחשב, המשמעות היא פשוטה ומזעזעת: אפשר לקודד כל תוכנית מחשב (מכונת טיורינג) לטקסט, לכן כמות תוכניות המחשב בעולם היא "קטנה" יחסית (בת מנייה). מצד שני, כמות הבעיות האפשריות (השפות) היא גדולה לאין שיעור! המסקנה המוחצת היא: יש הרבה יותר שפות מאשר תוכניות. לכן בהכרח, חייבות להיות אינסוף שפות שאף מחשב לא מסוגל לפתור! טיורינג לקח זאת צעד קדימה והוכיח את קיומה של "בעיית העצירה" – הבעיה הקלאסית ביותר שלא ניתן לפתור.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-rose-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <button onclick="openSingleSim('sim-wrapper-5-3-3', 'סימולטור: טבלת האלכסון של קנטור / טיורינג')"
                         class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
                         title="הפעל סימולציה: טבלת האלכסון של קנטור / טיורינג">
                         <span class="font-bold text-xl">🕹️</span>
                     </button>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">האם יש דברים שאי אפשר לחשב?</h3>
-                    <p class="mb-4">המתמטיקאי גיאורג קנטור הוכיח שקיימים אינסופים "גדולים יותר" מאינסופים אחרים. הוא עשה
-                        זאת באמצעות <b>שיטת האלכסון</b>, שבה הוא הראה שקבוצת המספרים הממשיים גדולה יותר מקבוצת הטבעיים,
-                        ולכן אי אפשר למנות אותם (Uncountable).</p>
-                    <p class="mb-4">במדעי המחשב, משמעות הדבר היא רעידת אדמה: קבוצת כל מכונות הטיורינג האפשריות היא קבוצה
-                        בת-מנייה (אפשר לקודד כל מכונה למחרוזת טקסט סופית). מנגד, קבוצת כל השפות האפשריות (קבוצת החזקה של
-                        כל המחרוזות) אינה בת-מנייה. המסקנה המיידית: <b>יש הרבה יותר שפות מאשר מחשבים בעולם!</b> ולכן,
-                        חייבות להיות שפות (בעיות) שאף מכונת טיורינג לא מסוגלת אפילו לזהות.</p>
+                    <h3 class="text-xl font-bold text-rose-900 mb-2">שיטת האלכסון (Diagonalization)</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        שיטת הוכחה המראה כי קבוצה אינה בת-מנייה. מדעי המחשב שואל זאת כדי להוכיח ששפות מסוימות אינן ניתנות לזיהוי. 
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 mb-4 text-slate-700 text-sm">
+                        <li>קבוצת כל מכונות הטיורינג היא <b>בת-מנייה</b> (עוצמה $\aleph_0$), שכן ניתן לייצג כל מכונה באמצעות מחרוזת מתוך $\Sigma^*$ סופית.</li>
+                        <li>קבוצת כל השפות $\mathcal{P}(\Sigma^*)$ היא בעוצמת הרצף ($\aleph$), ולכן <b>אינה בת-מנייה</b>.</li>
+                    </ul>
+                    <p class="text-sm text-rose-700 font-bold bg-rose-50 p-3 rounded">
+                        מכיוון ש-$\aleph > \aleph_0$, קיימות הרבה יותר שפות ממכונות טיורינג. כל מכונה מזהה שפה אחת בלבד, ולכן קיימות שפות רבות שאינן מזוהות על ידי אף מכונת טיורינג!
+                    </p>
                 </div>
                 <!-- Diagonalization Simulator -->
                 <div id="sim-wrapper-5-3-3" class="hidden-sim">
@@ -773,17 +891,52 @@
                  ============================== -->
             <div class="tab-content" id="module-5-4">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק
-                        5.4</div>
-                    <h2 class="text-5xl font-black text-slate-800 mb-4">שפות משלימות ($co\text{-}RE$)</h2>
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 5.4
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">שפות משלימות (co-RE) <span class="text-indigo-600">☯️</span></h2>
+                    
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-xl text-slate-600 leading-relaxed font-light">
+                            ראינו שיש בעיות שאי אפשר לפתור לחלוטין (להכריע), אבל אפשר לפחות לזהות אותן – כלומר, אם התשובה היא "כן", התוכנית שלנו בסוף תעצור ותגיד "כן". אבל מה קורה אם אנחנו שואלים את השאלה ההפוכה? אם התשובה לשאלה המקורית היא "כן", התשובה לשאלה ההפוכה היא "לא". האם השפות ההפוכות הללו (המשלימות) קלות יותר לפתרון, קשות באותה מידה, או בלתי אפשריות לחלוטין אפילו לזיהוי חלקי?
+                        </p>
+                    </div>
                 </header>
-                <div class="concept-box">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4">המשפט החשוב ביותר להוכחת "אפילו לא ניתן לזיהוי"
-                    </h3>
-                    <p class="mb-4">הבנו ש-$A_{TM}$ (בעיית הקבלה) אינה כריעה. יחד עם זאת, <b>היא כן ניתנת לזיהוי</b>.
-                        למה? כי אם מכונה פשוט תסמלץ ריצה (מכונת טיורינג אוניברסלית), ואם הקלט מקובל, הסימולציה מתישהו
-                        תעצור ותקבל.</p>
-                    <p class="mb-4">אבל מה לגבי השפה המשלימה, $\overline{A_{TM}}$? האם היא מזוהה?</p>
+
+                <div class="relative bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-violet-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-black text-indigo-950">הסבר אינטואיטיבי</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 leading-relaxed">
+                            כדי להבין זאת, חישבו על המשפט הבא: <b>אם אני יודע לזהות מתי משהו נכון, ואני גם יודע לזהות מתי הוא שגוי – אז אני פשוט יכול לענות על השאלה בצורה מלאה (להכריע)!</b> למה? כי אני יכול להריץ את שתי בדיקות הזיהוי במקביל ("Dovetailing"). בוודאות אחת מהן תסיים מתישהו, וכך תהיה לי תשובה סופית.
+                            <br><br>
+                            התוצאה של ההיגיון הפשוט הזה הרסנית כלפי השפות המשלימות של בעיות קשות. ניקח את בעיית העצירה ($A_{TM}$): אנו יודעים שהיא רק ניתנת לזיהוי (אם תוכנית עוצרת נוכל לגלות זאת פשוט על ידי הרצתה), אבל <b>אינה כריעה</b>. מכיוון שאי אפשר להכריע אותה, זה אומר שאי אפשר לזהות מתי היא "שגויה" (מתי תוכנית נכנסת ללולאה אינסופית). לכן, השפה המשלימה שלה (זיהוי לולאות אינסופיות) היא <b>כה קשה שאפילו אינה ניתנת לזיהוי!</b> זהו הכלי החזק ביותר במדעי המחשב להוכחת בעיות אבודות לחלוטין.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
+                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                        <span class="font-serif italic text-xl">f(x)</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
+                </div>
+
+                <div class="concept-box border-l-4 border-indigo-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-indigo-900 mb-2">משפט המשלים וקבוצת co-RE</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        שפה $A$ נמצאת במחלקת $\text{co-RE}$ (co-Turing Recognizable) אם משלימתה $\overline{A}$ ניתנת לזיהוי. <b>משפט מרכזי:</b> שפה היא כריעה אם ורק אם היא גם במחלקת RE וגם במחלקת co-RE. במילים אחרות, $R = RE \cap \text{co-}RE$.
+                    </p>
+                </div>
                     <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg text-center mb-6 relative">
                         <button
                             onclick="openSingleSim('sim-wrapper-5-4-1', 'מעבדה 5.4.1: מרוץ שזירת חישובים (Dovetailing)'); setTimeout(function(){ if(typeof initSim_sim5_4_dovetailing === 'function') initSim_sim5_4_dovetailing(); }, 100);"
@@ -1430,6 +1583,28 @@
                             מובטח עצירה תמיד, ולכן זוהי שפה כריעה.</li>
                     </ul>
                 </div>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+                <h4 class="font-bold text-indigo-800 mb-2">מכונות עזר ובדיקות חכמות</h4>
+                <p class="text-sm text-indigo-900 mb-3">לעתים קרובות תתבקשו להכריע בעיות מורכבות יותר על מכונות, כגון "האם המכונה מקבלת פלינדרומים?" או לבדוק תנאי קצה. השיטה כאן היא להיעזר במכונות קיימות:</p>
+                <ul class="list-disc list-inside text-sm text-indigo-800 space-y-2 mb-2">
+                <li><strong class="text-indigo-900">חיתוך עם שפת מטרה:</strong> נניח שצריך להכריע האם $L(A)$ מכילה מילה שמתחילה ב-'0'. אל תנתחו את המצבים! פשוט חתכו את $L(A)$ עם השפה הרגולרית $0\Sigma^*$. קיבלתם אוטומט חדש $C$. כעת פשוט הפעילו עליו את אלגוריתם הריקנות $E_{DFA}$!</li>
+                <li><strong class="text-indigo-900">תכונות לא רגולריות מול DFA:</strong> אם שואלים האם DFA מקבל פלינדרום - זה עדיין כריע! אוטומט מחסנית (PDA) יכול לזהות פלינדרומים. מכיוון שחיתוך של שפת פלינדרומים (CFL) עם שפת ה-DFA (Regular) נותן CFL, כל שנותר הוא להריץ את אלגוריתם הריקנות של שפות חסרות הקשר ($E_{CFG}$) על תוצאת החיתוך.</li>
+                <li><strong class="text-indigo-900">בדיקת תכונות על השפה:</strong> זכרו - אוטומטים מייצגים שפות. אל תנסו לחקור את ה"מסלולים" הפנימיים שלהם אם מדובר בתכונה מתמטית חיצונית. השתמשו בפעולות סגירות (חיתוך, משלים, הפרש סימטרי) כדי לייצר אוטומט/דקדוק חדש שמייצג בדיוק את קבוצת ה"תקלות" שאתם מחפשים, ואז בידקו אם הקבוצה הזו ריקה!</li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        <div id="toolbox-data-5_2">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+                <h4 class="font-bold text-indigo-800 mb-2">ריצות חסומות תמיד כריעות!</h4>
+                <p class="text-sm text-indigo-900 mb-3">אחד מהטריקים המרכזיים להוכיח שבעיה מסוימת היא <b>כריעה (Decidable)</b>, הוא לחסום את מרחב החיפוש. אם המרחב סופי, אפשר פשוט לבדוק את הכל!</p>
+                <ul class="list-disc list-inside text-sm text-indigo-800 space-y-2 mb-2">
+                <li><strong class="text-indigo-900">גבול עליון לצעדים:</strong> כמו ב-CNF (שבו מילה באורך $n$ נגזרת ב-$2n-1$ צעדים), כל אלגוריתם שיודע מראש <b>בדיוק</b> מתי לעצור את החיפוש - מובטח שיעצור. למשל, באוטומט עם $k$ מצבים שבודק מילים, מספיק לבדוק מילים עד אורך $k$ כדי לגלות מעגלים.</li>
+                <li><strong class="text-indigo-900">מרחב סופי של אפשרויות:</strong> האם ה-DFA מקבל מילה כלשהי באורך 100? המרחב של כל המילים באורך 100 מעל א"ב סופי הוא ענק, אבל <b>סופי</b>. המכריע פשוט ייצר את כל המילים האפשריות, יריץ אותן בזו אחר זו, ויעצור תמיד.</li>
+                <li><strong class="text-indigo-900">טיפ למבחן:</strong> כאשר שואלים "האם כריע להגיד ש-X קורה עד Y צעדים/גודל?", התשובה לרוב חיובית! פשוט בנו מכונת טיורינג שמוחקת מונה (טיימר) בכל צעד. כשהטיימר מגיע לאפס, עוצרים. זה הופך את הבעיה לכריעה מיידית.</li>
+                </ul>
+                </div>
             </div>
         </div>
         <div id="toolbox-data-5_3">
@@ -1471,6 +1646,14 @@
                             $\iff$ $D$ לא עוצרת על $\langle D \rangle$. הסתירה מוכיחה ש-$H$ לא קיים, ולכן השפה לא כריעה.
                         </li>
                     </ol>
+                </div>
+                <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-lg mt-4">
+                    <h4 class="font-bold text-indigo-800 mb-2">טריק 3: שינוי הקוד של המכונה הפנימית ($M^-$ מול $M^+$)</h4>
+                    <p class="text-sm text-indigo-900 mb-2">שאלות מתקדמות לעיתים שואלות מה יקרה אם נשנה את הקוד שהמכונה $D$ מעבירה פנימה ל-$H$. האם ה"קצר" הלוגי (הסתירה) עדיין יישמר?</p>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-indigo-900">
+                        <li><b>המכונה הקודמת ($M^-$):</b> נניח ש-$D$ מריצה את $H$ על הזוג $\langle M^-, \langle M \rangle \rangle$ (הקוד הקודם במילון). האם ההוכחה תקינה? <b>כן.</b> נפעיל את $D$ על הקלט $\langle D^- \rangle$. המעטפת תציב את זה לתוך $M$, והפנימית תייצר את $M^-$, שזה למעשה $(D^-)^- = D$. כלומר בפנים $H$ תישאל על $\langle D, \langle D^- \rangle \rangle$, ו-$D$ בחוץ (שפועלת על $\langle D^- \rangle$) תעשה ההפך. יש סתירה, ההוכחה עובדת!</li>
+                        <li><b>המכונה הבאה ($M^+$):</b> נניח ש-$D$ מריצה את $H$ על הזוג $\langle M^+, \langle M \rangle \rangle$. האם ההוכחה תקינה? <b>לא!</b> במקרה זה, כל קלט שנגיש ל-$D$ (למשל $\langle D \rangle$ או $\langle D^- \rangle$) ייצור מצב שבו המעטפת (המכונה בפועל) והפנימית (מה ש-$H$ נשאלת עליו) הם לעולם <b>לא אותה מכונה</b>. מכיוון ש-$H$ לא נשאלת לגבי המכונה שפועלת בפועל, היא יכולה להחזיר תשובה שאינה סותרת את הפעולה החיצונית. אין "קצר" לוגי, וההוכחה נופלת.</li>
+                    </ul>
                 </div>
             </div>
         </div>
