@@ -209,15 +209,10 @@
 <!-- Main Navigation Items -->
 <div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
 <div class="space-y-1">
-<div class="nav-group-title">חלק 8: אפילוג וסיכום</div>
+<div class="nav-group-title">חלק 8: הכנה למבחן</div>
 <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-8-1" onclick="showTab('module-8-1')" style="border: 0 !important; border-radius: 0 !important;">
-<span>🌌 8.1 המילון הוויזואלי להיררכיה</span>
-</button><div class="w-px bg-slate-200 shrink-0"></div><div class="flex flex-col w-12 shrink-0"><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-rose-50 text-rose-600 transition-colors border-b border-slate-200" onclick="openModal('8_1')" title="תרגול שאלות"><span class="font-bold text-xl">?</span></button><button class="flex-1 flex items-center justify-center bg-slate-50 hover:bg-indigo-50 text-indigo-600 transition-colors" onclick="openToolboxModal('8_1')" title="ארגז כלים"><span class="font-bold text-xl">🛠️</span></button></div><div class="w-px bg-slate-200 shrink-0"></div><button class="w-12 shrink-0 flex items-center justify-center bg-slate-50 hover:bg-emerald-50 text-emerald-600 transition-colors" onclick="openSimulationsModal('8_1')" title="מעבדת סימולציות"><span class="font-bold text-xl">🧪</span></button></div>
-<div class="flex gap-2 items-stretch mb-2 mt-4">
-<button class="nav-btn flex-1 !mb-0 !pr-4" id="btn-module-8-2" onclick="showTab('module-8-2')">
-<span>🎓 8.2 סיכום הקורס ומבט קדימה</span>
-</button>
-</div>
+<span>📝 8.1 חזרה למבחן מסכם</span>
+</button></div>
 </div>
 </div>
 <!-- Bottom Strips -->
@@ -232,60 +227,16 @@
 <main class="flex-1 overflow-y-auto relative">
 <div class="max-w-5xl mx-auto p-12 pb-32">
 <!-- ==============================
-                 TAB 8.1: Visual Dictionary
+                 TAB 8.1: Exam Prep
                  ============================== -->
 <div class="tab-content active" id="module-8-1">
 <header class="mb-12 border-b pb-6">
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 8.1</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">המילון הוויזואלי: היררכיית השפות המלאה</h2>
+<h2 class="text-5xl font-black text-slate-800 mb-4">הכנה למבחן (יבנה בהמשך)</h2>
 </header>
 <div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">התמונה הגדולה</h3>
-<p class="mb-4">במהלך הקורס למדנו על מגוון רחב של מחלקות שפות (ממחלקת הרגולריות ועד למחלקות הבלתי ניתנות לזיהוי לחלוטין). כעת, נחבר הכל לתמונה אחת גדולה. לחץ על כל מחלקה בדיאגרמה כדי לקבל סיכום של ההגדרות, המודלים והשפות המאפיינות אותה.</p>
-</div>
-<!-- Hierarchy Visualizer -->
-<div class="theory-box relative overflow-hidden bg-slate-900 border-none shadow-2xl p-8 rounded-2xl mb-8 flex flex-col md:flex-row gap-8">
-<!-- Diagram Area -->
-<div class="relative w-full md:w-1/2 h-[500px] bg-slate-800 rounded-xl border border-slate-700 overflow-hidden flex items-end justify-center pb-10">
-<!-- All Languages -->
-<div class="layer bg-slate-900/80 w-[95%] h-[450px] z-[1]" onclick="showInfo('ALL')">
-<div class="layer-content"><div class="text-xl font-bold">כל השפות ב-$\Sigma^*$</div><div class="text-xs mt-1">בלתי בנות-מנייה</div></div>
-</div>
-<!-- RE & co-RE intersection trick: we'll just stack them logically for a Venn diagram feel -->
-<!-- RE (Recognizable) -->
-<div class="layer bg-purple-900/70 w-[85%] h-[380px] z-[2]" onclick="showInfo('RE')">
-<div class="layer-content"><div class="text-lg font-bold">RE (מזוהות)</div><div class="text-xs mt-1">$A_{TM}$ ו-$HALT_{TM}$ נמצאות פה</div></div>
-</div>
-<!-- Decidable (R) -->
-<div class="layer bg-rose-700/80 w-[75%] h-[300px] z-[3]" onclick="showInfo('R')">
-<div class="layer-content"><div class="text-lg font-bold">R (כריעות / Decidable)</div><div class="text-xs mt-1">$A_{DFA}, A_{CFG}$ נמצאות פה</div></div>
-</div>
-<!-- NP -->
-<div class="layer bg-emerald-600/80 w-[60%] h-[230px] z-[4]" onclick="showInfo('NP')">
-<div class="layer-content"><div class="text-lg font-bold">NP</div><div class="text-xs mt-1">$SAT, CLIQUE$ נמצאות פה (NPC)</div></div>
-</div>
-<!-- P -->
-<div class="layer bg-blue-600/90 w-[45%] h-[160px] z-[5]" onclick="showInfo('P')">
-<div class="layer-content"><div class="text-md font-bold">P</div><div class="text-xs mt-1">זמן פולינומיאלי יעיל ($PATH$)</div></div>
-</div>
-<!-- CFL -->
-<div class="layer bg-teal-500/90 w-[30%] h-[100px] z-[6]" onclick="showInfo('CFL')">
-<div class="layer-content"><div class="text-sm font-bold">CFL</div><div class="text-[10px] mt-1">$0^n 1^n$</div></div>
-</div>
-<!-- Regular -->
-<div class="layer bg-yellow-500/90 w-[15%] h-[50px] z-[7]" onclick="showInfo('REG')">
-<div class="layer-content"><div class="text-xs font-bold text-slate-900">Regular</div></div>
-</div>
-</div>
-<!-- Info Panel Area -->
-<div class="w-full md:w-1/2 bg-white rounded-xl p-6 shadow-inner border border-slate-200">
-<div class="h-full" id="info-panel">
-<div class="text-slate-400 text-center flex flex-col items-center justify-center h-full">
-<span class="text-4xl mb-4">👆</span>
-<span>לחץ על אחת המחלקות בדיאגרמה להצגת המידע עליה.</span>
-</div>
-</div>
-</div>
+<h3 class="text-2xl font-bold text-slate-800 mb-4">מרתון חזרות ומבחנים</h3>
+<p class="mb-4">כאן יופיעו חומרי חזרה, פתרונות למבחנים משנים קודמות וטיפים לקראת הבחינה. פרק זה ייבנה בהמשך.</p>
 </div>
 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
 <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_7_complexity.html'">
@@ -293,40 +244,6 @@
 <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
 </svg>
 <span>הקודם</span>
-</button>
-<button class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-8-2')">
-<span>לסיכום ולסיום</span>
-<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-<!-- ==============================
-                 TAB 8.2: Course Summary
-                 ============================== -->
-<div class="tab-content" id="module-8-2">
-<header class="mb-12 border-b pb-6">
-<div class="inline-block px-4 py-1 bg-emerald-600 text-white rounded-full font-bold text-sm mb-4">סיום הקורס</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">סיכום מסע בעולם המודלים</h2>
-</header>
-<div class="concept-box text-center py-12 bg-emerald-50 border-emerald-200">
-<div class="text-6xl mb-6">🎓</div>
-<h3 class="text-3xl font-bold text-emerald-900 mb-4">ברכות! הגעת לסיום הדרך.</h3>
-<p class="text-lg text-emerald-800 max-w-2xl mx-auto">
-                        התחלנו מאוטומטים סופיים פשוטים שזוכרים רק מצב בודד, עלינו לאוטומטי מחסנית ודקדוקים היכולים לספור ולהתאים זוגות, והגענו למכונת טיורינג - המודל האולטימטיבי המייצג כל מחשב וכל אלגוריתם בעולם.
-                        <br/><br/>
-                        גילינו שלמרות כוחו העצום של המחשב, קיימות <b>בעיות בלתי כריעות</b> ששום מחשב מעולם לא יוכל לפתור (כמו בעיית העצירה).
-                        <br/><br/>
-                        לבסוף, שאלנו על יעילות, וגילינו את שאלת <b>P לעומת NP</b> ואת עולם ה-NP-שלמות שמלווה מהנדסים ומדענים עד היום במאבק לפתור בעיות מורכבות.
-                    </p>
-</div>
-<div class="mt-16 flex justify-center pt-8 border-t border-slate-200">
-<button class="px-8 py-4 rounded-2xl bg-slate-800 text-white font-bold hover:bg-slate-700 transition-transform hover:scale-105 shadow-xl flex items-center gap-3 text-xl" onclick="window.location.href='index.html'">
-<svg class="h-8 w-8" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
-</svg>
-<span>חזור לאינדקס הראשי</span>
 </button>
 </div>
 </div>
@@ -375,33 +292,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ----------------------------------------
-        // Info Panel Logic
-        // ----------------------------------------
-        const infoData = {
-            'REG': { title: 'שפות רגולריות (Regular)', color: 'text-yellow-600', content: 'השפות הפשוטות ביותר. מתקבלות על ידי <b>אוטומט סופי דטרמיניסטי (DFA)</b> או אי-דטרמיניסטי (NFA), ומיוצגות על ידי ביטויים רגולריים. <br><br><b>דוגמה:</b> שפת כל המילים שמסתיימות ב-"01". סגורות תחת כל הפעולות (חיתוך, איחוד, משלים, שרשור, כוכב).' },
-            'CFL': { title: 'שפות חסרות הקשר (CFL)', color: 'text-teal-600', content: 'השפות המתקבלות על ידי <b>אוטומט מחסנית (PDA)</b> ומוגדרות על ידי דקדוק חסר הקשר (CFG). למכונה מותר להשתמש במחסנית (זיכרון LIFO).<br><br><b>דוגמה:</b> $0^n1^n$. סגורות תחת איחוד ושרשור אך לא תחת משלים או חיתוך.' },
-            'P': { title: 'המחלקה P', color: 'text-blue-600', content: 'כל השפות שניתן <b>להכריע</b> באמצעות מכונת טיורינג דטרמיניסטית בזמן פולינומיאלי (זמן יעיל, $O(n^k)$).<br><br><b>דוגמאות:</b> בעיות קשירות בגרפים (PATH), חישוב GCD.' },
-            'NP': { title: 'המחלקה NP', color: 'text-emerald-600', content: 'כל השפות שניתן <b>לוודא</b> בזמן פולינומיאלי. כלומר, בהינתן "עדות" נכונה, קל לאמת שהקלט אכן שייך לשפה (בעזרת מוודא דטרמיניסטי פולינומיאלי).<br><br><b>דוגמאות:</b> בעיית ה-SAT, מעגל המילטוני.' },
-            'R': { title: 'שפות כריעות (Decidable / R)', color: 'text-rose-600', content: 'שפות שעבורן קיימת מכונת טיורינג ש<b>תמיד עוצרת</b> לכל קלט אפשרי - מחזירה תשובה כן/לא החלטית. זהו גבול המחשוב "הבטוח".<br><br><b>דוגמאות:</b> $A_{DFA}, A_{CFG}, E_{DFA}$.' },
-            'RE': { title: 'שפות ניתנות לזיהוי (RE / Turing-Recognizable)', color: 'text-purple-600', content: 'שפות שעבורן המכונה <b>חייבת לעצור ולקבל אם הקלט בשפה</b>, אבל עלולה להיכנס ללולאה אינסופית אם הקלט לא בשפה.<br><br><b>דוגמאות:</b> $A_{TM}, HALT_{TM}$. בעיות אלו ידועות כבלתי-כריעות!' },
-            'ALL': { title: 'כל השפות ($co\text{-}RE$ ומעבר)', color: 'text-slate-600', content: 'מעבר לגבול הזיהוי, קיימות שפות (כמו $\\overline{A_{TM}}$, המשלימה של בעיית הקבלה) שלא ניתנות אפילו לזיהוי. ולמעלה מכך, בעזרת שיטת האלכסון, יש אינסוף בעיות שכלל אי אפשר לכתוב עבורן אלגוריתם שמתקרב לפתרון.' }
-        };
 
-        function showInfo(layerId) {
-            document.querySelectorAll('.layer').forEach(l => l.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-            
-            const data = infoData[layerId];
-            const panel = document.getElementById('info-panel');
-            panel.innerHTML = `
-                <div class="h-full flex flex-col">
-                    <h4 class="text-2xl font-black ${data.color} mb-4 border-b pb-2">${data.title}</h4>
-                    <p class="text-slate-700 text-lg leading-relaxed">${data.content}</p>
-                </div>
-            `;
-            if(window.MathJax) MathJax.typesetPromise([panel]);
-        }
+
+
 
         // ----------------------------------------
         // Questions Data & Logic

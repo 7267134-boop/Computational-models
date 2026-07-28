@@ -409,7 +409,7 @@
                     <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
                         id="btn-module-7-5" onclick="showTab('module-7-5')"
                         style="border: 0 !important; border-radius: 0 !important;">
-                        <span>🌌 7.5 סיבוכיות מקום ומשפט סביץ'</span>
+                        <span>🧠 7.5 התמודדות עם NP-קשות</span>
                     </button>
                     <div class="w-px bg-slate-200 shrink-0"></div>
                     <div class="flex flex-col w-12 shrink-0"><button
@@ -420,6 +420,9 @@
                             onclick="openToolboxModal('7_5')" title="ארגז כלים"><span
                                 class="font-bold text-xl">🛠️</span></button></div>
                 </div>
+
+
+
             </div>
         </div>
         <!-- Bottom Strips -->
@@ -857,6 +860,13 @@
                     <p class="mb-4">הוכחת משפט קוק-לוין היא בניית "נוסחת על" ארוכה (אך באורך פולינומי) המדמה כל מעבר מצב
                         בטבלת ההיסטוריה של מכונת טיורינג הלא-דטרמיניסטית שפותרת בעיה כלשהי ב-NP. הנוסחה תהיה ספיקה אם
                         ורק אם המכונה מקבלת את הקלט בענף חישוב כלשהו.</p>
+                    <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-l-lg mb-6 shadow-sm mt-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-amber-700 text-xl">⚠️</span>
+                            <h3 class="font-bold text-amber-800 text-lg">דגש מהסילבוס: הוכחה פורמלית</h3>
+                        </div>
+                        <p class="text-amber-900">שימו לב: על פי תוכנית הלימודים, <b>הוכחה פורמלית של משפט קוק-לוין לא נדרשת</b> (כלומר בניית הפסוקיות המדויקת של המעברים). עם זאת, הוכחה מלאה עבור הבעיה המקבילה CSAT כן נדרשת, והבנת הרעיון מאחורי קוק-לוין (המתואר מטה בחלונות ה-2x3) נחשבת חומר חשוב להבנה.</p>
+                    </div>
                 </div>
                 <div class="bg-purple-50 border-r-4 border-purple-500 p-6 rounded-lg mb-6 relative">
                     <button
@@ -1086,153 +1096,9 @@
                         <span>הקודם</span>
                     </button>
                     <button
-                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
-                        onclick="showTab('module-7-5')">
-                        <span>הבא לסיבוכיות מקום</span>
-                        <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                            <path clip-rule="evenodd"
-                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                                fill-rule="evenodd"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <!-- ==============================
-                 TAB 7.5: Space Complexity & Savitch
-                 ============================== -->
-            <div class="tab-content" id="module-7-5">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
-                        פרק 7.5
-                    </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">סיבוכיות מקום ומשפט סביץ' (Savitch) <span class="text-emerald-600">🌌</span></h2>
-                    
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
-                        </div>
-                        <p class="text-xl text-slate-600 leading-relaxed font-light">
-                            עד כה היינו אובססיביים לגבי "זמן": כמה צעדים אלגוריתם לוקח. אבל יש משאב חשוב לא פחות במחשבים – <b>זיכרון</b> (Space). מה אם יש לנו אלגוריתם שלוקח נצח לרוץ, אבל בקושי משתמש בזיכרון? האם זיכרון קטן אומר בהכרח שאפשר "למחזר" אותו ולפתור בעיות שנראות ענקיות?
-                        </p>
-                    </div>
-                </header>
-
-                <div class="relative bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-teal-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="relative z-10">
-                        <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                            </div>
-                            <h3 class="text-2xl font-black text-emerald-950">הסבר אינטואיטיבי</h3>
-                        </div>
-                        <p class="text-lg text-slate-700 leading-relaxed">
-                            כמו שהגדרנו את המחלקה $P$ עבור זמן, נגדיר את המחלקה <b>PSPACE</b> עבור בעיות שדורשות <b>זיכרון פולינומי</b> בלבד. באופן מפתיע, עם זיכרון קטן אפשר לפתור בעיות מפלצתיות. הרי המחשב יכול לעבור על כל העצים של המצבים, ובכל פעם שהוא מגיע למבוי סתום הוא פשוט מוחק את הזיכרון ומתחיל ענף חדש! בגלל זה PSPACE נחשבת למחלקה ענקית, והיא מכילה את כל הבעיות של המחלקה $NP$.
-                            <br><br>
-                            התגלית המרעישה ביותר בתחום היא <b>משפט סביץ' (Savitch)</b>. בזמן ריצה, אנחנו לא יודעים אם כלי עזר דמיוני (המכונה האי-דטרמיניסטית NTM) נותן לנו יתרון קריטי (זו שאלת P vs NP). אבל סביץ' הוכיח שעבור <b>זיכרון</b>, ה-NTM בכלל לא משנה הרבה! הוא הראה שאפשר לקחת כל חיפוש מסועף, עצום ואי-דטרמיניסטי בעץ, ולהפוך אותו לחיפוש דטרמיניסטי רגיל שדורש לכל היותר זיכרון שגדול רק בריבוע מהחיפוש המקורי.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
-                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
-                        <span class="font-serif italic text-xl">f(x)</span>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
-                </div>
-
-                <div class="concept-box border-l-4 border-emerald-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
-                    <h3 class="text-xl font-bold text-emerald-900 mb-2">סיבוכיות מקום ומשפט סביץ'</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        <b>SPACE(f(n)):</b> מחלקת השפות הניתנות להכרעה על ידי מכונת טיורינג דטרמיניסטית בסיבוכיות מקום $O(f(n))$. בצורה דומה מוגדרת $NSPACE(f(n))$ למכונות אי-דטרמיניסטיות.
-                    </p>
-                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        <b>PSPACE:</b> איחוד כל מחלקות ה-SPACE עם $f(n) = n^k$. אנו מגדירים באופן דומה את NPSPACE.
-                    </p>
-                    <p class="text-sm text-slate-700 leading-relaxed">
-                        <b>משפט סביץ':</b> עבור כל פונקציה חסומה $f(n) \ge n$, מתקיים $NSPACE(f(n)) \subseteq SPACE(f^2(n))$. מסקנה ישירה מהמשפט היא ש-$PSPACE = NPSPACE$.
-                    </p>
-                </div>
-
-                <div class="concept-box relative mt-8">
-                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-l-lg mb-6">
-                        <strong class="text-xl text-indigo-900">המחלקה PSPACE:</strong><br />
-                        <p class="mt-2 text-indigo-800">אוסף הבעיות הניתנות להכרעה על ידי מכונת טיורינג דטרמיניסטית
-                            בסיבוכיות מקום פולינומיאלית $O(n^k)$. באופן דומה, NPSPACE מוגדרת עבור מכונות
-                            אי-דטרמיניסטיות.</p>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">משפט סביץ' (Savitch's Theorem)</h3>
-                    <p class="mb-4 text-slate-700">בזמן ריצה, המעבר ממכונה אי-דטרמיניסטית (NTM) למכונה דטרמיניסטית (DTM)
-                        מניב קנס שייתכן והוא אקספוננציאלי. אבל בזיכרון, התמונה שונה לחלוטין!</p>
-                    <div
-                        class="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center mb-6 shadow-sm relative">
-                        <button
-                            onclick="openSingleSim('sim-wrapper-7-5', 'מעבדה 7.5: משפט סביץ ועץ הרקורסיה CANYIELD'); setTimeout(function(){ if(typeof initSim7_5 === 'function') initSim7_5(); }, 100);"
-                            class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
-                            title="הפעל סימולציה: משפט סביץ">
-                            <span class="text-2xl">🕹️</span>
-                        </button>
-                        <div class="text-2xl font-black text-emerald-800 mb-2 mt-4">NPSPACE = PSPACE</div>
-                        <p class="text-emerald-800 text-sm mb-3">משפט סביץ' קובע כי כל בעיה שניתנת לפתרון בסיבוכיות מקום
-                            $f(n)$ במכונה אי-דטרמיניסטית, ניתנת לפתרון בסיבוכיות מקום $O(f^2(n))$ במכונה דטרמיניסטית
-                            (כאשר $f(n) \ge n$). המשמעות היא שהמחלקות PSPACE ו-NPSPACE זהות לחלוטין!</p>
-                        <p class="text-emerald-800 text-sm mb-3 font-bold">כיצד ניתן למצוא מסלול ארוך מאוד בעץ החישוב
-                            העצום, מבלי לאחסן את כל העץ בזיכרון במקביל?</p>
-                        <p class="text-emerald-800 text-sm mb-2">משפט סביץ' משתמש באלגוריתם המבריק <b>CANYIELD</b>
-                            המבוסס על "הפרד ומשול". במקום לחפש מקצה לקצה או להחזיק את העץ כולו, האלגוריתם פשוט בודק את
-                            קיומה של "נקודת אמצע" $m$, ושואל רקורסיבית אם ניתן להגיע מנקודת ההתחלה אליה, וממנה אל נקודת
-                            הסיום. בעזרת הרקורסיה, עלינו לשמור רק את המסלול מהשורש ועד לצומת הנוכחי. עומק הרקורסיה הנדרש
-                            קטן ביותר (לוגריתמי ביחס לאורך המסלול). היכנסו לסימולציה כדי לבצע את צעדי הרקורסיה, לראות את
-                            עץ החיפוש נבנה ונמחק, ולהבין כיצד פתרנו בעיה מורכבת במקום כמעט אפסי!</p>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 mb-4 mt-8">הבעיה הקשה מכולן: TQBF</h3>
-                    <p class="mb-4 text-slate-700">בדיוק כפי ש-3SAT היא האם-של כל הבעיות ה-NP-שלמות, קיימת בעיה המייצגת
-                        את הקושי המקסימלי במחלקת PSPACE. זוהי בעיית ה-<b>TQBF</b> (True Quantified Boolean Formulas),
-                        שהיא הכללה של SAT עם כמתים ($\forall, \exists$) על המשתנים הבוליאניים.</p>
-                    <p class="mb-4 text-slate-700">הוכח ש-TQBF היא <b>PSPACE-Complete</b> (PSPACE-שלמה). יתרה מזאת, ידוע
-                        כי $NP \subseteq PSPACE$, מה שאומר שמחלקה זו רחבה וחזקה יותר מ-NP ויכולה לפתור כל בעיה ב-NP
-                        בקלות (ואפילו לחשב אסטרטגיה מנצחת למשחקי לוח).</p>
-                    <div
-                        class="bg-violet-50 border border-violet-200 p-6 rounded-xl text-center mb-6 shadow-sm relative">
-                        <button
-                            onclick="openSingleSim('sim-wrapper-7-10', 'מעבדה 7.10: משחק הכמתים TQBF'); setTimeout(function(){ if(typeof initSim7_10 === 'function') initSim7_10(); }, 100);"
-                            class="absolute top-4 left-4 w-12 h-12 bg-violet-100 hover:bg-violet-200 text-violet-600 rounded-full flex items-center justify-center shadow-md border border-violet-300 transition-transform hover:scale-110 z-10"
-                            title="הפעל סימולציה: משחק TQBF">
-                            <span class="text-2xl">🕹️</span>
-                        </button>
-                        <h4 class="font-bold text-violet-900 mb-3 text-xl pr-12 mt-4">עץ המשחק האולטימטיבי של TQBF</h4>
-                        <p class="text-violet-800 text-sm w-11/12 mx-auto mb-3">בעוד שבעיות NP דורשות רק ניחוש מוצלח אחד
-                            מצידנו (כמו מציאת שביל בטוח ביער), בעיות PSPACE כמו <b>TQBF</b> מתארות דינמיקה קשה בהרבה
-                            הדורשת ניצחון מול יריב אקטיבי שמשחק נגדנו.</p>
-                        <p class="text-violet-800 text-sm w-11/12 mx-auto mb-3">הנוסחה מאלצת אותנו לבחור ערך אמת למשתנה
-                            כמת "קיים" ($\exists$), אך מיד לאחר מכן "הטבע" בוחר את הערך למשתנה מסוג "לכל" ($\forall$),
-                            ומנסה להכשיל אותנו. מטרתנו להוכיח שהנוסחה הסופית תמיד מסתכמת ל"אמת", לא משנה מה היריב יעשה.
-                        </p>
-                        <p class="text-violet-800 font-bold text-sm w-11/12 mx-auto">בסימולציה המצורפת, אתם משחקים
-                            כגלדיאטורים של המחלקה - עליכם לבחור צמתים בעץ קבלת ההחלטות המוכיחים כי יש בידיכם אסטרטגיה
-                            מנצחת כנגד כל תרחיש. המחשה זו מציגה בצורה יפהפיה מדוע PSPACE היא מחלקה עוצמתית שיכולה לפתור
-                            גם אסטרטגיות למשחקי לוח פשוטים!</p>
-                    </div>
-                </div>
-                <div id="sim-wrapper-7-5" class="hidden-sim min-h-[400px]"></div>
-                <div id="sim-wrapper-7-10" class="hidden-sim min-h-[400px]"></div>
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                    <button
-                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
-                        onclick="showTab('module-7-4')">
-                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path clip-rule="evenodd"
-                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                                fill-rule="evenodd"></path>
-                        </svg>
-                        <span>הקודם</span>
-                    </button>
-                    <button
                         class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2"
-                        onclick="window.location.href='module_8_epilogue.html'">
-                        <span>סיום: למילון ההיררכיה ואפילוג</span>
+                        onclick="showTab('module-7-5')">
+                        <span>לפרק הבא</span>
                         <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path clip-rule="evenodd"
                                 d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
@@ -1242,6 +1108,110 @@
                 </div>
             </div>
         </div>
+            <!-- ==============================
+                 TAB 7.5: NP-Hard Problems
+                 ============================== -->
+            <div class="tab-content" id="module-7-5">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-teal-600 to-teal-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        פרק 7.5
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">התמודדות עם בעיות NP-קשות <span class="text-teal-600">🧠</span></h2>
+                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed text-lg">
+                            ראינו שבעיות רבות וחשובות הן NP-שלמות (או NP-קשות). פירוש הדבר הוא שככל הנראה <strong>לא קיים</strong> אלגוריתם פולינומיאלי יעיל שפותר אותן תמיד, לכל קלט, ובאופן מדויק. האם עלינו להרים ידיים כשנתקלים בבעיה כזו בתעשייה? ממש לא! ישנן דרכים רבות להתמודד עם בעיות אלו בעולם האמיתי, על ידי ויתור על אחת מהדרישות המחמירות.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="space-y-16">
+                    <section>
+                        <h3 class="text-2xl font-black text-teal-950 mb-4">1. פתרונות מדויקים למקרים פרטיים</h3>
+                        <p class="text-slate-700 text-lg mb-4">
+                            לעתים, למרות שהבעיה הכללית היא NP-קשה, המופעים שלה שאנו פוגשים במציאות שייכים לתת-קבוצה מוגבלת שקל יותר לפתור.
+                        </p>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
+                            <h4 class="font-bold text-lg text-teal-800 mb-2">דוגמה: כיסוי קודקודים בגרף דו-צדדי</h4>
+                            <p class="text-slate-700">
+                                בעיית Vertex Cover בגרף כללי היא מפורסמות כ-NP-שלמה. אולם, אם ידוע שהגרף שלנו הוא <strong>גרף דו-צדדי (Bipartite)</strong>, הבעיה הופכת לקלה! 
+                                ניתן למצוא את כיסוי הקודקודים המינימלי בגרף כזה בזמן פולינומיאלי על ידי מציאת זיווג מקסימלי (לפי משפט קניג).
+                            </p>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h3 class="text-2xl font-black text-teal-950 mb-4">2. אלגוריתמי קירוב (Approximation Algorithms)</h3>
+                        <p class="text-slate-700 text-lg mb-4">
+                            אם איננו יכולים לפתור את הבעיה באופן מדויק ובזמן יעיל, נוכל לוותר על דרישת האופטימליות ולדרוש פתרון שמובטח שיהיה "קרוב" לפתרון האופטימלי (עד כדי יחס מסוים).
+                        </p>
+                        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm mb-4">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">דוגמה: יחס קירוב 2 ל-Vertex Cover</h4>
+                            <p class="text-slate-700 mb-2">
+                                קל מאוד למצוא פתרון שהוא לכל היותר פי 2 מהגודל האופטימלי עבור Vertex Cover: מתחילים מכיסוי ריק. בוחרים צלע שרירותית, מוסיפים את <strong>שני</strong> הקודקודים שלה לכיסוי, ומוחקים את כל הצלעות שנוגעות בהם. חוזרים על כך עד שאין צלעות.
+                            </p>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h3 class="text-2xl font-black text-teal-950 mb-4">3. אלגוריתמים פרמטריים (Parameterized / FPT)</h3>
+                        <p class="text-slate-700 text-lg mb-4">
+                            פעמים רבות זמן הריצה המעריכי נובע מפרמטר $k$, שאינו קשור בהכרח לגודל הקלט כולו $n$. אלגוריתם שרץ בזמן $O(f(k) \cdot poly(n))$ נקרא Fixed-Parameter Tractable (FPT).
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-purple-500"></div>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">שיטת הקיצוץ (Bounded Search Tree)</h4>
+                                <p class="text-slate-700 text-sm">
+                                    ב-VC: כיוון שאנו מחפשים כיסוי בגודל מקסימום $k$, עומק עץ החיפוש (בו אנו בוחרים איזה צד של הקשת לקחת) חסום ב-$k$. הזמן יהיה כ-$O(2^k \cdot n)$ - פולינומיאלי ב-$n$.
+                                </p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-cyan-500"></div>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">גרעון (Kernelization)</h4>
+                                <p class="text-slate-700 text-sm">
+                                    צמצום מהיר של הקלט לפני הפעלת הכוח-גס. במקרה של VC, כל קודקוד שדרגתו גדולה מ-$k$ חייב להיבחר, ואז נוכל להקטין את הגרף למופע התלוי רק ב-$k$.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section>
+                        <h3 class="text-2xl font-black text-teal-950 mb-4">4. אלגוריתמים הסתברותיים, BPP ו-PRIMES</h3>
+                        <p class="text-slate-700 text-lg mb-4">
+                            אלגוריתמים אקראיים רשאים לשגות בהסתברות קטנה. מחלקת <strong>BPP</strong> מכילה את השפות שיש עבורן אלגוריתם אקראי שסיכויי השגיאה שלו קטנים.
+                        </p>
+                        <div class="bg-rose-50 rounded-2xl p-6 border border-rose-200 shadow-sm mb-4">
+                            <h4 class="font-bold text-lg text-rose-800 mb-2">בעיית הראשוניות (PRIMES)</h4>
+                            <p class="text-slate-700 mb-2">
+                                <strong>אלגוריתם מילר-רבין:</strong> אלגוריתם אקראי מהיר בשימוש מעשי כיום, המראה ש-PRIMES נמצאת ב-BPP.
+                                <br><br>
+                                <strong>פריצת הדרך של AKS (2002):</strong> הראו ש-PRIMES נמצאת במחלקה P, אם כי בפועל אלגוריתם מילר-רבין מהיר יותר ממוצעת.
+                            </p>
+                        </div>
+                    </section>
+                    <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                        <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-4')">
+                            <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+                            </svg>
+                            <span>הקודם</span>
+                        </button>
+                        <button class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_8_epilogue.html'">
+                            <span>סיום: להכנה למבחן</span>
+                            <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
         <!-- Unified Toolbox -->
     </main>
     <!-- Modal for American Questions -->
@@ -1296,6 +1266,8 @@
             document.getElementById('btn-' + tabId).classList.add('active-nav');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+
 
         // ----------------------------------------
         // Questions Data & Logic
@@ -1400,121 +1372,6 @@
                         type: "deep_dive",
                         q: "שאלת העמקה: מה המשמעות של יחס השקילות הפולינומיאלית ($\\equiv_P$) עבור מחלקת השפות P? האם כל השפות ב-P שקולות זו לזו?",
                         exp: "כן, מדהים ככל שזה נשמע! יחס השקילות מחלק את NP למחלקות שקילות. אחת ממחלקות השקילות היא המחלקה P עצמה (למעט שתי השפות הטריוויאליות $\\emptyset$ ו-$\\Sigma^*$). הסיבה: כדי להראות רדוקציה $A \\leq_P B$ בין שתי שפות ב-P, כל מה שהרדוקציה צריכה לעשות זה לקחת קלט $x$, להשתמש במכריע הפולינומיאלי של $A$ כדי לבדוק האם $x \\in A$, ואז פשוט להוציא קלט קבוע $y \\in B$ (אם $x \\in A$) או קלט קבוע $\\overline{y} \\notin B$ (אם $x \\notin A$). מכיוון ש-A ב-P, כל התהליך ייקח זמן פולינומיאלי. לכן כל הבעיות הקלות (ב-P) ניתנות לרדוקציה פולינומיאלית זו לזו."
-                    }
-                ]
-            },
-            "7_5": {
-                title: "משפט סביץ' וסיבוכיות מקום", subtitle: "פרק 7.5",
-                questions: [
-                    {
-                        id: "7_5_1", q: "מה ההבדל העיקרי בין משאב הזמן למשאב המקום (זיכרון) במודל חישובי?",
-                        opts: [
-                            "משאב הזמן יכול להיות ממוחזר, בעוד שמשאב המקום הולך לאיבוד.",
-                            "משאבי הזמן והמקום מתנהגים באופן זהה לחלוטין ואסימפטוטיים תמיד.",
-                            "את משאב המקום ניתן לפנות ולהשתמש בו שוב (למשל באלגוריתם רקורסיבי או בחיפוש DFS), בעוד שזמן רק מתקדם קדימה ואינו ניתן למחזור.",
-                            "משאב המקום מתייחס רק לגודל הקלט ההתחלתי, ואילו הזמן מתייחס לפעולות המכונה."
-                        ],
-                        ans: 2,
-                        exps: [
-                            "שגוי. ההיפך הוא הנכון.",
-                            "שגוי. קיימים הבדלים משמעותיים ביכולת למחזר אותם, כפי שמשפט סביץ' מוכיח.",
-                            "נכון מאוד! זהו הרעיון המרכזי בסיבוכיות מקום. ניתן למחוק תוצאות ביניים ולהשתמש באותם תאי סרט שוב ושוב עבור מסלולי חישוב שונים (כפי שעושה אלגוריתם ה-DFS), מה שמאפשר חיסכון דרמטי במקום לעומת הזמן.",
-                            "שגוי. סיבוכיות מקום מודדת את כמות תאי העבודה (הסרט) שבהם משתמשת המכונה, בנוסף (או מעבר) לקלט ההתחלתי."
-                        ]
-                    },
-                    {
-                        id: "7_5_2", q: "איזו מהטענות הבאות לגבי משפט סביץ' (Savitch's Theorem) נכונה?",
-                        opts: [
-                            "הוא מוכיח שהמחלקות P ו-NP שוות.",
-                            "הוא מראה כי המרת חישוב מאי-דטרמיניסטי לדטרמיניסטי דורשת תוספת אקספוננציאלית של זיכרון.",
-                            "הוא קובע ש-NPSPACE = PSPACE, כלומר כל בעיה שפתירה במקום פולינומי אי-דטרמיניסטי ניתנת לפתרון במקום פולינומי דטרמיניסטי (תוך העלאת המקום בריבוע לכל היותר).",
-                            "הוא קובע שמכונת טיורינג עם סרט אחד תמיד משתמשת במקום ריבועי לעומת מכונה עם שני סרטים."
-                        ],
-                        ans: 2,
-                        exps: [
-                            "שגוי. זו שאלה פתוחה, ומשפט סביץ' עוסק במקום (SPACE) ולא בזמן.",
-                            "שגוי. להיפך - הוא מראה שהתוספת היא רק העלאה בריבוע (גידול פולינומי), ולא גידול אקספוננציאלי כמו בסיבוכיות זמן.",
-                            "נכון! משפט סביץ' מראה כי $NSPACE(f(n)) \\subseteq SPACE(f^2(n))$. מכאן נובע ישירות ש-NPSPACE = PSPACE.",
-                            "שגוי. זה קשור למשפט המרת מספר סרטים במכונת טיורינג שמשפיע על זמן הריצה (ממשפט 7.8)."
-                        ]
-                    },
-                    {
-                        id: "7_5_3", q: "מדוע אלגוריתם $CANYIELD(c_1, c_2, t)$ המופיע בהוכחת משפט סביץ' מסוגל לחפש במרחב חיפוש עצום מבלי לחרוג מזיכרון פולינומי?",
-                        opts: [
-                            "הוא מריץ סריקת לרוחב (BFS) השומרת רק את הקונפיגורציות ברמה הנוכחית.",
-                            "הוא מנחש בצורה לא-דטרמיניסטית את הקונפיגורציה הנכונה, כך שהוא אינו דורש זיכרון כלל.",
-                            "הוא מבוסס על אסטרטגיית \"הפרד ומשול\" רקורסיבית (DFS עם עומק חסום), ובכל חזרה ממסלול רקורסיבי הוא מוחק את הזיכרון ששימש אותו וממחזר אותו עבור ענפים אחרים.",
-                            "הוא סורק את מרחב הקונפיגורציות באופן סדרתי (אחת אחרי השנייה) ויוצר את כולן בזיכרון במקביל כדי להשוות ביניהן."
-                        ],
-                        ans: 2,
-                        exps: [
-                            "שגוי. סריקת לרוחב (BFS) דורשת זיכרון אקספוננציאלי כי היא שומרת את כל הרמה לפני שהיא מתקדמת.",
-                            "שגוי. האלגוריתם הוא דטרמיניסטי ומראה כיצד להימנע מאי-דטרמיניזם על ידי חיפוש מאורגן.",
-                            "נכון! האלגוריתם בודק את קונפיגורציית האמצע בשיטת 'הפרד ומשול'. העומק המקסימלי של הרקורסיה הוא הלוגריתם של זמן הריצה, וכל קריאה תופסת מקום השווה לגודל הקונפיגורציה. מחזור הזיכרון (מחיקת מידע של ענף שהסתיים) הוא סוד הקסם ששומר את הזיכרון חסום בפולינום.",
-                            "שגוי. יצירת כל הקונפיגורציות במקביל תדרוש זיכרון אקספוננציאלי בדומה לסריקת BFS."
-                        ]
-                    },
-                    {
-                        id: "7_5_4", q: "מה ניתן לומר בוודאות על היחס בין המחלקה NP למחלקה PSPACE?",
-                        opts: [
-                            "הוכח פורמלית ש-NP = PSPACE.",
-                            "המחלקות זרות זו לזו ואין ביניהן חיתוך.",
-                            "$NP \\subseteq PSPACE$. כלומר, כל בעיה ב-NP היא גם בעיה הניתנת לפתרון במקום פולינומי.",
-                            "$PSPACE \\subseteq NP$. קל יותר לחשב במקום פולינומי מאשר לאמת פתרון בזמן פולינומי."
-                        ],
-                        ans: 2,
-                        exps: [
-                            "שגוי. אמנם ייתכן שזה נכון, אך נהוג לחשוב ש-NP מוכלת ממש ב-PSPACE (כלומר $NP \\subsetneq PSPACE$), וזה טרם הוכח או הופרך.",
-                            "שגוי. ישנן בעיות רבות ששייכות לשתי המחלקות (למשל, כל בעיות P שייכות לשתיהן).",
-                            "נכון מאוד! אם שפה נמצאת ב-NP, יש לה מוודא (verifier) שרץ בזמן פולינומי. מכיוון שהזמן חסום פולינומית, האלגוריתם לא יכול לסרוק יותר מאשר מספר פולינומי של תאי סרט. לכן, אפשר פשוט לסרוק באופן דטרמיניסטי את כל העדויות האפשריות תוך שימוש חוזר באותו מקום סרט, וזה יוכיח שהיא ב-PSPACE.",
-                            "שגוי. PSPACE נחשבת כמחלקה רחבה ו\"קשה\" יותר מ-NP. בעיות רבות ב-PSPACE אינן ידועות ככאלו שניתנות לאימות מהיר."
-                        ]
-                    },
-                    {
-                        id: "7_5_5", q: "בעיית TQBF (Truth of Quantified Boolean Formulas) מוכרת כ-PSPACE-Complete. מדוע היא נחשבת קשה יותר מבעיית SAT?",
-                        opts: [
-                            "משום ש-TQBF מוגדרת מעל מרחב של פונקציות לא-רציפות, לעומת SAT שפועלת על משתנים בדידים.",
-                            "משום שב-TQBF מספר המשתנים בנוסחה לא חסום לעולם.",
-                            "משום שב-SAT מחפשים רק מסלול קבלה אחד (כמת קיומי בלבד: \"האם קיימת השמה...\"), בעוד TQBF דורשת בדיקה לעומק של אסטרטגיות שמשלבות גם כמתים כוללניים (\"האם לכל השמה... קיימת השמה...\").",
-                            "משום ש-SAT בכלל שייכת למחלקה P, בניגוד ל-TQBF."
-                        ],
-                        ans: 2,
-                        exps: [
-                            "שגוי. שתיהן פועלות על משתנים בוליאניים בדידים.",
-                            "שגוי. מספר המשתנים ב-TQBF הוא סופי ומוגדר כחלק מהקלט המועבר.",
-                            "נכון! הוספת הכמת הכוללני ($\\forall$) שקולה ל\"תור היריב\" במשחק אסטרטגיה. בעוד ב-SAT קל לאמת פתרון (הצגת ההשמה הנכונה), ב-TQBF יש להוכיח שלכל מהלך שהיריב יעשה, יש לנו מהלך מנצח. זה מצריך לרוב סריקה מלאה של עץ האפשרויות, מה שהופך את הבעיה לכבדה יותר ולא שייכת ל-NP (אלא אם NP=PSPACE).",
-                            "שגוי. SAT היא NP-Complete, ממש לא ב-P."
-                        ]
-                    },
-                    {
-                        id: "7_5_dd_1",
-                        type: "deep_dive",
-                        q: "שאלת העמקה: האם ייתכן שאלגוריתם ישתמש במקום $O(1)$ (כלומר, זיכרון קבוע ומוגבל ללא תלות באורך הקלט) אך זמן הריצה שלו יהיה מעריכי ($O(2^n)$)?",
-                        exp: "לא (בהנחה שהוא תמיד עוצר). הסיבה היא שכמות הקונפיגורציות האפשריות עבור מכונת טיורינג שמשתמשת במקום קבוע, תלויה רק בגודל המצבים הפנימיים ובמיקום הראש על גבי הקלט המקורי. כיוון שראש המכונה יכול להימצא רק באחד מ-$n$ המיקומים על הקלט, סך כל הקונפיגורציות חסום פולינומית. אם זמן הריצה היה מעריכי (וגדול יותר ממספר הקונפיגורציות האפשריות), לפי עקרון שובך היונים המכונה חייבת הייתה לבקר באותה קונפיגורציה פעמיים לפחות, מה שאומר שהיא נכנסה ללולאה אינסופית לעולם לא תעצור."
-                    },
-                    {
-                        id: "7_5_dd_2",
-                        type: "deep_dive",
-                        q: "שאלת העמקה: מהי האינטואיציה מאחורי העלאת המקום בריבוע בהוכחת משפט סביץ'?",
-                        exp: "האינטואיציה נובעת מחיפוש 'נקודת האמצע' באלגוריתם ההפרד ומשול של CANYIELD. אלגוריתם נדרש לבדוק קיום של מסלול (חישוב) באורך של עד $2^{O(f(n))}$ (זמן הריצה המקסימלי האפשרי בזיכרון חסום $f(n)$). בכל קריאה רקורסיבית, מחפשים מצב אמצע, ולכן עומק עץ הרקורסיה הוא הלוגריתם של הזמן המקסימלי, כלומר $O(f(n))$. בכל רמת עומק, אנו נדרשים לשמור על המחסנית את הקונפיגורציה של מצב האמצע שאותה אנו בודקים כעת, אשר גודלה גם כן שווה לכמות המקום המקורית - $O(f(n))$. לכן, סך המקום הכולל הנדרש (גודל קונפיגורציה במחסנית כפול עומק הרקורסיה) הוא $O(f(n)) \\times O(f(n)) = O(f^2(n))$."
-                    },
-                    {
-                        id: "7_5_dd_3",
-                        type: "deep_dive",
-                        q: "שאלת העמקה: איך רעיון ה\"רקורסיה עם מחזור משאבים\" שמודגם במשפט סביץ' בא לידי ביטוי בתכנות יומיומי?",
-                        exp: "כל פונקציה רקורסיבית מתנהגת בצורה זו באמצעות ה-Call Stack. בכל קריאה פנימית של רקורסיה (למשל, בעת טיול לעומק בעץ של DOM או קבצים), התוכנית מקצה משאבי זיכרון חדשים על המחסנית עבור משתני הפונקציה. עם זאת, ברגע שהפונקציה מגיעה לתנאי עצירה ו\"חוזרת\" חזרה להורה שלה (return), כל המקום הזה על המחסנית משתחרר ומתפנה לחלוטין. בקריאה הבאה (למשל סריקה של ה\"אח\" בעץ), התוכנית יכולה לדרוס מחדש בדיוק את אותם תאי זיכרון קודמים ששוחררו, מבלי לדרוש תוספת זיכרון גלובלי. כך אלגוריתם יכול לקחת המון זמן, אך לצרוך מעט מקום שקשור רק לעומק העץ ולא לרוחבו."
-                    },
-                    {
-                        id: "7_5_dd_4",
-                        type: "deep_dive",
-                        q: "שאלת העמקה: למה נהוג להגיד שבעיות של משחקים אסטרטגיים מושלמים (כמו שחמט או דמקה מורחבת על לוח nXn) הן בעיות PSPACE-Complete, ולא רק NP-Complete?",
-                        exp: "המחלקה NP מתאימה לבעיות 'פאזל' שבהן נדרש למצוא פתרון אחד שניתן לוודא בקלות (למשל פתרון לסודוקו - רק צריך להראות את הלוח המלא). מנגד, במשחקים דו-צדדיים, מהלך המשחק משלב את התור שלי (האם קיים מהלך שלי שמנצח - דומה לכמת ה- $\\exists$) והתור של היריב (האם לכל תגובה שלו אני אוכל עדיין לנצח - דומה לכמת ה- $\\forall$). שילוב זה של כמתים מתחלפים (Alternating Quantifiers) מחייב סריקה עמוקה של עץ המשחק ומונע מהמוודא פשוט להשתכנע מניחוש אחד חד פעמי. בעיית TQBF תופסת בדיוק את המהות של משחק בין כמתים קיומיים לכוללניים, ולכן בעיות אסטרטגיה של משחקים מדורגות כ-PSPACE-Complete, עדות לכך שהן כנראה קשות מבעיות ב-NP."
-                    },
-                    {
-                        id: "7_5_dd_5",
-                        type: "deep_dive",
-                        q: "שאלת העמקה: מה הקשר בין המחלקה coNP למחלקה PSPACE, ולמה שילוב זה מעניין חוקרים?",
-                        exp: "בניגוד למחלקה NP שאין ודאות שהיא סגורה לפעולת המשלים (לכן המחלקה coNP היא נושא חשוב), מחלקות של סיבוכיות מקום, כמו PSPACE ואף NPSPACE (שלפי משפט סביץ' היא פשוט PSPACE), ידועות כסגורות לחלוטין תחת פעולת משלים! זה נובע ממשפט אימרמן-סלפשני (Immerman–Szelepcsényi Theorem) שקובע שחישוב לא דטרמיניסטי חסום מקום (מעל רמה הלוגריתמית) סגור למשלים (למשל, NL = coNL, ובנוסף NPSPACE = coNPSPACE). מכיוון ש- PSPACE היא גם דטרמיניסטית (כלומר, PSPACE = coPSPACE), אנו יודעים בוודאות מוחלטת שכל שפה שהיא ב-PSPACE, גם משלימתה נמצאת ב-PSPACE. זהו הבדל דרמטי בהבנתנו התיאורטית ביחס למחלקה NP."
                     }
                 ]
             }
