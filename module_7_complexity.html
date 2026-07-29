@@ -456,41 +456,64 @@
                  ============================== -->
             <div class="tab-content active" id="module-7-1">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
                         פרק 7.1
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">סיבוכיות זמן והמחלקה P <span class="text-blue-600">⏱️</span></h2>
-                    
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">סיבוכיות זמן והמחלקה P <span
+                            class="text-blue-600">⏱️</span></h2>
+
+                    <div
+                        class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                            <span
+                                class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
                         </div>
                         <p class="text-xl text-slate-600 leading-relaxed font-light">
-                            עד כה שאלנו רק "האם בכלל ניתן לפתור את הבעיה באמצעות מחשב?". אבל בעולם האמיתי, לא מספיק לדעת שהמחשב יעצור מתישהו – אנחנו צריכים את התשובה בימי חיינו! לכן אנו נכנסים לעולם של <b>תורת הסיבוכיות</b> (Complexity Theory): עד כמה הפתרון יעיל ומהיר? 
+                            עד כה שאלנו רק "האם בכלל ניתן לפתור את הבעיה באמצעות מחשב?". אבל בעולם האמיתי, לא מספיק לדעת
+                            שהמחשב יעצור מתישהו – אנחנו צריכים את התשובה בימי חיינו! לכן אנו נכנסים לעולם של <b>תורת
+                                הסיבוכיות</b> (Complexity Theory): עד כמה הפתרון יעיל ומהיר?
                         </p>
                     </div>
                 </header>
 
-                <div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div
+                    class="relative bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
                     <div class="relative z-10">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            <div
+                                class="bg-blue-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg>
                             </div>
                             <h3 class="text-2xl font-black text-blue-950">הסבר אינטואיטיבי</h3>
                         </div>
                         <p class="text-lg text-slate-700 leading-relaxed">
-                            כדי למדוד "זמן" באופן אוניברסלי (ללא תלות בשאלה אם יש לכם מחשב ישן או חדש), אנחנו סופרים את <b>מספר הצעדים הבסיסיים</b> שהאלגוריתם עושה ביחס ל<b>גודל הקלט</b>. אם הקלט גדל קצת וזמן הריצה גדל במעט, זה בסדר. אבל אם הקלט גדל קצת וזמן הריצה מתפוצץ, הבעיה נחשבת ל"קשה" בעולם האמיתי (Intractable).
+                            כדי למדוד "זמן" באופן אוניברסלי (ללא תלות בשאלה אם יש לכם מחשב ישן או חדש), אנחנו סופרים את
+                            <b>מספר הצעדים הבסיסיים</b> שהאלגוריתם עושה ביחס ל<b>גודל הקלט</b>. אם הקלט גדל קצת וזמן
+                            הריצה גדל במעט, זה בסדר. אבל אם הקלט גדל קצת וזמן הריצה מתפוצץ, הבעיה נחשבת ל"קשה" בעולם
+                            האמיתי (Intractable).
                             <br><br>
-                            במדעי המחשב, קו הגבול המקובל ל"יעיל" מול "לא יעיל" הוא זמן ריצה פולינומי. כלומר, זמן הריצה חסום על ידי $n^c$ עבור קבוע כלשהו $c$. המחלקה הזו נקראת המחלקה <b>P</b>. כל הבעיות ב-P נחשבות לבעיות שאפשר לפתור בפועל, וזה כולל דברים מדהימים כמו בדיקת ראשוניות, מציאת מסלול בגרף, ואפילו ניתוח דקדוקים לשפות תכנות.
+                            במדעי המחשב, קו הגבול המקובל ל"יעיל" מול "לא יעיל" הוא זמן ריצה פולינומי. כלומר, זמן הריצה
+                            חסום על ידי $n^c$ עבור קבוע כלשהו $c$. המחלקה הזו נקראת המחלקה <b>P</b>. כל הבעיות ב-P
+                            נחשבות לבעיות שאפשר לפתור בפועל, וזה כולל דברים מדהימים כמו בדיקת ראשוניות, מציאת מסלול
+                            בגרף, ואפילו ניתוח דקדוקים לשפות תכנות.
                         </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
-                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                    <div
+                        class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
                         <span class="font-serif italic text-xl">f(x)</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
@@ -499,13 +522,17 @@
                 <div class="concept-box border-l-4 border-blue-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <h3 class="text-xl font-bold text-blue-900 mb-2">מדידת זמן ריצה וסיבוכיות זמן</h3>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        תהי $M$ מכונת טיורינג דטרמיניסטית שעוצרת על כל קלט. פונקציית זמן הריצה או פונקציית הסיבוכיות של $M$ היא הפונקציה $f: \mathbb{N} \to \mathbb{N}$, כאשר $f(n)$ הוא המספר המקסימלי של צעדים ש-$M$ עושה על קלט כלשהו באורך $n$.
+                        תהי $M$ מכונת טיורינג דטרמיניסטית שעוצרת על כל קלט. פונקציית זמן הריצה או פונקציית הסיבוכיות של
+                        $M$ היא הפונקציה $f: \mathbb{N} \to \mathbb{N}$, כאשר $f(n)$ הוא המספר המקסימלי של צעדים ש-$M$
+                        עושה על קלט כלשהו באורך $n$.
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        <b>מחלקת הזמן $\text{TIME}(t(n))$:</b> מוגדרת כאוסף כל השפות שקיימת עבורן מכונת טיורינג דטרמיניסטית שמכריעה אותן בסיבוכיות זמן $O(t(n))$.
+                        <b>מחלקת הזמן $\text{TIME}(t(n))$:</b> מוגדרת כאוסף כל השפות שקיימת עבורן מכונת טיורינג
+                        דטרמיניסטית שמכריעה אותן בסיבוכיות זמן $O(t(n))$.
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed">
-                        <b>המחלקה $P$:</b> זוהי מחלקת השפות הניתנות להכרעה בזמן פולינומי במכונת טיורינג דטרמיניסטית בעלת סרט יחיד.
+                        <b>המחלקה $P$:</b> זוהי מחלקת השפות הניתנות להכרעה בזמן פולינומי במכונת טיורינג דטרמיניסטית בעלת
+                        סרט יחיד.
                         $$ P = \bigcup_{k \ge 1} \text{TIME}(n^k) $$
                     </p>
                 </div>
@@ -541,7 +568,8 @@
                         <ul class="list-disc list-inside space-y-2 text-sm text-slate-700">
                             <li><b>מכונה מרובת סרטים למכונה בעלת סרט יחיד (משפט 7.8):</b> אם מכונה מרובת סרטים רצה בזמן
                                 $t(n)$, ניתן לסמלץ אותה בעזרת מכונה בעלת סרט יחיד שתרוץ בזמן $O(t^2(n))$. הקנס הוא
-                                <b>פולינומי (העלאה בריבוע)</b>.</li>
+                                <b>פולינומי (העלאה בריבוע)</b>.
+                            </li>
                             <li><b>מכונה אי-דטרמיניסטית למכונה דטרמיניסטית (משפט 7.11):</b> אם NTM רצה בזמן $t(n)$,
                                 הסימולציה הדטרמיניסטית שלה (באמצעות סריקת BFS של עץ החישוב) תרוץ בזמן $2^{O(t(n))}$.
                                 הקנס כאן הוא <b>מעריכי (אקספוננציאלי)</b>!</li>
@@ -562,10 +590,14 @@
                                 <li>$PRIMES$ - האם מספר נתון הוא ראשוני (אלגוריתם AKS משנת 2002).</li>
                             </ul>
                             <div class="mt-3 bg-amber-50 p-2 text-xs text-amber-900 rounded border border-amber-200">
-                                <span class="font-bold">💡 דגש פדגוגי קריטי:</span> ב-$RELPRIME$ (ובבעיות מספרים בכלל), גודל הקלט $n$ <b>אינו</b> ערך המספרים, אלא <b>אורך הייצוג שלהם בביטים</b> ($\approx \log_2 x + \log_2 y$). אלגוריתם אוקלידס מוצא מחלק משותף מקסימלי בזמן פרופורציונלי ל-$\log x$, ולכן הוא רץ בזמן ליניארי $O(n)$ ביחס לאורך הקלט. זו הסיבה שהוא ב-$P$!
+                                <span class="font-bold">💡 דגש פדגוגי קריטי:</span> ב-$RELPRIME$ (ובבעיות מספרים בכלל),
+                                גודל הקלט $n$ <b>אינו</b> ערך המספרים, אלא <b>אורך הייצוג שלהם בביטים</b> ($\approx
+                                \log_2 x + \log_2 y$). אלגוריתם אוקלידס מוצא מחלק משותף מקסימלי בזמן פרופורציונלי
+                                ל-$\log x$, ולכן הוא רץ בזמן ליניארי $O(n)$ ביחס לאורך הקלט. זו הסיבה שהוא ב-$P$!
                             </div>
                         </div>
-                        <div class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm flex flex-col justify-between">
+                        <div
+                            class="border border-slate-200 p-4 rounded-lg bg-white shadow-sm flex flex-col justify-between">
                             <div>
                                 <h4 class="font-bold text-slate-700">❌ דוגמאות לבעיות שכנראה אינן ב-P:</h4>
                                 <ul class="list-disc list-inside mt-2 text-sm text-slate-600 space-y-1">
@@ -646,41 +678,65 @@
                  ============================== -->
             <div class="tab-content" id="module-7-2">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-purple-600 to-purple-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
                         פרק 7.2
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">המחלקה NP: ניחוש מוצלח או אימות מהיר? <span class="text-purple-600">🔮</span></h2>
-                    
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">המחלקה NP: ניחוש מוצלח או אימות
+                        מהיר? <span class="text-purple-600">🔮</span></h2>
+
+                    <div
+                        class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                            <span
+                                class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
                         </div>
                         <p class="text-xl text-slate-600 leading-relaxed font-light">
-                            הרבה מהבעיות שאנו מנסים לפתור במציאות (כמו תכנון מסלול שליחויות אופטימלי, סידור מערכת שעות ללא התנגשויות, או שבירת צופן) נראות קשות מאוד לפתרון ישיר, וכנראה דורשות מעבר על כל האפשרויות (זמן אקספוננציאלי). אבל אם נשנה את חוקי המשחק ונשאל: <b>"אם מישהו יביא לי את הפתרון המוכן, האם לפחות אצליח לבדוק שהוא נכון במהירות?"</b> – זו כבר שאלה אחרת לגמרי שמכניסה אותנו לעולם המרתק של המחלקה NP.
+                            הרבה מהבעיות שאנו מנסים לפתור במציאות (כמו תכנון מסלול שליחויות אופטימלי, סידור מערכת שעות
+                            ללא התנגשויות, או שבירת צופן) נראות קשות מאוד לפתרון ישיר, וכנראה דורשות מעבר על כל
+                            האפשרויות (זמן אקספוננציאלי). אבל אם נשנה את חוקי המשחק ונשאל: <b>"אם מישהו יביא לי את
+                                הפתרון המוכן, האם לפחות אצליח לבדוק שהוא נכון במהירות?"</b> – זו כבר שאלה אחרת לגמרי
+                            שמכניסה אותנו לעולם המרתק של המחלקה NP.
                         </p>
                     </div>
                 </header>
 
-                <div class="relative bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-fuchsia-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div
+                    class="relative bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -left-10 w-40 h-40 bg-fuchsia-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
                     <div class="relative z-10">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            <div
+                                class="bg-purple-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg>
                             </div>
                             <h3 class="text-2xl font-black text-purple-950">הסבר אינטואיטיבי</h3>
                         </div>
                         <p class="text-lg text-slate-700 leading-relaxed">
-                            חשבו על פתרון סודוקו ענקי (או פאזל). לפתור את הסודוקו מההתחלה זו משימה קשה ומייגעת שיכולה לקחת המון זמן. אבל אם חבר בא ונותן לכם לוח סודוקו כבר מלא, <b>לבדוק</b> אם הוא עשה טעות (לוודא שאין מספרים כפולים בשורות, טורים וריבועים) לוקח רק כמה שניות!
+                            חשבו על פתרון סודוקו ענקי (או פאזל). לפתור את הסודוקו מההתחלה זו משימה קשה ומייגעת שיכולה
+                            לקחת המון זמן. אבל אם חבר בא ונותן לכם לוח סודוקו כבר מלא, <b>לבדוק</b> אם הוא עשה טעות
+                            (לוודא שאין מספרים כפולים בשורות, טורים וריבועים) לוקח רק כמה שניות!
                             <br><br>
-                            המחלקה <b>NP</b> כוללת בדיוק את אוסף השאלות האלו: אולי קשה למצוא להן את הפתרון ("העדות"), אבל אם קיבלנו פתרון כזה – אנחנו יכולים לאמת אותו באמצעות אלגוריתם יעיל ומהיר (זמן פולינומי). ההגדרה השנייה והשקולה ל-NP היא בעזרת <b>מכונת טיורינג אי-דטרמיניסטית</b>: אפשר לדמיין מכונת פלא שמסוגלת "לנחש" את הפתרון הנכון באופן מושלם, ואז רק נשאר לה לבדוק אותו ביעילות.
+                            המחלקה <b>NP</b> כוללת בדיוק את אוסף השאלות האלו: אולי קשה למצוא להן את הפתרון ("העדות"),
+                            אבל אם קיבלנו פתרון כזה – אנחנו יכולים לאמת אותו באמצעות אלגוריתם יעיל ומהיר (זמן פולינומי).
+                            ההגדרה השנייה והשקולה ל-NP היא בעזרת <b>מכונת טיורינג אי-דטרמיניסטית</b>: אפשר לדמיין מכונת
+                            פלא שמסוגלת "לנחש" את הפתרון הנכון באופן מושלם, ואז רק נשאר לה לבדוק אותו ביעילות.
                         </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
-                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                    <div
+                        class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
                         <span class="font-serif italic text-xl">f(x)</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
@@ -689,15 +745,18 @@
                 <div class="concept-box border-l-4 border-purple-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <h3 class="text-xl font-bold text-purple-900 mb-2">מוודא פולינומי והמחלקה NP</h3>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        <b>מוודא (Verifier) לשפה $L$:</b> הוא מכונת טיורינג $V$ בעלת המאפיין: 
+                        <b>מוודא (Verifier) לשפה $L$:</b> הוא מכונת טיורינג $V$ בעלת המאפיין:
                         $$ w \in L \iff \exists c \text{ s.t. } V \text{ accepts } \langle w, c \rangle $$
                         כאשר $c$ נקראת "עדות" (Certificate/Witness).
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        <b>זמן הריצה של מוודא:</b> נמדד <b>רק</b> ביחס לאורך של $w$. מוודא נקרא <b>מוודא פולינומי</b> אם הוא רץ בזמן פולינומי ביחס ל-$|w|$. במקרה כזה, מתחייב שאורך העדות $c$ גם הוא פולינומי.
+                        <b>זמן הריצה של מוודא:</b> נמדד <b>רק</b> ביחס לאורך של $w$. מוודא נקרא <b>מוודא פולינומי</b> אם
+                        הוא רץ בזמן פולינומי ביחס ל-$|w|$. במקרה כזה, מתחייב שאורך העדות $c$ גם הוא פולינומי.
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed">
-                        <b>המחלקה $NP$:</b> מוגדרת כאוסף כל השפות שיש להן מוודא פולינומי. בדומה למשפט השקילות (NTM vs TM), $NP$ היא גם מחלקת השפות שמוכרעות על ידי <b>מכונת טיורינג אי-דטרמיניסטית (NTM) בזמן פולינומי</b>. ראשי התיבות של NP הם Nondeterministic Polynomial time.
+                        <b>המחלקה $NP$:</b> מוגדרת כאוסף כל השפות שיש להן מוודא פולינומי. בדומה למשפט השקילות (NTM vs
+                        TM), $NP$ היא גם מחלקת השפות שמוכרעות על ידי <b>מכונת טיורינג אי-דטרמיניסטית (NTM) בזמן
+                            פולינומי</b>. ראשי התיבות של NP הם Nondeterministic Polynomial time.
                     </p>
                 </div>
 
@@ -714,14 +773,19 @@
                             <div class="text-4xl mb-4">🔮</div>
                             <h4 class="font-bold text-lg text-indigo-900 mb-2">ההגדרה האי-דטרמיניסטית</h4>
                             <p class="text-sm text-indigo-800">NP היא מחלקת השפות הניתנות להכרעה על ידי מכונת טיורינג
-                                <b>אי-דטרמיניסטית (NTM)</b> בזמן פולינומיאלי (Nondeterministic Polynomial time).</p>
+                                <b>אי-דטרמיניסטית (NTM)</b> בזמן פולינומיאלי (Nondeterministic Polynomial time).
+                            </p>
                         </div>
                         <div class="bg-teal-50 border border-teal-200 p-6 rounded-xl text-center">
                             <div class="text-4xl mb-4">🕵️‍♂️</div>
                             <h4 class="font-bold text-lg text-teal-900 mb-2">ההגדרה של "מוודא" (Verifier)</h4>
-                            <p class="text-sm text-teal-800">NP היא מחלקת השפות להן קיים מוודא דטרמיניסטי $V$ הפועל בזמן פולינומיאלי. לכל מילה $w \in L$ קיימת "עדות" (Witness) $c$ באורך פולינומי כך ש-$V$ מקבל את הזוג $\langle w, c \rangle$.</p>
+                            <p class="text-sm text-teal-800">NP היא מחלקת השפות להן קיים מוודא דטרמיניסטי $V$ הפועל בזמן
+                                פולינומיאלי. לכל מילה $w \in L$ קיימת "עדות" (Witness) $c$ באורך פולינומי כך ש-$V$ מקבל
+                                את הזוג $\langle w, c \rangle$.</p>
                             <div class="mt-3 bg-teal-100 p-2 text-xs text-teal-900 rounded text-right">
-                                <b>דוגמה - שפת הפריקים ($COMPOSITE$):</b> המספר 15 הוא פריק (שייך לשפה). אם ננחש את העדות 3 (שהוא מחלק), המוודא פשוט יבצע חלוקה ארוכה $15 \div 3 = 5$ (בזמן פולינומי) ויוודא שהשארית 0. לכן $COMPOSITE \in NP$.
+                                <b>דוגמה - שפת הפריקים ($COMPOSITE$):</b> המספר 15 הוא פריק (שייך לשפה). אם ננחש את
+                                העדות 3 (שהוא מחלק), המוודא פשוט יבצע חלוקה ארוכה $15 \div 3 = 5$ (בזמן פולינומי) ויוודא
+                                שהשארית 0. לכן $COMPOSITE \in NP$.
                             </div>
                         </div>
                     </div>
@@ -734,16 +798,21 @@
                         ויתעלם מהעדות). השאלה הפתוחה הגדולה ביותר במדעי המחשב היא $P \overset{?}{=} NP$. האם "קל לבדוק"
                         שקול ל"קל לפתור"? מרבית המדענים מאמינים שלא.</p>
                 </div>
-                
+
                 <div class="bg-indigo-50 border border-indigo-200 p-6 rounded-xl mt-8 shadow-sm">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="text-3xl">🔄</div>
                         <h3 class="text-xl font-bold text-indigo-900">שאלות מתקדמות: סגירות NP תחת איחוד</h3>
                     </div>
-                    <p class="text-sm text-indigo-800 mb-2">כיצד נוכיח ש-NP סגורה תחת פעולת האיחוד? (אם $L_1, L_2 \in NP$, גם $L_1 \cup L_2 \in NP$). אפשר להוכיח זאת בגישת ה-NTM או בגישת המוודא.</p>
+                    <p class="text-sm text-indigo-800 mb-2">כיצד נוכיח ש-NP סגורה תחת פעולת האיחוד? (אם $L_1, L_2 \in
+                        NP$, גם $L_1 \cup L_2 \in NP$). אפשר להוכיח זאת בגישת ה-NTM או בגישת המוודא.</p>
                     <ul class="list-disc list-inside text-sm text-indigo-800 space-y-2">
-                        <li><b>גישת המכונה (NTM):</b> נבנה מכונה $N$ שבהינתן קלט $w$, מנחשת (בצעד אי-דטרמיניסטי ראשון) האם לרוץ על $N_1$ או על $N_2$. אם $w$ באחת השפות, קיים ענף חישוב המנחש את המכונה הנכונה ומגיע למצב קבלה. זמן הריצה חסום על ידי הפולינום $O(\max(t_1, t_2))$.</li>
-                        <li><b>גישת המוודא (Verifier):</b> נבנה מוודא $V$ המקבל עדות $c$. העדות תכיל ביט מסמן (למשל $b \in \{1,2\}$) שאומר איזו מהשפות העדות מנסה להוכיח. אם $b=1$, המוודא יריץ את המוודא $V_1$ של השפה הראשונה, ואם $b=2$ יריץ את $V_2$. זמן האימות נותר פולינומי!</li>
+                        <li><b>גישת המכונה (NTM):</b> נבנה מכונה $N$ שבהינתן קלט $w$, מנחשת (בצעד אי-דטרמיניסטי ראשון)
+                            האם לרוץ על $N_1$ או על $N_2$. אם $w$ באחת השפות, קיים ענף חישוב המנחש את המכונה הנכונה
+                            ומגיע למצב קבלה. זמן הריצה חסום על ידי הפולינום $O(\max(t_1, t_2))$.</li>
+                        <li><b>גישת המוודא (Verifier):</b> נבנה מוודא $V$ המקבל עדות $c$. העדות תכיל ביט מסמן (למשל $b
+                            \in \{1,2\}$) שאומר איזו מהשפות העדות מנסה להוכיח. אם $b=1$, המוודא יריץ את המוודא $V_1$ של
+                            השפה הראשונה, ואם $b=2$ יריץ את $V_2$. זמן האימות נותר פולינומי!</li>
                     </ul>
                 </div>
                 <div class="bg-teal-50 border border-teal-200 p-6 rounded-xl mt-8 shadow-sm relative">
@@ -794,41 +863,65 @@
                  ============================== -->
             <div class="tab-content" id="module-7-3">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-amber-600 to-amber-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-amber-600 to-amber-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
                         פרק 7.3
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">משפט קוק-לוין (SAT) <span class="text-amber-600">🥇</span></h2>
-                    
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">משפט קוק-לוין (SAT) <span
+                            class="text-amber-600">🥇</span></h2>
+
+                    <div
+                        class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                            <span
+                                class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
                         </div>
                         <p class="text-xl text-slate-600 leading-relaxed font-light">
-                            עד שנת 1971, חוקרים ניסו להבין אילו בעיות הן "הכי קשות" במחלקה NP. הם חשבו שאולי יש בעיות ספציפיות שקשות יותר מאחרות ללא כל קשר ביניהן. ואז הגיעו סטיבן קוק וליאוניד לוין, והוכיחו משהו מטורף לחלוטין: קיימת בעיה אחת מסוימת שאם נצליח לפתור אותה ביעילות – נצליח לפתור ביעילות את <b>כל מיליוני הבעיות האחרות ב-NP</b>! הבעיה הזו הוכתרה ל"מלכת הבעיות". 
+                            עד שנת 1971, חוקרים ניסו להבין אילו בעיות הן "הכי קשות" במחלקה NP. הם חשבו שאולי יש בעיות
+                            ספציפיות שקשות יותר מאחרות ללא כל קשר ביניהן. ואז הגיעו סטיבן קוק וליאוניד לוין, והוכיחו
+                            משהו מטורף לחלוטין: קיימת בעיה אחת מסוימת שאם נצליח לפתור אותה ביעילות – נצליח לפתור ביעילות
+                            את <b>כל מיליוני הבעיות האחרות ב-NP</b>! הבעיה הזו הוכתרה ל"מלכת הבעיות".
                         </p>
                     </div>
                 </header>
 
-                <div class="relative bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-amber-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div
+                    class="relative bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-amber-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -left-10 w-40 h-40 bg-orange-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
                     <div class="relative z-10">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-amber-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            <div
+                                class="bg-amber-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg>
                             </div>
                             <h3 class="text-2xl font-black text-amber-950">הסבר אינטואיטיבי</h3>
                         </div>
                         <p class="text-lg text-slate-700 leading-relaxed">
-                            הבעיה הזו היא בעיית <b>SAT</b> (ספיקות של נוסחאות בוליאניות). בהינתן נוסחה לוגית ארוכה עם משתנים כמו $x_1, x_2, x_3$, האם יש דרך להציב בהם "אמת" ו"שקר" (True/False) כך שכל הנוסחה תצא "אמת"?
+                            הבעיה הזו היא בעיית <b>SAT</b> (ספיקות של נוסחאות בוליאניות). בהינתן נוסחה לוגית ארוכה עם
+                            משתנים כמו $x_1, x_2, x_3$, האם יש דרך להציב בהם "אמת" ו"שקר" (True/False) כך שכל הנוסחה תצא
+                            "אמת"?
                             <br><br>
-                            למה דווקא SAT הפכה לבעיה הראשונה שכל שאר הבעיות ניתנות לתרגום אליה? התשובה המבריקה של קוק ולוין הייתה להשתמש שוב בטריק של <b>היסטוריות חישוב</b>! הם מצאו דרך לבנות נוסחה לוגית ענקית שמתארת את כל כללי המעבר בתוך רכיבי החומרה והזיכרון של כל מחשב או מכונת טיורינג שרק נדמיין. הנוסחה "דורשת" שהמחשב יתחיל בקלט חוקי, יבצע מעברים הגיוניים, ויגיע בסוף ל"קבלה". לכן, מציאת הצבה שמספקת את הנוסחה שקולה לחלוטין למציאת הפתרון לחישוב כולו.
+                            למה דווקא SAT הפכה לבעיה הראשונה שכל שאר הבעיות ניתנות לתרגום אליה? התשובה המבריקה של קוק
+                            ולוין הייתה להשתמש שוב בטריק של <b>היסטוריות חישוב</b>! הם מצאו דרך לבנות נוסחה לוגית ענקית
+                            שמתארת את כל כללי המעבר בתוך רכיבי החומרה והזיכרון של כל מחשב או מכונת טיורינג שרק נדמיין.
+                            הנוסחה "דורשת" שהמחשב יתחיל בקלט חוקי, יבצע מעברים הגיוניים, ויגיע בסוף ל"קבלה". לכן, מציאת
+                            הצבה שמספקת את הנוסחה שקולה לחלוטין למציאת הפתרון לחישוב כולו.
                         </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
-                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                    <div
+                        class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
                         <span class="font-serif italic text-xl">f(x)</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
@@ -841,10 +934,12 @@
                         <br>
                         1. היא שייכת למחלקה $NP$ ($B \in NP$).
                         <br>
-                        2. <b>NP-קשה (NP-Hard):</b> לכל שפה $A \in NP$, קיימת רדוקציה פולינומית מ-$A$ ל-$B$ ($A \leq_P B$).
+                        2. <b>NP-קשה (NP-Hard):</b> לכל שפה $A \in NP$, קיימת רדוקציה פולינומית מ-$A$ ל-$B$ ($A \leq_P
+                        B$).
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed">
-                        <b>משפט קוק-לוין:</b> $SAT$ היא $NP$-שלמה. וכפועל יוצא, גם $3SAT$ היא $NP$-שלמה. משמעות המשפט היא שאם קיים אלגוריתם פולינומי ל-$SAT$, אז $P = NP$.
+                        <b>משפט קוק-לוין:</b> $SAT$ היא $NP$-שלמה. וכפועל יוצא, גם $3SAT$ היא $NP$-שלמה. משמעות המשפט
+                        היא שאם קיים אלגוריתם פולינומי ל-$SAT$, אז $P = NP$.
                     </p>
                 </div>
 
@@ -865,7 +960,10 @@
                             <span class="text-amber-700 text-xl">⚠️</span>
                             <h3 class="font-bold text-amber-800 text-lg">דגש מהסילבוס: הוכחה פורמלית</h3>
                         </div>
-                        <p class="text-amber-900">שימו לב: על פי תוכנית הלימודים, <b>הוכחה פורמלית של משפט קוק-לוין לא נדרשת</b> (כלומר בניית הפסוקיות המדויקת של המעברים). עם זאת, הוכחה מלאה עבור הבעיה המקבילה CSAT כן נדרשת, והבנת הרעיון מאחורי קוק-לוין (המתואר מטה בחלונות ה-2x3) נחשבת חומר חשוב להבנה.</p>
+                        <p class="text-amber-900">שימו לב: על פי תוכנית הלימודים, <b>הוכחה פורמלית של משפט קוק-לוין לא
+                                נדרשת</b> (כלומר בניית הפסוקיות המדויקת של המעברים). עם זאת, הוכחה מלאה עבור הבעיה
+                            המקבילה CSAT כן נדרשת, והבנת הרעיון מאחורי קוק-לוין (המתואר מטה בחלונות ה-2x3) נחשבת חומר
+                            חשוב להבנה.</p>
                     </div>
                 </div>
                 <div class="bg-purple-50 border-r-4 border-purple-500 p-6 rounded-lg mb-6 relative">
@@ -916,41 +1014,65 @@
                  ============================== -->
             <div class="tab-content" id="module-7-4">
                 <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-rose-600 to-rose-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    <div
+                        class="inline-block px-4 py-1 bg-gradient-to-r from-rose-600 to-rose-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
                         פרק 7.4
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">ספריית ה-NPC ורדוקציות גרפים <span class="text-rose-600">🕸️</span></h2>
-                    
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">ספריית ה-NPC ורדוקציות גרפים
+                        <span class="text-rose-600">🕸️</span></h2>
+
+                    <div
+                        class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
+                            <span
+                                class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
                         </div>
                         <p class="text-xl text-slate-600 leading-relaxed font-light">
-                            לאחר שמשפט קוק-לוין העניק לנו את ה"עוגן" הראשון (SAT) בעולם הבעיות הקשות, חוקרים הבינו שלא צריך לעבור שוב את התהליך המייגע של הוכחת קושי מאפס. במקום זאת, אם ניקח בעיה חדשה ונוכיח שאפשר לתרגם את SAT לתוכה בקלות, הוכחנו שהבעיה החדשה קשה לפחות כמו SAT! כך החל אפקט הדומינו שיצר ספרייה עצומה של בעיות NPC מפורסמות.
+                            לאחר שמשפט קוק-לוין העניק לנו את ה"עוגן" הראשון (SAT) בעולם הבעיות הקשות, חוקרים הבינו שלא
+                            צריך לעבור שוב את התהליך המייגע של הוכחת קושי מאפס. במקום זאת, אם ניקח בעיה חדשה ונוכיח
+                            שאפשר לתרגם את SAT לתוכה בקלות, הוכחנו שהבעיה החדשה קשה לפחות כמו SAT! כך החל אפקט הדומינו
+                            שיצר ספרייה עצומה של בעיות NPC מפורסמות.
                         </p>
                     </div>
                 </header>
 
-                <div class="relative bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-rose-500 opacity-[0.03] rounded-full pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-500 opacity-[0.03] rounded-full pointer-events-none"></div>
+                <div
+                    class="relative bg-gradient-to-br from-rose-50 to-pink-50 border border-rose-100 p-8 mb-8 rounded-2xl shadow-sm overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-rose-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-500 opacity-[0.03] rounded-full pointer-events-none">
+                    </div>
                     <div class="relative z-10">
                         <div class="flex items-center gap-3 mb-4">
-                            <div class="bg-rose-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            <div
+                                class="bg-rose-600 text-white w-10 h-10 rounded-xl flex items-center justify-center font-bold shadow-md transform -rotate-3">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg>
                             </div>
                             <h3 class="text-2xl font-black text-rose-950">הסבר אינטואיטיבי</h3>
                         </div>
                         <p class="text-lg text-slate-700 leading-relaxed">
-                            תארו לכם שאתם רוצים להוכיח שלסדר מערכת שעות לאוניברסיטה זו בעיה קשה. במקום לנתח את המערכת מסקרצ', אתם אומרים: "בואו ניקח נוסחת 3SAT אקראית ונקודד אותה בתור מערכת שעות". כל 'קורס' ייצג משתנה, וכל 'אילוץ כיתה' ייצג פסוקית. הראיתם שאם אפשר לפתור את בעיית מערכת השעות בקלות, אפשר לפתור את 3SAT בקלות! 
+                            תארו לכם שאתם רוצים להוכיח שלסדר מערכת שעות לאוניברסיטה זו בעיה קשה. במקום לנתח את המערכת
+                            מסקרצ', אתם אומרים: "בואו ניקח נוסחת 3SAT אקראית ונקודד אותה בתור מערכת שעות". כל 'קורס'
+                            ייצג משתנה, וכל 'אילוץ כיתה' ייצג פסוקית. הראיתם שאם אפשר לפתור את בעיית מערכת השעות בקלות,
+                            אפשר לפתור את 3SAT בקלות!
                             <br><br>
-                            התרגומים האלו (שנקראים רדוקציות קרפ) איפשרו למדעי המחשב למפות את אלפי הבעיות הקשות בעולם לרשת אחת גדולה שבה כולן שקולות זו לזו בקושי שלהן. בין הבעיות המפורסמות: מציאת רשת הקשרים הגדולה ביותר (CLIQUE), תכנון מסלול שעובר בכל הנקודות פעם אחת (מסלול המילטון), צביעת מפות, וחלוקת משאבים הוגנת (Subset Sum).
+                            התרגומים האלו (שנקראים רדוקציות קרפ) איפשרו למדעי המחשב למפות את אלפי הבעיות הקשות בעולם
+                            לרשת אחת גדולה שבה כולן שקולות זו לזו בקושי שלהן. בין הבעיות המפורסמות: מציאת רשת הקשרים
+                            הגדולה ביותר (CLIQUE), תכנון מסלול שעובר בכל הנקודות פעם אחת (מסלול המילטון), צביעת מפות,
+                            וחלוקת משאבים הוגנת (Subset Sum).
                         </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4 mt-8">
-                    <div class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
+                    <div
+                        class="bg-slate-800 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-md">
                         <span class="font-serif italic text-xl">f(x)</span>
                     </div>
                     <h3 class="text-2xl font-bold text-slate-800">הגדרות פורמליות</h3>
@@ -959,7 +1081,8 @@
                 <div class="concept-box border-l-4 border-rose-500 relative bg-white shadow-sm mb-8 rounded-xl p-6">
                     <h3 class="text-xl font-bold text-rose-900 mb-2">טרנזיטיביות של רדוקציות פולינומיות</h3>
                     <p class="text-sm text-slate-700 leading-relaxed mb-4">
-                        אם $A \leq_P B$ ו-$B \leq_P C$, אזי $A \leq_P C$. זה מאפשר לנו לשרשר רדוקציות: מרגע ש-$3SAT$ הוכחה כ-NPC, נוכל להראות ש-$CLIQUE$ היא NPC על ידי רדוקציה פולינומית מ-$3SAT$ ל-$CLIQUE$.
+                        אם $A \leq_P B$ ו-$B \leq_P C$, אזי $A \leq_P C$. זה מאפשר לנו לשרשר רדוקציות: מרגע ש-$3SAT$
+                        הוכחה כ-NPC, נוכל להראות ש-$CLIQUE$ היא NPC על ידי רדוקציה פולינומית מ-$3SAT$ ל-$CLIQUE$.
                     </p>
                     <p class="text-sm text-slate-700 leading-relaxed">
                         <b>השיטה להוכחת NP-שלמות (NPC):</b>
@@ -974,23 +1097,45 @@
 
                 <div class="bg-white border-r-4 border-indigo-500 p-6 rounded-lg mb-6 shadow-sm">
                     <h4 class="font-bold text-lg text-indigo-900 mb-4">שרשראות רדוקציות נפוצות למבחן</h4>
-                    <p class="text-sm text-slate-700 mb-4">הנה כמה רדוקציות חשובות שממחישות כיצד בונים רדוקציות גרפים ואופטימיזציה:</p>
-                    
+                    <p class="text-sm text-slate-700 mb-4">הנה כמה רדוקציות חשובות שממחישות כיצד בונים רדוקציות גרפים
+                        ואופטימיזציה:</p>
+
                     <div class="space-y-4">
                         <div class="p-4 bg-slate-50 border border-slate-200 rounded">
-                            <h5 class="font-bold text-slate-800 mb-2">1. כיסוי קודקודים לכיסוי קבוצות ($VC \leq_p SC$)</h5>
-                            <p class="text-sm text-slate-700 mb-2">בעיית ה-Set Cover מבקשת למצוא אוסף קטן של קבוצות שמכסה את כל איברי היקום. כדי להוכיח שהיא ב-NPC, נעשה רדוקציה מ-$VC$ (כיסוי קודקודים בגרף).</p>
-                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> יקום האיברים $U$ יהיה קבוצת <b>הקשתות</b> בגרף $E$. אוסף הקבוצות יהיה קבוצת הקודקודים $V$, כאשר כל קודקוד $v$ מיוצג על ידי קבוצת <b>כל הקשתות המחוברות אליו</b>. לכן, בחירת $k$ קבוצות שמכסות את כל איברי היקום (הקשתות) שקולה בדיוק לבחירת $k$ קודקודים שנוגעים בכל קשת (כיסוי קודקודים).</p>
+                            <h5 class="font-bold text-slate-800 mb-2">1. כיסוי קודקודים לכיסוי קבוצות ($VC \leq_p SC$)
+                            </h5>
+                            <p class="text-sm text-slate-700 mb-2">בעיית ה-Set Cover מבקשת למצוא אוסף קטן של קבוצות
+                                שמכסה את כל איברי היקום. כדי להוכיח שהיא ב-NPC, נעשה רדוקציה מ-$VC$ (כיסוי קודקודים
+                                בגרף).</p>
+                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> יקום האיברים $U$ יהיה קבוצת <b>הקשתות</b>
+                                בגרף $E$. אוסף הקבוצות יהיה קבוצת הקודקודים $V$, כאשר כל קודקוד $v$ מיוצג על ידי קבוצת
+                                <b>כל הקשתות המחוברות אליו</b>. לכן, בחירת $k$ קבוצות שמכסות את כל איברי היקום (הקשתות)
+                                שקולה בדיוק לבחירת $k$ קודקודים שנוגעים בכל קשת (כיסוי קודקודים).</p>
                         </div>
                         <div class="p-4 bg-slate-50 border border-slate-200 rounded">
-                            <h5 class="font-bold text-slate-800 mb-2">2. מסלול המילטון לסוכן הנוסע ($HAMCYCLE \leq_p TSP$)</h5>
-                            <p class="text-sm text-slate-700 mb-2">בעיית הסוכן הנוסע מבקשת מסלול העובר בכל הערים שמשקלו הכולל קטן מ-$k$. נעשה רדוקציה ממעגל המילטון (האם קיים מסלול בגרף העובר בכל צומת פעם אחת וחוזר להתחלה).</p>
-                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> בהינתן גרף $G=(V,E)$ עם $n$ צמתים, נבנה גרף חדש מלא $G'$ (בו כל הצמתים מחוברים). נקצה משקלים לקשתות ב-$G'$: קשת שהייתה קיימת ב-$G$ המקורי תקבל משקל <b>0</b>. קשת שלא הייתה ב-$G$ תקבל משקל <b>1</b>. כעת נשאל את ה-TSP: האם יש מסלול בעלות קטנה או שווה ל-0? מסלול כזה קיים אם ורק אם השתמשנו רק בקשתות משקל 0 (שהן הקשתות המקוריות של $G$), מה שמוכיח קיום מעגל המילטון ב-$G$.</p>
+                            <h5 class="font-bold text-slate-800 mb-2">2. מסלול המילטון לסוכן הנוסע ($HAMCYCLE \leq_p
+                                TSP$)</h5>
+                            <p class="text-sm text-slate-700 mb-2">בעיית הסוכן הנוסע מבקשת מסלול העובר בכל הערים שמשקלו
+                                הכולל קטן מ-$k$. נעשה רדוקציה ממעגל המילטון (האם קיים מסלול בגרף העובר בכל צומת פעם אחת
+                                וחוזר להתחלה).</p>
+                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> בהינתן גרף $G=(V,E)$ עם $n$ צמתים, נבנה
+                                גרף חדש מלא $G'$ (בו כל הצמתים מחוברים). נקצה משקלים לקשתות ב-$G'$: קשת שהייתה קיימת
+                                ב-$G$ המקורי תקבל משקל <b>0</b>. קשת שלא הייתה ב-$G$ תקבל משקל <b>1</b>. כעת נשאל את
+                                ה-TSP: האם יש מסלול בעלות קטנה או שווה ל-0? מסלול כזה קיים אם ורק אם השתמשנו רק בקשתות
+                                משקל 0 (שהן הקשתות המקוריות של $G$), מה שמוכיח קיום מעגל המילטון ב-$G$.</p>
                         </div>
                         <div class="p-4 bg-slate-50 border border-slate-200 rounded">
-                            <h5 class="font-bold text-slate-800 mb-2">3. בעיית החלוקה מסכום תת-קבוצה ($SUBSET-SUM \leq_p PARTITION$)</h5>
-                            <p class="text-sm text-slate-700 mb-2">בעיית החלוקה ($PARTITION$) שואלת האם ניתן לחלק קבוצת מספרים לשתי קבוצות זרות שסכומן זהה. בעיית $SUBSET-SUM$ מבקשת תת-קבוצה שסכומה בדיוק $t$.</p>
-                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> בהינתן קבוצת מספרים $S$ וסכום יעד $t$, נסמן ב-$M$ את סכום כל אברי $S$. נוסיף ל-$S$ שני איברים חדשים: $2M-t$ ו-$M+t$. בקבוצה החדשה $S'$, סכום כל האיברים הוא $4M$. כל חלוקה של $S'$ לשתי קבוצות שוות מחייבת שסכום כל קבוצה יהיה $2M$. מכיוון שהאיברים החדשים גדולים מ-$M$, הם חייבים להיות בקבוצות נפרדות. לכן, הקבוצה המכילה את האיבר $2M-t$ חייבת להיות מורכבת מאיברים מקוריים שסכומם בדיוק $t$ (כי $2M - t + t = 2M$). הוכחנו שחלוקה חוקית שקולה בדיוק למציאת תת-קבוצה בסכום $t$!</p>
+                            <h5 class="font-bold text-slate-800 mb-2">3. בעיית החלוקה מסכום תת-קבוצה ($SUBSET-SUM \leq_p
+                                PARTITION$)</h5>
+                            <p class="text-sm text-slate-700 mb-2">בעיית החלוקה ($PARTITION$) שואלת האם ניתן לחלק קבוצת
+                                מספרים לשתי קבוצות זרות שסכומן זהה. בעיית $SUBSET-SUM$ מבקשת תת-קבוצה שסכומה בדיוק $t$.
+                            </p>
+                            <p class="text-sm text-slate-700"><b>הרדוקציה:</b> בהינתן קבוצת מספרים $S$ וסכום יעד $t$,
+                                נסמן ב-$M$ את סכום כל אברי $S$. נוסיף ל-$S$ שני איברים חדשים: $2M-t$ ו-$M+t$. בקבוצה
+                                החדשה $S'$, סכום כל האיברים הוא $4M$. כל חלוקה של $S'$ לשתי קבוצות שוות מחייבת שסכום כל
+                                קבוצה יהיה $2M$. מכיוון שהאיברים החדשים גדולים מ-$M$, הם חייבים להיות בקבוצות נפרדות.
+                                לכן, הקבוצה המכילה את האיבר $2M-t$ חייבת להיות מורכבת מאיברים מקוריים שסכומם בדיוק $t$
+                                (כי $2M - t + t = 2M$). הוכחנו שחלוקה חוקית שקולה בדיוק למציאת תת-קבוצה בסכום $t$!</p>
                         </div>
                     </div>
                 </div>
@@ -1032,12 +1177,40 @@
 
 
 
-                <div class="bg-amber-50 border border-amber-200 p-4 rounded-lg mt-6 shadow-sm mb-6">
-                    <span class="text-xl mr-2">💡</span>
-                    <strong class="text-amber-800">הטריק של $CLIQUE$ ו-$VERTEX-COVER$:</strong>
-                    <p class="text-amber-900 mt-2">רדוקציה נפוצה במבחנים! גרף $G$ מכיל קליקה (תת-גרף שכולם מחוברים
-                        לכולם) בגודל $k$, <b>אם ורק אם</b> בגרף המשלים $\overline{G}$ יש כיסוי קודקודים (קבוצת קודקודים
-                        שנוגעת בכל קשת) בגודל $V-k$.</p>
+                <div class="bg-amber-50 border-r-4 border-amber-500 p-6 rounded-lg mt-6 mb-6 relative shadow-sm">
+                    <button
+                        onclick="openSingleSim('sim-wrapper-7-10', 'מעבדה 7.4: הטריק של CLIQUE ו-VERTEX-COVER'); setTimeout(function(){ if(typeof initSim_clique_vc === 'function') initSim_clique_vc(); }, 100);"
+                        class="absolute top-4 left-4 w-12 h-12 bg-amber-100 hover:bg-amber-200 text-amber-600 rounded-full flex items-center justify-center shadow-md border border-amber-300 transition-transform hover:scale-110 z-10"
+                        title="הפעל סימולציה: גרף משלים">
+                        <span class="text-2xl">🕹️</span>
+                    </button>
+                    <h4 class="font-bold text-amber-900 mb-2 text-lg pr-12">הטריק של $CLIQUE$ ו-$VERTEX-COVER$</h4>
+                    <p class="text-sm text-amber-900 mb-2">רדוקציה נפוצה במבחנים! גרף $G$ מכיל קליקה (תת-גרף שכולם מחוברים לכולם) בגודל $k$, <b>אם ורק אם</b> בגרף המשלים $\overline{G}$ יש כיסוי קודקודים בגודל $V-k$.</p>
+                    <p class="text-sm text-amber-800 font-bold">היכנסו למעבדה כדי לראות את ההיפוך (Complement) הגיאומטרי פועל בזמן אמת, וכיצד קליקה בגרף המקורי הופכת מיד לקבוצה בלתי-תלויה בגרף המשלים, אשר מכריחה את שאר הצמתים להוות כיסוי קודקודים.</p>
+                </div>
+
+                <div class="bg-blue-50 border-r-4 border-blue-500 p-6 rounded-lg mt-6 mb-6 relative shadow-sm">
+                    <button
+                        onclick="openSingleSim('sim-wrapper-7-11', 'מעבדה 7.4: מטריצת המספרים מ-3SAT ל-SUBSET-SUM'); setTimeout(function(){ if(typeof initSim_3sat_subset_sum === 'function') initSim_3sat_subset_sum(); }, 100);"
+                        class="absolute top-4 left-4 w-12 h-12 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-full flex items-center justify-center shadow-md border border-blue-300 transition-transform hover:scale-110 z-10"
+                        title="הפעל סימולציה: מטריצת הספרות">
+                        <span class="text-2xl">🕹️</span>
+                    </button>
+                    <h4 class="font-bold text-blue-900 mb-2 text-lg pr-12">רדוקציית 3SAT ל-SUBSET-SUM</h4>
+                    <p class="text-sm text-blue-900 mb-2">איך הופכים בעיה לוגית לבעיה מתמטית? בונים משוואה לפי בסיס עשרוני! כל משתנה וכל פסוקית מקבלים ייצוג מספר.</p>
+                    <p class="text-sm text-blue-800 font-bold">היכנסו למעבדה, הזינו השמה ל-3SAT וראו איך מטריצת הספרות מצטברת בדיוק לסכום היעד $t$ בלי שום נשא (Carry). זוהי יצירת מופת קלאסית בסיבוכיות.</p>
+                </div>
+
+                <div class="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-lg mt-6 mb-6 relative shadow-sm">
+                    <button
+                        onclick="openSingleSim('sim-wrapper-7-12', 'מעבדה 7.4: גאדג\'ט הצמתים - מ-VC למסלול המילטון'); setTimeout(function(){ if(typeof initSim_vc_hampath === 'function') initSim_vc_hampath(); }, 100);"
+                        class="absolute top-4 left-4 w-12 h-12 bg-emerald-100 hover:bg-emerald-200 text-emerald-600 rounded-full flex items-center justify-center shadow-md border border-emerald-300 transition-transform hover:scale-110 z-10"
+                        title="הפעל סימולציה: VC ל-HAMPATH">
+                        <span class="text-2xl">🕹️</span>
+                    </button>
+                    <h4 class="font-bold text-emerald-900 mb-2 text-lg pr-12">רדוקציית VERTEX-COVER למסלול המילטון</h4>
+                    <p class="text-sm text-emerald-900 mb-2">אחת מהרדוקציות המרשימות (והמורכבות) המראה כיצד לתרגם בחירת קודקודים לטיילור-מייד של מסלול יחיד בגרף.</p>
+                    <p class="text-sm text-emerald-800 font-bold">היכנסו למעבדה וצפו ב"גאדג'ט הקשת" פועל: איך ניתן לעבור בקשת משני כיוונים או מכיוון אחד, ואיך בחירת קודקוד לכיסוי מתורגמת לכניסה לגאדג'ט. בניית הרשת בסימולציה תמחיש זאת ויזואלית!</p>
                 </div>
 
                 <div class="bg-fuchsia-50 border border-fuchsia-200 p-6 rounded-xl mt-8 shadow-sm relative">
@@ -1083,6 +1256,10 @@
                 <div id="sim-wrapper-7-4" class="hidden-sim min-h-[400px]"></div>
                 <div id="sim-wrapper-7-8" class="hidden-sim min-h-[400px]"></div>
                 <div id="sim-wrapper-7-9" class="hidden-sim min-h-[400px]"></div>
+                <div id="sim-wrapper-7-10" class="hidden-sim min-h-[400px]"></div>
+                <div id="sim-wrapper-7-11" class="hidden-sim min-h-[400px]"></div>
+                <div id="sim-wrapper-7-12" class="hidden-sim min-h-[400px]"></div>
+                <div id="sim-wrapper-7-13" class="hidden-sim min-h-[400px]"></div>
                 <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
                     <button
                         class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
@@ -1098,7 +1275,7 @@
                     <button
                         class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2"
                         onclick="showTab('module-7-5')">
-                        <span>לפרק הבא</span>
+                        <span>הבא</span>
                         <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path clip-rule="evenodd"
                                 d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
@@ -1107,108 +1284,185 @@
                     </button>
                 </div>
             </div>
-        </div>
-            <!-- ==============================
+        <!-- ==============================
                  TAB 7.5: NP-Hard Problems
                  ============================== -->
-            <div class="tab-content" id="module-7-5">
-                <header class="mb-12 border-b pb-6">
-                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-teal-600 to-teal-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
-                        פרק 7.5
+        <div class="tab-content" id="module-7-5">
+            <header class="mb-12 border-b pb-6">
+                <div
+                    class="inline-block px-4 py-1 bg-gradient-to-r from-teal-600 to-teal-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                    פרק 7.5
+                </div>
+                <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">התמודדות עם בעיות NP-קשות <span
+                        class="text-teal-600">🧠</span></h2>
+                <div
+                    class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span
+                            class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
                     </div>
-                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">התמודדות עם בעיות NP-קשות <span class="text-teal-600">🧠</span></h2>
-                    <div class="mt-6 bg-slate-50 border-r-4 border-slate-500 p-6 rounded-l-2xl shadow-sm relative overflow-hidden">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-black uppercase tracking-widest shadow-sm">מוטיבציה</span>
-                        </div>
-                        <p class="text-slate-700 leading-relaxed text-lg">
-                            ראינו שבעיות רבות וחשובות הן NP-שלמות (או NP-קשות). פירוש הדבר הוא שככל הנראה <strong>לא קיים</strong> אלגוריתם פולינומיאלי יעיל שפותר אותן תמיד, לכל קלט, ובאופן מדויק. האם עלינו להרים ידיים כשנתקלים בבעיה כזו בתעשייה? ממש לא! ישנן דרכים רבות להתמודד עם בעיות אלו בעולם האמיתי, על ידי ויתור על אחת מהדרישות המחמירות.
-                        </p>
-                    </div>
-                </header>
+                    <p class="text-slate-700 leading-relaxed text-lg">
+                        ראינו שבעיות רבות וחשובות הן NP-שלמות (או NP-קשות). פירוש הדבר הוא שככל הנראה <strong>לא
+                            קיים</strong> אלגוריתם פולינומיאלי יעיל שפותר אותן תמיד, לכל קלט, ובאופן מדויק. האם עלינו
+                        להרים ידיים כשנתקלים בבעיה כזו בתעשייה? ממש לא! ישנן דרכים רבות להתמודד עם בעיות אלו בעולם
+                        האמיתי, על ידי ויתור על אחת מהדרישות המחמירות.
+                    </p>
+                </div>
+            </header>
 
-                <div class="space-y-16">
-                    <section>
-                        <h3 class="text-2xl font-black text-teal-950 mb-4">1. פתרונות מדויקים למקרים פרטיים</h3>
-                        <p class="text-slate-700 text-lg mb-4">
-                            לעתים, למרות שהבעיה הכללית היא NP-קשה, המופעים שלה שאנו פוגשים במציאות שייכים לתת-קבוצה מוגבלת שקל יותר לפתור.
+            <div class="space-y-16">
+                <section>
+                    <h3 class="text-2xl font-black text-teal-950 mb-4">1. פתרונות מדויקים למקרים פרטיים</h3>
+                    <p class="text-slate-700 text-lg mb-4">
+                        לעתים, למרות שהבעיה הכללית היא NP-קשה, המופעים שלה שאנו פוגשים במציאות שייכים לתת-קבוצה מוגבלת
+                        שקל יותר לפתור.
+                    </p>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
+                        <h4 class="font-bold text-lg text-teal-800 mb-2">דוגמה: כיסוי קודקודים בגרף דו-צדדי</h4>
+                        <p class="text-slate-700">
+                            בעיית Vertex Cover בגרף כללי היא מפורסמות כ-NP-שלמה. אולם, אם ידוע שהגרף שלנו הוא
+                            <strong>גרף דו-צדדי (Bipartite)</strong>, הבעיה הופכת לקלה!
+                            ניתן למצוא את כיסוי הקודקודים המינימלי בגרף כזה בזמן פולינומיאלי על ידי מציאת זיווג מקסימלי
+                            (לפי משפט קניג).
                         </p>
-                        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
-                            <div class="absolute top-0 left-0 w-1 h-full bg-teal-500"></div>
-                            <h4 class="font-bold text-lg text-teal-800 mb-2">דוגמה: כיסוי קודקודים בגרף דו-צדדי</h4>
-                            <p class="text-slate-700">
-                                בעיית Vertex Cover בגרף כללי היא מפורסמות כ-NP-שלמה. אולם, אם ידוע שהגרף שלנו הוא <strong>גרף דו-צדדי (Bipartite)</strong>, הבעיה הופכת לקלה! 
-                                ניתן למצוא את כיסוי הקודקודים המינימלי בגרף כזה בזמן פולינומיאלי על ידי מציאת זיווג מקסימלי (לפי משפט קניג).
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="text-2xl font-black text-teal-950 mb-4">2. אלגוריתמי קירוב (Approximation Algorithms)
+                    </h3>
+                    <p class="text-slate-700 text-lg mb-4">
+                        אם איננו יכולים לפתור את הבעיה באופן מדויק ובזמן יעיל, נוכל לוותר על דרישת האופטימליות ולדרוש
+                        פתרון שמובטח שיהיה "קרוב" לפתרון האופטימלי (עד כדי יחס מסוים).
+                    </p>
+                    <div class="bg-indigo-50 border-r-4 border-indigo-500 p-6 rounded-2xl shadow-sm mb-4 relative">
+                        <button
+                            onclick="openSingleSim('sim-wrapper-7-13', 'מעבדה 7.5: אלגוריתם קירוב 2-Apx ל-VC'); setTimeout(function(){ if(typeof initSim_vc_2apx === 'function') initSim_vc_2apx(); }, 100);"
+                            class="absolute top-4 left-4 w-12 h-12 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-md border border-indigo-300 transition-transform hover:scale-110 z-10"
+                            title="הפעל סימולציה: 2-Apx">
+                            <span class="text-2xl">🕹️</span>
+                        </button>
+                        <h4 class="font-bold text-lg text-indigo-900 mb-2 pr-12">דוגמה: יחס קירוב 2 ל-Vertex Cover</h4>
+                        <p class="text-sm text-indigo-800 mb-2">
+                            קל מאוד למצוא פתרון שהוא לכל היותר פי 2 מהגודל האופטימלי עבור Vertex Cover: מתחילים מכיסוי
+                            ריק. בוחרים קשת שרירותית, מוסיפים את <strong>שני</strong> הקודקודים שלה לכיסוי, ומוחקים את
+                            כל הקשתות שנוגעות בהם. חוזרים על כך עד שאין קשתות בגרף.
+                        </p>
+                        <p class="text-sm text-indigo-900 font-bold">היכנסו למעבדה כדי לראות את האלגוריתם החמדן בפעולה: בחירת קשתות, הוספת קודקודים לכיסוי, והבטחת יחס הקירוב מול הפתרון האופטימלי.</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="text-2xl font-black text-teal-950 mb-4">3. אלגוריתמים פרמטריים (Parameterized / FPT)</h3>
+                    <p class="text-slate-700 text-lg mb-4">
+                        פעמים רבות זמן הריצה המעריכי נובע מפרמטר $k$, שאינו קשור בהכרח לגודל הקלט כולו $n$. אלגוריתם שרץ
+                        בזמן $O(f(k) \cdot poly(n))$ נקרא Fixed-Parameter Tractable (FPT).
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div
+                            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-2 h-full bg-purple-500"></div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">שיטת הקיצוץ (Bounded Search Tree)</h4>
+                            <p class="text-slate-700 text-sm">
+                                ב-VC: כיוון שאנו מחפשים כיסוי בגודל מקסימום $k$, עומק עץ החיפוש (בו אנו בוחרים איזה צד
+                                של הקשת לקחת) חסום ב-$k$. הזמן יהיה כ-$O(2^k \cdot n)$ - פולינומיאלי ב-$n$.
                             </p>
                         </div>
-                    </section>
-
-                    <section>
-                        <h3 class="text-2xl font-black text-teal-950 mb-4">2. אלגוריתמי קירוב (Approximation Algorithms)</h3>
-                        <p class="text-slate-700 text-lg mb-4">
-                            אם איננו יכולים לפתור את הבעיה באופן מדויק ובזמן יעיל, נוכל לוותר על דרישת האופטימליות ולדרוש פתרון שמובטח שיהיה "קרוב" לפתרון האופטימלי (עד כדי יחס מסוים).
-                        </p>
-                        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm mb-4">
-                            <h4 class="font-bold text-lg text-indigo-800 mb-2">דוגמה: יחס קירוב 2 ל-Vertex Cover</h4>
-                            <p class="text-slate-700 mb-2">
-                                קל מאוד למצוא פתרון שהוא לכל היותר פי 2 מהגודל האופטימלי עבור Vertex Cover: מתחילים מכיסוי ריק. בוחרים צלע שרירותית, מוסיפים את <strong>שני</strong> הקודקודים שלה לכיסוי, ומוחקים את כל הצלעות שנוגעות בהם. חוזרים על כך עד שאין צלעות.
+                        <div
+                            class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-2 h-full bg-cyan-500"></div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">גרעון (Kernelization)</h4>
+                            <p class="text-slate-700 text-sm">
+                                צמצום מהיר של הקלט לפני הפעלת הכוח-גס. במקרה של VC, כל קודקוד שדרגתו גדולה מ-$k$ חייב
+                                להיבחר, ואז נוכל להקטין את הגרף למופע התלוי רק ב-$k$.
                             </p>
                         </div>
-                    </section>
+                    </div>
+                </section>
 
-                    <section>
-                        <h3 class="text-2xl font-black text-teal-950 mb-4">3. אלגוריתמים פרמטריים (Parameterized / FPT)</h3>
-                        <p class="text-slate-700 text-lg mb-4">
-                            פעמים רבות זמן הריצה המעריכי נובע מפרמטר $k$, שאינו קשור בהכרח לגודל הקלט כולו $n$. אלגוריתם שרץ בזמן $O(f(k) \cdot poly(n))$ נקרא Fixed-Parameter Tractable (FPT).
+                <section>
+                    <h3 class="text-2xl font-black text-teal-950 mb-4">4. אלגוריתמים הסתברותיים, BPP ו-PRIMES</h3>
+                    <p class="text-slate-700 text-lg mb-4">
+                        אלגוריתמים אקראיים רשאים לשגות בהסתברות קטנה. מחלקת <strong>BPP</strong> מכילה את השפות שיש
+                        עבורן אלגוריתם אקראי שסיכויי השגיאה שלו קטנים.
+                    </p>
+                    <div class="bg-rose-50 rounded-2xl p-6 border border-rose-200 shadow-sm mb-4">
+                        <h4 class="font-bold text-lg text-rose-800 mb-2">בעיית הראשוניות (PRIMES)</h4>
+                        <p class="text-slate-700 mb-2">
+                            <strong>אלגוריתם מילר-רבין:</strong> אלגוריתם אקראי מהיר בשימוש מעשי כיום, המראה ש-PRIMES
+                            נמצאת ב-BPP.
+                            <br><br>
+                            <strong>פריצת הדרך של AKS (2002):</strong> הראו ש-PRIMES נמצאת במחלקה P, אם כי בפועל
+                            אלגוריתם מילר-רבין מהיר יותר ממוצעת.
                         </p>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
-                                <div class="absolute top-0 right-0 w-2 h-full bg-purple-500"></div>
-                                <h4 class="font-bold text-lg text-slate-800 mb-2">שיטת הקיצוץ (Bounded Search Tree)</h4>
-                                <p class="text-slate-700 text-sm">
-                                    ב-VC: כיוון שאנו מחפשים כיסוי בגודל מקסימום $k$, עומק עץ החיפוש (בו אנו בוחרים איזה צד של הקשת לקחת) חסום ב-$k$. הזמן יהיה כ-$O(2^k \cdot n)$ - פולינומיאלי ב-$n$.
-                                </p>
-                            </div>
-                            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden">
-                                <div class="absolute top-0 right-0 w-2 h-full bg-cyan-500"></div>
-                                <h4 class="font-bold text-lg text-slate-800 mb-2">גרעון (Kernelization)</h4>
-                                <p class="text-slate-700 text-sm">
-                                    צמצום מהיר של הקלט לפני הפעלת הכוח-גס. במקרה של VC, כל קודקוד שדרגתו גדולה מ-$k$ חייב להיבחר, ואז נוכל להקטין את הגרף למופע התלוי רק ב-$k$.
-                                </p>
-                            </div>
-                        </div>
-                    </section>
+                    </div>
+                </section>
+
+                <!-- Deep Dive Exercises -->
+                <div class="theory-box mt-10 mb-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">תרגילים ודוגמאות הוכחה (Deep Dive)</h3>
+                    <p class="mb-4 text-slate-700">במבחן תידרשו לא פעם להוכיח אי-כריעות או לנתח אלגוריתמי קירוב. להלן דוגמאות מייצגות הבוחנות הבנה עמוקה:</p>
                     
-                    <section>
-                        <h3 class="text-2xl font-black text-teal-950 mb-4">4. אלגוריתמים הסתברותיים, BPP ו-PRIMES</h3>
-                        <p class="text-slate-700 text-lg mb-4">
-                            אלגוריתמים אקראיים רשאים לשגות בהסתברות קטנה. מחלקת <strong>BPP</strong> מכילה את השפות שיש עבורן אלגוריתם אקראי שסיכויי השגיאה שלו קטנים.
-                        </p>
-                        <div class="bg-rose-50 rounded-2xl p-6 border border-rose-200 shadow-sm mb-4">
-                            <h4 class="font-bold text-lg text-rose-800 mb-2">בעיית הראשוניות (PRIMES)</h4>
-                            <p class="text-slate-700 mb-2">
-                                <strong>אלגוריתם מילר-רבין:</strong> אלגוריתם אקראי מהיר בשימוש מעשי כיום, המראה ש-PRIMES נמצאת ב-BPP.
-                                <br><br>
-                                <strong>פריצת הדרך של AKS (2002):</strong> הראו ש-PRIMES נמצאת במחלקה P, אם כי בפועל אלגוריתם מילר-רבין מהיר יותר ממוצעת.
-                            </p>
+                    <div class="space-y-6">
+                        <!-- Q1 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm relative overflow-hidden">
+                            <button
+                                onclick="openModal('7_5')"
+                                class="absolute top-4 left-4 w-10 h-10 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 rounded-full flex items-center justify-center shadow-sm border border-indigo-200 transition-transform hover:scale-110 z-10"
+                                title="תרגל שאלות אמריקאיות">
+                                <span class="font-bold text-lg">?</span>
+                            </button>
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2 pr-12">שאלת העמקה 1: למה לא לבחור קודקוד בדרגה מקסימלית?</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> באלגוריתם הקירוב ל-VC, למה לא לבחור תמיד את הקודקוד בעל הדרגה המקסימלית?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> אינטואיטיבית זה נשמע נכון, אבל אלגוריתם חמדן כזה לא מספק יחס קירוב קבוע (אלא $O(\log n)$ במקרה הגרוע). בחירת שתי קצוות הקשת מבטיחה יחס קירוב של 2, כי כל קשת כזו שנדגמה חייבת להיות מכוסה על ידי הפתרון האופטימלי לפחות פעם אחת.</p>
                         </div>
-                    </section>
-                    <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-                        <button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="showTab('module-7-4')">
-                            <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-                            </svg>
-                            <span>הקודם</span>
-                        </button>
-                        <button class="px-6 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_8_epilogue.html'">
-                            <span>סיום: להכנה למבחן</span>
-                            <svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                                <path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-                            </svg>
-                        </button>
+                        
+                        <!-- Q2 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">שאלת העמקה 2: עומק עץ החיפוש ב-FPT</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> מדוע בשיטת Bounded Search Tree עבור VC, הזמן הוא $O(2^k \cdot poly(n))$?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> כיוון שבכל פעם שאנו בוחרים קשת $(u,v)$, אנו יודעים שלפחות אחד מקצותיה חייב להיות בכיסוי. לכן אנו מתפצלים לשני כיוונים בלבד, ובכל כיוון מקטינים את התקציב $k$ באחד. עץ החיפוש חסום לעומק $k$, ולכן מספר העלים הוא לכל היותר $2^k$.</p>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">שאלת העמקה 3: הסתברות השגיאה ב-BPP</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> מדוע בהגדרת BPP נדרשת הסתברות שגיאה הקטנה מ-1/3 דווקא?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> הבחירה ב-1/3 היא שרירותית; כל קבוע הקטן ממש מ-1/2 מספיק. בעזרת "הגברת ביטחון" (Amplification) על ידי הרצה חוזרת של האלגוריתם פעמים רבות ולקיחת רוב, ניתן להקטין את הסתברות השגיאה קרוב ככל שנרצה ל-0 בצורה מעריכית.</p>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">שאלת העמקה 4: גרעון (Kernelization) ב-VC</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> לאחר מחיקת קודקודים שדרגתם גדולה מ-$k$, מדוע גודל הגרף הנותר חסום ב-$k^2$?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> אם יש כיסוי חוקי מתוך $k$ קודקודים בגרף הנותר, ומכיוון שאין אף קודקוד שדרגתו גדולה מ-$k$, כל קודקוד בכיסוי מכסה לכל היותר $k$ צלעות. לכן $k$ קודקודים יכסו לכל היותר $k^2$ צלעות בסך הכל בגרף הנותר.</p>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="bg-white border-r-4 border-indigo-500 p-5 rounded-lg shadow-sm">
+                            <h4 class="font-bold text-lg text-indigo-800 mb-2">שאלת העמקה 5: שילוב השיטות</h4>
+                            <p class="text-sm text-slate-700 mb-2"><b>השאלה:</b> האם קיימת חפיפה בין מחלקות הפתרון של בעיות NP-קשות (קירוב, FPT וכו')?</p>
+                            <p class="text-sm text-slate-700"><b>תשובה:</b> השיטות משיקות לעיתים אך אינן חופפות לחלוטין. בעיה כמו VC מתאימה גם ל-2-Apx וגם ל-FPT. לעומתה, "צביעת גרף" קשה מאוד לקירוב (ללא יחס פולינומי) ולא ידועה כ-FPT בפרמטר הסטנדרטי. כל בעיה דורשת בדיקה נפרדת.</p>
+                        </div>
                     </div>
                 </div>
+                </section>
+                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                    <button
+                        class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
+                        onclick="showTab('module-7-4')">
+                        <svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd"
+                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                                fill-rule="evenodd"></path>
+                        </svg>
+                        <span>הקודם</span>
+                    </button>
+                </div>
             </div>
+        </div>
 
 
 
@@ -1372,6 +1626,121 @@
                         type: "deep_dive",
                         q: "שאלת העמקה: מה המשמעות של יחס השקילות הפולינומיאלית ($\\equiv_P$) עבור מחלקת השפות P? האם כל השפות ב-P שקולות זו לזו?",
                         exp: "כן, מדהים ככל שזה נשמע! יחס השקילות מחלק את NP למחלקות שקילות. אחת ממחלקות השקילות היא המחלקה P עצמה (למעט שתי השפות הטריוויאליות $\\emptyset$ ו-$\\Sigma^*$). הסיבה: כדי להראות רדוקציה $A \\leq_P B$ בין שתי שפות ב-P, כל מה שהרדוקציה צריכה לעשות זה לקחת קלט $x$, להשתמש במכריע הפולינומיאלי של $A$ כדי לבדוק האם $x \\in A$, ואז פשוט להוציא קלט קבוע $y \\in B$ (אם $x \\in A$) או קלט קבוע $\\overline{y} \\notin B$ (אם $x \\notin A$). מכיוון ש-A ב-P, כל התהליך ייקח זמן פולינומיאלי. לכן כל הבעיות הקלות (ב-P) ניתנות לרדוקציה פולינומיאלית זו לזו."
+                    }
+                ]
+            },
+            "7_5": {
+                title: "התמודדות עם NP-קשות", subtitle: "פרק 7.5",
+                questions: [
+                    {
+                        id: "7_5_1", q: "כיצד פותרים את בעיית כיסוי הקודקודים (Vertex Cover) בגרף דו-צדדי (Bipartite)?",
+                        opts: [
+                            "באמצעות אלגוריתם קירוב של יחס 2 (2-approximation).",
+                            "לא ניתן לפתור אותה ביעילות כי היא עדיין NP-שלמה אפילו בגרף דו-צדדי.",
+                            "על ידי מציאת זיווג מקסימלי (לפי משפט קניג), דבר שניתן לעשות בזמן פולינומיאלי.",
+                            "באמצעות גרעון (Kernelization) שמקטין את הגרף לגרף מלא."
+                        ],
+                        ans: 2,
+                        exps: [
+                            "שגוי. זהו אלגוריתם כללי ל-VC, אבל בגרף דו צדדי אפשר לפתור במדויק.",
+                            "שגוי. הבעיה הופכת קלה בגרף דו צדדי.",
+                            "נכון! למרות ש-VC היא בעיה NP-קשה בגרף כללי, כאשר הקלט מוגבל לגרף דו-צדדי הבעיה הופכת לקלה (שייכת ל-P) וניתנת לפתרון מדויק באמצעות משפט קניג ומציאת זיווג מקסימלי.",
+                            "שגוי."
+                        ]
+                    },
+                    {
+                        id: "7_5_2", q: "מה מבטיח לנו אלגוריתם הקירוב (Approximation) לבעיית Vertex Cover שמבוסס על בחירת צלעות שרירותיות?",
+                        opts: [
+                            "שהוא ימצא את כיסוי הקודקודים המינימלי האופטימלי, אבל יקח לו זמן מעריכי.",
+                            "שהגודל של כיסוי הקודקודים שימצא לא יעלה על פי 2 מגודל הכיסוי המינימלי האופטימלי.",
+                            "שהוא תמיד יבחר קודקודים בעלי דרגה מקסימלית בגרף.",
+                            "שהוא יעבוד נכון בהסתברות גדולה מ-2/3."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי. האלגוריתם רץ בזמן פולינומיאלי מהיר.",
+                            "נכון! זהו אלגוריתם קירוב עם יחס 2. האלגוריתם לוקח קשת ובוחר את שני הקודקודים שלה (בעוד שפתרון אופטימלי היה חייב לבחור לפחות אחד מהם, ולכן בחרנו לכל היותר פי 2 ממה שחייבים באותה קשת בלתי תלויה).",
+                            "שגוי. אלגוריתם חמדן שבוחר קודקוד בעל דרגה מקסימלית יכול לתת יחס קירוב גרוע מאוד (עד לוג ריתמי במספר הקודקודים), בעוד בחירה שרירותית של שני קצוות הקשת מבטיחה יחס של 2.",
+                            "שגוי. האלגוריתם הוא דטרמיניסטי, הוא לא משתמש באקראיות."
+                        ]
+                    },
+                    {
+                        id: "7_5_3", q: "מהו אלגוריתם FPT (Fixed-Parameter Tractable)?",
+                        opts: [
+                            "אלגוריתם שבו זמן הריצה הוא תמיד $O(1)$ ללא תלות בקלט.",
+                            "אלגוריתם שפותר בעיה NP-קשה בזמן פולינומיאלי לכל קלט.",
+                            "אלגוריתם אקראי שלעולם אינו טועה (אפס הסתברות לשגיאה).",
+                            "אלגוריתם שזמן הריצה שלו פולינומיאלי בגודל הקלט $n$, כאשר החלק המעריכי תלוי אך ורק בפרמטר $k$ מסוים ($O(f(k) \\cdot poly(n))$)."
+                        ],
+                        ans: 3,
+                        exps: [
+                            "שגוי.",
+                            "שגוי. אם היה כזה, אז $P=NP$.",
+                            "שגוי. זו מחלקת ZPP.",
+                            "נכון מאוד! באלגוריתמי FPT מבודדים את ה\"קושי\" של הבעיה לתוך פרמטר $k$ (למשל, גודל הכיסוי המבוקש). ככל ש-$k$ קטן, הבעיה תרוץ מהר, למרות שגודל הגרף הכולל $n$ עשוי להיות עצום."
+                        ]
+                    },
+                    {
+                        id: "7_5_4", q: "כיצד עובדת שיטת הגרעון (Kernelization) עבור בעיית Vertex Cover?",
+                        opts: [
+                            "היא מחפשת קליקה מקסימלית בגרף ומוחקת אותה.",
+                            "היא מזהה חלקים בגרף שבוודאות שייכים לפתרון או בוודאות אינם שייכים, ומצמצמת את הקלט סביבם כך שגודל הגרף הנותר תלוי רק ב-$k$.",
+                            "היא מגרילה צבעים על הקודקודים ובוחרת את הצבע המנצח.",
+                            "היא מריצה משוואות לינאריות עד למציאת הפתרון."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי.",
+                            "נכון! ב-VC, קודקוד מדרגה הגדולה מ-$k$ חייב להיות בכיסוי (אחרת נצטרך יותר מ-$k$ קודקודים רק כדי לכסות את השכנים שלו). זיהוי חוקים כאלו מאפשר להקטין את הקלט (הגרעין) למופע שגודלו חסום בפונקציה של $k$ בלבד, ללא תלות ב-$n$.",
+                            "שגוי.",
+                            "שגוי."
+                        ]
+                    },
+                    {
+                        id: "7_5_5", q: "מה ידוע לנו היום לגבי בעיית הראשוניות (PRIMES) - קביעה האם מספר הוא ראשוני?",
+                        opts: [
+                            "היא בעיה NP-Complete ולכן אין לה אלגוריתם יעיל.",
+                            "היא נמצאת ב-BPP (בעזרת מילר-רבין) ולאחרונה הוכחה כנמצאת ב-P (בעזרת AKS).",
+                            "היא בעיה שניתן לפתור רק בעזרת אלגוריתמי קירוב.",
+                            "היא בעיה לא כריעה (Uncomputable)."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי.",
+                            "נכון מאוד! PRIMES הוכחה כנמצאת במחלקה P בשנת 2002 (אלגוריתם AKS). לפני כן ידעו שהיא ב-BPP בעזרת אלגוריתמים הסתברותיים כמו מילר-רבין (שעדיין פופולריים מאוד בתעשייה בזכות המהירות המעשית שלהם).",
+                            "שגוי. זו בעיית החלטה, אין כאן עניין של אלגוריתם קירוב.",
+                            "שגוי."
+                        ]
+                    },
+                    {
+                        id: "7_5_dd_1",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: ראינו שהאלגוריתם של בחירת קצוות עבור קשת שרירותית מספק יחס קירוב של 2 לבעיית Vertex Cover. למה אי אפשר לשפר את זה ולהציע אלגוריתם שבוחר את הקודקוד בעל הדרגה *המקסימלית* בכל פעם, כדי לכסות כמה שיותר צלעות? הרי זה נשמע הגיוני וחמדני יותר!",
+                        exp: "אינטואיטיבית זה נשמע נכון, אבל אלגוריתם חמדן של בחירת הקודקוד בדרגה מקסימלית (Max Degree) לא מספק יחס קירוב קבוע! ניתן לבנות \"גרפים זדוניים\" שבהם האלגוריתם החמדן יתפתה לבחור אוסף קודקודים בגודל $O(\\log n)$ כפול מהפתרון האופטימלי (דמיינו כוכב שמחובר למספר כוכבים קטנים ממנו בצורה עורמתית). הגדולה של אלגוריתם 2-הקירוב (בחירת 2 הקצוות וזריקתן) היא שהוא דוגם סט של צלעות שאינן חולקות קודקודים (Matching). מכיוון שכל כיסוי חייב לכלול לפחות קודקוד אחד מכל צלע כזו, הרי שהפתרון האופטימלי גדול או שווה למספר הצלעות בדגימה. מכיוון שאנו לקחנו בדיוק 2 קודקודים לכל צלע, אנו חסומים ביחס 2. פשוט, גאוני, ואלגנטי."
+                    },
+                    {
+                        id: "7_5_dd_2",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: בשיטת ה-Bounded Search Tree עבור Vertex Cover, טענו שעץ החיפוש שלנו חסום לעומק של לכל היותר $k$. מדוע זה נכון ואיך זה עוזר לנו לקבל אלגוריתם מהיר (FPT)?",
+                        exp: "השאלה היא: \"האם קיים לגרף כיסוי קודקודים בגודל $k$?\" בשיטת עץ החיפוש, ניקח צלע אקראית $(u,v)$. אנו יודעים שבוודאות $u$ או $v$ (או שניהם) חייבים להיות בכיסוי. לכן, האלגוריתם פותח 2 ענפי חיפוש: באחד הוא מוסיף את $u$ לכיסוי ומוחק אותו מהגרף, ובשני הוא מוסיף את $v$ ומוחק אותו. בכל צעד, הגדלנו את הכיסוי ב-1, כלומר מותר לנו לעשות זאת רק $k$ פעמים עד שננצל את כל התקציב שלנו! לכן עץ החיפוש הוא עץ בינארי בעומק $k$, ויש בו לכל היותר $2^k$ עלים (או צמתים באופן כללי). עבור כל צומת אנו עושים פעולה פולינומית פשוטה של מחיקת הצלע. סך הכל, זמן הריצה הוא $O(2^k \\cdot poly(n))$. זהו שיפור עצום מעץ חיפוש רגיל בגודל $O(2^n)$! הראנו שהזמן המעריכי תלוי אך ורק בפרמטר $k$."
+                    },
+                    {
+                        id: "7_5_dd_3",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: המחלקה BPP מוגדרת כמחלקה של בעיות שיש עבורן אלגוריתם אקראי פולינומי שיכול לטעות בהסתברות קטנה מ-1/3. מדוע 1/3? למה לא דרשנו אלגוריתם שטועה בהסתברות קטנה מ-0.0001?",
+                        exp: "הבחירה ב-1/3 היא שרירותית לחלוטין - כל קבוע שקטן חזק מ-1/2 (נניח $1/2 - \\epsilon$) היה עובד באותה מידה! הסיבה לכך היא רעיון הגברת הביטחון (Amplification). אם יש לנו אלגוריתם שטועה בהסתברות של $1/3$, ואנחנו רוצים להקטין את ההסתברות לשגיאה ל-0.0001, כל מה שעלינו לעשות הוא להריץ את האלגוריתם מספר פעמים קבוע (נניח 100 פעמים) ולקבל החלטה לפי **הרוב**. מכיוון שהגרלות בלתי תלויות, ההסתברות שהרוב יהיה טעות דועכת בצורה מעריכית (לפי חסם צ'רנוף/משפט הגבול המרכזי). כלומר, ההגדרה התיאורטית של BPP מתארת אלגוריתם יעיל מעשית כי אפשר להקטין את השגיאה כרצוננו על ידי מספר חזרות פולינומי סביר, וזה בכלל לא משנה מאיזה שבר קבוע קטן מ-1/2 התחלנו."
+                    },
+                    {
+                        id: "7_5_dd_4",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: אלגוריתם Kernelization (גרעון) ב-Vertex Cover מסנן את הקודקודים עם דרגה גדולה מ-$k$ (כי חייבים לבחור אותם). נניח שסיימנו לסנן את כל אלה, וכעת אין בגרף אף קודקוד שדרגתו גדולה מ-$k$. מדוע זה מבטיח שאם יש כיסוי חוקי בגודל קטן או שווה ל-$k$, אז מספר הצלעות בגרף שנותר (הגרעין) חסום על ידי פונקציה של $k$ בלבד?",
+                        exp: "בואו נניח שאכן יש כיסוי חוקי בגרף הנותר בעזרת לכל היותר $k$ קודקודים. כל קודקוד בכיסוי הזה יכול לכסות (לגעת ב) מקסימום $k$ צלעות, משום שכבר וידאנו מראש שאין אף קודקוד שהדרגה שלו גדולה מ-$k$. לכן, כל $k$ הקודקודים שבכיסוי יחדיו יכולים לכסות בסך הכל למקסימום $k \\times k = k^2$ צלעות. מכיוון שזה כיסוי מלא של הגרף, זה אומר שבכל הגרף כולו לא יכולות להיות יותר מ-$k^2$ צלעות! אם האלגוריתם המצמצם שלנו מגלה שאחרי הסינון נותרו יותר מ-$k^2$ צלעות, הוא יכול להכריע מיידית (ללא חישוב נוסף) שאין פתרון. אחרת, הוא עובד על גרף שגודלו חסום ב-$k^2$ - גודל אידיאלי להרצת בדיקת כוח-גס מהירה (זה בדיוק ההגדרה של FPT)."
+                    },
+                    {
+                        id: "7_5_dd_5",
+                        type: "deep_dive",
+                        q: "שאלת העמקה: ראינו 3 דרכים שונות להתמודד עם בעיות NP-קשות (קירוב, אלגוריתמים פרמטריים, והסתברויות). האם קיימת חפיפה ביניהם? האם כל בעיית NP-קשה שניתנת לקירוב טוב ניתנת גם לפתרון בשיטת FPT?",
+                        exp: "לא בהכרח, ואלו עולמות מחקר נפרדים שלעיתים משיקים. בעיות מסוימות מגיבות היטב לגישה אחת ומסרבות לאחרת. לדוגמה, לבעיית Vertex Cover יש 2-קירוב מעולה והיא FPT לגמרי. מנגד, בעיית צביעת גרף (Graph Coloring) קשה גם בקירוב (לא ניתן אפילו לקרב אותה בתוך גבולות פולינומיים) וגם לא ידועה כ-FPT בפרמטרים הבסיסיים שלה. יש גם בעיות שהן FPT אך קשה מאד למצוא להן קירוב טוב עם יחס קבוע. לכן, כאשר מהנדס אלגוריתמים מתמודד עם בעיית NPC, הוא חייב להכיר את כל ארגז הכלים (כמו אלו שהוצגו בפרק 7.5), ולנסות לבחון איזו שיטה מתאימה למאפייני הבעיה הייחודיים שיש לו בתעשייה."
                     }
                 ]
             }
@@ -1613,7 +1982,8 @@
                         <ul class="list-disc list-inside text-sm text-indigo-800 space-y-1">
                             <li><strong class="text-indigo-900">הטעות עם מספרים:</strong> "כדי לבדוק אם מספר $x$ ראשוני,
                                 אעבור על כל המספרים מ-2 ועד $\sqrt{x}$. זה לוקח זמן $O(\sqrt{x})$ ולכן זה פולינומי!".
-                                <b>זו טעות חמורה!</b></li>
+                                <b>זו טעות חמורה!</b>
+                            </li>
                             <li><strong class="text-indigo-900">למה זה מעריכי:</strong> אורך הקלט ביצוג בינארי הוא $n =
                                 \log_2(x)$ ביטים. לכן, לרוץ $\sqrt{x}$ פעמים שקול ללרוץ $\sqrt{2^n} = 2^{n/2}$ פעמים.
                                 זהו זמן <b>מעריכי באורך הקלט $n$</b>.</li>
@@ -1679,7 +2049,8 @@
                             <li><strong class="text-indigo-900">למה זה עובד?</strong> התוספת $(y \lor \neg y)$ תמיד
                                 מסתפקת ואינה משפיעה על ספיקות $\phi$. אולם, עבור כל השמה המספקת את $\phi$, יש כעת בדיוק
                                 <b>שתי</b> השמות המספקות את $\phi'$: אחת שבה $y=0$ ואחת שבה $y=1$. לכן, אם יש פתרון אחד
-                                ל-$\phi$, יהיו בדיוק שני פתרונות ל-$\phi'$. הוכחנו שהבעיה שקולה!</li>
+                                ל-$\phi$, יהיו בדיוק שני פתרונות ל-$\phi'$. הוכחנו שהבעיה שקולה!
+                            </li>
                             <li><strong class="text-indigo-900">טיפ:</strong> כשמבקשים לשכפל פתרונות, להוסיף מגבלות
                                 מיותרות או "לנפח" את הנוסחה, חפשו תוספות טריוויאליות (טאוטולוגיות כמו $(y \lor \neg y)$
                                 או משתני דמי) שמאפשרות גמישות מבלי לפגוע בגרעין הבעיה.</li>
@@ -1744,6 +2115,7 @@
                 modal.classList.remove('opacity-0');
                 container.classList.remove('scale-95');
                 container.classList.add('scale-100');
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([contentArea]).catch(e => console.log(e)); }
             }
 
             function closeToolboxModal() {
@@ -1887,7 +2259,7 @@
 
                 const wrapper = document.getElementById(wrapperId);
                 if (!wrapper) return;
-                
+
                 // Ensure modal is at body level so it's not trapped in hidden containers
                 if (modal && modal.parentNode !== document.body) {
                     document.body.appendChild(modal);
@@ -1923,6 +2295,7 @@
 
                 setTimeout(() => {
                     modal.classList.remove('opacity-0');
+                    if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([wrapper]).catch(e => console.log(e)); }
                 }, 10);
 
                 const triggerResize = () => {
@@ -2000,15 +2373,9 @@
         <script src="simulations/sim7_8_3color_gadget.js?v=5"></script>
         <script src="simulations/sim7_9_bounded_ntm.js?v=5"></script>
         <script src="simulations/sim7_10_tqbf_gladiators.js?v=5"></script>
+        <script src="simulations/sim7_clique_vc.js"></script>
+        <script src="simulations/sim7_3sat_subset_sum.js"></script>
+        <script src="simulations/sim7_vc_hampath.js"></script>
+        <script src="simulations/sim7_vc_2apx.js"></script>
 </body>
-
-</html>
-<!-- Advanced Simulations Scripts -->
-<script src="simulations/sim7_6_dynamic_programming.js"></script>
-<script src="simulations/sim7_7_conp_witness.js"></script>
-<script src="simulations/sim7_8_3color_gadget.js"></script>
-<script src="simulations/sim7_9_bounded_ntm.js"></script>
-<script src="simulations/sim7_10_tqbf_gladiators.js"></script>
-</body>
-
 </html>

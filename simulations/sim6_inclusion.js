@@ -1,83 +1,11 @@
 class SimInclusion {
     constructor() {
-        this.pipeAtoB = document.getElementById('sim6-pipe-ab');
-        this.pipeBtoA = document.getElementById('sim6-pipe-ba');
-        this.statusAtoB = document.getElementById('sim6-status-ab');
-        this.statusBtoA = document.getElementById('sim6-status-ba');
+        this.container1 = document.getElementById('sim6-proof-1-container');
+        this.container2 = document.getElementById('sim6-proof-2-container');
+        this.btn1 = document.getElementById('sim6-btn-1');
+        this.btn2 = document.getElementById('sim6-btn-2');
         this.finalStatus = document.getElementById('sim6-final-status');
         
-        this.btnAtoB = document.getElementById('sim6-btn-ab');
-        this.btnBtoA = document.getElementById('sim6-btn-ba');
-        
-        this.isAtoBDone = false;
-        this.isBtoADone = false;
-        this.isAnimating = false;
-    }
-
-    async runAtoB() {
-        if (this.isAnimating || this.isAtoBDone) return;
-        this.isAnimating = true;
-        this.btnAtoB.disabled = true;
-        this.btnAtoB.classList.add('opacity-50', 'cursor-not-allowed');
-        
-        this.statusAtoB.innerHTML = '<span class="animate-pulse text-indigo-500">מוכיח...</span>';
-        await this.animateWords(this.pipeAtoB, 'left');
-        
-        this.statusAtoB.innerHTML = 'הוכח ✓';
-        this.statusAtoB.classList.add('text-emerald-500');
-        this.isAtoBDone = true;
-        
-        this.checkFinal();
-        this.isAnimating = false;
-    }
-
-    async runBtoA() {
-        if (this.isAnimating || this.isBtoADone) return;
-        this.isAnimating = true;
-        this.btnBtoA.disabled = true;
-        this.btnBtoA.classList.add('opacity-50', 'cursor-not-allowed');
-        
-        this.statusBtoA.innerHTML = '<span class="animate-pulse text-rose-500">מוכיח...</span>';
-        await this.animateWords(this.pipeBtoA, 'right');
-        
-        this.statusBtoA.innerHTML = 'הוכח ✓';
-        this.statusBtoA.classList.add('text-emerald-500');
-        this.isBtoADone = true;
-        
-        this.checkFinal();
-        this.isAnimating = false;
-    }
-
-    async animateWords(container, direction) {
-        const words = ['w_1', 'w_2', 'w_3'];
-        
-        for(let i=0; i<words.length; i++) {
-            const wordObj = document.createElement('div');
-            const colorClass = direction === 'left' ? 'bg-indigo-600' : 'bg-rose-600';
-            wordObj.className = `absolute top-1/2 transform -translate-y-1/2 ${colorClass} text-white font-mono font-bold px-3 py-1.5 rounded-lg text-sm shadow-md`;
-            wordObj.innerHTML = `$${words[i]}$`;
-            
-            if (direction === 'left') {
-                wordObj.style.right = '0%';
-            } else {
-                wordObj.style.left = '0%';
-            }
-            
-            container.appendChild(wordObj);
-            if (window.MathJax) MathJax.typesetPromise([wordObj]);
-            
-            await this.sleep(100);
-            
-            wordObj.style.transition = 'all 1s ease-in-out';
-            
-            void wordObj.offsetWidth; // Force reflow
-            
-            if (direction === 'left') {
-                wordObj.style.right = 'calc(100% - 40px)';
-            } else {
-                wordObj.style.left = 'calc(100% - 40px)';
-            }
-            
         this.step1Count = 0;
         this.step2Count = 0;
         
@@ -104,7 +32,7 @@ class SimInclusion {
         if (this.step1Count >= this.proof1Steps.length) return;
         
         const step = this.proof1Steps[this.step1Count];
-        await this.addProofStep(this.container1, step, this.step1Count);
+        await this.addProofStep(this.container1, step, this.step1Count, 1);
         
         this.step1Count++;
         
@@ -112,7 +40,7 @@ class SimInclusion {
             this.btn1.innerText = 'הוכחה הושלמה';
             this.btn1.disabled = true;
             this.btn1.classList.add('opacity-50', 'cursor-not-allowed');
-            this.btn1.classList.remove('hover:bg-indigo-200');
+            this.btn1.classList.remove('hover:bg-blue-200');
             this.checkCompletion();
         }
     }
@@ -121,7 +49,7 @@ class SimInclusion {
         if (this.step2Count >= this.proof2Steps.length) return;
         
         const step = this.proof2Steps[this.step2Count];
-        await this.addProofStep(this.container2, step, this.step2Count);
+        await this.addProofStep(this.container2, step, this.step2Count, 2);
         
         this.step2Count++;
         
@@ -134,11 +62,11 @@ class SimInclusion {
         }
     }
 
-    async addProofStep(container, stepData, index) {
+    async addProofStep(container, stepData, index, type) {
         const block = document.createElement('div');
         block.className = 'bg-slate-50 border border-slate-200 p-3 rounded-lg shadow-sm opacity-0 transform translate-x-4 transition-all duration-500 relative group cursor-pointer hover:border-slate-400';
         
-        const isFinal = index === this.proof1Steps.length - 1;
+        const isFinal = (type === 1 && index === this.proof1Steps.length - 1) || (type === 2 && index === this.proof2Steps.length - 1);
         if (isFinal) {
             block.classList.add('bg-emerald-50', 'border-emerald-200', 'border-2');
         }
@@ -153,7 +81,7 @@ class SimInclusion {
         `;
         
         container.appendChild(block);
-        if (window.MathJax) MathJax.typesetPromise([block]);
+        if (window.MathJax) MathJax.typesetPromise([block]).catch(() => {});
         
         await this.sleep(50);
         block.classList.remove('opacity-0', 'translate-x-4');
@@ -171,7 +99,7 @@ class SimInclusion {
                 </div>
             `;
             this.finalStatus.classList.remove('opacity-0', 'scale-90');
-            if (window.MathJax) MathJax.typesetPromise([this.finalStatus]);
+            if (window.MathJax) MathJax.typesetPromise([this.finalStatus]).catch(() => {});
         }
     }
 
@@ -184,7 +112,7 @@ class SimInclusion {
         this.btn1.innerText = 'הצג צעד הבא';
         this.btn1.disabled = false;
         this.btn1.classList.remove('opacity-50', 'cursor-not-allowed');
-        this.btn1.classList.add('hover:bg-indigo-200');
+        this.btn1.classList.add('hover:bg-blue-200');
         
         this.btn2.innerText = 'הצג צעד הבא';
         this.btn2.disabled = false;

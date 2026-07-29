@@ -737,6 +737,104 @@
                             <br><br>
                             האוטומט קורא את האותיות של המילה משמאל לימין, אות-אות. עם כל אות שהוא קורא, הוא מעדכן את המצב שלו. בסוף המילה, אם הוא נמצא במצב "מקבל" (נורית ירוקה), הוא אומר שהמילה שייכת לשפה. אם הוא במצב "דוחה" (נורית אדומה), הוא דוחה את המילה.
                         </p>
+
+                        <!-- Simple Automaton Diagram -->
+                        <div class="mt-8 bg-white/80 p-6 rounded-2xl border border-indigo-100 shadow-[0_4px_20px_rgba(79,70,229,0.08)] backdrop-blur-sm">
+                            <h4 class="text-xl font-bold text-indigo-900 mb-6 text-center">מבנה בסיסי של אוטומט (תרשים הסבר)</h4>
+                            <div class="flex flex-col md:flex-row items-center justify-center gap-10">
+                                <!-- SVG Diagram -->
+                                <div class="relative w-full max-w-sm">
+                                    <svg viewBox="0 0 400 160" class="w-full h-auto drop-shadow-md overflow-visible">
+                                        <!-- Definitions for arrows -->
+                                        <defs>
+                                            <marker id="arrowhead-main" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+                                                <polygon points="0 0, 9 3, 0 6" fill="#6366f1" />
+                                            </marker>
+                                        </defs>
+
+                                        <!-- Initial arrow -->
+                                        <path d="M 30 100 L 70 100" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrowhead-main)" />
+                                        <text x="50" y="88" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4f46e5" text-anchor="middle">התחלה</text>
+
+                                        <!-- State q0 -->
+                                        <circle cx="100" cy="100" r="26" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5" />
+                                        <text x="100" y="106" font-family="sans-serif" font-size="18" font-weight="bold" fill="#312e81" text-anchor="middle">q₀</text>
+
+                                        <!-- Transition q0 -> q1 -->
+                                        <path d="M 126 90 Q 185 60 244 90" fill="transparent" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrowhead-main)" />
+                                        <text x="185" y="70" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ea580c" text-anchor="middle">0</text>
+
+                                        <!-- Self loop on q0 -->
+                                        <path d="M 90 76 C 65 30, 135 30, 110 76" fill="transparent" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrowhead-main)" />
+                                        <text x="100" y="35" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ea580c" text-anchor="middle">1</text>
+
+                                        <!-- State q1 (Accepting) -->
+                                        <circle cx="270" cy="100" r="26" fill="#d1fae5" stroke="#10b981" stroke-width="2.5" />
+                                        <circle cx="270" cy="100" r="20" fill="transparent" stroke="#10b981" stroke-width="2" />
+                                        <text x="270" y="106" font-family="sans-serif" font-size="18" font-weight="bold" fill="#065f46" text-anchor="middle">q₁</text>
+
+                                        <!-- Transition q1 -> q1 (self loop) -->
+                                        <path d="M 280 76 C 305 30, 235 30, 260 76" fill="transparent" stroke="#6366f1" stroke-width="2.5" marker-end="url(#arrowhead-main)" />
+                                        <text x="270" y="35" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ea580c" text-anchor="middle">0, 1</text>
+                                    </svg>
+                                </div>
+                                
+                                <!-- Explanations -->
+                                <div class="w-full max-w-sm space-y-5">
+                                    <!-- State -->
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 rounded-full bg-indigo-50 flex items-center justify-center shrink-0 border-[2.5px] border-indigo-600 font-bold text-lg text-indigo-800 shadow-sm">q₀</div>
+                                        <div>
+                                            <strong class="text-indigo-900 text-lg block mb-1">מצב (State)</strong>
+                                            <p class="text-sm text-slate-600 leading-snug">מייצג שלב בזיכרון של האוטומט. מצויר כעיגול שבתוכו שם המצב (למשל, q₀).</p>
+                                        </div>
+                                    </div>
+                                    <!-- Start state -->
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 shrink-0 flex items-center justify-center">
+                                            <svg viewBox="0 0 40 40" class="w-full h-full overflow-visible">
+                                                <defs>
+                                                    <marker id="arrowhead-start" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                                        <polygon points="0 0, 7 2.5, 0 5" fill="#4f46e5" />
+                                                    </marker>
+                                                </defs>
+                                                <path d="M 5 20 L 30 20" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowhead-start)" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <strong class="text-indigo-900 text-lg block mb-1">מצב התחלתי (Start)</strong>
+                                            <p class="text-sm text-slate-600 leading-snug">הנקודה שממנה האוטומט מתחיל לקרוא. מסומן על ידי חץ "נכנס" משום מקום.</p>
+                                        </div>
+                                    </div>
+                                    <!-- Accept state -->
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 border-[4px] border-double border-emerald-500 font-bold text-lg text-emerald-800 shadow-sm relative">q₁</div>
+                                        <div>
+                                            <strong class="text-emerald-900 text-lg block mb-1">מצב מקבל (Accept)</strong>
+                                            <p class="text-sm text-slate-600 leading-snug">אם המילה מסתיימת כאן, היא מתקבלת! מסומן על ידי <b>עיגול כפול</b>.</p>
+                                        </div>
+                                    </div>
+                                    <!-- Transition -->
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 shrink-0 flex flex-col items-center justify-center relative">
+                                            <span class="text-orange-600 font-bold text-sm absolute top-0">0</span>
+                                            <svg viewBox="0 0 40 40" class="w-full h-full overflow-visible">
+                                                <defs>
+                                                    <marker id="arrowhead-trans" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                                        <polygon points="0 0, 7 2.5, 0 5" fill="#4f46e5" />
+                                                    </marker>
+                                                </defs>
+                                                <path d="M 5 22 Q 20 15 32 22" fill="transparent" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowhead-trans)" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <strong class="text-indigo-900 text-lg block mb-1">מעבר (Transition)</strong>
+                                            <p class="text-sm text-slate-600 leading-snug">חץ מלווה באותיות. מתאר לאן האוטומט עובר כאשר הוא קורא את האות הרשומה עליו.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1571,7 +1669,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
+                <div class="mt-16 flex justify-start items-center pt-8 border-t border-slate-200">
                     <button
                         class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2"
                         onclick="showTab('module-2-3')"><svg class="h-5 w-5 rotate-180" fill="currentColor"
@@ -1580,14 +1678,6 @@
                                 d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
                                 fill-rule="evenodd"></path>
                         </svg><span>הקודם</span></button>
-                    <button
-                        class="px-6 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm flex items-center gap-2"
-                        onclick="showTab('module-2-5')"><span>הבא</span><svg class="h-5 w-5" fill="currentColor"
-                            viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                            <path clip-rule="evenodd"
-                                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                                fill-rule="evenodd"></path>
-                        </svg></button>
                 </div>
             </div>
         </div>
@@ -1883,7 +1973,7 @@
                     {
                         id: "2_1_dd_2",
                         type: "deep_dive",
-                        q: "שאלת העמקה: האם קיים אוטומט בעל שלושה מצבים המזהה מחרוזות מעל האלפבית $\\{<RESET>, 0, 1, 2, \\dots, 1000000\\}$ שבהן סכום המספרים אחרי התו $<RESET>$ האחרון מתחלק ב-3?",
+                        q: "שאלת העמקה: האם קיים אוטומט בעל שלושה מצבים המזהה מחרוזות מעל האלפבית $\\{&lt;RESET&gt;, 0, 1, 2, \\dots, 1000000\\}$ שבהן סכום המספרים אחרי התו $&lt;RESET&gt;$ האחרון מתחלק ב-3?",
                         exp: "כן. אוטומט כזה ייראה בדיוק כמו האוטומט המחשב סכום מודולו 3, כאשר הפעם המספרים מעל חיצי המעברים יהיו במובן של מודולו 3. <br><br>למשל, אם האוטומט במצב $q_1$ ויתקבל תו הקלט $7826$, אז מכיוון ש-$7826$ שווה ל-$2$ מודולו $3$, האוטומט יעבור למצב $q_0$ (כי $1+2=3 \\equiv 0 \\pmod 3$)."
                     },
                     {
@@ -2014,7 +2104,7 @@
             document.getElementById('q-content').innerHTML = html;
 
             if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
-                MathJax.typesetPromise().catch(e => console.log(e));
+                MathJax.typesetPromise([document.getElementById('q-content')]).catch(e => console.log(e));
             }
 
             const btnPrev = document.getElementById('btn-modal-prev');
@@ -2293,6 +2383,7 @@
             modal.classList.remove('opacity-0');
             container.classList.remove('scale-95');
             container.classList.add('scale-100');
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([contentArea]).catch(e => console.log(e)); }
         }
 
         function closeToolboxModal() {
@@ -2387,6 +2478,7 @@
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 container.classList.remove('scale-95');
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([wrapper]).catch(e => console.log(e)); }
 
                 // Find cy instances inside this wrapper and resize them
                 const cyContainers = wrapper.querySelectorAll('div');

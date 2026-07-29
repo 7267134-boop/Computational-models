@@ -80,6 +80,7 @@ for i in range(1, 9):
                             modal.classList.remove('opacity-0');
                             container.classList.remove('scale-95');
                             container.classList.add('scale-100');
+                            if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([contentArea]).catch(e => console.log(e)); }
                         }
 
                         function closeToolboxModal() {

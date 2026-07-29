@@ -71,6 +71,15 @@ function sim4_1_config_decode() {
 
         tapeContainer.appendChild(cell);
     });
+
+    // Add visual feedback to show responsiveness
+    tapeContainer.classList.remove('opacity-50', 'scale-95');
+    void tapeContainer.offsetWidth; // trigger reflow
+    tapeContainer.classList.add('transition-all', 'duration-300');
+    tapeContainer.classList.add('scale-105');
+    setTimeout(() => {
+        tapeContainer.classList.remove('scale-105');
+    }, 200);
 }
 
 // Global window assignment
