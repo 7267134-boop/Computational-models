@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="h-full overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מאגר מבחנים ופתרונות - מודלים חישוביים</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        calmBg: '#f4f7fb',
+                        cardBg: '#ffffff',
+                        textMain: '#334155',
+                        textMuted: '#64748b',
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'Assistant', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(135deg, #f8fafc 0%, #f0f9ff 50%, #e0f2fe 100%);
+            background-size: 32px 32px, cover;
+            background-attachment: fixed;
+            font-family: 'Heebo', 'Assistant', 'sans-serif';
+            zoom: 0.8;
+        }
+    </style>
+    <script src="theme-manager.js"></script>
+</head>
+<body class="text-textMain min-h-screen relative flex flex-col overflow-y-auto">
+    <header class="sticky top-0 bg-white/70 backdrop-blur-md border-b border-slate-200/50 z-50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-violet-500/20">
+                <i class="fa-solid fa-file-invoice text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-black text-slate-800 tracking-tight leading-none font-sans">מאגר מבחנים ופתרונות - מודלים חישוביים</h1>
+            </div>
+        </div>
+        <nav class="flex items-center gap-1 sm:gap-3">
+            <a href="module_8_epilogue.html" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-transparent hover:border-slate-200/50">
+                <i class="fa-solid fa-arrow-right ml-1.5"></i>חזרה להכנה למבחן
+            </a>
+            <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-transparent hover:border-slate-200/50">
+                <i class="fa-solid fa-house ml-1.5"></i>חזרה לתפריט הראשי
+            </a>
+        </nav>
+    </header>
+
+    <main class="flex-grow relative z-10 flex flex-col py-12 px-6">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="mb-10 text-center md:text-right">
+                <h2 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-800 to-fuchsia-600 tracking-tight mb-2 font-sans">
+                    מאגר מבחנים
+                </h2>
+                <p class="text-lg text-slate-600 font-medium">כל המבחנים מהשנים האחרונות מסודרים ובתוספת פתרונות ומחברות בחינה.
+                </p>
+            </div>
+
+            <!-- 2026 -->
+            <div class="mb-12 w-full">
+                <div class="flex items-center gap-4 mb-6">
+                    <h3 class="text-2xl font-black text-slate-700 bg-white/60 px-4 py-1.5 rounded-xl border border-slate-200/50 shadow-sm">2026</h3>
+                    <div class="h-px bg-slate-300/70 flex-grow"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026א מועד א1</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2026א/A/א1/20604_2026a_moedA1.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2026א/A/א1/2026א1 -ציון 92.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה (ציון 92)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2026א/A/א1/N102557494_S101075384 (1).pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026א מועד א2</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2026א/A/א2/check_dl_shelon (1).pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2026א/A/א2/N102577933_S101075634.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026א מועד ב</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2026א/A/ב/N102602429_S101075937.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026א שאלונים נוספים</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/26 - a - 88.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (מועד 88)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/26 a - mod 82-1.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (מועד 82)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/26 a - moed 96.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (מועד 96)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026ב מועד א1</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2026ב/א1/N102577933_S101075634.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2026ב מועד א2</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2026ב/א2/downloadScanned.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה (סרוק)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2025 -->
+            <div class="mb-12 w-full">
+                <div class="flex items-center gap-4 mb-6">
+                    <h3 class="text-2xl font-black text-slate-700 bg-white/60 px-4 py-1.5 rounded-xl border border-slate-200/50 shadow-sm">2025</h3>
+                    <div class="h-px bg-slate-300/70 flex-grow"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2025א מועד א1 (64/84)</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2025א/מועד א1/2025א מועד 64.84.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2025א/מועד א1/2025א מועד 64.84 - פתרון 1.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה 1</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2025א/מועד א1/2025א מועד 64.84 - פתרון 2.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה 2</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2025א מועד א2</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2025א/מועד א2/2025 מועד א2 - פתרון 1.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה 1</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2025א/מועד א2/2025א מועד א2 - פתרון 2.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה 2</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2025א מועד ב</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2025א/מועד ב/2025א מועד 95 - פתרון.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה (מועד 95)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2025ב</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2025ב/questionnaire (2) (1).pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה 1</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2025ב/questionnaire (2).pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה 2</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/2025ב/2025b-b-94-sol.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה (מועד 94)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 -->
+            <div class="mb-12 w-full">
+                <div class="flex items-center gap-4 mb-6">
+                    <h3 class="text-2xl font-black text-slate-700 bg-white/60 px-4 py-1.5 rounded-xl border border-slate-200/50 shadow-sm">2024</h3>
+                    <div class="h-px bg-slate-300/70 flex-grow"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2024ב מועד 65</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2024ב/2024ב מועד 65.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2024ב מועד 84</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2024ב/2024ב מועד 84 - פתרון.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">2024ב מועד 94</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/2024ב/2024ב מועד 94 - פתרון.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-rose-50/60 to-white/60 border border-rose-200/50 hover:from-rose-100/60 hover:to-white/80 hover:border-rose-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-rose-500/10 text-rose-700 border border-rose-500/25">
+                                        <i class="fa-solid fa-file-pen"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-rose-900">מחברת בחינה</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-rose-400/70 group-hover:text-rose-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- מבחנים לדוגמא ומסכמים -->
+            <div class="mb-12 w-full">
+                <div class="flex items-center gap-4 mb-6">
+                    <h3 class="text-2xl font-black text-slate-700 bg-white/60 px-4 py-1.5 rounded-xl border border-slate-200/50 shadow-sm">מבחנים לדוגמא ומסכמים</h3>
+                    <div class="h-px bg-slate-300/70 flex-grow"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">מבחנים לדוגמא - האו"פ</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/מבחנים_לדוגמא/EXAM_EXAMPLE_final.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (לדוגמא סופי)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/מבחנים_לדוגמא/openu_exam1_example1_modelim_v1.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (לדוגמא 1)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/מבחנים_לדוגמא/openu_exam1_example1_modelim_v1_and_sol.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-sky-50/60 to-white/60 border border-sky-200/50 hover:from-sky-100/60 hover:to-white/80 hover:border-sky-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-sky-500/10 text-sky-700 border border-sky-500/25">
+                                        <i class="fa-solid fa-file-code"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-sky-900">פתרון מבחן לדוגמא 1</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-sky-400/70 group-hover:text-sky-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/מבחנים_לדוגמא/openu_exam_example2.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה (לדוגמא 2)</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                            <a href="Exams/מבחנים_לדוגמא/openu_examsol2_helplesson_2024_bet.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-sky-50/60 to-white/60 border border-sky-200/50 hover:from-sky-100/60 hover:to-white/80 hover:border-sky-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-sky-500/10 text-sky-700 border border-sky-500/25">
+                                        <i class="fa-solid fa-file-code"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-sky-900">פתרון שיעור חזרה 2024ב</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-sky-400/70 group-hover:text-sky-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/40 backdrop-blur-md rounded-2xl border-2 border-slate-200/60 p-5 shadow-sm hover:shadow-md hover:bg-white/50 transition-all duration-300 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200/60">
+                            <h3 class="text-base font-black text-slate-800">מבחן מסכם</h3>
+                        </div>
+                        <div class="space-y-1.5 flex-grow">
+                            <a href="Exams/מבחן מסכם_ מודלים חישוביים, חישוביות וסיבוכיות.pdf" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-50/60 to-white/60 border border-emerald-200/50 hover:from-emerald-100/60 hover:to-white/80 hover:border-emerald-300/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer shadow-sm mt-1.5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg flex items-center justify-center font-black text-[10px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/25">
+                                        <i class="fa-solid fa-file-pdf"></i>
+                                    </span>
+                                    <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-900">שאלון בחינה מסכם</span>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-400/70 group-hover:text-emerald-600 transition-colors text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

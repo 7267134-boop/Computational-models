@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
         tailwind.config = {
             theme: {
@@ -181,71 +183,115 @@
 <script src="theme-manager.js"></script>
 </head>
 <body class="flex h-screen overflow-hidden text-slate-800">
-<button id="sidebar-toggle-btn" onclick="toggleSidebar()">
-<svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-</svg>
-</button>
-<aside class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
-<!-- Notebook Box -->
-<div class="p-4 bg-slate-100 border-b border-slate-300">
-<div class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
-<strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">חלק 8: אפילוג והעשרה</strong>
-<span class="text-[0.8rem] leading-tight block">סיכום המבט על תורת החישוב וסיבוכיות: מבט על נושאים מתקדמים, השערת P=NP וההשפעה של מודלים מורכבים יותר על מדעי המחשב.</span>
-</div>
-<!-- Back to Main Menu Strip -->
-<a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm" href="index.html">
-<svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>חזרה לתפריט ראשי</span>
-<div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
-<svg class="h-3.5 w-3.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" fill-rule="evenodd"></path>
-</svg>
-</div>
-</a>
-</div>
-<!-- Main Navigation Items -->
-<div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
-<div class="space-y-1">
-<div class="nav-group-title">חלק 8: הכנה למבחן</div>
-<div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-20 bg-white"><button class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4" id="btn-module-8-1" onclick="showTab('module-8-1')" style="border: 0 !important; border-radius: 0 !important;">
-<span>📝 8.1 חזרה למבחן מסכם</span>
-</button></div>
-</div>
-</div>
-<!-- Bottom Strips -->
-<div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
-<a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-rose-50/60 border border-rose-200 rounded-xl transition-all hover:bg-rose-100/50 hover:border-rose-300 text-slate-800 font-bold text-[11px] shadow-sm" href="module_7_complexity.html">
-<svg class="h-3.5 w-3.5 text-rose-500 group-hover:-translate-x-0.5 transition-transform" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>ליחידה הקודמת</span>
-</a>
-</div></aside>
+
 <main class="flex-1 overflow-y-auto relative">
 <div class="max-w-5xl mx-auto p-12 pb-32">
 <!-- ==============================
                  TAB 8.1: Exam Prep
                  ============================== -->
 <div class="tab-content active" id="module-8-1">
-<header class="mb-12 border-b pb-6">
+<header class="mb-8 border-b pb-6">
 <div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 8.1</div>
-<h2 class="text-5xl font-black text-slate-800 mb-4">הכנה למבחן (יבנה בהמשך)</h2>
+<h2 class="text-5xl font-black text-slate-800 mb-4">הכנה למבחן</h2>
+<p class="text-lg text-slate-600 mb-4">מרתון חזרות ומבחנים - כאן תמצאו מאגר מבחנים, שאלות בחלוקה לנושאים וטיפים לקראת הבחינה.</p>
 </header>
-<div class="concept-box">
-<h3 class="text-2xl font-bold text-slate-800 mb-4">מרתון חזרות ומבחנים</h3>
-<p class="mb-4">כאן יופיעו חומרי חזרה, פתרונות למבחנים משנים קודמות וטיפים לקראת הבחינה. פרק זה ייבנה בהמשך.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+    
+    <!-- מאגר מבחנים -->
+    <a href="module_8_exams_database.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-violet-100/50 to-violet-50/30 hover:from-violet-400/40 hover:to-fuchsia-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-violet-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-violet-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center text-violet-600 group-hover:bg-gradient-to-br group-hover:from-violet-400 group-hover:to-fuchsia-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-violet-200 shadow-inner">
+                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-violet-50 group-hover:text-violet-700 group-hover:border-violet-200 transition-colors">מאגר</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-violet-600 transition-colors relative z-10">מאגר מבחנים</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                מאגר כל שאלוני וטפסי הבחינות מהשנים האחרונות, כולל פתרונות מלאים.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-violet-600 transition-colors duration-300 relative z-10">
+                כניסה למאגר
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- קצת על המבחן -->
+    <a href="module_8_about_exam.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-sky-100/50 to-sky-50/30 hover:from-sky-400/40 hover:to-indigo-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-sky-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-sky-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49-.12-.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-600 group-hover:bg-gradient-to-br group-hover:from-sky-400 group-hover:to-indigo-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-sky-200 shadow-inner">
+                    <i class="fa-solid fa-gears text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-sky-50 group-hover:text-sky-700 group-hover:border-sky-200 transition-colors">מידע</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-sky-600 transition-colors relative z-10">קצת על המבחן</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                איך בנוי המבחן? מהן דרכי הפעולה המומלצות, ואיך כדאי להתכונן?
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-sky-600 transition-colors duration-300 relative z-10">
+                קרא עוד
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- מבחנים באוטומטים -->
+    <a href="module_8_exams_automata.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-rose-100/50 to-rose-50/30 hover:from-rose-400/40 hover:to-pink-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-rose-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-rose-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 group-hover:bg-gradient-to-br group-hover:from-rose-400 group-hover:to-pink-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-rose-200 shadow-inner">
+                    <i class="fa-solid fa-robot text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-rose-50 group-hover:text-rose-700 group-hover:border-rose-200 transition-colors">אוטומטים</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-rose-600 transition-colors relative z-10">מבחנים באוטומטים</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                שאלות ופתרונות בנושאי אוטומטים סופיים, מחסנית, ושפות רגולריות וחסרות הקשר.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-rose-600 transition-colors duration-300 relative z-10">
+                לשאלות
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- מבחנים בחישוביות וסיבוכיות -->
+    <a href="module_8_exams_complexity.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-orange-100/50 to-orange-50/30 hover:from-orange-400/40 hover:to-amber-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-orange-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-orange-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h2v5zm4 4H8v-2h8v2z"/>
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 group-hover:bg-gradient-to-br group-hover:from-orange-400 group-hover:to-amber-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-orange-200 shadow-inner">
+                    <i class="fa-solid fa-network-wired text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-orange-50 group-hover:text-orange-700 group-hover:border-orange-200 transition-colors">חישוביות</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-orange-600 transition-colors relative z-10">חישוביות וסיבוכיות</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                שאלות העוסקות במכונות טיורינג, כריעות, רדוקציות ומחלקות הסיבוכיות P ו-NP.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-orange-600 transition-colors duration-300 relative z-10">
+                לשאלות
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
 </div>
-<div class="mt-16 flex justify-between items-center pt-8 border-t border-slate-200">
-<button class="px-6 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold hover:bg-slate-300 transition-colors shadow-sm flex items-center gap-2" onclick="window.location.href='module_7_complexity.html'">
-<svg class="h-5 w-5 rotate-180" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-<path clip-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" fill-rule="evenodd"></path>
-</svg>
-<span>הקודם</span>
-</button>
-</div>
+
 </div>
 </div>
 </main>
@@ -457,9 +503,7 @@
             }
         });
     </script>
-<script>
-        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
-    </script>
+
 <!-- Simulations Modal -->
 <div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="simulations-modal">
 <div class="bg-white w-[90vw] md:w-[80vw] h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300" id="sim-modal-container">

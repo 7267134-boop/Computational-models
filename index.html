@@ -705,7 +705,7 @@
             const h = height * 0.90;
             const bx = width * 0.02;
             const by = height * 0.05;
-            
+
             // Full closed frame
             const bboxPathData = `M ${bx + rx} ${by} H ${bx + w - rx} A ${rx} ${ry} 0 0 1 ${bx + w} ${by + ry} V ${by + h - ry} A ${rx} ${ry} 0 0 1 ${bx + w - rx} ${by + h} H ${bx + rx} A ${rx} ${ry} 0 0 1 ${bx} ${by + h - ry} V ${by + ry} A ${rx} ${ry} 0 0 1 ${bx + rx} ${by} Z`;
 
@@ -724,15 +724,15 @@
             // --- Start Connections ---
             // Two curved lines branching off from the left edge of the frame to q0
             const midX = bx + (startNodePx.x - 35 - bx) / 2;
-            
+
             const topPathData = `M ${bx} ${startNodePx.y - 25} Q ${midX} ${startNodePx.y} ${startNodePx.x - 35} ${startNodePx.y - 12}`;
             const bottomPathData = `M ${bx} ${startNodePx.y + 25} Q ${midX} ${startNodePx.y} ${startNodePx.x - 35} ${startNodePx.y + 12}`;
-            
+
             const topBgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
             topBgPath.setAttribute("d", topPathData);
             topBgPath.setAttribute("class", "edge-path-bg");
             edgesCanvas.appendChild(topBgPath);
-            
+
             const topPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
             topPath.setAttribute("d", topPathData);
             topPath.setAttribute("class", "edge-path flowing-border");
@@ -1069,16 +1069,7 @@
                     </svg>
                 </a>
 
-                <!-- גיטהב -->
-                <a href="https://github.com/7267134-boop/Computational-models.git" target="_blank" title="GitHub"
-                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-slate-800 hover:bg-slate-800/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
-                    <svg class="w-6 h-6 group-hover:text-slate-800 transition-colors" aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                        <path fill-rule="evenodd"
-                            d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.995.076 1.52 1.05 1.52 1.05a2.12 2.12 0 0 0 2.895.845 2.146 2.146 0 0 1 .637-1.378c-2.22-.26-4.554-1.144-4.554-5.06a3.94 3.94 0 0 1 1.04-2.72 3.73 3.73 0 0 1 .1-2.68s.84-.277 2.75 1.05a9.42 9.42 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05a3.73 3.73 0 0 1 .1 2.68 3.94 3.94 0 0 1 1.04 2.72c0 3.926-2.338 4.8-4.564 5.05.334.298.63.882.63 1.776 0 1.282-.012 2.316-.012 2.632 0 .274.177.595.688.491a10.046 10.046 0 0 0 5.394-4.42A10.48 10.48 0 0 0 22 10.606a10.318 10.318 0 0 0-3.4-6.166A9.845 9.845 0 0 0 12.006 2Z"
-                            clip-rule="evenodd" />
-                    </svg>
-                </a>
+
 
                 <!-- וואטסאפ -->
                 <a href="https://wa.me/972586736525" target="_blank" title="WhatsApp"
@@ -1091,7 +1082,7 @@
                 </a>
 
                 <!-- עיגול רביעי (MEGA) -->
-                <a href="https://mega.nz/folder/Ibl2CSIY#em77k1KkiqhFsQKXZkHdGw/folder/MHFFlb5J" target="_blank"
+                <a href="https://mega.nz/folder/bZgRnQbJ#fBIkzvx7nLDUFMqGad6jOw/folder/nNgmyArA" target="_blank"
                     title="MEGA"
                     class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-indigo-400 hover:bg-indigo-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
                     <svg class="w-6 h-6 group-hover:text-indigo-500 transition-colors" aria-hidden="true"
