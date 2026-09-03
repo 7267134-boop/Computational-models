@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Q0: פתיחה והקדמה - מודלים חישוביים</title>
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        racket: '#9e0000',
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        codebg: '#1e293b',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- MathJax for rendering math symbols -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+    <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-group {
+            margin-top: 1.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border-radius: 0.5rem;
+            color: #1e293b;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .nav-btn.active-nav {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 800;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            border-right: 4px solid #3b82f6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Sidebar collapse transition & styles */
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .sidebar-collapsed aside {
+            width: 0 !important;
+            min-width: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased h-screen flex overflow-hidden selection:bg-primary/20 text-slate-800">
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+        </svg>
+    </button>
+    <!-- Sidebar Navigation -->
+    <aside
+        class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+        <!-- Notebook Box -->
+        <div class="p-4 bg-slate-100 border-b border-slate-300">
+            <div
+                class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+                <strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">Q0: פתיחה והקדמה</strong>
+                <span class="text-[0.8rem] leading-tight block">יחידת מבוא לקורס ולאתר.</span>
+            </div>
+            <!-- Back to Main Menu Strip -->
+            <a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="index.html">
+                <svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform"
+                    fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+                <span>חזרה לתפריט ראשי</span>
+                <div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+            </a>
+        </div>
+        <!-- Main Navigation Items -->
+        <div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+            <div class="nav-group">
+                <div class="nav-group-title">מידע כללי</div>
+                <!-- 0.1 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button
+                        class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-about-course" onclick="showTab('about-course')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>🎓 קצת על הקורס</span>
+                    </button>
+                </div>
+                <!-- 0.2 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-about-site" onclick="showTab('about-site')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>🌐 קצת על האתר</span>
+                    </button>
+                </div>
+                <!-- 0.3 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-about-exam" onclick="showTab('about-exam')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>📝 קצת על המבחן</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Strips -->
+        <div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+            <a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-1.5 bg-emerald-50/60 border border-emerald-200 rounded-xl transition-all hover:bg-emerald-100/50 hover:border-emerald-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="module_1_foundations.html">
+                <span>ליחידה הבאה</span>
+                <svg class="h-3.5 w-3.5 text-emerald-500 group-hover:-translate-x-0.5 transition-transform"
+                    fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto scroll-smooth bg-transparent relative">
+        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+            <!-- About Course -->
+            <div class="tab-content active" id="about-course">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        קצת על הקורס
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">קצת על הקורס</h2>
+                </header>
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p>אהלן וברוכים הבאים לקורס <strong>"מודלים חישוביים" (20604)</strong>. הגעתם לאחד הקורסים המרכזיים והחשובים בתואר למדעי המחשב בפתוחה.</p>
+
+                    <p>חשוב להבין – זה אינו קורס תכנות או אלגוריתמיקה מעשית. פה אנחנו צוללים לתוך <strong>התיאוריה נטו של מדעי המחשב</strong>, ושואלים את השאלות הבסיסיות על מהות החישוב: מהו מחשב ברמה הכי מופשטת שלו? אילו בעיות ניתן לפתור באמצעות מחשב, ואילו לא נצליח לפתור לעולם? ומה ההבדל בין בעיה שניתנת לפתרון בתיאוריה, לבין כזו שאפשר לפתור ביעילות בחיים האמיתיים?</p>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">1. רקע: מאיפה באנו ולאן אנחנו הולכים?</h3>
+                        <p class="mb-4">עד שנת 2024, הפתוחה פיצלה את התחום התיאורטי לשני קורסים נפרדים (4 נ"ז כל אחד):</p>
+                        <ul class="list-decimal list-inside space-y-2 mb-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <li><strong>"אוטומטים ושפות פורמליות" (20440):</strong> שהתעסק במודלים פשוטים ובשפות פורמליות.</li>
+                            <li><strong>"מבוא לתורת החישוביות והסיבוכיות" (20585):</strong> שהתעסק במכונות טיורינג, בעיות שאי אפשר לפתור (לא כריעות) ומחלקות סיבוכיות.</li>
+                        </ul>
+                        <p class="mb-4">החל מ-2024 בוצע מהלך אקדמי בו אוחדו שניהם לקורס אחד של <strong>5 נ"ז</strong> (3 רגילות ו-2 מתקדמות), שנקרא <strong>"מודלים חישוביים" (20604)</strong>. הקורס מבוסס על ספר הלימוד של פרופ' מייקל סיפסר.</p>
+                        
+                        <h4 class="text-xl font-bold text-slate-800 mb-3 mt-6">מה השתנה במתכונת המאוחדת?</h4>
+                        <p class="mb-3">במקום להתעמק בנושאים צדדיים או מתקדמים מאוד בשני קורסים נפרדים, סגל הקורס בחר למקד את החומר ב<strong>ליבה (מהרמה הקלה ועד הבינונית-גבוהה)</strong> של שניהם:</p>
+                        <ul class="list-disc list-inside space-y-3 mb-4 text-slate-700">
+                            <li><strong>מאוטומטים:</strong> נשארו היסודות – אוטומטים סופיים, שפות רגולריות, דקדוקים חסרי-הקשר ואוטומטי מחסנית. נושאים מורכבים במיוחד פושטו כדי שיתאימו לחצי הראשון של הסמסטר.</li>
+                            <li><strong>מחישוביות וסיבוכיות:</strong> נשארו רעיונות הליבה – מכונות טיורינג, כריעות, בעיית העצירה, רדוקציות מיפוי ומחלקות $P$ ו-$NP$. לעומת זאת, הושמטו נושאים כבדים כמו <strong>סיבוכיות מקום</strong> ($PSPACE$, $L$, $NL$) כדי לאפשר התמקדות בבסיס.</li>
+                        </ul>
+                        <p>כך נוצר קורס בעל רצף פדגוגי ברור: מתחילים מחישוב פשוט ללא זיכרון, מוסיפים זיכרון מוגבל (מחסנית), עוברים לזיכרון בלתי-מוגבל (סרט של מכונת טיורינג), ומסיימים בניתוח יעילות זמן וגבולות הפתירות.</p>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">2. מפת הדרכים: מה לומדים בכל חלק?</h3>
+                        <p class="mb-4">הקורס מחולק בבירור לשני חצאים, ששונים זה מזה באופיים ובצורת החשיבה הנדרשת עבורם.</p>
+                        
+                        <!-- Beautiful Visual Diagram instead of ASCII -->
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 mb-8 shadow-sm">
+                            <h4 class="text-center font-bold text-slate-700 mb-6 uppercase tracking-widest text-sm">היררכיית המודלים החישוביים</h4>
+                            
+                            <!-- Level 1 -->
+                            <div class="flex justify-center mb-6 relative">
+                                <div class="w-full h-[2px] bg-slate-300 absolute top-1/2 -z-10 hidden md:block"></div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-16 w-full max-w-3xl">
+                                    <div class="bg-blue-100 border-2 border-blue-300 text-blue-900 rounded-xl p-4 text-center shadow-sm relative z-10">
+                                        <h5 class="font-bold text-lg mb-1">חלק א'</h5>
+                                        <div class="text-sm">אוטומטים ושפות פורמליות</div>
+                                    </div>
+                                    <div class="bg-indigo-100 border-2 border-indigo-300 text-indigo-900 rounded-xl p-4 text-center shadow-sm relative z-10">
+                                        <h5 class="font-bold text-lg mb-1">חלק ב'</h5>
+                                        <div class="text-sm">חישוביות וסיבוכיות</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Connection lines -->
+                            <div class="hidden md:flex justify-center gap-16 mb-4 max-w-3xl mx-auto px-4">
+                                <div class="flex justify-between w-1/2 pr-8 pl-4 text-slate-300">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                </div>
+                                <div class="flex justify-between w-1/2 pr-4 pl-8 text-slate-300">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                </div>
+                            </div>
+
+                            <!-- Level 2 -->
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full">
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm hover:-translate-y-1 transition-transform">
+                                    <div class="font-bold text-sm text-slate-700 mb-2">ללא זיכרון</div>
+                                    <div class="text-xs text-slate-500 mb-2">אוטומטים סופיים</div>
+                                    <div class="font-mono text-[0.7rem] bg-slate-100 px-2 py-1 rounded text-slate-600 inline-block">DFA, NFA, RE</div>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm hover:-translate-y-1 transition-transform">
+                                    <div class="font-bold text-sm text-slate-700 mb-2">זיכרון מוגבל</div>
+                                    <div class="text-xs text-slate-500 mb-2">אוטומטי מחסנית</div>
+                                    <div class="font-mono text-[0.7rem] bg-slate-100 px-2 py-1 rounded text-slate-600 inline-block">CFG, PDA</div>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm hover:-translate-y-1 transition-transform">
+                                    <div class="font-bold text-sm text-slate-700 mb-2">זיכרון אינסופי</div>
+                                    <div class="text-xs text-slate-500 mb-2">מכונות טיורינג וכריעות</div>
+                                    <div class="font-mono text-[0.7rem] bg-slate-100 px-2 py-1 rounded text-slate-600 inline-block">R, RE, Reductions</div>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm hover:-translate-y-1 transition-transform">
+                                    <div class="font-bold text-sm text-slate-700 mb-2">חישוביות יעילה</div>
+                                    <div class="text-xs text-slate-500 mb-2">סיבוכיות זמן</div>
+                                    <div class="font-mono text-[0.7rem] bg-slate-100 px-2 py-1 rounded text-slate-600 inline-block">P, NP, NPC</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-xl font-bold text-slate-800 mb-3 border-b border-slate-200 pb-2">חלק א': אוטומטים ושפות פורמליות</h4>
+                        <p class="mb-4">חלק זה מאופיין באלגוריתמיות, בתבניות עבודה מוגדרות ובשיטות פתרון מובנות.</p>
+
+                        <div class="space-y-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+                            <div>
+                                <strong class="text-blue-700 block mb-1">1. שפות רגולריות ואוטומטים סופיים (DFA / NFA)</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> מודל חישובי עם זיכרון סופי ומוגבל. המחשב מקבל מחרוזת, עובר בין מצבים קבועים מראש, ולבסוף מודיע אם הקלט התקבל.</li>
+                                    <li><strong>מעשית:</strong> לומדים לבנות אוטומט סופי דטרמיניסטי (DFA) ולא-דטרמיניסטי (NFA), ולהוכיח שהם שקולים, כמו גם שקילות ל<strong>ביטויים רגולריים (RE)</strong>.</li>
+                                    <li><strong>גבולות:</strong> מחשב ללא זיכרון אינו מסוגל לספור כמויות לא חסומות. <strong>למת הניפוח</strong> מספקת כלי מתמטי להוכיח ששפה אינה יכולה להתקבל על ידי אוטומט סופי.</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-slate-100">
+                                <strong class="text-blue-700 block mb-1">2. שפות חופשיות-הקשר (CFL) ואוטומטי מחסנית (PDA)</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> הוספת מבנה <strong>מחסנית (Stack)</strong> המאפשר זיכרון שהגישה אליו מוגבלת לאיבר העליון בלבד, אך קיבולתו אינסופית.</li>
+                                    <li><strong>מעשית:</strong> בניית <strong>דקדוקים חופשיים-הקשר (CFG)</strong> להגדרת מבנים היררכיים (למשל ביטויים עם סוגריים), ובניית <strong>אוטומט מחסנית (PDA)</strong> לזיהוי שפות אלו.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border-r-4 border-blue-500 p-4 rounded-l-lg mb-8">
+                            <strong>לסיכום חלק א':</strong> זהו החלק ההתחלתי והנגיש של הקורס. בעזרת תרגול מובנה ועבודה שיטתית ניתן להגיע בו לשליטה מלאה.
+                        </div>
+
+                        <h4 class="text-xl font-bold text-slate-800 mb-3 border-b border-slate-200 pb-2">חלק ב': חישוביות וסיבוכיות</h4>
+                        <p class="mb-4">בחצי השני של הסמסטר המיקוד עובר מהבניות טכניות לחשיבה מופשטת ולהוכחות מתמטיות ריגורוזיות. כאן אנו מתמודדים עם השאלות הפילוסופיות והעמוקות ביותר של מדעי המחשב.</p>
+
+                        <div class="space-y-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+                            <div>
+                                <strong class="text-indigo-700 block mb-1">1. מכונות טיורינג (Turing Machines)</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> מכונת טיורינג (TM) מציעה סרט זיכרון אינסופי הניתן לקריאה וכתיבה בחופשיות. זהו המודל החישובי החזק ביותר שלומדים. לפי <strong>תזת צ'רץ'-טיורינג</strong>, כל חישוב שבן אנוש או מחשב חדיש יכולים לבצע - גם מכונת טיורינג יכולה.</li>
+                                    <li><strong>מעשית:</strong> לומדים להגדיר מכונות טיורינג דטרמיניסטיות, לא דטרמיניסטיות, ומכונות מרובות סרטים. מבינים כיצד הן מדמות מחשב אמיתי (לולאות, משתנים, מערכים).</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-slate-100">
+                                <strong class="text-indigo-700 block mb-1">2. כריעות ובעיית העצירה (Decidability & The Halting Problem)</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> האם יש בעיות שאי אפשר לפתור? מתברר שכן. קיימות בעיות שלעולם לא נוכל לכתוב עבורן אלגוריתם שפותר אותן תמיד, גם אם יינתן לנו זמן ומקום אינסופיים.</li>
+                                    <li><strong>שפות כריעות (R) ומזוהות (RE):</strong> לומדים להבדיל בין בעיה שהמחשב יודע לפתור תמיד (כריעה), לבין בעיה שבה הוא עשוי "להיתקע בלולאה אינסופית" (מזוהה), לבין בעיה שהוא כלל לא יכול לגשת אליה.</li>
+                                    <li><strong>מעשית:</strong> מוכיחים ש<strong>בעיית העצירה</strong> (האם תוכנית כלשהי תעצור אי פעם או תיתקע?) אינה כריעה, בעזרת <strong>שיטת האלכסון של קנטור</strong>.</li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100">
+                                <strong class="text-indigo-700 block mb-1">3. רדוקציות מיפוי (Mapping Reductions) ומשפט רייס</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> איך מוכיחים שבעיה חדשה היא בלתי פתירה? במקום להמציא הוכחה מאפס, אנחנו "ממירים" בעיה שידועה כבלתי פתירה (כמו בעיית העצירה) לתוך הבעיה החדשה שלנו. אם הצלחנו – סימן שגם הבעיה החדשה בלתי פתירה.</li>
+                                    <li><strong>מעשית:</strong> בונים רדוקציות באופן מתמטי ריגורוזי, ומשתמשים ב<strong>משפט רייס (Rice's Theorem)</strong>, משפט קסם שקובע שכל תכונה לא טריוויאלית על התנהגות של תוכנית מחשב - היא בהכרח בעיה לא כריעה!</li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100">
+                                <strong class="text-indigo-700 block mb-1">4. סיבוכיות - מחלקות P ו-NP</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 text-base">
+                                    <li><strong>הרעיון:</strong> גם אם בעיה ניתנת לפתרון בתיאוריה, מה אם הפתרון דורש 100 מיליארד שנים? סיבוכיות מבדילה בין פתרון <strong>יעיל (פולינומי)</strong> לבין פתרון <strong>לא יעיל (אקספוננציאלי)</strong>.</li>
+                                    <li><strong>מעשית:</strong> לומדים על מחלקת <strong>P</strong> (בעיות שאפשר לפתור מהר) ומחלקת <strong>NP</strong> (בעיות שקשה לפתור, אבל קל <strong>לבדוק</strong> פתרון נתון). ומגיעים לשאלת המיליון דולר של מדעי המחשב: האם P = NP?</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-4 rounded-l-lg mb-8">
+                            <strong>לסיכום חלק ב':</strong> חלק זה דורש פחות בניות טכניות ויותר הפנמה של רעיונות מופשטים, שיטות הוכחה מתמטיות, ויכולת חשיבה מחוץ לקופסה.
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- About Site -->
+            <div class="tab-content" id="about-site">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        קצת על האתר
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">קצת על האתר</h2>
+                </header>
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p class="text-xl font-medium text-slate-800">הכרת אתר הקורס: מדריך הלמידה הדיגיטלי שלכם</p>
+                    
+                    <p>ברוכים הבאים לאתר העזר של "מודלים חישוביים". האתר נבנה במטרה לפשט את המושגים המורכבים של הקורס, להנגיש אותם ולסייע לכם לפתח הבנה אמיתית של מנגנוני החישוב הנלמדים, ולא רק לשנן את ההגדרות.</p>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">1.</span> החזון מאחורי הפרויקט
+                        </h3>
+                        <p class="mb-3">בקורסים תיאורטיים רבים הלימוד מספר בלבד עלול להיות מאתגר. קורס זה דורש המחשות ויזואליות, הסברים המפרקים הוכחות לשלבים, ועזרה בראיית התמונה הכוללת.</p>
+                        <p>האתר נוצר ככלי עזר ויזואלי ופרקטי שנועד ללוות את הלמידה לאורך הסמסטר, תוך התמקדות בנקודות הקושי המרכזיות ובהמחשת המודלים המופשטים.</p>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">2.</span> למידה ממוקדת
+                        </h3>
+                        <p class="mb-3">האתר תוכנן להוות מעטפת למידה שלמה. הוא מרכז את החומר הנדרש לסמסטר בפורמט נגיש:</p>
+                        <ul class="list-disc list-inside space-y-2 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <li>מכסה את נושאי הליבה הדרושים לקורס המעודכן.</li>
+                            <li>מסונן מנושאים שהושמטו או אינם נכללים בסילבוס המאוחד, כדי למנוע עומס מיותר.</li>
+                        </ul>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">3.</span> כלים אינטראקטיביים באתר
+                        </h3>
+                        <p class="mb-6">האתר מחולק לפרקים לפי סדר הלימוד של הקורס, אך משלב גם כלים דינמיים שנועדו להמחיש את החומר התיאורטי:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <!-- Feature 1: Simulations -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-emerald-500"></div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <div class="flex items-center justify-center w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl group-hover:scale-110 transition-transform cursor-pointer shadow-sm border border-emerald-200">
+                                            <span class="text-2xl">🕹️</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-slate-800 mb-1">מנוע סימולציות ויזואלי</h4>
+                                        <p class="text-sm text-slate-600 leading-relaxed">לאורך הפרקים תמצאו לחצנים לפתיחת סימולטור. הסימולציות מציגות באופן אינטראקטיבי מעברי מצבים באוטומטים וריצות של מכונות טיורינג, כדי להמחיש התנהגות דינמית שקשה לדמיין בקריאה בלבד.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 2: Practice -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-rose-500"></div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <div class="flex items-center justify-center w-12 h-12 bg-rose-100 text-rose-600 rounded-xl group-hover:scale-110 transition-transform cursor-pointer shadow-sm border border-rose-200">
+                                            <span class="font-bold text-xl">?</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-slate-800 mb-1">תרגול שוטף בסרגל הצד</h4>
+                                        <p class="text-sm text-slate-600 leading-relaxed">לכל נושא מצורפות שאלות תרגול (אמריקאיות ופתוחות). התרגולים נועדו לאפשר לכם לבדוק את עצמכם ולוודא הבנה לפני התקדמות לנושא הבא.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 3: Toolbox -->
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group md:col-span-2">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-indigo-500"></div>
+                                <div class="flex items-start gap-4">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <div class="flex items-center justify-center w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl group-hover:scale-110 transition-transform cursor-pointer shadow-sm border border-indigo-200">
+                                            <span class="font-bold text-xl">🛠️</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-lg text-slate-800 mb-1">ארגז כלים והרחבות</h4>
+                                        <p class="text-sm text-slate-600 leading-relaxed mb-3">בנקודות מורכבות ספציפיות, יופיע ארגז כלים המספק הבהרות, דגשים והתעמקויות המסייעים בפתרון שאלות טריקיות. הנה דוגמה לתצוגת טיפ מתוך ארגז הכלים:</p>
+                                        
+                                        <div class="bg-indigo-50 border-r-4 border-indigo-500 p-3 rounded-l-lg flex gap-3 shadow-sm">
+                                            <span class="text-xl">💡</span>
+                                            <div class="text-sm text-indigo-900">
+                                                <strong class="block mb-0.5">טיפ מארגז הכלים!</strong>
+                                                שימו לב שמכונת טיורינג לא חייבת לעצור על כל קלט. אם היא לא עוצרת, המילה נדחית כברירת מחדל (אבל לפעמים זה מה שהופך את השפה ל"לא כריעה").
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">4.</span> המאני-טיים: הכנה ממוקדת למבחן
+                        </h3>
+                        <p class="mb-4">בסוף הסמסטר, הלמידה השוטפת מסתיימת ומתחילים להתכונן לדבר האמיתי. האתר כולל אזור ייעודי שמוקדש נטו לזה:</p>
+                        
+                        <div class="space-y-4 text-base">
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
+                                <span class="text-2xl mt-1">📑</span>
+                                <div>
+                                    <strong class="text-slate-800 text-lg block">סיכום קורס מקוצר</strong>
+                                    <p class="text-slate-600">ריכוז מדויק ותמציתי של החומר לימי החזרה האחרונים. אין יותר צורך לטבוע בים של סיכומים.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
+                                <span class="text-2xl mt-1">🎯</span>
+                                <div>
+                                    <strong class="text-slate-800 text-lg block">אסטרטגיית היבחנות</strong>
+                                    <p class="text-slate-600">הסברים מפורטים על המבנה של המבחן, איזה שאלות כדאי לבחור קודם, ואיך לגשת לכל חלק בלי לאבד את הראש.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl shadow-sm border border-slate-100 hover:-translate-y-1 transition-transform">
+                                <span class="text-2xl mt-1">📚</span>
+                                <div>
+                                    <strong class="text-slate-800 text-lg block">מאגר מבחנים משולש</strong>
+                                    <p class="text-slate-600">ריכזתי לכם שאלות מ-3 חזיתות: קורס האוטומטים הישן, קורס הסיבוכיות הישן, וכמובן המאגר החדש והרשמי של "מודלים חישוביים".</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </section>
+                </div>
+            </div>
+
+            <!-- About Exam -->
+            <div class="tab-content" id="about-exam">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        קצת על המבחן
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">קצת על המבחן</h2>
+                </header>
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p class="text-xl font-medium text-slate-800">הגענו לדבר האמיתי - איך עוברים את המבחן במודלים חישוביים (20604) בהצלחה?</p>
+                    
+                    <p>המבחן בקורס הזה ידוע כמאתגר ודורש הבנה עמוקה, לא רק שינון. הוא משלב שאלות חישוביות, בניית אוטומטים ומכונות טיורינג, והוכחות מתמטיות של כריעות וסיבוכיות. כאן ריכזנו עבורכם את כל מה שצריך לדעת כדי להגיע מוכנים למבחן, כולל מבנה, דרישות, וטיפים ללמידה נכונה.</p>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-emerald-600">1.</span> מבנה המבחן
+                        </h3>
+                        <p class="mb-4">משך המבחן הוא <strong>3 שעות</strong>, בתוספת הארכת זמן לזכאים (כמקובל באוניברסיטה הפתוחה). המבחן מורכב משני חלקים מרכזיים המשקפים את חלקי הקורס:</p>
+                        
+                        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-6">
+                            <table class="w-full text-right border-collapse">
+                                <thead class="bg-slate-50 text-slate-700">
+                                    <tr>
+                                        <th class="p-4 border-b border-slate-200 font-bold w-1/4">חלק במבחן</th>
+                                        <th class="p-4 border-b border-slate-200 font-bold w-1/4">נושאים מרכזיים</th>
+                                        <th class="p-4 border-b border-slate-200 font-bold">אופי השאלות וניקוד</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="p-4 border-b border-slate-100 font-bold text-blue-800 bg-blue-50/30">חלק א' - אוטומטים ושפות</td>
+                                        <td class="p-4 border-b border-slate-100 text-sm">אוטומטים סופיים, שפות רגולריות, דקדוקים ואוטומטי מחסנית</td>
+                                        <td class="p-4 border-b border-slate-100 text-sm">
+                                            לרוב שאלות קונקרטיות של <strong>בניית</strong> אוטומט, הוכחה או הפרכה באמצעות <strong>למת הניפוח</strong>, או בניית <strong>דקדוק</strong>. נדרשת עבודה טכנית ומדויקת.<br>
+                                            <span class="text-slate-500 font-semibold text-xs mt-1 block">(בדרך כלל כ-40-50 נקודות)</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50 transition-colors">
+                                        <td class="p-4 border-b border-slate-100 font-bold text-indigo-800 bg-indigo-50/30">חלק ב' - חישוביות וסיבוכיות</td>
+                                        <td class="p-4 border-b border-slate-100 text-sm">מכונות טיורינג, כריעות, בעיית העצירה, רדוקציות וסיבוכיות (P/NP)</td>
+                                        <td class="p-4 border-b border-slate-100 text-sm">
+                                            חלק תיאורטי יותר. הוכחת כריעות או אי-כריעות באמצעות <strong>רדוקציות מיפוי</strong>, ושאלות על <strong>מחלקות P ו-NP</strong>. שאלות יכולות להיות גם בסגנון "נכון / לא נכון" עם נימוק, או בניית מכונות טיורינג ברמה גבוהה.<br>
+                                            <span class="text-slate-500 font-semibold text-xs mt-1 block">(בדרך כלל כ-50-60 נקודות)</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-emerald-600">2.</span> מאגרי הכנה וחומרי לימוד זמינים
+                        </h3>
+                        <p class="mb-4">באתר שלנו ריכזנו את כל מה שדרוש כדי להצליח בבחינה:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                                <div class="text-3xl mb-3">📘</div>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">סיכום קורס מדויק</h4>
+                                <p class="text-sm text-slate-600 flex-1">סיכום מקיף הכולל את כל ההגדרות, המשפטים המרכזיים (למת הניפוח, משפט רייס, תזת צ'רץ'-טיורינג) ותבניות הוכחה שמופיעות באופן קבוע במבחנים. מותאם במיוחד לימים שלפני הבחינה לחזרה זריזה ויעילה.</p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                                <div class="text-3xl mb-3">🎯</div>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">אסטרטגיית היבחנות</h4>
+                                <p class="text-sm text-slate-600 flex-1">סדנה וירטואלית קצרה המסבירה איך לגשת לכל סוג שאלה, איך לחלק את הזמן במבחן בצורה נכונה, מאילו טעויות נפוצות כדאי להיזהר (כמו לבלבל בין רדוקציה לבעיית העצירה לרדוקציה רגילה) ואיך לכתוב פתרון מלא שלא יאבד נקודות על פורמליות.</p>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-white to-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col h-full">
+                                <div class="text-3xl mb-3">📝</div>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">מאגר מבחנים ענק</h4>
+                                <p class="text-sm text-slate-600 flex-1">ריכזנו שאלות נבחרות מהמבחנים של שני הקורסים הישנים ("אוטומטים ושפות פורמליות" ו"חישוביות וסיבוכיות") שרלוונטיות לסילבוס החדש, יחד עם מבחנים ושאלות לדוגמה של הקורס המאוחד החדש. הכל עם פתרונות מפורטים, צעד-אחר-צעד.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-emerald-600">3.</span> עקרונות ברזל ללמידה וטיפים להצלחה
+                        </h3>
+                        <p class="mb-4">הנה כמה דגשים קריטיים של סטודנטים שכבר עברו את המבחן בהצלחה:</p>
+                        
+                        <div class="space-y-4">
+                            <!-- Tip 1 -->
+                            <div class="bg-amber-50 border-r-4 border-amber-500 p-4 rounded-l-xl shadow-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-xl">⚠️</div>
+                                    <div>
+                                        <strong class="text-amber-900 block mb-1">פורמליות היא שם המשחק</strong>
+                                        <p class="text-sm text-amber-800">בקורס הזה לא מספיק להבין "בערך". בניית אוטומט צריכה לכלול הגדרה ברורה של המצבים ותפקודם, והוכחת רדוקציה חייבת לכלול את כל השלבים הנדרשים (פונקציית רדוקציה, הוכחת שייכות בשני הכיוונים). הקפידו על כתיבה מתמטית נכונה וברורה. אל תוותרו על ניסוח מדויק גם בתרגול בבית.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Tip 2 -->
+                            <div class="bg-sky-50 border-r-4 border-sky-500 p-4 rounded-l-xl shadow-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-xl">💡</div>
+                                    <div>
+                                        <strong class="text-sky-900 block mb-1">הבינו את ה"למה" ולא רק את ה"איך"</strong>
+                                        <p class="text-sm text-sky-800">למה דקדוק חסר הקשר לא יכול לזהות את השפה $a^nb^nc^n$? למה בעיית העצירה לא כריעה? הבנה אמיתית של האינטואיציה מאחורי ההוכחות תעזור לכם לפתור שאלות "נכון/לא נכון" (שאלות שדורשות הבנה מופשטת מעמיקה) פי כמה וכמה מאשר שינון ההוכחה עצמה.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Tip 3 -->
+                            <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-l-xl shadow-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-xl">⚙️</div>
+                                    <div>
+                                        <strong class="text-emerald-900 block mb-1">תרגול אקטיבי בעזרת הסימולציות באתר</strong>
+                                        <p class="text-sm text-emerald-800">אחת הדרכים הטובות ביותר לוודא הבנה היא לבנות את המודל בסימולטור שלנו באתר ולהריץ אותו. אם הוא לא מתנהג כמו שחשבתם – מצאתם נקודה טובה לחזור וללמוד לפני המבחן. אל תסתפקו בקריאת הפתרונות המוכנים.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active-nav'));
+            
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) selectedTab.classList.add('active');
+            
+            const btnId = 'btn-' + tabId;
+            const btn = document.getElementById(btnId);
+            if (btn) btn.classList.add('active-nav');
+        }
+
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    </script>
+    <script src="ai_widget.js"></script>
+</body>
+</html>
