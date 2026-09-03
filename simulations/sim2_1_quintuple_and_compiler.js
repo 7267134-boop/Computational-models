@@ -63,8 +63,8 @@ function initSim2_1_1() {
             // Update explanation text
             explanationBox.innerHTML = explanations[target] || '';
             // Render MathJax if available
-            if (window.MathJax) {
-                MathJax.typesetPromise([explanationBox]);
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([explanationBox]).catch(() => {});
             }
         });
 

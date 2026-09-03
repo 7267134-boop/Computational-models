@@ -233,5 +233,5 @@ function renderProduct(type) {
     } else {
         title.innerHTML = 'המכפלה הקרטזית $M_1 \\cap M_2$ (חיתוך)';
     }
-    if (window.MathJax) MathJax.typesetPromise([title]);
+    if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([title]).catch(e => {}); }
 }

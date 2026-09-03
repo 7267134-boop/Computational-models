@@ -27,7 +27,7 @@ class SimMatrix {
 
         if (L1.length === 0 || L2.length === 0) {
             this.gridContainer.innerHTML = '<div class="text-center w-full text-rose-500 font-bold p-8 text-2xl">אחת השפות ריקה, התוצאה היא $\\emptyset$</div>';
-            if (window.MathJax) MathJax.typesetPromise([this.gridContainer]);
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') MathJax.typesetPromise([this.gridContainer]);
             this.isAnimating = false;
             return;
         }
@@ -67,7 +67,7 @@ class SimMatrix {
             }
         }
         
-        if (window.MathJax) MathJax.typesetPromise([tl]);
+        if (window.MathJax && typeof MathJax.typesetPromise === 'function') MathJax.typesetPromise([tl]);
 
         let resultWords = new Set();
 
@@ -97,11 +97,11 @@ class SimMatrix {
         if (!isEqual) {
             this.warningBox.innerHTML = `שים לב! $L_1 \\circ L_2 \\neq L_2 \\circ L_1$. שרשור שפות <b>אינו חילופי</b>.`;
             this.warningBox.classList.remove('hidden');
-            if (window.MathJax) MathJax.typesetPromise([this.warningBox]);
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') MathJax.typesetPromise([this.warningBox]);
         } else {
             this.warningBox.innerHTML = `במקרה הספציפי הזה, שתי התוצאות שוות, אך <b>באופן כללי שרשור אינו חילופי</b>.`;
             this.warningBox.classList.remove('hidden');
-            if (window.MathJax) MathJax.typesetPromise([this.warningBox]);
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') MathJax.typesetPromise([this.warningBox]);
         }
 
         this.isAnimating = false;
@@ -164,7 +164,7 @@ class SimMatrix {
             swapIcon.style.transform = 'rotate(0deg)';
         }
         
-        if (window.MathJax) MathJax.typesetPromise([l1Label, l2Label]);
+        if (window.MathJax && typeof MathJax.typesetPromise === 'function') MathJax.typesetPromise([l1Label, l2Label]);
         this.runConcat();
     }
 }

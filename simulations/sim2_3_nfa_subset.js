@@ -293,11 +293,11 @@ function renderClosure(type) {
         document.getElementById('cy-2-3-3').innerHTML = '';
         CytoManager.init('cy-2-3-3', starNfa);
         title.innerHTML = 'הוכחת סגירות לכוכב קליני: $N_1^*$';
-        if (window.MathJax) MathJax.typesetPromise([title]);
+        if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([title]).catch(e => {}); }
         return;
     }
 
     document.getElementById('cy-2-3-3').innerHTML = '';
     CytoManager.init('cy-2-3-3', nfa);
-    if (window.MathJax) MathJax.typesetPromise([title]);
+    if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([title]).catch(e => {}); }
 }

@@ -3225,7 +3225,7 @@
         <div id="single-sim-modal"
             class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-md hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none"
             style="display: none;">
-            <div id="single-sim-container"
+            <div id="single-sim-container" style="pointer-events: auto;"
                 class="bg-white w-[85vw] max-w-6xl h-[85vh] max-h-[90vh] rounded-3xl shadow-2xl flex flex-col relative border border-slate-300 overflow-hidden transform scale-95 transition-transform duration-300">
 
                 <!-- Modal Header -->
@@ -3288,6 +3288,8 @@
                 // Show Modal
                 modal.classList.remove('hidden');
                 modal.style.display = 'flex';
+                modal.classList.remove('pointer-events-none');
+                modal.classList.add('pointer-events-auto');
 
                 // small delay for transition & resize
                 setTimeout(() => {
@@ -3323,6 +3325,8 @@
                 const container = document.getElementById('single-sim-container');
 
                 modal.classList.add('opacity-0');
+                modal.classList.remove('pointer-events-auto');
+                modal.classList.add('pointer-events-none');
                 container.classList.add('scale-95');
 
                 setTimeout(() => {
