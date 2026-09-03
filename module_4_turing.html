@@ -2204,9 +2204,9 @@
     </script>
     <!-- SINGLE SIMULATION MODAL -->
     <div id="single-sim-modal"
-        class="fixed inset-0 bg-slate-200/80 backdrop-blur-sm z-[100] hidden flex-col items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+        class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-md hidden flex-col items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
         <div id="single-sim-container"
-            class="bg-white w-full max-w-6xl max-h-[95vh] rounded-3xl shadow-2xl flex flex-col border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-300">
+            class="bg-white w-[85vw] max-w-6xl h-[85vh] max-h-[90vh] rounded-3xl shadow-2xl flex flex-col relative border border-slate-300 overflow-hidden transform scale-95 transition-transform duration-300">
             <!-- Header -->
             <div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 relative">
                 <div class="flex items-center gap-4">
@@ -2217,10 +2217,11 @@
                         מעבדת סימולציה
                     </h3>
                 </div>
+                <!-- Close Button -->
                 <button onclick="closeSingleSim()"
-                    class="text-slate-400 hover:text-slate-700 hover:bg-slate-200 p-2 rounded-xl transition-all shadow-sm">
-                    <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    class="p-2.5 bg-white hover:bg-rose-50 hover:text-rose-600 rounded-full transition-colors text-slate-500 shadow-md border border-slate-200 flex items-center justify-center cursor-pointer group">
+                    <svg class="h-6 w-6 transform group-hover:rotate-90 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                             d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
