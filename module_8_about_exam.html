@@ -1,31 +1,707 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>קצת על המבחן</title>
-    <meta name="ai-document-summary" content="עמוד הכנה כללית לבחינה במודלים חישוביים. העמוד סוקר את מבנה בחינת הגמר, סוגי השאלות (שאלות הוכחה והפרכה, שאלות רב-ברירתיות, ניתוח אוטומטים ומכונות טיורינג), חלוקת הזמנים המומלצת וטיפים מעשיים להצלחה במבחן.">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-    body {
-        font-family: 'Heebo', sans-serif;
-        background-color: #f4f7fb;
-        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-        background-size: 32px 32px;
-    }
-</style>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>קצת על המבחן - מודלים חישוביים</title>
+    <meta name="ai-document-summary" content="מדריך האסטרטגיה וההכנה למבחן הגמר במודלים חישוביים (20604). הדף בנוי במבנה זהה ל-Q0 עם סיידבר ייעודי ומחולק ל-3 נושאי ליבה: 1. 'איך המבחן בנוי' – סקירת 4 שאלות החובה, חלוקה בין אוטומטים (שאלות 1-2) לחישוביות וסיבוכיות (שאלות 3-4), מלכודות מקרי קצה ופרשת המיחזור של 2026ג'. 2. 'דף הנוסחאות וחומרי העזר' – הכללים הרשמיים (4 עמודים A4), אנקדוטת זכוכית המגדלת, והשילוב המוצלח ביותר לדף עזר אישי. 3. 'ההכנה למבחן בעצמה' – שימוש במאגרי העבר של קורסים 20440 ו-20465, וניהול זמן אופטימלי ל-180 דקות הבחינה.">
+    <!-- Google Fonts Heebo -->
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        racket: '#9e0000',
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        codebg: '#1e293b',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering math symbols -->
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+    <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-group {
+            margin-top: 1.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 0.85rem 1rem 0.85rem 3rem;
+            border-radius: 0.5rem;
+            color: #1e293b;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .nav-btn.active-nav {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 800;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            border-right: 4px solid #3b82f6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Sidebar collapse transition & styles */
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .sidebar-collapsed aside {
+            width: 0 !important;
+            min-width: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
 </head>
-<body class="flex items-center justify-center h-screen text-slate-800">
-    <div class="text-center">
-        <div class="text-6xl mb-4">🚧</div>
-        <h1 class="text-4xl font-black mb-4">קצת על המבחן</h1>
-        <p class="text-lg text-slate-600 mb-8">העמוד בבנייה ויעלה בקרוב.</p>
-        <a href="module_8_epilogue.html" class="px-6 py-2 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-sm">
-            חזרה להכנה למבחן
-        </a>
-    </div>
+<body class="antialiased h-screen flex overflow-hidden selection:bg-primary/20 text-slate-800">
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="פתיחה וסגירה של סרגל הצד">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+        </svg>
+    </button>
+    <!-- Sidebar Navigation (Same as Q0) -->
+    <aside
+        class="w-80 bg-slate-100 text-slate-800 flex flex-col h-full shadow-[-4px_0_25px_rgba(0,0,0,0.08)] z-20 flex-shrink-0 border-l-4 border-slate-300">
+        <!-- Notebook Box -->
+        <div class="p-4 bg-slate-100 border-b border-slate-300">
+            <div
+                class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
+                <strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">קצת על המבחן</strong>
+                <span class="text-[0.8rem] leading-tight block">מדריך אסטרטגי, מבנה הבחינה וחומרי עזר.</span>
+            </div>
+            <!-- Back to Epilogue Strip -->
+            <a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm mb-2"
+                href="module_8_epilogue.html">
+                <svg class="h-3.5 w-3.5 text-blue-400 group-hover:-translate-x-1 transition-transform"
+                    fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+                <span>חזרה להכנה למבחן</span>
+                <div class="bg-blue-100 p-1 rounded-lg shadow-sm text-blue-600">
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                            fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+            </a>
+            <!-- Back to Main Menu Strip -->
+            <a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl transition-all hover:bg-slate-200/60 hover:border-slate-300 text-slate-700 font-bold text-[11px] shadow-sm"
+                href="index.html">
+                <svg class="h-3.5 w-3.5 text-slate-400 group-hover:-translate-x-1 transition-transform"
+                    fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        fill-rule="evenodd"></path>
+                </svg>
+                <span>חזרה לתפריט ראשי</span>
+                <div class="bg-slate-200 p-1 rounded-lg shadow-sm text-slate-600">
+                    <i class="fa-solid fa-house text-[10px]"></i>
+                </div>
+            </a>
+        </div>
+        <!-- Main Navigation Items: 3 Topics as requested -->
+        <div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
+            <div class="nav-group">
+                <div class="nav-group-title">נושאי המדריך למבחן</div>
+                
+                <!-- Topic 1 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button
+                        class="nav-btn active-nav !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-tab-topic-1" onclick="showTab('tab-topic-1')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>📋 איך המבחן בנוי?</span>
+                    </button>
+                </div>
+                
+                <!-- Topic 2 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-tab-topic-2" onclick="showTab('tab-topic-2')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>📑 דף הנוסחאות וחומרי העזר</span>
+                    </button>
+                </div>
+                
+                <!-- Topic 3 Item -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-tab-topic-3" onclick="showTab('tab-topic-3')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>🎯 ההכנה למבחן בעצמה</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Strips -->
+        <div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+            <a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-2 bg-violet-50/70 border border-violet-200 rounded-xl transition-all hover:bg-violet-100/60 hover:border-violet-300 text-slate-800 font-bold text-[11px] shadow-sm"
+                href="module_8_exams_database.html">
+                <i class="fa-solid fa-file-invoice text-violet-600"></i>
+                <span>למאגר המבחנים והפתרונות</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area (Same as Q0) -->
+    <main class="flex-1 overflow-y-auto scroll-smooth bg-transparent relative">
+        <div class="max-w-5xl mx-auto p-10 lg:p-16 pb-32">
+            
+            <!-- ========================================================
+                 TAB 1: איך המבחן בנוי (Exam Structure)
+                 ======================================================== -->
+            <div class="tab-content active" id="tab-topic-1">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-blue-600 to-blue-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        נושא 1
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">איך המבחן בנוי?</h2>
+                    <p class="text-lg text-slate-600">סקירת מבנה השאלון, חלוקת שני החצאים, אופי השאלות, ומלכודת מקרי הקצה באוטומטים.</p>
+                </header>
+
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p class="text-xl font-medium text-slate-800">
+                        בחינת הגמר בקורס <strong>"מודלים חישוביים" (20604)</strong> נמשכת <strong>3 שעות (180 דקות)</strong>. השאלון מורכב מ-<strong>4 שאלות חובה</strong> (ללא בחירה), כאשר כל שאלה מעניקה 25 נקודות (סך הכל 100 נקודות).
+                    </p>
+
+                    <p>
+                        המבחן משקף בדיוק את אופיו של הקורס המאוחד ומחולק לשני חצאים מובהקים: שתי השאלות הראשונות מגיעות מעולם האוטומטים, ושתי השאלות האחרונות מגיעות מעולם החישוביות והסיבוכיות.
+                    </p>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section: Two Halves Breakdown -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-blue-600">1.</span> החלוקה לשני חלקי המבחן
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Part A Card -->
+                            <div class="bg-white rounded-2xl p-6 border-r-4 border-r-blue-500 border border-slate-200 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-black bg-blue-100 text-blue-800">שאלות 1 ו-2 (50 נק')</span>
+                                    <span class="text-xs font-bold text-slate-400">חלק ראשון</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-slate-800">אוטומטים ושפות פורמליות</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    נלקחות מחומר הקורס הישן <em>"אוטומטים ושפות פורמליות" (20440)</em>. הנושאים הטיפוסיים כוללים:
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-slate-600">
+                                    <li>בניית אוטומט סופי דטרמיניסטי או לא-דטרמיניסטי (DFA / NFA).</li>
+                                    <li>בניית ביטוי רגולרי (Regex) לשפה נתונה.</li>
+                                    <li>שקילות אוטומטים, צמצום מצבים, ושפות רגולריות.</li>
+                                    <li>הוכחת אי-רגולריות באמצעות <strong>למת הניפוח לשפות רגולריות</strong>.</li>
+                                    <li>דקדוקים חופשיי-הקשר (CFG) ואוטומט מחסנית (PDA).</li>
+                                </ul>
+                                <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-xs text-blue-900 font-medium">
+                                    <strong>אופי השאלות:</strong> אלו השאלות היותר קלות, היותר תבניתיות ואלגוריתמיות ("מתכוני פתרון"). קל יחסית להבטיח בהן 50 נקודות מלאות.
+                                </div>
+                            </div>
+
+                            <!-- Part B Card -->
+                            <div class="bg-white rounded-2xl p-6 border-r-4 border-r-indigo-600 border border-slate-200 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-xs font-black bg-indigo-100 text-indigo-800">שאלות 3 ו-4 (50 נק')</span>
+                                    <span class="text-xs font-bold text-slate-400">חלק שני</span>
+                                </div>
+                                <h4 class="text-xl font-bold text-slate-800">חישוביות וסיבוכיות</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    נלקחות מחומר הקורס הישן <em>"מבוא לחישוביות ולסיבוכיות" (20465)</em>. הנושאים הטיפוסיים כוללים:
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-slate-600">
+                                    <li>מכונות טיורינג (TM), שפות כריעות ($R$) ושפות ניתנות לזיהוי ($RE$).</li>
+                                    <li>הוכחות אי-כריעות באמצעות <strong>רדוקציות מיפוי</strong> ($A_{TM} \le_m L$).</li>
+                                    <li>שימוש במשפט רייס ותנאיו הפורמליים.</li>
+                                    <li>מחלקות סיבוכיות: $P, NP, \text{co-}NP$.</li>
+                                    <li>הוכחות <strong>$NP$-שלמות (NPC)</strong> ע"י רדוקציה פולינומית (3SAT, CLIQUE, Vertex Cover וכו').</li>
+                                </ul>
+                                <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-200 text-xs text-indigo-900 font-medium">
+                                    <strong>אופי השאלות:</strong> השאלות ה"כבדות", החשובות והמסובכות בהרבה. מצריכות הרבה יותר חשיבה מופשטת, הבנה עמוקה וניסוח מתמטי מדויק.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Edge Cases Warning Box -->
+                        <div class="bg-amber-50 border-r-4 border-amber-500 p-5 rounded-l-xl shadow-sm mb-6">
+                            <div class="flex items-start gap-3">
+                                <div class="text-2xl mt-0.5">⚠️</div>
+                                <div>
+                                    <strong class="text-amber-950 font-black text-lg block mb-1">
+                                        דגש קריטי: מלכודת הרהב ומקרי הקצה באוטומטים!
+                                    </strong>
+                                    <p class="text-sm text-amber-900 leading-relaxed mb-2">
+                                        שאלות 1 ו-2 נראות במבט ראשון שאלות קלות ומפתות. הנטייה הרווחת אצל סטודנטים היא למהר, לשרטט את האוטומט ב-10 דקות ולרוץ הלאה לחלק של חישוביות כדי "להרוויח זמן".
+                                    </p>
+                                    <p class="text-sm text-amber-900 leading-relaxed font-bold">
+                                        זוהי הטעות הגדולה ביותר במבחן! בגלל שממהרים, שוכחים להקדיש לשאלה את הזמן הדרוש ולא מוודאים את מקרי הקצה:
+                                    </p>
+                                    <ul class="list-disc list-inside space-y-1 text-xs text-amber-950 mt-2">
+                                        <li><strong>המילה הריקה ($\varepsilon$):</strong> האם $\varepsilon$ צריכה להתקבל? אם כן, המצב ההתחלתי חייב להיות מקבל ($q_0 \in F$). אם לא, חובה לוודא שאינו מקבל.</li>
+                                        <li><strong>מילים קצרות (אורך 1 ו-2):</strong> לבדוק ידנית מה קורה עם $a$, עם $b$, עם $aa, bb, ab, ba$.</li>
+                                        <li><strong>מילים שאסור לקבל:</strong> לוודא שהאוטומט אכן דוחה מילים שאינן מקיימות את התנאי (נכנס למצב מת או מסיים במצב שאינו מקבל).</li>
+                                        <li><strong>דטרמיניזם מלא:</strong> ודאו שמאף מצב לא יוצאים שני מעברים עם אותה אות, ושאין אותיות ששכחתם להגדיר להן מעבר.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section: The 2026ג Recycling Story -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-blue-600">2.</span> פרשת המיחזור של סמסטר 2026ג' – ומה צופן העתיד?
+                        </h3>
+                        
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                            <p class="text-base text-slate-700 leading-relaxed">
+                                עד סמסטר ג' של שנת 2026, השאלות במבחני מודלים חישוביים היו <strong>ממוחזרות לחלוטין ממבחני עבר</strong> – ממש מילה במילה, כולל אותם ניסוחים שהופיעו בעבר בקורסי האוטומטים והחישוביות הנפרדים.
+                            </p>
+
+                            <div class="bg-rose-50 border-r-4 border-rose-500 p-4 rounded-l-lg text-sm text-rose-950 space-y-2">
+                                <strong class="block font-bold text-rose-900">מה התרחש בסמסטר 2026ג'?</strong>
+                                <p>
+                                    בסמסטר 2026ג', סטודנט "צדיק" (במרכאות כפולות...) החליט להתלונן בפני סגל הקורס על העניין שהשאלות ממוחזרות ממבחני עבר וטען ש"זה לא הוגן".
+                                </p>
+                                <p>
+                                    בעקבות התלונה, הנושא עלה לדיון בסגל האקדמי, וכרגע קיים <strong>סיכוי גבוה שבעתיד השאלות כבר לא יהיו ממוחזרות לחלוטין</strong> מילה במילה, אלא יחוברו שאלות חדשות או וריאציות שונות.
+                                </p>
+                            </div>
+
+                            <div class="bg-emerald-50 border-r-4 border-emerald-500 p-4 rounded-l-lg text-sm text-emerald-950">
+                                <strong class="block font-bold text-emerald-900 mb-1">המסקנה הפדגוגית ללמידה:</strong>
+                                אל תסתמכו על שינון של מבחנים בעל פה! כאשר מבינים את עקרונות הבנייה של אוטומטים, את שיטת העבודה בלמת הניפוח, ואת מבנה הוכחת הרדוקציה – תוכלו לפתור כל שאלה בהצלחה מלאה, גם אם היא חדשה לחלוטין ולא הופיעה מעולם.
+                            </div>
+                        </div>
+
+                        <!-- Forward Navigation Button to Tab 2 -->
+                        <div class="mt-8 flex justify-start">
+                            <button onclick="showTab('tab-topic-2')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center gap-2 text-base">
+                                <span>לנושא הבא: דף הנוסחאות וחומרי העזר</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 TAB 2: דף הנוסחאות וחומרי העזר (Formula Sheet)
+                 ======================================================== -->
+            <div class="tab-content" id="tab-topic-2">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-indigo-600 to-indigo-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        נושא 2
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">דף הנוסחאות וחומרי העזר</h2>
+                    <p class="text-lg text-slate-600">הכללים הרשמיים, מה רץ בקבוצות, אנקדוטת זכוכית המגדלת, והשילוב המוצלח ביותר ל-4 העמודים.</p>
+                </header>
+
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p class="text-xl font-medium text-slate-800">
+                        למבחן במודלים חישוביים מותר להכניס חומר עזר אישי: <strong>4 עמודים חד-צדדיים של A4</strong> או <strong>2 דפים דו-צדדיים של A4</strong> (סך הכל 4 עמודי תוכן).
+                    </p>
+
+                    <!-- Mandatory Printed-Only Rule Banner -->
+                    <div class="bg-rose-50 border-r-4 border-rose-600 p-5 rounded-l-xl shadow-sm mb-6">
+                        <div class="flex items-start gap-3">
+                            <div class="text-2xl mt-0.5">🚫</div>
+                            <div>
+                                <strong class="text-rose-950 font-black text-lg block mb-1">
+                                    חוק ברזל מחייב: מודפס בלבד – אסור בהחלט כתב יד!
+                                </strong>
+                                <p class="text-sm text-rose-900 leading-relaxed mb-2">
+                                    שימו לב להנחיה קריטית שסטודנטים לעיתים מפספסים: דף הנוסחאות חייב להיות <strong>מודפס לחלוטין</strong> (מודפס במחשב – Word, LaTeX וכדומה).
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-xs text-rose-950 font-bold">
+                                    <li>חל איסור מוחלט על כתיבה בכתב יד!</li>
+                                    <li>אסור אפילו הדפס או צילום/סריקה של כתב יד!</li>
+                                    <li>הדף חייב להיות מודפס בצורה ממוחשבת נטו.</li>
+                                </ul>
+                                <p class="text-xs text-rose-900 mt-2 font-medium">
+                                    המשגיחים בבחינה בודקים זאת בקפדנות בכניסה לאולם. דף שיכלול כתב יד או צילום כתב יד ייפסל במקום ולא יורשה להיכנס!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section: Groups vs Self Made -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">1.</span> מה רץ בקבוצות ומדוע מומלץ להכין בעצמכם?
+                        </h3>
+                        <p class="mb-4">
+                            בקבוצות הווטסאפ והטלגרם רצים אינספור דפי נוסחאות וסיכומים שהכינו סטודנטים בסמסטרים קודמים. אם אין לכם זמן פנוי, בהחלט אפשר לקחת דף מוכן מאחד הדרייבים (כל עוד הוא מודפס במחשב כחוק).
+                        </p>
+                        
+                        <div class="bg-indigo-50 border-r-4 border-indigo-600 p-5 rounded-l-xl shadow-sm mb-6">
+                            <strong class="text-indigo-950 font-bold block mb-1">ההמלצה החמה: הכינו את הדף בעצמכם!</strong>
+                            <p class="text-sm text-indigo-900 leading-relaxed">
+                                דף שמכינים בעצמכם מבטא בדיוק את מה <strong>שאתם</strong> רוצים להכניס, את רמת הידע שלכם, ואת הנקודות שבהן אתם מרגישים שדרוש לכם חיזוק. תהליך הסיכום והכתיבה של הדף הוא בפני עצמו חלק מהותי מהחזרה למבחן ומשפר את הזכרון פי כמה.
+                            </p>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section: The Winning 4-Pages Strategy -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">2.</span> השילוב המוצלח ביותר לדף הנוסחאות
+                        </h3>
+                        <p class="mb-4">
+                            מניסיונם של סטודנטים רבים, השילוב המנצח והיעיל ביותר של 4 העמודים בנוי כך:
+                        </p>
+
+                        <!-- 4 Pages Grid Breakdown -->
+                        <div class="space-y-4 mb-6">
+                            <!-- Page 1: Theory -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-black flex items-center justify-center text-sm">עמוד 1</span>
+                                    <h4 class="text-xl font-bold text-slate-800">עמוד תיאורטי מרוכז (כל ההגדרות, הטבלאות והחוקים)</h4>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                    עמוד אחד שמסביר בצורה תמציתית ומרוכזת את כל החומר העיוני של הקורס בכתב צפוף אך קריא:
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-slate-600">
+                                    <li><strong>טבלת סגירות מלאה:</strong> סגירות תחת איחוד, חיתוך, משלים, שרשור, כוכב קליני, הומומורפיזם וכו' עבור שפות רגולריות, חסרות הקשר, כריעות ו-RE.</li>
+                                    <li><strong>למת הניפוח:</strong> ניסוח מדויק של הלמה לרגולריות ולשפות חופשיות הקשר.</li>
+                                    <li><strong>תנאי משפט רייס:</strong> 3 התנאים (תכונה סמנטית, תכונה לא טריוויאלית, קיומן של שפות מתאימות).</li>
+                                    <li><strong>הגדרות מחלקות סיבוכיות:</strong> $P, NP, \text{co-}NP, NPC$.</li>
+                                </ul>
+                                
+                                <!-- Magnifying Glass Anecdote Box -->
+                                <div class="mt-3 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 leading-relaxed">
+                                    <strong>🔍 אנקדוטת הזכוכית המגדלת:</strong>
+                                    בעבר היה כתוב במפורש בדף ההוראות של הבוחנים והמשגיחים: <em>"אסור להכניס זכוכית מגדלת לבחינה"</em>! נראה שהיום הסעיף הזה כבר פחות מופיע, אך המסר ברור: אל תכתבו בכתב מיקרוסקופי שלא תוכלו לפענח בבחינה. עדיף כתב קריא וברור שיחסוך לכם מאמץ וזמן יקר בחיפוש.
+                                </div>
+                            </div>
+
+                            <!-- Pages 2-4: Practice, Mamans & Reductions -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 font-black flex items-center justify-center text-sm">עמודים 2-4</span>
+                                    <h4 class="text-xl font-bold text-slate-800">שאלות מפתח מממ"נים, מבחני עבר ורדוקציות קלאסיות</h4>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                                    בשלושת הדפים הנוספים מומלץ להכניס דוגמאות מפורטות ופתרונות מלאים:
+                                </p>
+                                <ul class="list-disc list-inside space-y-1 text-sm text-slate-600">
+                                    <li><strong>שאלות מורכבות מהממ"נים:</strong> שאלות שכללו טריקים שסגל הקורס אוהב במיוחד.</li>
+                                    <li><strong>שאלות ממבחנים קודמים:</strong> שאלות נבחרות עם פתרונן המלא.</li>
+                                    <li><strong>תבניות רדוקציה מלאות:</strong> רדוקציות מ-$A_{TM}$ ו-$HALT_{TM}$ לבעיות שונות, כולל ניסוח המכונה $M'$ והוכחת שני הכיוונים.</li>
+                                    <li><strong>גאדג'טים של רדוקציות $NP$-שלמות:</strong> שרשרת הרדוקציות מ-3SAT ל-CLIQUE, ל-Vertex Cover וכו'.</li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-2">
+                                    גם אם בעתיד המבחנים לא ימוחזרו במדויק, תבניות ההוכחה והרעיונות חוזרים על עצמם תמיד ויכולים להועיל מאוד.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700">
+                            <strong>לסיכום נושא חומרי העזר:</strong> כל בן אדם צריך להבין מה באמת מתאים לו, באילו נושאים הוא מרגיש פחות בטוח, ולבנות את הדפים בהתאם לצורכי החיזוק האישיים שלו.
+                        </div>
+
+                        <!-- Navigation Buttons: Back to Tab 1 and Forward to Tab 3 -->
+                        <div class="mt-8 flex justify-between">
+                            <button onclick="showTab('tab-topic-1')" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-all flex items-center gap-2 text-base">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                <span>חזרה לנושא 1: איך המבחן בנוי</span>
+                            </button>
+                            <button onclick="showTab('tab-topic-3')" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center gap-2 text-base">
+                                <span>לנושא הבא: ההכנה למבחן בעצמה</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 TAB 3: ההכנה למבחן בעצמה (Practice & Strategy)
+                 ======================================================== -->
+            <div class="tab-content" id="tab-topic-3">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-emerald-600 to-emerald-400 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        נושא 3
+                    </div>
+                    <h2 class="text-5xl font-black text-slate-800 tracking-tight mb-4">ההכנה למבחן בעצמה</h2>
+                    <p class="text-lg text-slate-600">ניתוח רמת מבחני העבר (2024-2025 מול 2026 והלאה), סינון נושאים לא רלוונטיים, ומיקוד התרגול.</p>
+                </header>
+
+                <div class="space-y-8 text-slate-700 leading-relaxed text-lg">
+                    <p class="text-xl font-medium text-slate-800">
+                        איך מגיעים למוכנות שיא ואיך ניגשים למאגרי המבחנים בצורה נכונה?
+                    </p>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section 1: Analysis of Past Exams Levels -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-emerald-600">1.</span> ניתוח רמת מבחני העבר: 2024–2025 לעומת 2026 והלאה
+                        </h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <!-- 2024-2025 Warning Box -->
+                            <div class="bg-amber-50 border-r-4 border-amber-500 p-5 rounded-l-xl shadow-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-2xl mt-0.5">⚠️</div>
+                                    <div>
+                                        <strong class="text-amber-950 font-black text-lg block mb-1">
+                                            מבחני 2024 ו-2025 מבטאים רמה נמוכה משמעותית!
+                                        </strong>
+                                        <p class="text-sm text-amber-900 leading-relaxed mb-2">
+                                            חשוב לדעת: המבחנים מסמסטרי 2024 ו-2025 היו מבחנים ראשוניים במתכונת המאוחדת, ורמת הקושי בהם <strong>נמוכה בהרבה</strong> מהרמה הנדרשת כיום.
+                                        </p>
+                                        <p class="text-sm text-amber-900 leading-relaxed">
+                                            <strong>איך להתייחס אליהם?</strong> אפשר בהחלט לפתור אותם בתחילת שלב המרתון כדי לקבל ביטחון, לרענן את הזיכרון ולראות שמבינים את המושגים הבסיסיים – אך שימו לב שהם <strong>ממש אינם מייצגים</strong> את הרמה האמיתית של המבחן כיום. אל תסתפקו בהם!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2026+ Focus Card -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-4">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm shrink-0 mt-1">🎯</span>
+                                <div>
+                                    <strong class="text-slate-800 text-lg block mb-1">המיקוד האמיתי: מבחני 2026 והלאה</strong>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        המבחנים החל משנת 2026 מייצגים את הסטנדרט האקדמי המלא והמעודכן של הקורס. בהם מומלץ להתמקד, לפתור אותם בצורה קפדנית מתחילתם ועד סופם, ולבצע סימולציות מלאות. כל שאלוני 2026 והמחברות הסרוקות זמינים עבורכם ב<a href="module_8_exams_database.html" class="text-blue-600 font-bold hover:underline">מאגר המבחנים של האתר</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- Section 2: Complementary Exams & Relevance Filters -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-emerald-600">2.</span> תרגול ממבחני הקורסים הנפרדים: מה רלוונטי ומה לא?
+                        </h3>
+                        <p class="mb-4">
+                            מאחר ומאגר המבחנים של הקורס המאוחד קטן יחסית, <strong>הדרך הטובה ביותר להעמיק</strong> היא לפתור מבחנים מהקורסים הנפרדים שקדמו לאיחוד. רוב החומר חופף לחלוטין, אך יש לשים לב לסינון קל:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Computability & Complexity (20465) -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">ש3-4</span>
+                                    <h4 class="font-bold text-lg text-slate-800">מבחנים בחישוביות וסיבוכיות (20465)</h4>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    מעולים ומאתגרים במיוחד עבור שאלות 3 ו-4 של המבחן.
+                                </p>
+                                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                                    <strong class="font-bold text-emerald-800 block">✓ מה רלוונטי לחלוטין:</strong>
+                                    מכונות טיורינג, שפות $R$ ו-$RE$, רדוקציות מיפוי, משפט רייס, שפות משלימות, מחלקות $P$ ו-$NP$, והוכחות $NP$-שלמות (רדוקציות מ-3SAT, קליקה וכו').
+                                </div>
+                                <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 text-xs text-rose-950 space-y-1">
+                                    <strong class="font-bold text-rose-800 block">✗ מה לא רלוונטי ולא נלמד אצלנו:</strong>
+                                    <strong>סיבוכיות מקום (Space Complexity):</strong> שאלות העוסקות במחלקות $PSPACE, L, NL, \text{co-}NL$ ומשפט סביץ' (Savitch). נושאים אלו הושמטו מסילבוס הקורס המאוחד ולא יופיעו בבחינה! דלגו עליהן.
+                                </div>
+                            </div>
+
+                            <!-- Automata & Formal Languages (20440) -->
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">ש1-2</span>
+                                    <h4 class="font-bold text-lg text-slate-800">מבחנים באוטומטים ושפות (20440)</h4>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    מאגר אינסופי של שאלות בנייה ומקרי קצה עבור שאלות 1 ו-2.
+                                </p>
+                                <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                                    <strong class="font-bold text-emerald-800 block">✓ מה רלוונטי לחלוטין:</strong>
+                                    בניית DFA ו-NFA, שקילות, ביטויים רגולריים, למת הניפוח לשפות רגולריות, דקדוקים חופשיי-הקשר (CFG) ואוטומטי מחסנית (PDA).
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
+                                    <strong class="font-bold text-slate-800 block">✗ מה פחות רלוונטי:</strong>
+                                    הרחבות צדדיות בלבד או הוכחות תיאורטיות מורכבות על שפות תלויות-הקשר שהושמטו מהחומר. הליבה המעשית רלוונטית כולה.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary & Direct Navigation Buttons -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <button onclick="showTab('tab-topic-2')" class="w-full sm:w-auto px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-base">
+                                <i class="fa-solid fa-arrow-right"></i>
+                                <span>חזרה לנושא 2: דף הנוסחאות</span>
+                            </button>
+                            <a href="module_8_exams_database.html" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-base">
+                                <span>כניסה למאגר המבחנים והפתרונות</span>
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active-nav'));
+            
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) selectedTab.classList.add('active');
+            
+            const btnId = 'btn-' + tabId;
+            const btn = document.getElementById(btnId);
+            if (btn) btn.classList.add('active-nav');
+
+            const mainEl = document.querySelector('main');
+            if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (window.MathJax) MathJax.typesetPromise();
+        }
+
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    </script>
     <script src="ai_widget.js"></script>
 </body>
 </html>
