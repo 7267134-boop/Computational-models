@@ -349,6 +349,31 @@
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
+    
+        /* Mobile Responsive Enhancements */
+        @media (max-width: 768px) {
+            #reader-sidebar.flex {
+                max-height: 48vh !important;
+                overflow-y: auto !important;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+            }
+            #reader-main-scroll {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                padding-top: 1rem !important;
+                padding-bottom: 5rem !important;
+            }
+            #archive-portal-view {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                padding-top: 1.25rem !important;
+            }
+            .rect-pill {
+                padding: 0.4rem 0.75rem !important;
+                font-size: 0.75rem !important;
+            }
+        }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2036,6 +2061,7 @@
         }
 
         function selectReaderQuestion(qId) {
+            if (window.innerWidth < 768 && !isFocusMode) toggleFocusMode();
             currentSingleQId = qId;
             const exam = EXAMS_DATA.find(e => e.id === currentExamId);
             if (!exam) return;

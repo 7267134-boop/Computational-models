@@ -114,6 +114,56 @@
         .sidebar-nav { scrollbar-width: thin; scrollbar-color: #94a3b8 transparent; }
         .sidebar-nav::-webkit-scrollbar { width: 6px; }
         .sidebar-nav::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+    
+        /* Mobile Responsive Perfection for Notebook Summary */
+        mjx-container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            padding: 2px 0 !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        mjx-container > svg {
+            max-width: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .notebook-page {
+                padding: 24px 16px 40px 16px !important;
+            }
+            .notebook-page::before,
+            .notebook-page::after {
+                display: none !important;
+            }
+            #dictionary-trigger-container {
+                top: 1rem !important;
+                left: 1rem !important;
+            }
+            #open-dictionary-btn {
+                width: 4.5rem !important;
+                height: 4.5rem !important;
+            }
+            #open-dictionary-btn .text-2xl, #open-dictionary-btn .text-3xl {
+                font-size: 1.25rem !important;
+            }
+            #open-dictionary-btn span.text-xs {
+                font-size: 9px !important;
+            }
+            h1.text-3xl, h1.text-5xl, .font-heading.text-3xl, .font-heading.text-5xl {
+                font-size: 1.75rem !important;
+                line-height: 1.25 !important;
+            }
+            .text-2xl {
+                font-size: 1.35rem !important;
+            }
+            table {
+                display: block !important;
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+        }
+
     </style>
     <script src="theme-manager.js"></script>
 </head>
@@ -1290,6 +1340,12 @@
             openBtn.addEventListener('click', showSidebar);
             closeBtn.addEventListener('click', hideSidebar);
             backdrop.addEventListener('click', hideSidebar);
+            sidebar.querySelectorAll('a, button:not(#toggle-sidebar-close)').forEach(el => {
+                el.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) hideSidebar();
+                });
+            });
+
 
             window.addEventListener('resize', () => {
                 const isHidden = sidebar.classList.contains('translate-x-full');

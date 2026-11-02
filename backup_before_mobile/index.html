@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>מודלים חישוביים | המסע באוטומט</title>
+
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Heebo & Rubik Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- TailwindCSS + Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#f8fafc',      // Soft Slate 50 (Off-white)
+                        surface: '#ffffff',     // Pure White for cards/nodes
+                        panel: '#ffffff',       // Drawer panel
+                        primary: '#6366f1',     // Indigo 500
+                        primaryLight: '#e0e7ff',// Indigo 100
+                        secondary: '#0ea5e9',   // Sky 500
+                        accent: '#10b981',      // Emerald 500
+                        textMain: '#1e293b',    // Slate 800
+                        textMuted: '#64748b',   // Slate 500
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'system-ui', 'sans-serif'],
+                        mono: ['Rubik', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'dash': 'dash 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        },
+                        dash: {
+                            'to': { strokeDashoffset: '-40' },
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+
+            margin: 0;
+            font-family: 'Heebo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Delicate dark dots on light background */
+        .grid-dots {
+            background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Vibrant but soft pastel glows matching the reference images */
+        .glow-ambient {
+            background:
+                radial-gradient(800px circle at 15% 25%, rgba(244, 114, 182, 0.15), transparent 50%),
+                /* Soft Pink */
+                radial-gradient(900px circle at 85% 20%, rgba(56, 189, 248, 0.15), transparent 50%),
+                /* Soft Sky Blue */
+                radial-gradient(700px circle at 80% 80%, rgba(52, 211, 153, 0.12), transparent 50%),
+                /* Soft Mint/Green */
+                radial-gradient(800px circle at 20% 80%, rgba(167, 139, 250, 0.15), transparent 50%),
+                /* Soft Purple */
+                radial-gradient(600px circle at 50% 50%, rgba(253, 224, 71, 0.15), transparent 60%);
+            /* Soft Yellow */
+            filter: blur(30px);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(15, 23, 42, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(15, 23, 42, 0.2);
+        }
+
+        /* Flowing Rainbow SVG Line Styles */
+        @keyframes flow-rainbow {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .edge-path {
+            stroke-width: 6.5;
+            fill: none;
+            animation: flow-rainbow 12s linear infinite;
+        }
+
+        .edge-path-bg {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 14;
+            fill: none;
+        }
+
+        .flowing-border {
+            animation: flow-rainbow 12s linear infinite;
+        }
+
+        .edge-label {
+            font-family: 'Heebo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            fill: #475569;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+
+        /* Node Hover Z-Index Fix */
+        .node-container {
+            transition: z-index 0s;
+            z-index: 10;
+        }
+
+        .node-container:hover {
+            z-index: 50;
+            transition-delay: 0s;
+        }
+
+
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-8px) translateX(4px);
+            }
+        }
+
+        @keyframes float-medium {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-12px) translateX(-6px);
+            }
+        }
+
+        @keyframes float-fast {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-16px) translateX(8px);
+            }
+        }
+
+        .float-slow {
+            animation: float-slow 8s ease-in-out infinite;
+        }
+
+        .float-medium {
+            animation: float-medium 6s ease-in-out infinite;
+        }
+
+        .float-fast {
+            animation: float-fast 4s ease-in-out infinite;
+        }
+
+        /* Drawer transition */
+        .drawer-closed {
+            transform: translateX(-100%);
+        }
+
+        /* Left side for RTL */
+        .drawer-open {
+            transform: translateX(0);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('bg-automaton.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            /* Optional: makes text readable */
+            z-index: -1;
+            pointer-events: none;
+        }
+
+
+        @keyframes silver-waves {
+            0% {
+                background-position: 200% center;
+            }
+
+            100% {
+                background-position: -200% center;
+            }
+        }
+
+        .silver-waves-bg {
+            background: linear-gradient(105deg,
+                    transparent 20%, rgba(255, 255, 255, 0.4) 25%,
+                    transparent 30%, rgba(255, 255, 255, 0.8) 45%,
+                    rgba(255, 255, 255, 0.4) 50%, transparent 55%,
+                    rgba(255, 255, 255, 0.3) 70%, transparent 75%);
+            background-size: 200% 100%;
+            animation: silver-waves 3s linear infinite;
+        }
+
+        @keyframes spin-rainbow {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rainbow-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 0deg, #fecdd3, #fed7aa, #fef08a, #bbf7d0, #bfdbfe, #e9d5ff, #fecdd3);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-rainbow 4s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .prep-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #fef08a, #4ade80, #3b82f6, #4ade80, #fef08a);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-rainbow 3s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sum-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #e2e8f0, #a5b4fc, #c084fc, #a5b4fc, #e2e8f0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-rainbow 3.5s linear infinite reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col selection:bg-primary/20 text-slate-800 overflow-x-hidden">
+
+    <!-- Floating Theme Toggle Button -->
+    <button id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Theme"
+        class="fixed top-4 right-4 sm:top-6 sm:right-6 z-[100] w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg transition-all duration-300 hover:scale-110 border border-slate-300/60 bg-white/50 backdrop-blur-md text-slate-800"
+        style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);">
+        ☀️
+    </button>
+
+    <!-- Soft Ambient Backgrounds -->
+    <div class="pointer-events-none absolute inset-0 grid-dots z-0"></div>
+
+    <!-- Top Left Glass Button for Other Courses -->
+    <a href="https://all-the-courses.pages.dev/"
+        class="absolute top-4 left-4 sm:top-6 sm:left-6 z-50 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-2xl hover:shadow-sky-300/30 hover:-translate-y-1 hover:scale-105 w-32 h-32 sm:w-36 sm:h-36 overflow-hidden">
+
+        <!-- Spinning Rainbow Border -->
+        <div class="rainbow-spin-bg"></div>
+
+        <div
+            class="bg-white/20 backdrop-blur-xl rounded-full w-full h-full relative z-10 flex flex-col items-center justify-center border border-white/30 hover:bg-white/30 transition-all duration-500 shadow-[0_8px_32px_rgba(255,255,255,0.05)] text-center p-2 overflow-hidden">
+            <!-- Silver waves animation layer -->
+            <div class="absolute inset-0 silver-waves-bg pointer-events-none z-0"></div>
+
+            <div
+                class="w-12 h-12 sm:w-12 sm:h-12 mb-1.5 sm:mb-2 rounded-full bg-white/30 flex items-center justify-center text-sky-700 group-hover:bg-gradient-to-br group-hover:from-sky-400 group-hover:to-indigo-500 group-hover:text-white transition-all duration-500 shadow-inner relative z-20">
+                <i data-lucide="library" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+            </div>
+            <span
+                class="text-sm sm:text-[15px] font-bold text-slate-700 group-hover:text-sky-800 transition-colors leading-tight relative z-20">לקורסים<br>נוספים</span>
+        </div>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="relative w-full flex flex-col items-center justify-center overflow-hidden z-30 pt-10 pb-4">
+        <div class="relative z-10 text-center px-4 w-full flex flex-col items-center max-w-4xl">
+            <!-- Main Title Glass Bubble -->
+            <div
+                class="bg-white/45 backdrop-blur-xl rounded-3xl shadow-xl px-6 md:px-12 py-8 md:py-10 w-full border border-white/50 mb-8 transition-all duration-300 hover:shadow-2xl">
+                <!-- Pill Badge (Hover Trigger) -->
+                <div id="course-badge"
+                    class="inline-block cursor-pointer mb-4 px-4 py-1 rounded-full bg-blue-500/10 text-blue-600 font-bold tracking-wider text-xs border border-blue-500/20 shadow-sm transition-all duration-300 hover:bg-blue-500 hover:text-white">
+                    ברוכים הבאים :) לחצו עלי לקבלת מידע על האתר
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4 text-slate-800">
+                    מודלים חישוביים
+                </h1>
+                <p class="text-base md:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+                    ברוכים הבאים לאתר הקורס מודלים חישוביים, באתר תמצאו לימוד באופן ויזואלי וחי של כל חומרי הקורס,
+                    ובנוסף סיכום מקיף וחזרה למבחן, בהצלחה!
+                </p>
+            </div>
+
+            <!-- "Why do we need this course?" Separate Glass Bubble -->
+            <div id="why-course-card"
+                class="max-h-0 opacity-0 overflow-hidden w-full transition-all duration-500 ease-in-out">
+                <div
+                    class="bg-white/35 backdrop-blur-lg rounded-2xl shadow-lg px-6 md:px-10 py-6 md:py-8 border border-white/40 text-right">
+                    <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3 flex items-center justify-start gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                        אז למה צריך אתר לקורס? הסבר קצר על האתר:
+                    </h3>
+                    <p class="text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                        הקורס מודלים חישוביים הוא אחד מהקורסים המעניינים ביותר בעיני, אבל מכיל המון חומר שבגלל מבנה
+                        הבחינה
+                        כל החומר שכלול במדריך (ויותר...) חיוני לבחינה ולזה בדיוק נועד האתר - מעבר על המדריך זה די סיזיפי
+                        ומתיש, ולכן לקחתי את חומר המדריך וסיכמתי אותו, הוספתי עזרים חזותיים ושאלות חזרה והתוצאה לפניכם:
+                        כל פרק באתר מקיף פרק במדריך ובנוסף פרק בונוס על החומר של הממנים, סיכום כולל של הקורס ויחידת
+                        תרגול מבחנים, בהצלחה :)
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Top Navigation Bar (Light Theme) -->
+    <!-- <nav class="relative z-30 border-b border-slate-200 bg-white/70 backdrop-blur-2xl h-16 shrink-0 flex items-center px-6 shadow-sm">
+        <div class="flex items-center justify-between w-full max-w-[1400px] mx-auto">
+            <div class="flex items-center gap-4">
+                <div class="bg-indigo-50 p-2.5 rounded-xl text-indigo-600 border border-indigo-100 shadow-sm">
+                    <i data-lucide="network" class="w-5 h-5"></i>
+                </div>
+                <h1 class="font-bold text-xl tracking-wide text-slate-800 drop-shadow-sm">
+                    מודלים <span class="text-indigo-500 font-light">חישוביים</span>
+                </h1>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs text-slate-500 font-mono tracking-widest shadow-sm">
+                    <div class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></div>
+                    L(Course) ⊆ Σ*
+                </div>
+            </div>
+        </div>
+    </nav> -->
+
+    <!-- Main Graph Area -->
+    <main class="relative flex-1 w-full overflow-hidden z-10 flex items-center justify-center p-2 md:p-6">
+
+        <!-- Graph Container -->
+        <div id="graph-container"
+            class="relative w-11/12 max-w-6xl mx-auto h-[calc(100vh-8rem)] min-h-[550px] overflow-hidden">
+
+            <!-- Soft Instructions -->
+            <div
+                class="absolute top-6 left-1/2 -translate-x-1/2 z-20 rounded-full border border-slate-200 bg-white/80 px-5 py-2 text-xs font-medium text-slate-600 backdrop-blur-md pointer-events-none flex items-center gap-2 shadow-sm">
+                <i data-lucide="mouse-pointer-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+                רחפו מעל הצמתים כדי לגלות את היחידה, ולחצו לכניסה
+            </div>
+
+            <!-- Language Description (Hidden by default) -->
+            <div id="game-info"
+                class="fixed top-2 md:top-4 left-1/2 -translate-x-1/2 z-[200] hidden flex-col items-center gap-2 w-[90%] md:w-auto">
+                <div
+                    class="rounded-2xl border border-indigo-200 bg-white/95 backdrop-blur-md px-6 py-4 shadow-xl text-center">
+                    <h3 class="text-lg md:text-xl font-bold text-indigo-700 mb-1" dir="rtl">שפת האוטומט</h3>
+                    <p id="game-lang-desc" class="text-slate-600 font-medium text-sm md:text-base mb-3" dir="rtl"></p>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-lg border border-indigo-100 text-sm font-mono font-bold text-slate-700"
+                        dir="ltr">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+                        <span id="game-lang-path"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG Canvas for Automaton Edges & Particles -->
+            <svg id="edges-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]" dir="ltr">
+                <defs>
+                    <filter id="soft-glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                    </filter>
+                    <!-- Arrowheads -->
+                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                        orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+                    </marker>
+                    <marker id="arrow-accept" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+                        orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+                    </marker>
+                </defs>
+                <!-- Paths will be injected here -->
+            </svg>
+
+            <!-- HTML Nodes Container -->
+            <div id="nodes-container" class="absolute inset-0 z-[2]">
+                <!-- Nodes injected here -->
+            </div>
+
+            <!-- Graph Controls -->
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3">
+                <button onclick="randomizeAutomaton()"
+                    class="rounded-full border border-indigo-200 bg-white/80 px-6 py-3 text-sm font-bold text-indigo-600 backdrop-blur-md flex items-center gap-2 shadow-lg hover:shadow-xl hover:bg-indigo-50 hover:-translate-y-1 transition-all">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    שחק באוטומט 😉
+                </button>
+                <button id="reset-automaton-btn" onclick="resetAutomaton()"
+                    class="hidden rounded-full border border-slate-200 bg-white/80 px-4 py-3 text-sm font-bold text-slate-600 backdrop-blur-md flex items-center gap-2 shadow-lg hover:shadow-xl hover:bg-slate-50 hover:-translate-y-1 transition-all">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    איפוס
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Side Drawer Overlay -->
+    <div id="drawer-overlay" onclick="closeDrawer()"
+        class="fixed inset-0 z-40 bg-slate-900/20 backdrop-blur-sm transition-opacity duration-500 opacity-0 pointer-events-none">
+    </div>
+
+    <!-- Side Drawer Panel (Light Theme) -->
+    <aside id="side-drawer"
+        class="fixed inset-y-0 left-0 z-50 flex w-full max-w-[420px] flex-col border-r border-slate-200 bg-white/95 backdrop-blur-3xl shadow-[30px_0_80px_rgba(0,0,0,0.1)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] drawer-closed"
+        dir="rtl">
+
+        <!-- Drawer Header -->
+        <div
+            class="relative border-b border-slate-100 p-8 pb-6 shrink-0 bg-gradient-to-b from-slate-50/50 to-transparent">
+            <button onclick="closeDrawer()"
+                class="absolute left-6 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-800">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="mt-2 flex items-center gap-3">
+                <span id="drawer-q"
+                    class="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-[13px] font-bold tracking-widest text-indigo-600 font-mono shadow-sm">
+                    q0
+                </span>
+                <span id="drawer-badge"
+                    class="hidden rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] text-emerald-600 border border-emerald-200 font-bold tracking-widest shadow-sm">
+                    ACCEPT STATE
+                </span>
+            </div>
+
+            <h2 id="drawer-title" class="mt-5 text-2xl font-bold leading-tight text-slate-800">אוטומטים סופיים</h2>
+            <p id="drawer-desc" class="mt-3 text-sm leading-relaxed text-slate-600">היכרות רכה עם המודל הבסיסי.</p>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="flex-1 overflow-y-auto p-8">
+            <h3 class="mb-5 text-xs font-bold tracking-[0.15em] text-slate-400 uppercase">מושגי מפתח ליחידה</h3>
+
+            <ul id="drawer-topics" class="space-y-3">
+                <!-- Topics injected dynamically -->
+            </ul>
+
+            <!-- Automaton Mini-Tape UI (Light Theme) -->
+            <div
+                class="mt-10 rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 via-white to-emerald-50/30 p-5 relative overflow-hidden shadow-sm">
+                <div class="absolute -right-4 -top-4 opacity-[0.03]">
+                    <i data-lucide="binary" class="w-32 h-32"></i>
+                </div>
+                <div class="text-[11px] font-bold text-indigo-400 mb-3 relative z-10 tracking-widest">פונקציית מעבר
+                    נוכחית</div>
+                <div
+                    class="flex items-center gap-3 font-mono text-[13px] text-slate-600 relative z-10 bg-white/80 backdrop-blur-md p-3.5 rounded-xl border border-slate-100 shadow-sm">
+                    <span>δ(</span>
+                    <span id="tape-state" class="text-indigo-600 font-bold">q0</span>
+                    <span class="text-slate-400">,</span>
+                    <span id="tape-symbol" class="text-sky-500 font-bold text-[14px]">Σ</span>
+                    <span>)</span>
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-slate-400 mx-1"></i>
+                    <span id="tape-next" class="text-emerald-500 font-bold">q1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="border-t border-slate-100 p-6 shrink-0 bg-slate-50/80">
+            <button onclick="enterUnit()"
+                class="group relative overflow-hidden flex w-full items-center justify-between rounded-xl bg-indigo-600 px-6 py-4 text-sm font-bold text-white transition-all hover:bg-indigo-700 shadow-[0_4px_15px_rgba(79,70,229,0.25)] hover:shadow-[0_6px_20px_rgba(79,70,229,0.35)]">
+                <span class="relative z-10">כניסה ללימוד היחידה</span>
+                <i data-lucide="log-in"
+                    class="w-5 h-5 transition-transform group-hover:-translate-x-1 relative z-10"></i>
+            </button>
+        </div>
+    </aside>
+
+    <script src="automaton-games.js"></script>
+    <script>
+        // Initialize Icons safely
+        if (window.lucide && typeof lucide.createIcons === 'function') {
+            lucide.createIcons();
+        }
+
+        // Data for Computational Models
+        // Positions mapped for an S-curve winding loop starting from LEFT.
+        let autoNodes = [
+            { id: "q0", q: "q0", title: "הקדמה: קורס מודלים חישוביים", icon: "play", desc: "ייערך בהמשך...", topics: [], pos: { x: 10, y: 45 }, url: "q0_intro.html" },
+            { id: "q1", q: "q1", title: "יחידה 1: מבוא ויסודות", icon: "book-open", desc: "נצלול אל עולם השפות הפורמליות. נכיר את המושגים הבסיסיים (אלפבית ומחרוזות) ונלמד כלי הוכחה מתמטיים הכרחיים כמו אינדוקציה.", topics: ["פעולות על שפות", "אינדוקציה מתמטית", "שרשור וסגור קליני"], pos: { x: 25, y: 30 }, url: "module_1_foundations.html" },
+            { id: "q2", q: "q2", title: "יחידה 2: אוטומטים ושפות רגולריות", icon: "git-commit", desc: "היכרות עם מכונות בעלות זיכרון מוגבל (DFA ו-NFA). נראה איך ביטויים רגולריים מתארים אותן, ואיך נוכיח ששפה אינה רגולרית בעזרת למת הניפוח.", topics: ["DFA ו-NFA", "ביטויים רגולריים", "למת הניפוח הרגולרית"], pos: { x: 42, y: 20 }, url: "module_2_automata.html" },
+            { id: "q3", q: "q3", title: "יחידה 3: שפות חופשיות הקשר", icon: "layers", desc: "משדרגים את האוטומט עם זיכרון מחסנית (PDA)! נלמד לתאר שפות מורכבות יותר באמצעות דקדוקים חופשי-הקשר (CFG), נצייר עצי גזירה ונחקור דו-משמעיות.", topics: ["אוטומט מחסנית (PDA)", "דקדוק חופשי הקשר (CFG)", "עצי גזירה"], pos: { x: 58, y: 25 }, url: "module_3_context_free.html" },
+            { id: "q4", q: "q4", title: "יחידה 4: מכונות טיורינג", icon: "cpu", desc: "המודל החישובי האולטימטיבי! נלמד איך מכונת טיורינג מדמה כל אלגוריתם בעזרת סרט הזיכרון הבלתי מוגבל, נבין מהי קונפיגורציה, ונדבר על תזת צ'רץ'-טיורינג.", topics: ["מכונות טיורינג (TM)", "וריאציות של המודל", "תזת צ'רץ'-טיורינג"], pos: { x: 74, y: 35 }, url: "module_4_turing.html" },
+            { id: "q5", q: "q5", title: "יחידה 5: כריעות", icon: "alert-circle", desc: "האם יש שאלות שאי אפשר לפתור? נוכיח שלא הכל חישובי בעזרת שיטת הלכסון, ונכיר את מלכת הבעיות הלא-כריעות: בעיית העצירה.", topics: ["שפות כריעות וניתנות למניה", "שיטת הלכסון", "בעיית העצירה"], pos: { x: 88, y: 55 }, url: "module_5_decidability.html" },
+            { id: "q6", q: "q6", title: "יחידה 6: רדוקציות", icon: "shuffle", desc: "איך מוכיחים שבעיה היא בלתי פתירה? ממירים אליה בעיה קשה אחרת! נלמד על רדוקציות מיפוי, משפט רייס ככלי קסם, ומודלים חסומים כמו LBA.", topics: ["רדוקציות מיפוי", "משפט רייס", "מודל ה-LBA ומשפט פוסט"], pos: { x: 70, y: 80 }, url: "module_6_reductions.html" },
+            { id: "q7", q: "q7", title: "יחידה 7: סיבוכיות ו-NP", icon: "zap", desc: "עוברים מ'האם אפשר?' ל'כמה מהר?'. נחקור מוודאים יעילים, ונגלה את שרשרת הרדוקציות של הבעיות ה-NP-שלמות מ-3SAT ועד צביעת גרפים.", topics: ["מחלקות P ו-NP", "משפט קוק-לוין (SAT)", "רדוקציות NPC"], pos: { x: 45, y: 85 }, url: "module_7_complexity.html" },
+            { id: "q_prep", q: "הכנה למבחן", title: "הכנה למבחן", icon: "pen-tool", desc: "פתרון מבחנים, אסטרטגיות פתרון, טיפים לרדוקציות בגרפים, והתמודדות עם שאלות הוכחה מתקדמות למבחן.", topics: ["פתרון מבחנים"], pos: { x: 23, y: 55 }, color: "#fde047", url: "module_8_epilogue.html" },
+            { id: "q_sum", q: "סיכום", title: "סיכום הקורס", icon: "award", desc: "תמונת המצב המלאה של הקורס. אינטגרציה של כל המודלים אל היררכיית חומסקי, וטבלאות סגירות מלאות.", topics: ["סיכום והיררכיית חומסקי"], pos: { x: 23, y: 88 }, color: "#cbd5e1", url: "full_summary.html" },
+        ];
+
+        // Define edges (Transitions)
+        let connections = [
+            { from: "q0", to: "q1", label: "Start", curve: -20 },
+            { from: "q1", to: "q2", label: "0, 1", curve: -30 },
+            { from: "q2", to: "q3", label: "ε", curve: 20 },
+            { from: "q3", to: "q4", label: "a, b", curve: -20 },
+            { from: "q4", to: "q5", label: "R*", curve: 40 },
+            { from: "q5", to: "q6", label: "Push", curve: 50 },
+            { from: "q6", to: "q7", label: "R, L", curve: 30 },
+            { from: "q7", to: "q_prep", label: "Exam", curve: 25, color: "#fde047" },
+            { from: "q7", to: "q_sum", label: "Halt", curve: -25, color: "#cbd5e1" },
+            // Dashed back-edges for automaton feel
+            { from: "q5", to: "q3", label: "Pop", curve: -120, dashed: true },
+            { from: "q7", to: "q6", label: "Loop", curve: -50, dashed: true }
+        ];
+
+        // Save originals for resetting
+        const originalAutoNodes = JSON.parse(JSON.stringify(autoNodes));
+        const originalConnections = JSON.parse(JSON.stringify(connections));
+
+        let currentGameIndex = -1;
+        let isGameMode = false;
+        let maxGameImageCount = 0;
+
+        // Auto-detect how many images are in game_images folder
+        function detectGameImages() {
+            let index = 1;
+            function checkNext() {
+                let img = new Image();
+                img.onload = function () {
+                    maxGameImageCount = index;
+                    index++;
+                    checkNext();
+                };
+                img.onerror = function () {
+                    // Stop when an image fails to load
+                };
+                let suffix = index === 1 ? "_" : index + "_";
+                img.src = `game_images/Gemini_Generated_Image${suffix}.png`;
+            }
+            checkNext();
+        }
+
+        // Start detecting as soon as the script runs
+        detectGameImages();
+
+        function handleNodeClick(url) {
+            if (isGameMode) {
+                // Pick a random image between 1 and 30
+                const randomImgIndex = Math.floor(Math.random() * 30) + 1;
+                let suffix = randomImgIndex === 1 ? "_" : randomImgIndex + "_";
+                window.open(`game_images/Gemini_Generated_Image${suffix}.png`, '_blank');
+            } else {
+                window.location.href = url;
+            }
+        }
+
+        function randomizeAutomaton() {
+            isGameMode = true;
+            document.getElementById('reset-automaton-btn').classList.remove('hidden');
+            const gameInfo = document.getElementById('game-info');
+            gameInfo.classList.remove('hidden');
+            gameInfo.classList.add('flex');
+
+            currentGameIndex = (currentGameIndex + 1) % automatonGames.length;
+            const game = automatonGames[currentGameIndex];
+
+            document.getElementById('game-lang-desc').textContent = game.language;
+            document.getElementById('game-lang-path').textContent = game.path;
+
+            autoNodes = JSON.parse(JSON.stringify(game.nodes));
+            connections = JSON.parse(JSON.stringify(game.connections));
+
+            renderGraph();
+            // Re-initialize lucide icons for the new nodes
+            setTimeout(() => { lucide.createIcons(); }, 10);
+        }
+
+        function resetAutomaton() {
+            isGameMode = false;
+            document.getElementById('reset-automaton-btn').classList.add('hidden');
+            const gameInfo = document.getElementById('game-info');
+            gameInfo.classList.add('hidden');
+            gameInfo.classList.remove('flex');
+
+            autoNodes = JSON.parse(JSON.stringify(originalAutoNodes));
+            connections = JSON.parse(JSON.stringify(originalConnections));
+            renderGraph();
+            setTimeout(() => { lucide.createIcons(); }, 10);
+        }
+
+        let activeUnitId = null;
+
+        // Calculate a control point for SVG quadratic bezier curves (Q)
+        function calcCurve(p1, p2, curveForce) {
+            const mx = (p1.x + p2.x) / 2;
+            const my = (p1.y + p2.y) / 2;
+            const dx = p2.x - p1.x;
+            const dy = p2.y - p1.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            // Perpendicular vector normalized
+            const nx = -dy / dist;
+            const ny = dx / dist;
+
+            // Control point
+            const cx = mx + nx * curveForce;
+            const cy = my + ny * curveForce;
+
+            // Text position (slightly closer to the line center)
+            const tx = mx + nx * (curveForce * 0.55);
+            const ty = my + ny * (curveForce * 0.55);
+
+            return { cx, cy, tx, ty };
+        }
+
+        function renderGraph() {
+            const nodesContainer = document.getElementById('nodes-container');
+            const edgesCanvas = document.getElementById('edges-canvas');
+            const graphContainer = document.getElementById('graph-container');
+
+            nodesContainer.innerHTML = '';
+            // Keep defs
+            Array.from(edgesCanvas.children).forEach(child => {
+                if (child.tagName !== 'defs') child.remove();
+            });
+
+            const rect = graphContainer.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+
+            const getPx = (pos) => ({
+                x: (pos.x / 100) * width,
+                y: (pos.y / 100) * height
+            });
+
+            // Start Connection & Bounding Box Frame (Merged into one continuous path)
+            const startNodePx = getPx(autoNodes[0].pos);
+            // --- Bounding Box Frame ---
+            const rx = 60, ry = 60;
+            const w = width * 0.96;
+            const h = height * 0.90;
+            const bx = width * 0.02;
+            const by = height * 0.05;
+
+            // Full closed frame
+            const bboxPathData = `M ${bx + rx} ${by} H ${bx + w - rx} A ${rx} ${ry} 0 0 1 ${bx + w} ${by + ry} V ${by + h - ry} A ${rx} ${ry} 0 0 1 ${bx + w - rx} ${by + h} H ${bx + rx} A ${rx} ${ry} 0 0 1 ${bx} ${by + h - ry} V ${by + ry} A ${rx} ${ry} 0 0 1 ${bx + rx} ${by} Z`;
+
+            const bboxBgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            bboxBgPath.setAttribute("d", bboxPathData);
+            bboxBgPath.setAttribute("class", "edge-path-bg");
+            edgesCanvas.appendChild(bboxBgPath);
+
+            const bboxPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            bboxPath.setAttribute("d", bboxPathData);
+            bboxPath.setAttribute("id", "bbox-path");
+            bboxPath.setAttribute("class", "edge-path flowing-border");
+            bboxPath.setAttribute("stroke", "#c7d2fe"); // base pastel color
+            edgesCanvas.appendChild(bboxPath);
+
+            // --- Start Connections ---
+            // Two curved lines branching off from the left edge of the frame to q0
+            const midX = bx + (startNodePx.x - 35 - bx) / 2;
+
+            const topPathData = `M ${bx} ${startNodePx.y - 25} Q ${midX} ${startNodePx.y} ${startNodePx.x - 35} ${startNodePx.y - 12}`;
+            const bottomPathData = `M ${bx} ${startNodePx.y + 25} Q ${midX} ${startNodePx.y} ${startNodePx.x - 35} ${startNodePx.y + 12}`;
+
+            const topBgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            topBgPath.setAttribute("d", topPathData);
+            topBgPath.setAttribute("class", "edge-path-bg");
+            edgesCanvas.appendChild(topBgPath);
+
+            const topPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            topPath.setAttribute("d", topPathData);
+            topPath.setAttribute("class", "edge-path flowing-border");
+            topPath.setAttribute("stroke", "#c7d2fe");
+            edgesCanvas.appendChild(topPath);
+
+            const bottomBgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            bottomBgPath.setAttribute("d", bottomPathData);
+            bottomBgPath.setAttribute("class", "edge-path-bg");
+            edgesCanvas.appendChild(bottomBgPath);
+
+            const bottomPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            bottomPath.setAttribute("d", bottomPathData);
+            bottomPath.setAttribute("class", "edge-path flowing-border");
+            bottomPath.setAttribute("stroke", "#c7d2fe");
+            edgesCanvas.appendChild(bottomPath);
+
+            const startText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            startText.setAttribute("x", midX);
+            startText.setAttribute("y", startNodePx.y);
+            startText.setAttribute("class", "edge-label");
+            startText.setAttribute("fill", "#64748b"); // slate-500
+            startText.setAttribute("text-anchor", "middle");
+            startText.setAttribute("dominant-baseline", "central");
+            startText.textContent = "Start";
+            edgesCanvas.appendChild(startText);
+
+            const bboxParticle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            bboxParticle.setAttribute("r", "1.5");
+            bboxParticle.setAttribute("fill", "#fef08a");
+            bboxParticle.style.filter = "drop-shadow(0 0 3px #fef08a)";
+
+            const animateRBox = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+            animateRBox.setAttribute("attributeName", "r");
+            animateRBox.setAttribute("values", "1.5; 3; 1.5");
+            animateRBox.setAttribute("dur", "1.5s");
+            animateRBox.setAttribute("repeatCount", "indefinite");
+            bboxParticle.appendChild(animateRBox);
+
+            const mpathBox = document.createElementNS("http://www.w3.org/2000/svg", "mpath");
+            mpathBox.setAttribute("href", "#bbox-path");
+
+            const animateMotionBox = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+            animateMotionBox.setAttribute("dur", "20s");
+            animateMotionBox.setAttribute("repeatCount", "indefinite");
+            animateMotionBox.appendChild(mpathBox);
+
+            bboxParticle.appendChild(animateMotionBox);
+            edgesCanvas.appendChild(bboxParticle);
+
+            // 1. Draw SVG Connections
+            connections.forEach((conn, index) => {
+                const nodeFrom = autoNodes.find(n => n.id === conn.from);
+                const nodeTo = autoNodes.find(n => n.id === conn.to);
+                const c1 = getPx(nodeFrom.pos);
+                const c2 = getPx(nodeTo.pos);
+
+                let pathData, tx, ty;
+                if (conn.from === conn.to) {
+                    const sign = conn.curve < 0 ? -1 : 1;
+                    const h = Math.abs(conn.curve) * 1.5 || 60;
+                    // Cubic bezier for self loops
+                    pathData = `M ${c1.x - 15} ${c1.y + sign * 15} C ${c1.x - 50} ${c1.y + sign * h}, ${c1.x + 50} ${c1.y + sign * h}, ${c1.x + 15} ${c1.y + sign * 15}`;
+                    tx = c1.x;
+                    ty = c1.y + sign * (h * 0.85);
+                } else {
+                    const curveData = calcCurve(c1, c2, conn.curve);
+                    pathData = `M ${c1.x} ${c1.y} Q ${curveData.cx} ${curveData.cy} ${c2.x} ${c2.y}`;
+                    tx = curveData.tx;
+                    ty = curveData.ty;
+                }
+
+                const pathId = `edge-${index}`;
+                const isAcceptEdge = nodeTo && (nodeTo.id === 'q_sum' || nodeTo.id === 'q_prep' || nodeTo.isAccept);
+
+                // Background hit area / wipe line
+                const bgPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                bgPath.setAttribute("d", pathData);
+                bgPath.setAttribute("class", "edge-path-bg");
+                edgesCanvas.appendChild(bgPath);
+
+                // Main animated path
+                const animPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                animPath.setAttribute("d", pathData);
+                animPath.setAttribute("id", pathId);
+
+                animPath.setAttribute("class", "edge-path");
+                const pastelColors = ['#fde68a', '#bbf7d0', '#99f6e4', '#bae6fd', '#c7d2fe', '#e9d5ff', '#fbcfe8', '#fecdd3', '#a7f3d0'];
+                animPath.setAttribute("stroke", conn.color || pastelColors[index % pastelColors.length]);
+                // Removed arrows to avoid scaling issues
+                edgesCanvas.appendChild(animPath);
+
+                // Transition Label
+                const labelGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+                // Label background pill - Dynamic width and centered font
+                const textLen = conn.label.length;
+                const pillWidth = Math.max(44, textLen * 9 + 20);
+                const pillHeight = 26;
+                const labelBg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                labelBg.setAttribute("x", tx - pillWidth / 2);
+                labelBg.setAttribute("y", ty - pillHeight / 2);
+                labelBg.setAttribute("width", pillWidth);
+                labelBg.setAttribute("height", pillHeight);
+                labelBg.setAttribute("rx", "13");
+                labelBg.setAttribute("fill", "#ffffff");
+                labelBg.setAttribute("stroke", "#e2e8f0"); // slate-200
+                labelBg.setAttribute("stroke-width", "1.5");
+                labelGroup.appendChild(labelBg);
+
+                const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                labelText.setAttribute("x", tx);
+                labelText.setAttribute("y", ty + 1.5);
+                labelText.setAttribute("class", "edge-label");
+                if (isAcceptEdge) labelText.setAttribute("fill", "#059669"); // emerald-600
+                labelText.textContent = conn.label;
+                labelGroup.appendChild(labelText);
+
+                edgesCanvas.appendChild(labelGroup);
+
+                // Streaming Particle Animation (Yellow Light Dot, strictly inside path)
+                const particle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                particle.setAttribute("r", "1.5");
+                particle.setAttribute("fill", "#fef08a");
+                particle.style.filter = "drop-shadow(0 0 3px #fef08a)";
+
+                // Add ripple/pulse effect directly to the radius to prevent CSS transform bugs
+                const animateR = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                animateR.setAttribute("attributeName", "r");
+                animateR.setAttribute("values", "1.5; 3; 1.5");
+                animateR.setAttribute("dur", "1.5s");
+                animateR.setAttribute("repeatCount", "indefinite");
+                particle.appendChild(animateR);
+
+                const mpath = document.createElementNS("http://www.w3.org/2000/svg", "mpath");
+                mpath.setAttribute("href", `#${pathId}`);
+
+                const animateMotion = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+                const duration = 5 + (Math.random() * 3);
+                animateMotion.setAttribute("dur", `${duration}s`);
+                animateMotion.setAttribute("repeatCount", "indefinite");
+
+                animateMotion.appendChild(mpath);
+                particle.appendChild(animateMotion);
+                edgesCanvas.appendChild(particle);
+            });
+
+            // 2. Draw HTML Nodes
+            autoNodes.forEach((node, index) => {
+                const isAccept = node.id === 'q_sum' || node.id === 'q_prep' || node.isAccept;
+                const nodeEl = document.createElement('div');
+
+                // Outer container for positioning
+                nodeEl.className = "node-container absolute flex flex-col items-center justify-center outline-none group cursor-pointer";
+                nodeEl.style.left = `${node.pos.x}%`;
+                nodeEl.style.top = `${node.pos.y}%`;
+                nodeEl.style.transform = 'translate(-50%, -50%)';
+
+                // We change width and height on the inner element to create the expansion effect.
+                // The absolute inset-0 trick inside allows cross-fading content.
+                const pastelColors = ['#fde68a', '#bbf7d0', '#99f6e4', '#bae6fd', '#c7d2fe', '#e9d5ff', '#fbcfe8', '#fecdd3', '#a7f3d0'];
+                const nodeColor = node.color || pastelColors[index % pastelColors.length];
+                const fontSizeClass = node.q.length > 5 ? 'text-[11px] leading-[1.1] text-center px-1' : 'text-sm md:text-base';
+
+                // Larger sizes for the accept states (q_prep and q_sum)
+                const sizeClasses = isAccept
+                    ? 'w-20 h-20 md:w-24 md:h-24 group-hover:w-64 group-hover:h-64 md:group-hover:w-72 md:group-hover:h-72'
+                    : 'w-16 h-16 md:w-20 md:h-20 group-hover:w-56 group-hover:h-56 md:group-hover:w-64 md:group-hover:h-64';
+
+                const floatClasses = ['float-slow', 'float-medium', 'float-fast'];
+                const floatClass = floatClasses[index % floatClasses.length];
+
+                let circleHTML = `
+                    <div class="relative flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm transition-all duration-500
+                                ${sizeClasses} ${floatClass}
+                                shadow-[0_6px_25px_rgba(0,0,0,0.1)] group-hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)]
+                                overflow-hidden z-10" onclick="handleNodeClick('${node.url || node.id + '.html'}')">
+                        
+                        <!-- Border Logic -->
+                        ${isAccept
+                        ? `<div class="${node.id === 'q_prep' ? 'prep-spin-bg' : 'sum-spin-bg'} transition-all duration-500 group-hover:scale-[1.03]"></div>`
+                        : `<div class="absolute inset-0 rounded-full border-[3.5px] pointer-events-none flowing-border z-50" style="border-color: ${nodeColor};"></div>`
+                    }
+                        
+                        ${isAccept ? '<span class="absolute inset-[5px] rounded-full border-2 border-emerald-100 pointer-events-none transition-all duration-500 group-hover:inset-[8px]"></span>' : ''}
+                        
+                        <!-- Normal State (Icon and Node Name) - Fades out on hover -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 transition-all duration-300 opacity-100 group-hover:opacity-0 group-hover:scale-75 pointer-events-none">
+                            <span class="font-mono font-bold ${fontSizeClass} ${isAccept ? 'text-emerald-600' : 'text-indigo-600'}">
+                                ${node.q}
+                            </span>
+                            <i data-lucide="${node.icon}" class="w-5 h-5 md:w-6 md:h-6 ${isAccept ? 'text-emerald-500' : 'text-slate-400'}"></i>
+                        </div>
+                        
+                        <!-- Hover State (Description inside the circle) - Fades in and scales up on hover -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-all duration-500 delay-75 group-hover:opacity-100 scale-125 group-hover:scale-100 p-4 md:p-6 text-center bg-white pointer-events-none">
+                            <div class="text-[14px] md:text-[16px] font-extrabold ${isAccept ? 'text-emerald-700' : 'text-indigo-700'} mb-1 md:mb-1.5 leading-tight">${node.title}</div>
+                            <div class="text-[11px] md:text-[12.5px] leading-snug text-slate-600 line-clamp-4 md:line-clamp-none">${node.desc}</div>
+                            <div class="mt-2 md:mt-3 flex items-center gap-1 text-[9px] md:text-[10px] font-bold ${isAccept ? 'text-emerald-600' : 'text-indigo-600'} uppercase tracking-wider bg-${isAccept ? 'emerald' : 'indigo'}-50 border border-${isAccept ? 'emerald' : 'indigo'}-100 px-3 py-1 rounded-full">
+                                <span>כניסה</span>
+                                <i data-lucide="arrow-left" class="w-3 h-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                nodeEl.innerHTML = circleHTML;
+                nodesContainer.appendChild(nodeEl);
+            });
+
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        function openDrawer(nodeId) {
+            const node = autoNodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            activeUnitId = node.id;
+            const drawer = document.getElementById('side-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            const isAccept = node.id === 'q_sum' || node.id === 'q_prep';
+
+            // Populate Data
+            document.getElementById('drawer-q').innerText = node.q;
+            document.getElementById('drawer-title').innerText = node.title;
+            document.getElementById('drawer-desc').innerText = node.desc;
+
+            // Mini-Tape logic
+            document.getElementById('tape-state').innerText = node.q;
+            document.getElementById('tape-symbol').innerText = isAccept ? 'EOF' : 'Σ';
+            const nextNodeIndex = autoNodes.findIndex(n => n.id === node.id) + 1;
+            const nextNode = autoNodes[nextNodeIndex];
+            document.getElementById('tape-next').innerText = isAccept ? 'ACCEPT' : (nextNode ? nextNode.q : '...');
+
+            const badge = document.getElementById('drawer-badge');
+            const qBadge = document.getElementById('drawer-q');
+
+            if (isAccept) {
+                badge.classList.remove('hidden');
+                qBadge.classList.replace('text-indigo-600', 'text-emerald-600');
+                qBadge.classList.replace('bg-indigo-50', 'bg-emerald-50');
+                qBadge.classList.replace('border-indigo-200', 'border-emerald-200');
+            } else {
+                badge.classList.add('hidden');
+                qBadge.classList.replace('text-emerald-600', 'text-indigo-600');
+                qBadge.classList.replace('bg-emerald-50', 'bg-indigo-50');
+                qBadge.classList.replace('border-emerald-200', 'border-indigo-200');
+            }
+
+            const topicsList = document.getElementById('drawer-topics');
+            topicsList.innerHTML = node.topics.map(topic => `
+                <li class="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 hover:bg-slate-100 hover:border-slate-200 transition-colors">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]"></span>
+                    <span class="text-[13px] leading-relaxed text-slate-700">${topic}</span>
+                </li>
+            `).join('');
+
+            // Show Drawer
+            drawer.classList.remove('drawer-closed');
+            drawer.classList.add('drawer-open');
+            overlay.classList.remove('opacity-0');
+            overlay.classList.remove('pointer-events-none');
+            overlay.classList.add('opacity-100');
+            overlay.classList.add('pointer-events-auto');
+        }
+
+        function closeDrawer() {
+            activeUnitId = null;
+            const drawer = document.getElementById('side-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-closed');
+            overlay.classList.remove('opacity-100');
+            overlay.classList.remove('pointer-events-auto');
+            overlay.classList.add('opacity-0');
+            overlay.classList.add('pointer-events-none');
+        }
+
+        function enterUnit() {
+            if (!activeUnitId) return;
+            const btn = document.querySelector('#side-drawer button.bg-indigo-600');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin mx-auto text-white"></i>`;
+            if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+                const node = autoNodes.find(n => n.id === activeUnitId);
+                if (node && node.url) {
+                    window.location.href = node.url;
+                }
+                closeDrawer();
+            }, 300);
+        }
+
+        // Instant Graph Initialization (renders immediately without waiting for window.load)
+        function initGraph() {
+            const graphContainer = document.getElementById('graph-container');
+            if (!graphContainer) return;
+            const rect = graphContainer.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                renderGraph();
+            } else {
+                requestAnimationFrame(initGraph);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGraph);
+        } else {
+            initGraph();
+        }
+
+        // Redraw on window load to ensure pixel-perfect alignment once all external fonts finish downloading
+        window.addEventListener('load', () => {
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+            renderGraph();
+        });
+
+        // Redraw on window resize with debouncing
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(renderGraph, 150);
+        });
+    </script>
+
+    <!-- Footer Section -->
+    <footer class="relative z-30 mt-20 w-full pb-12 pt-8">
+        <style>
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+        <div class="max-w-5xl mx-auto px-4 flex flex-col items-center text-center">
+
+            <h4 class="text-center text-slate-600 font-extrabold text-sm uppercase tracking-widest mb-5 mt-4">
+                קישורים מהירים</h4>
+
+            <!-- רשתות חברתיות ויצירת קשר (Glassmorphism Buttons) -->
+            <div class="flex justify-center items-center gap-6 mt-6 mb-8 opacity-0 animate-[fadeInUp_0.6s_ease-out_forwards]"
+                style="animation-delay: 600ms;">
+                <!-- לינקדאין -->
+                <a href="https://linkedin.com/in/yair-kurtzman-382417247" target="_blank" title="LinkedIn"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-sky-400 hover:bg-sky-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-sky-600 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd"
+                            d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-1.61 1.61h-.022A1.61 1.61 0 0 1 3.96 6.106a1.61 1.61 0 1 1 3.24 0ZM7.18 19.5H4V8.796h3.18V19.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+
+
+                <!-- וואטסאפ -->
+                <a href="https://wa.me/972586736525" target="_blank" title="WhatsApp"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-green-400 hover:bg-green-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-green-500 transition-colors" fill="currentColor"
+                        viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                    </svg>
+                </a>
+
+                <!-- עיגול רביעי (MEGA) -->
+                <a href="https://mega.nz/folder/bZgRnQbJ#fBIkzvx7nLDUFMqGad6jOw/folder/nNgmyArA" target="_blank"
+                    title="MEGA"
+                    class="group w-14 h-14 bg-white/30 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/40 hover:border-indigo-400 hover:bg-indigo-500/20 hover:shadow-lg hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-indigo-500 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="bg-white/30 backdrop-blur-xl rounded-3xl p-6 md:p-8 border border-white/40 shadow-sm opacity-0 animate-[fadeInUp_0.6s_ease-out_forwards]"
+                style="animation-delay: 800ms;">
+                <h3 class="text-lg md:text-xl font-bold text-slate-800 mb-3">למידה מהנה ובהצלחה!</h3>
+                <p class="text-sm md:text-base text-slate-800 mb-6 font-medium max-w-4xl mx-auto leading-relaxed">
+                    התוכן של האתר נערך ונסקר מכל הכיוונים על ידי, אבל עדיין האתר נבנה בעזרת בינה מלאכותית ולכן יתכנו
+                    טעויות, אשמח לעדכון אם מצאתם על מנת שאוכל לתקן.
+                </p>
+                <p class="text-[13px] md:text-sm text-slate-600 font-medium max-w-3xl mx-auto leading-relaxed">
+                    &copy; כל הזכויות על המבחנים וחומרי הלמידה שמורות לאוניברסיטה הפתוחה. האתר מיועד לתלמידי האוניברסיטה
+                    הפתוחה בלבד ואין לעשות אף שימוש חיצוני בתכנים.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

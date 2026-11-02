@@ -299,13 +299,172 @@
             color: #991b1b;
         }
 
-        \n
+        
+        /* ==========================================================================
+           MOBILE & RESPONSIVE PERFECTION (Zero Content Loss)
+           ========================================================================== */
+        mjx-container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            padding: 2px 0 !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        mjx-container > svg {
+            max-width: none !important;
+        }
+        .MathJax {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        pre {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        #sidebar-mobile-backdrop {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                height: 100% !important;
+                min-height: 100dvh !important;
+                overflow-x: hidden !important;
+            }
+            aside {
+                position: fixed !important;
+                top: 0 !important;
+                right: 0 !important;
+                bottom: 0 !important;
+                height: 100dvh !important;
+                width: min(85vw, 320px) !important;
+                max-width: 85vw !important;
+                z-index: 60 !important;
+                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28) !important;
+                transform: translateX(0) !important;
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease !important;
+            }
+            body.sidebar-collapsed aside {
+                transform: translateX(100%) !important;
+                width: min(85vw, 320px) !important;
+                min-width: min(85vw, 320px) !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+            #sidebar-toggle-btn {
+                position: fixed !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                z-index: 70 !important;
+                width: 1.75rem !important;
+                height: 4.5rem !important;
+                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            }
+            body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+                right: min(85vw, 320px) !important;
+            }
+            body.sidebar-collapsed #sidebar-toggle-btn {
+                right: 0 !important;
+            }
+            #sidebar-mobile-backdrop {
+                position: fixed !important;
+                inset: 0 !important;
+                background: rgba(15, 23, 42, 0.55) !important;
+                backdrop-filter: blur(2px) !important;
+                -webkit-backdrop-filter: blur(2px) !important;
+                z-index: 55 !important;
+                transition: opacity 0.3s ease !important;
+            }
+            body.sidebar-collapsed #sidebar-mobile-backdrop {
+                opacity: 0 !important;
+                pointer-events: none !important;
+                display: none !important;
+            }
+            body:not(.sidebar-collapsed) #sidebar-mobile-backdrop {
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                display: block !important;
+            }
+            main > div.max-w-5xl,
+            main > div.p-10,
+            main > div.p-12,
+            .main-content-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+                padding-top: 1.25rem !important;
+                padding-bottom: 6rem !important;
+            }
+            h1.text-4xl, h1.text-5xl, h2.text-5xl, .text-5xl {
+                font-size: 1.75rem !important;
+                line-height: 1.25 !important;
+            }
+            h2.text-4xl, .text-4xl {
+                font-size: 1.5rem !important;
+                line-height: 1.3 !important;
+            }
+            h3.text-3xl, .text-3xl {
+                font-size: 1.35rem !important;
+                line-height: 1.35 !important;
+            }
+            header p.text-xl, .text-xl {
+                font-size: 1.05rem !important;
+                line-height: 1.6 !important;
+            }
+            #questions-modal > div, #single-sim-container, #sim-modal-container {
+                width: 96vw !important;
+                height: 92vh !important;
+                max-height: 94dvh !important;
+                border-radius: 1.25rem !important;
+            }
+            #questions-modal .p-6,
+            #questions-modal .p-8,
+            #questions-modal .px-6,
+            #questions-modal .px-8 {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            .q-item-box {
+                padding: 1rem !important;
+            }
+            .q-option {
+                padding: 0.75rem 1rem !important;
+                font-size: 0.9rem !important;
+            }
+            table:not(.no-responsive) {
+                display: block !important;
+                max-width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+            .sim-container, [id^="sim-wrapper"] {
+                max-width: 100% !important;
+            }
+            .sim-controls, .flex.gap-4, .flex.gap-3 {
+                flex-wrap: wrap !important;
+                gap: 0.5rem !important;
+            }
+            .tape-cell {
+                width: 2.25rem !important;
+                height: 2.25rem !important;
+                font-size: 1.15rem !important;
+            }
+            .diag-cell {
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 0.85rem !important;
+            }
+        }
+
     </style>
     <script src="theme-manager.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.26.0/cytoscape.min.js"></script>
 </head>
 
 <body class="flex h-screen overflow-hidden text-slate-800">
+    <div id="sidebar-mobile-backdrop" onclick="toggleSidebar()"></div>
     <button id="sidebar-toggle-btn" onclick="toggleSidebar()">
         <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg">
@@ -1515,6 +1674,7 @@
     <script>
         // Tab Management
         function showTab(tabId) {
+            if (window.innerWidth <= 768) { document.body.classList.add('sidebar-collapsed'); }
             document.querySelectorAll('.tab-content').forEach(el => { el.classList.remove('active'); });
             document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('active-nav'); });
             document.getElementById(tabId).classList.add('active');
@@ -1906,7 +2066,11 @@
         });
     </script>
     <script>
-        function toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+        if (window.innerWidth <= 768) document.body.classList.add('sidebar-collapsed');
+        function _orig_toggleSidebar() { document.body.classList.toggle("sidebar-collapsed"); }
     </script>
     <!-- Toolbox Modal -->
     <div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0"

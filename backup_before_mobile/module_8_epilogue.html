@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>מודול 8: אפילוג והיררכיית השפות - למידה מעמיקה</title>
+    <meta name="ai-document-summary" content="עמוד שער ומרכז ניווט לחטיבת ההכנה למבחן במודלים חישוביים (מודול 8: אפילוג וסיכום). הדף מרכז גישה ישירה לכל אפיקי התרגול והחזרה לקראת הבחינה: מאגר בחינות מלאות עם פתרונות, מאגר שאלות מבחן בנושא אוטומטים ושפות פורמליות, מאגר שאלות בחישוביות וסיבוכיות, הנחיות כלליות למבחן ותרגול שאלות אמריקאיות מסכמות.">
+<!-- Google Fonts Heebo -->
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                        highlight: '#38bdf8'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+<!-- MathJax for rendering math symbols -->
+<script>
+        MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] } };
+    </script>
+<script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+        body {
+            background-color: #f4f7fb;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.4s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .nav-group-title { font-size: 0.75rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; margin-top: 1.5rem; }
+
+        .nav-btn { display: block; width: 100%; text-align: right; padding: 0.85rem 1rem 0.85rem 3rem; border-radius: 0.5rem; color: #1e293b; font-weight: 600; transition: all 0.2s; font-size: 0.95rem; }
+
+        .nav-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+        .nav-btn.active-nav { background-color: #eff6ff; color: #1d4ed8; font-weight: 800; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); border-right: 4px solid #3b82f6; }
+
+        .concept-box {
+            background: #ffffff; padding: 2rem; border-radius: 1rem;
+            margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            border-right: 4px solid #3b82f6; line-height: 1.8;
+        }
+
+        .theory-box {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        aside { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+        .sidebar-collapsed aside { width: 0 !important; min-width: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Hierarchy Visualizer */
+        .layer {
+            transition: all 0.5s ease; cursor: pointer;
+            border-radius: 50%;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 20px; font-weight: bold; position: absolute;
+            left: 50%; transform: translateX(-50%); bottom: 0;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .layer:hover { filter: brightness(1.1); transform: translateX(-50%) translateY(-5px); z-index: 50 !important; }
+        .layer.active { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8)); transform: translateX(-50%) scale(1.05); z-index: 100 !important; border-color: white;}
+
+        .layer-content { text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        
+        /* Modals */
+        .q-option { display: block; width: 100%; text-align: right; padding: 1rem; margin-bottom: 0.75rem; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; font-weight: 500; color: #334155; }
+        .q-option:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; transform: translateY(-1px); }
+        .q-option.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+        .q-option.incorrect { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .q-feedback { display: none; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
+        .show-correct { display: block; background: #d1fae5; color: #065f46; }
+        .show-incorrect { display: block; background: #fee2e2; color: #991b1b; }
+    #sidebar-toggle-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 1.5rem;
+            height: 4rem;
+            background-color: #475569;
+            color: #cbd5e1;
+            border-radius: 0.5rem 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s;
+            border: 1px solid #64748b;
+            border-right: none;
+        }
+
+        #sidebar-toggle-btn:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #64748b;
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
+        }\n</style>
+<script src="theme-manager.js"></script>
+</head>
+<body class="flex h-screen overflow-hidden text-slate-800">
+
+<main class="flex-1 overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-12 pb-32">
+<!-- ==============================
+                 TAB 8.1: Exam Prep
+                 ============================== -->
+<div class="tab-content active" id="module-8-1">
+<header class="mb-8 border-b pb-6">
+<div class="inline-block px-4 py-1 bg-blue-600 text-white rounded-full font-bold text-sm mb-4">פרק 8.1</div>
+<h2 class="text-5xl font-black text-slate-800 mb-4">הכנה למבחן</h2>
+<p class="text-lg text-slate-600 mb-4">מרתון חזרות ומבחנים - כאן תמצאו מאגר מבחנים, שאלות בחלוקה לנושאים וטיפים לקראת הבחינה.</p>
+</header>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+    
+    <!-- מאגר מבחנים -->
+    <a href="module_8_exams_database.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-violet-100/50 to-violet-50/30 hover:from-violet-400/40 hover:to-fuchsia-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-violet-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-violet-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center text-violet-600 group-hover:bg-gradient-to-br group-hover:from-violet-400 group-hover:to-fuchsia-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-violet-200 shadow-inner">
+                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-violet-50 group-hover:text-violet-700 group-hover:border-violet-200 transition-colors">מודלים חישוביים</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-violet-600 transition-colors relative z-10">מבחנים במודלים חישוביים (20604)</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                מאגר בחינות האמת והסימולציות של הקורס המאוחד (2023–2026), 39 מבחנים מלאים (161 שאלות) עם פתרונות רב-שכבתיים.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-violet-600 transition-colors duration-300 relative z-10">
+                כניסה למאגר
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- קצת על המבחן -->
+    <a href="module_8_about_exam.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-sky-100/50 to-sky-50/30 hover:from-sky-400/40 hover:to-indigo-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-sky-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-sky-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49-.12-.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-600 group-hover:bg-gradient-to-br group-hover:from-sky-400 group-hover:to-indigo-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-sky-200 shadow-inner">
+                    <i class="fa-solid fa-gears text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-sky-50 group-hover:text-sky-700 group-hover:border-sky-200 transition-colors">מידע</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-sky-600 transition-colors relative z-10">קצת על המבחן</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                איך בנוי המבחן? מהן דרכי הפעולה המומלצות, ואיך כדאי להתכונן?
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-sky-600 transition-colors duration-300 relative z-10">
+                קרא עוד
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- מבחנים באוטומטים -->
+    <a href="module_8_exams_automata.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-rose-100/50 to-rose-50/30 hover:from-rose-400/40 hover:to-pink-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-rose-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-rose-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-600 group-hover:bg-gradient-to-br group-hover:from-rose-400 group-hover:to-pink-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-rose-200 shadow-inner">
+                    <i class="fa-solid fa-robot text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-rose-50 group-hover:text-rose-700 group-hover:border-rose-200 transition-colors">אוטומטים</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-rose-600 transition-colors relative z-10">מבחנים באוטומטים ושפות פורמליות (20440)</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                שאלות ופתרונות בנושאי אוטומטים סופיים, מחסנית, ושפות רגולריות וחסרות הקשר.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-rose-600 transition-colors duration-300 relative z-10">
+                לשאלות
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+    <!-- מבחנים בחישוביות וסיבוכיות -->
+    <a href="module_8_exams_complexity.html" class="group text-right relative overflow-hidden block bg-gradient-to-br from-orange-100/50 to-orange-50/30 hover:from-orange-400/40 hover:to-amber-500/40 rounded-[24px] p-[2px] transition-all duration-500 hover:shadow-2xl hover:shadow-orange-300/30 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer">
+        <div class="bg-white/60 backdrop-blur-xl rounded-[22px] p-8 h-full relative z-10 flex flex-col border border-white/50 hover:bg-white/80 transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.03)]">
+            <svg class="absolute bottom-[-5%] left-[-5%] w-40 h-40 text-orange-100 opacity-40 group-hover:opacity-60 group-hover:-rotate-12 transition-all duration-700 pointer-events-none z-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 9h-2V7h2v5zm4 4H8v-2h8v2z"/>
+            </svg>
+            <div class="flex items-start justify-between mb-6 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 group-hover:bg-gradient-to-br group-hover:from-orange-400 group-hover:to-amber-500 group-hover:text-white transition-all duration-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-orange-200 shadow-inner">
+                    <i class="fa-solid fa-network-wired text-2xl"></i>
+                </div>
+                <span class="bg-white border border-slate-100 text-xs px-3 py-1.5 rounded-full text-slate-500 font-bold tracking-wide group-hover:bg-orange-50 group-hover:text-orange-700 group-hover:border-orange-200 transition-colors">חישוביות</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-orange-600 transition-colors relative z-10">מבחנים בחישוביות וסיבוכיות (20585)</h2>
+            <p class="text-slate-500 leading-relaxed font-medium relative z-10 flex-grow">
+                שאלות העוסקות במכונות טיורינג, כריעות, רדוקציות ומחלקות הסיבוכיות P ו-NP.
+            </p>
+            <div class="mt-6 flex items-center text-sm font-bold text-slate-400 group-hover:text-orange-600 transition-colors duration-300 relative z-10">
+                לשאלות
+                <i class="fa-solid fa-arrow-left mr-2 transform transition-transform duration-300 group-hover:-translate-x-2 text-xs"></i>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+</div>
+</div>
+</main>
+<!-- Modal for American Questions -->
+<div class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm hidden flex-col items-center justify-center p-4 transition-opacity opacity-0" id="questions-modal">
+<div class="bg-white w-full max-w-4xl h-[85vh] rounded-2xl shadow-2xl flex flex-col relative overflow-hidden transition-transform scale-95 duration-300" id="modal-container">
+<!-- Header -->
+<div class="bg-slate-50 border-b border-slate-200 px-8 py-6 shrink-0 flex justify-between items-center">
+<div>
+<div class="text-blue-600 font-bold text-sm tracking-wider uppercase mb-1" id="modal-subtitle">חידון מסכם</div>
+<h2 class="text-2xl font-black text-slate-800" id="modal-title">תרגול שאלות אמריקאיות</h2>
+</div>
+<button class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center text-slate-600 transition-colors" onclick="closeModal()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Content -->
+<div class="p-8 overflow-y-auto flex-1 bg-slate-50">
+<div class="max-w-3xl mx-auto">
+<div class="flex items-center gap-4 mb-8">
+<div class="text-sm font-bold text-slate-400" id="q-counter">שאלה 1 מתוך 5</div>
+<div class="flex-1 flex gap-2" id="q-dots"></div>
+</div>
+<div class="q-card bg-white p-8 rounded-xl shadow-sm border border-slate-200" id="q-content"></div>
+</div>
+</div>
+<!-- Footer -->
+<div class="bg-white border-t border-slate-200 px-8 py-4 shrink-0 flex justify-between items-center">
+<button class="px-6 py-2 rounded-lg text-slate-500 font-bold hover:bg-slate-100 transition-colors" id="btn-modal-prev" onclick="prevQuestion()">הקודם</button>
+<button class="px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm" id="btn-modal-next" onclick="nextQuestion()">הבא</button>
+</div>
+</div>
+</div>
+<!-- Scripts -->
+<script>
+        // Tab Management
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => { el.classList.remove('active'); });
+            document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('active-nav'); });
+            document.getElementById(tabId).classList.add('active');
+            document.getElementById('btn-' + tabId).classList.add('active-nav');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+
+
+
+        // ----------------------------------------
+        // Questions Data & Logic
+        // ----------------------------------------
+        const questionsData = {
+            "8_1": {
+                title: "חידון מסכם: היררכיית חומסקי", subtitle: "פרק 8",
+                questions: [
+                    {
+                        id: "8_1_1", q: "מה היחס המדויק בין שפות כריעות (Decidable) לשפות ניתנות לזיהוי (Turing-Recognizable)?",
+                        opts: [
+                            "הן בדיוק אותה קבוצה.",
+                            "כל שפה כריעה ניתנת לזיהוי, אך לא כל שפה ניתנת לזיהוי היא כריעה.",
+                            "כל שפה ניתנת לזיהוי היא כריעה, אך לא להיפך.",
+                            "אין שום חיתוך ביניהן."
+                        ],
+                        ans: 1,
+                        exps: [
+                            "שגוי.",
+                            "נכון! אם שפה כריעה, המכונה שלה תמיד עוצרת, אז היא בפרט מזהה. לעומת זאת, $A_{TM}$ (בעיית הקבלה של מכונות טיורינג) ניתנת לזיהוי אך לא כריעה.",
+                            "שגוי. ההיפך הוא הנכון.",
+                            "שגוי. מחלקת הכריעות מוכלת ממש בתוך מחלקת הניתנות לזיהוי."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentSectionId = null;
+        let currentQuestionIndex = 0;
+        let isQuestionAnswered = false;
+
+        function openModal(sectionId) {
+            currentSectionId = sectionId;
+            currentQuestionIndex = 0;
+            document.getElementById('questions-modal').classList.remove('hidden');
+            document.getElementById('questions-modal').classList.add('flex');
+            void document.getElementById('questions-modal').offsetWidth;
+            document.getElementById('questions-modal').classList.remove('opacity-0');
+            document.getElementById('modal-container').classList.remove('scale-95');
+            renderQuestion();
+        }
+
+        function closeModal() {
+            document.getElementById('questions-modal').classList.add('opacity-0');
+            document.getElementById('modal-container').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('questions-modal').classList.add('hidden');
+                document.getElementById('questions-modal').classList.remove('flex');
+            }, 300);
+        }
+
+        function renderQuestion() {
+            isQuestionAnswered = false;
+            const data = questionsData[currentSectionId];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-subtitle').innerText = data.subtitle;
+            document.getElementById('q-counter').innerText = `שאלה ${currentQuestionIndex + 1} מתוך ${data.questions.length}`;
+            
+            const dots = document.getElementById('q-dots');
+            dots.innerHTML = '';
+            for(let i=0; i<data.questions.length; i++) {
+                dots.innerHTML += `<div class="w-2 h-2 rounded-full ${i === currentQuestionIndex ? 'bg-blue-600' : 'bg-slate-300'}"></div>`;
+            }
+
+            const q = data.questions[currentQuestionIndex];
+            let html = `<h3 class="text-xl font-bold text-slate-800 mb-6">${q.q}</h3><div class="space-y-3">`;
+            q.opts.forEach((opt, idx) => {
+                html += `<button id="opt-${idx}" onclick="selectAnswer(${idx})" class="q-option flex items-start gap-3">
+                    <span class="font-bold text-blue-600 w-6 text-center shrink-0 border border-blue-200 rounded bg-blue-50">${String.fromCharCode(1488+idx)}</span>
+                    <span class="text-right">${opt}</span></button>`;
+            });
+            html += `</div><div id="q-feedback" class="q-feedback"></div>`;
+            document.getElementById('q-content').innerHTML = html;
+
+            document.getElementById('btn-modal-prev').style.visibility = currentQuestionIndex===0 ? 'hidden' : 'visible';
+            const nextBtn = document.getElementById('btn-modal-next');
+            if(currentQuestionIndex === data.questions.length-1) {
+                nextBtn.innerText = 'סיים חזרה';
+                nextBtn.className = 'px-8 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors shadow-sm';
+            } else {
+                nextBtn.innerText = 'הבא';
+                nextBtn.className = 'px-8 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 transition-colors shadow-sm';
+            }
+            if(window.MathJax) MathJax.typesetPromise();
+        }
+
+        function selectAnswer(idx) {
+            const q = questionsData[currentSectionId].questions[currentQuestionIndex];
+            const isCorrect = (idx === q.ans);
+            const fb = document.getElementById('q-feedback');
+            const btn = document.getElementById('opt-'+idx);
+            
+            if(isCorrect) {
+                btn.classList.remove('incorrect');
+                btn.classList.add('correct');
+                fb.className = 'q-feedback show-correct';
+                fb.innerHTML = `<strong>נכון!</strong> ${q.exps[idx]}`;
+            } else {
+                btn.classList.remove('correct');
+                btn.classList.add('incorrect');
+                fb.className = 'q-feedback show-incorrect';
+                fb.innerHTML = `<strong>שגוי:</strong> ${q.exps[idx]}`;
+            }
+            if(window.MathJax) MathJax.typesetPromise();
+        }
+
+        function nextQuestion() {
+            if(currentQuestionIndex < questionsData[currentSectionId].questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                closeModal();
+            }
+        }
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+    </script>
+<script src="questions_module_8.js"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.COURSE_QUESTIONS && window.COURSE_QUESTIONS['module_8']) {
+                const modData = window.COURSE_QUESTIONS['module_8'];
+                for (let key in modData) {
+                    let targetKey = key;
+                    if (key.startsWith('module-8-')) {
+                        targetKey = '8_' + key.split('-')[2];
+                    }
+                    
+                    if (!questionsData[targetKey]) {
+                        questionsData[targetKey] = { title: "תרגול שאלות", subtitle: "פרק " + targetKey, questions: [] };
+                    }
+                    questionsData[targetKey].questions = []; // Override existing
+
+                    if (modData[key].american) {
+                        modData[key].american.forEach((am, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'american',
+                                q: (idx + 1) + ". " + am.question,
+                                opts: am.options,
+                                ans: am.correct,
+                                exps: am.options.map((_, i) => i === am.correct ? am.explanation : am.explanation)
+                            });
+                        });
+                    }
+                    if (modData[key].open) {
+                        modData[key].open.forEach((op, idx) => {
+                            questionsData[targetKey].questions.push({
+                                type: 'deep_dive',
+                                q: "שאלת העמקה " + (idx + 1) + ": " + op.question,
+                                exp: op.solution
+                            });
+                        });
+                    }
+                }
+            }
+        });
+    </script>
+
+<!-- Simulations Modal -->
+<div class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-md hidden flex-col items-center justify-center p-4 transition-opacity opacity-0 pointer-events-none" id="simulations-modal">
+<div class="bg-white w-[85vw] max-w-6xl h-[85vh] max-h-[90vh] rounded-3xl shadow-2xl flex flex-col relative overflow-hidden transform scale-95 transition-transform duration-300 border border-slate-300" id="sim-modal-container" style="pointer-events: auto;">
+<!-- Close Button -->
+<button class="absolute top-6 left-6 p-3 bg-white hover:bg-rose-50 hover:text-rose-600 rounded-full transition-colors z-[60] text-slate-500 shadow-md border border-slate-200 flex items-center justify-center cursor-pointer group" onclick="closeSimulationsModal()">
+<svg class="h-6 w-6 transform group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+</button>
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between z-10">
+<div class="flex items-center gap-4">
+<div class="bg-emerald-100 text-emerald-600 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl shadow-sm">🧪</div>
+<div>
+<h2 class="text-2xl font-black text-slate-800 tracking-tight" id="sim-modal-title">מעבדת סימולציות אינטראקטיבית</h2>
+<div class="inline-block bg-slate-800 text-white px-3 py-1 mt-1 rounded-md text-sm font-bold shadow-sm" id="sim-modal-subtitle">פרק X</div>
+</div>
+</div>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-4 bg-slate-50/50 dark-scroll relative" id="simulations-modal-body">
+<div class="text-center mt-20 text-slate-500">
+    <div class="text-6xl mb-4">🚧</div>
+    <h3 class="text-xl font-bold">בבנייה</h3>
+    <p>מעבדת הסימולציות לפרק זה תתווסף בקרוב.</p>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function openSimulationsModal(chapterKey) {
+    const modal = document.getElementById('simulations-modal');
+    const container = document.getElementById('sim-modal-container');
+    const subtitle = document.getElementById('sim-modal-subtitle');
+    
+    subtitle.innerText = "חלק " + chapterKey.replace('_', '.');
+    
+    modal.classList.remove('hidden');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        container.classList.remove('scale-95');
+    }, 10);
+}
+
+function closeSimulationsModal() {
+    const modal = document.getElementById('simulations-modal');
+    const container = document.getElementById('sim-modal-container');
+    
+    modal.classList.add('opacity-0');
+    container.classList.add('scale-95');
+    
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+    }, 300);
+}
+</script>
+    <script src="ai_widget.js"></script>
+</body>
+</html>
