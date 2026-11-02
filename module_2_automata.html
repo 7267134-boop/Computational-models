@@ -4,7 +4,29 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta name="viewport" content="width=1280, user-scalable=yes" id="viewport-meta">
+    <script>
+        (function() {
+            function applyDesktopViewport() {
+                var screenW = window.screen.width;
+                var screenH = window.screen.height;
+                var minDim = Math.min(screenW, screenH);
+                if (minDim && minDim < 1200) {
+                    var targetWidth = 1280;
+                    var scale = Math.max(0.2, Math.min(1.0, screenW / targetWidth));
+                    var meta = document.getElementById('viewport-meta') || document.querySelector('meta[name="viewport"]');
+                    if (meta) {
+                        meta.setAttribute('content', 'width=' + targetWidth + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.2, maximum-scale=5.0, user-scalable=yes');
+                    }
+                }
+            }
+            applyDesktopViewport();
+            window.addEventListener('resize', applyDesktopViewport);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(applyDesktopViewport, 150);
+            });
+        })();
+    </script>
     <title>מודול 2: אוטומטים ושפות רגולריות - למידה מעמיקה</title>
     <meta name="ai-document-summary" content="יחידה 2 עוסקת באוטומטים סופיים ושפות רגולריות. היחידה מחולקת ל-4 לשוניות: 2.1 'מבוא, תיאוריה והגדרות יסוד' – חמשיית ה-DFA (Q, Σ, δ, q0, F), פונקציית המעברים המורחבת, חישוב מסלולים והגדרת שפה רגולרית. 2.2 'דטרמיניזם ותכונות DFA' – סגירות תחת פעולות בוליאניות באמצעות מכפלת אוטומטים (Product Construction), משפט מייהיל-נרוד ומינימיזציה. 2.3 'NFA ומשפט השקילות' – אי-דטרמיניזם, מעברי אפסילון (ε), אלגוריתם בניית קבוצת החזקה (Subset Construction) ושקילות DFA=NFA. 2.4 'ביטויים רגולריים ו-GNFA' – שקילות ביטויים רגולריים לאוטומטים, אלגוריתם חיסול מצבים (GNFA), ולמת הניפוח לשפות רגולריות להוכחת אי-רגולריות.">
     <!-- Google Fonts Heebo -->
@@ -571,9 +593,27 @@
         }
 
         
-        /* ==========================================================================
-           MOBILE & RESPONSIVE PERFECTION (Zero Content Loss)
-           ========================================================================== */
+        /* Desktop-Scale Mobile Mode & Touch Momentum Scrolling */
+        html, body {
+            width: 100%;
+            height: 100%;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        main {
+            height: 100% !important;
+            max-height: 100% !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+        }
+        aside, aside .overflow-y-auto {
+            -webkit-overflow-scrolling: touch !important;
+        }
+        #questions-modal .overflow-y-auto,
+        #single-sim-modal .overflow-y-auto,
+        #sim-modal-container .overflow-y-auto {
+            -webkit-overflow-scrolling: touch !important;
+        }
         mjx-container {
             max-width: 100% !important;
             overflow-x: auto !important;
@@ -595,146 +635,12 @@
             overflow-x: auto !important;
             -webkit-overflow-scrolling: touch !important;
         }
-        #sidebar-mobile-backdrop {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                height: 100% !important;
-                min-height: 100dvh !important;
-                overflow-x: hidden !important;
-            }
-            aside {
-                position: fixed !important;
-                top: 0 !important;
-                right: 0 !important;
-                bottom: 0 !important;
-                height: 100dvh !important;
-                width: min(85vw, 320px) !important;
-                max-width: 85vw !important;
-                z-index: 60 !important;
-                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28) !important;
-                transform: translateX(0) !important;
-                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease !important;
-            }
-            body.sidebar-collapsed aside {
-                transform: translateX(100%) !important;
-                width: min(85vw, 320px) !important;
-                min-width: min(85vw, 320px) !important;
-                opacity: 0 !important;
-                pointer-events: none !important;
-            }
-            #sidebar-toggle-btn {
-                position: fixed !important;
-                top: 50% !important;
-                transform: translateY(-50%) !important;
-                z-index: 70 !important;
-                width: 1.75rem !important;
-                height: 4.5rem !important;
-                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            }
-            body:not(.sidebar-collapsed) #sidebar-toggle-btn {
-                right: min(85vw, 320px) !important;
-            }
-            body.sidebar-collapsed #sidebar-toggle-btn {
-                right: 0 !important;
-            }
-            #sidebar-mobile-backdrop {
-                position: fixed !important;
-                inset: 0 !important;
-                background: rgba(15, 23, 42, 0.55) !important;
-                backdrop-filter: blur(2px) !important;
-                -webkit-backdrop-filter: blur(2px) !important;
-                z-index: 55 !important;
-                transition: opacity 0.3s ease !important;
-            }
-            body.sidebar-collapsed #sidebar-mobile-backdrop {
-                opacity: 0 !important;
-                pointer-events: none !important;
-                display: none !important;
-            }
-            body:not(.sidebar-collapsed) #sidebar-mobile-backdrop {
-                opacity: 1 !important;
-                pointer-events: auto !important;
-                display: block !important;
-            }
-            main > div.max-w-5xl,
-            main > div.p-10,
-            main > div.p-12,
-            .main-content-container {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
-                padding-top: 1.25rem !important;
-                padding-bottom: 6rem !important;
-            }
-            h1.text-4xl, h1.text-5xl, h2.text-5xl, .text-5xl {
-                font-size: 1.75rem !important;
-                line-height: 1.25 !important;
-            }
-            h2.text-4xl, .text-4xl {
-                font-size: 1.5rem !important;
-                line-height: 1.3 !important;
-            }
-            h3.text-3xl, .text-3xl {
-                font-size: 1.35rem !important;
-                line-height: 1.35 !important;
-            }
-            header p.text-xl, .text-xl {
-                font-size: 1.05rem !important;
-                line-height: 1.6 !important;
-            }
-            #questions-modal > div, #single-sim-container, #sim-modal-container {
-                width: 96vw !important;
-                height: 92vh !important;
-                max-height: 94dvh !important;
-                border-radius: 1.25rem !important;
-            }
-            #questions-modal .p-6,
-            #questions-modal .p-8,
-            #questions-modal .px-6,
-            #questions-modal .px-8 {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-            }
-            .q-item-box {
-                padding: 1rem !important;
-            }
-            .q-option {
-                padding: 0.75rem 1rem !important;
-                font-size: 0.9rem !important;
-            }
-            table:not(.no-responsive) {
-                display: block !important;
-                max-width: 100% !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch !important;
-            }
-            .sim-container, [id^="sim-wrapper"] {
-                max-width: 100% !important;
-            }
-            .sim-controls, .flex.gap-4, .flex.gap-3 {
-                flex-wrap: wrap !important;
-                gap: 0.5rem !important;
-            }
-            .tape-cell {
-                width: 2.25rem !important;
-                height: 2.25rem !important;
-                font-size: 1.15rem !important;
-            }
-            .diag-cell {
-                width: 32px !important;
-                height: 32px !important;
-                font-size: 0.85rem !important;
-            }
-        }
 
     </style>
     <script src="theme-manager.js"></script>
 </head>
 
 <body class="text-slate-800 h-screen flex overflow-hidden">
-    <div id="sidebar-mobile-backdrop" onclick="toggleSidebar()"></div>
     <button id="sidebar-toggle-btn" onclick="toggleSidebar()">
         <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewbox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg">
@@ -1904,14 +1810,9 @@
             } catch (e) { console.error("Init error:", e); }
         });
 
-        function toggleSidebar() {
-            document.body.classList.toggle('sidebar-collapsed');
-        }
-        if (window.innerWidth <= 768) document.body.classList.add('sidebar-collapsed');
-        function _orig_toggleSidebar() { document.body.classList.toggle('sidebar-collapsed'); }
+        function toggleSidebar() { document.body.classList.toggle('sidebar-collapsed'); }
 
         function showTab(tabId) {
-            if (window.innerWidth <= 768) { document.body.classList.add('sidebar-collapsed'); }
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
 

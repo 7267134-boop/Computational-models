@@ -2,7 +2,29 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+        <meta name="viewport" content="width=1280, user-scalable=yes" id="viewport-meta">
+    <script>
+        (function() {
+            function applyDesktopViewport() {
+                var screenW = window.screen.width;
+                var screenH = window.screen.height;
+                var minDim = Math.min(screenW, screenH);
+                if (minDim && minDim < 1200) {
+                    var targetWidth = 1280;
+                    var scale = Math.max(0.2, Math.min(1.0, screenW / targetWidth));
+                    var meta = document.getElementById('viewport-meta') || document.querySelector('meta[name="viewport"]');
+                    if (meta) {
+                        meta.setAttribute('content', 'width=' + targetWidth + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.2, maximum-scale=5.0, user-scalable=yes');
+                    }
+                }
+            }
+            applyDesktopViewport();
+            window.addEventListener('resize', applyDesktopViewport);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(applyDesktopViewport, 150);
+            });
+        })();
+    </script>
     <title>מודלים חישוביים (20604) – מאגר הבחינות והפתרונות המלא (2023–2026)</title>
     <meta name="ai-document-summary" content="מאגר המבחנים הייעודי והמלא לקורס מודלים חישוביים (20604) של האוניברסיטה הפתוחה: 39 מבחנים מלאים (161 שאלות) הכוללים את כל מבחני האמת הרשמיים (2023ב–2026ב), מבחנים לדוגמה ומתכונות, ו-10 סימולציות מדורגות, עם סינון רב-ממדי, שרטוטי אוטומטים ודיאגרמות SVG אינטראקטיביות, ו-3 שכבות פתרון לכל שאלה.">
 
@@ -350,30 +372,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
     
-        /* Mobile Responsive Enhancements */
-        @media (max-width: 768px) {
-            #reader-sidebar.flex {
-                max-height: 48vh !important;
-                overflow-y: auto !important;
-                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
-            }
-            #reader-main-scroll {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-                padding-top: 1rem !important;
-                padding-bottom: 5rem !important;
-            }
-            #archive-portal-view {
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
-                padding-top: 1.25rem !important;
-            }
-            .rect-pill {
-                padding: 0.4rem 0.75rem !important;
-                font-size: 0.75rem !important;
-            }
+        html, body {
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
         }
-
+        #reader-main-scroll {
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+        }
+        #reader-sidebar-questions {
+            -webkit-overflow-scrolling: touch !important;
+        }
+        
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2061,7 +2071,6 @@
         }
 
         function selectReaderQuestion(qId) {
-            if (window.innerWidth < 768 && !isFocusMode) toggleFocusMode();
             currentSingleQId = qId;
             const exam = EXAMS_DATA.find(e => e.id === currentExamId);
             if (!exam) return;

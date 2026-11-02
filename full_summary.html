@@ -2,7 +2,29 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=1280, user-scalable=yes" id="viewport-meta">
+    <script>
+        (function() {
+            function applyDesktopViewport() {
+                var screenW = window.screen.width;
+                var screenH = window.screen.height;
+                var minDim = Math.min(screenW, screenH);
+                if (minDim && minDim < 1200) {
+                    var targetWidth = 1280;
+                    var scale = Math.max(0.2, Math.min(1.0, screenW / targetWidth));
+                    var meta = document.getElementById('viewport-meta') || document.querySelector('meta[name="viewport"]');
+                    if (meta) {
+                        meta.setAttribute('content', 'width=' + targetWidth + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.2, maximum-scale=5.0, user-scalable=yes');
+                    }
+                }
+            }
+            applyDesktopViewport();
+            window.addEventListener('resize', applyDesktopViewport);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(applyDesktopViewport, 150);
+            });
+        })();
+    </script>
     <title>סיכום קורס: מודלים חישוביים</title>
     <meta name="ai-document-summary" content="סיכום מקיף ומלא של כל חומרי הקורס במודלים חישוביים. המסמך כולל סקירה פדגוגית מעמיקה של כל הנושאים: 1. יסודות מתמטיים ושפות. 2. אוטומטים סופיים (DFA, NFA, GNFA, ביטויים רגולריים ולמת הניפוח). 3. שפות חופשיות הקשר (CFG, PDA, צורת חומסקי, למת הניפוח ל-CFL). 4. מכונות טיורינג, שקילות מודלים ותזת צ'רץ'-טיורינג. 5. תורת החישוביות (כריעות, בעיית העצירה, אלכסון קנטור, co-RE). 6. רדוקציות מיפוי, משפט רייס, PCP והיסטוריות חישוב. 7. תורת הסיבוכיות (P, NP, מוודאים, משפט קוק-לוין, רדוקציות קארפ וספריית NPC).">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -115,7 +137,10 @@
         .sidebar-nav::-webkit-scrollbar { width: 6px; }
         .sidebar-nav::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
     
-        /* Mobile Responsive Perfection for Notebook Summary */
+        html, body {
+            -webkit-overflow-scrolling: touch !important;
+            touch-action: pan-y !important;
+        }
         mjx-container {
             max-width: 100% !important;
             overflow-x: auto !important;
@@ -126,44 +151,13 @@
         mjx-container > svg {
             max-width: none !important;
         }
-
-        @media (max-width: 768px) {
-            .notebook-page {
-                padding: 24px 16px 40px 16px !important;
-            }
-            .notebook-page::before,
-            .notebook-page::after {
-                display: none !important;
-            }
-            #dictionary-trigger-container {
-                top: 1rem !important;
-                left: 1rem !important;
-            }
-            #open-dictionary-btn {
-                width: 4.5rem !important;
-                height: 4.5rem !important;
-            }
-            #open-dictionary-btn .text-2xl, #open-dictionary-btn .text-3xl {
-                font-size: 1.25rem !important;
-            }
-            #open-dictionary-btn span.text-xs {
-                font-size: 9px !important;
-            }
-            h1.text-3xl, h1.text-5xl, .font-heading.text-3xl, .font-heading.text-5xl {
-                font-size: 1.75rem !important;
-                line-height: 1.25 !important;
-            }
-            .text-2xl {
-                font-size: 1.35rem !important;
-            }
-            table {
-                display: block !important;
-                max-width: 100% !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch !important;
-            }
+        .notebook-page table {
+            display: block !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
         }
-
+        
     </style>
     <script src="theme-manager.js"></script>
 </head>
@@ -1340,12 +1334,6 @@
             openBtn.addEventListener('click', showSidebar);
             closeBtn.addEventListener('click', hideSidebar);
             backdrop.addEventListener('click', hideSidebar);
-            sidebar.querySelectorAll('a, button:not(#toggle-sidebar-close)').forEach(el => {
-                el.addEventListener('click', () => {
-                    if (window.innerWidth < 1024) hideSidebar();
-                });
-            });
-
 
             window.addEventListener('resize', () => {
                 const isHidden = sidebar.classList.contains('translate-x-full');
