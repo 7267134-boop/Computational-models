@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>קצת על המבחן - מודלים חישוביים</title>
-    <meta name="ai-document-summary" content="מדריך האסטרטגיה וההכנה למבחן הגמר במודלים חישוביים (20604). הדף בנוי במבנה זהה ל-Q0 עם סיידבר ייעודי ומחולק ל-3 נושאי ליבה: 1. 'איך המבחן בנוי' – סקירת 4 שאלות החובה, חלוקה בין אוטומטים (שאלות 1-2) לחישוביות וסיבוכיות (שאלות 3-4), מלכודות מקרי קצה ופרשת המיחזור של 2026ג'. 2. 'דף הנוסחאות וחומרי העזר' – הכללים הרשמיים (4 עמודים A4), אנקדוטת זכוכית המגדלת, והשילוב המוצלח ביותר לדף עזר אישי. 3. 'ההכנה למבחן בעצמה' – שימוש במאגרי העבר של קורסים 20440 ו-20465, וניהול זמן אופטימלי ל-180 דקות הבחינה.">
+    <meta name="ai-document-summary" content="מדריך האסטרטגיה וההכנה למבחן הגמר במודלים חישוביים (20604). הדף בנוי במבנה זהה ל-Q0 עם סיידבר ייעודי ומחולק ל-4 נושאי ליבה: 1. 'איך המבחן בנוי' – סקירת 4 שאלות החובה, חלוקה בין אוטומטים (שאלות 1-2) לחישוביות וסיבוכיות (שאלות 3-4), מלכודות מקרי קצה ופרשת המיחזור של 2026ג'. 2. 'דף הנוסחאות וחומרי העזר' – הכללים הרשמיים (4 עמודים A4), אנקדוטת זכוכית המגדלת, והשילוב המוצלח ביותר לדף עזר אישי. 3. 'ההכנה למבחן בעצמה' – רמת מבחני 2024-2025 מול 2026 ואילך. 4. 'שלושת מאגרי הבחינות וסינון' – סקירת 148 הבחינות באתר בשלושת המאגרים (20604, 20440, 20585), סינון שאלות סילבוס 20604 והחשיבות הקריטית של פתרון בחינות מהשנים האחרונות (2020-2026).">
     <!-- Google Fonts Heebo -->
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
     <!-- Tailwind CSS CDN -->
@@ -195,7 +195,7 @@
             <div
                 class="relative bg-[#fdfbf7] text-slate-800 p-3 border border-slate-300 shadow-[2px_2px_0px_#94a3b8] text-sm leading-relaxed rounded-md mb-3">
                 <strong class="block mb-1 text-slate-900 font-bold text-[0.95rem]">קצת על המבחן</strong>
-                <span class="text-[0.8rem] leading-tight block">מדריך אסטרטגי, מבנה הבחינה וחומרי עזר.</span>
+                <span class="text-[0.8rem] leading-tight block">מדריך אסטרטגי, מבנה הבחינה, דף נוסחאות ו-3 המאגרים.</span>
             </div>
             <!-- Back to Epilogue Strip -->
             <a class="group relative overflow-hidden flex items-center justify-between px-2.5 py-1.5 bg-blue-50/60 border border-blue-200 rounded-xl transition-all hover:bg-blue-100/50 hover:border-blue-300 text-slate-800 font-bold text-[11px] shadow-sm mb-2"
@@ -230,7 +230,7 @@
                 </div>
             </a>
         </div>
-        <!-- Main Navigation Items: 3 Topics as requested -->
+        <!-- Main Navigation Items: 4 Topics -->
         <div class="flex-1 overflow-y-auto dark-scroll px-4 pt-4 pb-4">
             <div class="nav-group">
                 <div class="nav-group-title">נושאי המדריך למבחן</div>
@@ -262,15 +262,36 @@
                         <span>🎯 ההכנה למבחן בעצמה</span>
                     </button>
                 </div>
+
+                <!-- Topic 4 Item: New Tab! -->
+                <div class="flex border border-slate-300 rounded-xl mb-3 overflow-hidden shadow-sm h-16 bg-white">
+                    <button class="nav-btn !mb-0 !pr-4 flex-1 h-full flex items-center justify-start text-right pr-4"
+                        id="btn-tab-topic-4" onclick="showTab('tab-topic-4')"
+                        style="border: 0 !important; border-radius: 0 !important;">
+                        <span>📚 שלושת מאגרי הבחינות וסינון</span>
+                    </button>
+                </div>
             </div>
         </div>
-        <!-- Bottom Strips -->
-        <div class="mt-auto flex gap-2 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
-            <a class="flex-1 group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-2 bg-violet-50/70 border border-violet-200 rounded-xl transition-all hover:bg-violet-100/60 hover:border-violet-300 text-slate-800 font-bold text-[11px] shadow-sm"
+        <!-- Bottom Strips: Quick Launchers to All 3 Exam Repositories -->
+        <div class="mt-auto flex flex-col gap-1.5 w-full px-3 pb-3 pt-3 border-t border-slate-300 bg-slate-100">
+            <a class="w-full group relative overflow-hidden flex items-center justify-center gap-1.5 px-2 py-2 bg-violet-50/70 border border-violet-200 rounded-xl transition-all hover:bg-violet-100/60 hover:border-violet-300 text-slate-800 font-bold text-[11px] shadow-sm"
                 href="module_8_exams_database.html">
                 <i class="fa-solid fa-file-invoice text-violet-600"></i>
-                <span>למאגר המבחנים והפתרונות</span>
+                <span>מאגר מודלים חישוביים (20604)</span>
             </a>
+            <div class="grid grid-cols-2 gap-1.5">
+                <a class="group relative overflow-hidden flex items-center justify-center gap-1 px-1.5 py-1.5 bg-rose-50/70 border border-rose-200 rounded-lg transition-all hover:bg-rose-100/60 text-slate-700 font-semibold text-[10px]"
+                    href="module_8_exams_automata.html">
+                    <i class="fa-solid fa-robot text-rose-500"></i>
+                    <span>אוטומטים (20440)</span>
+                </a>
+                <a class="group relative overflow-hidden flex items-center justify-center gap-1 px-1.5 py-1.5 bg-orange-50/70 border border-orange-200 rounded-lg transition-all hover:bg-orange-100/60 text-slate-700 font-semibold text-[10px]"
+                    href="module_8_exams_complexity.html">
+                    <i class="fa-solid fa-network-wired text-orange-500"></i>
+                    <span>חישוביות (20585)</span>
+                </a>
+            </div>
         </div>
     </aside>
 
@@ -622,11 +643,11 @@
                         </p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                            <!-- Computability & Complexity (20465) -->
+                            <!-- Computability & Complexity (20585) -->
                             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
                                 <div class="flex items-center gap-2">
                                     <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-xs">ש3-4</span>
-                                    <h4 class="font-bold text-lg text-slate-800">מבחנים בחישוביות וסיבוכיות (20465)</h4>
+                                    <h4 class="font-bold text-lg text-slate-800">מבחנים בחישוביות וסיבוכיות (20585)</h4>
                                 </div>
                                 <p class="text-sm text-slate-600 leading-relaxed">
                                     מעולים ומאתגרים במיוחד עבור שאלות 3 ו-4 של המבחן.
@@ -667,12 +688,351 @@
                                 <i class="fa-solid fa-arrow-right"></i>
                                 <span>חזרה לנושא 2: דף הנוסחאות</span>
                             </button>
-                            <a href="module_8_exams_database.html" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-base">
-                                <span>כניסה למאגר המבחנים והפתרונות</span>
-                                <i class="fa-solid fa-file-invoice"></i>
-                            </a>
+                            <button onclick="showTab('tab-topic-4')" class="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-base">
+                                <span>המשך לנושא 4: שלושת מאגרי הבחינות וסינון</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
                         </div>
                     </section>
+                </div>
+            </div>
+
+            <!-- ========================================================
+                 TAB 4: שלושת מאגרי הבחינות, סינון שאלות ואסטרטגיית המרתון
+                 ======================================================== -->
+            <div class="tab-content" id="tab-topic-4">
+                <header class="mb-12 border-b pb-6">
+                    <div class="inline-block px-4 py-1 bg-gradient-to-r from-purple-600 to-indigo-500 text-white rounded-full font-bold text-sm mb-4 shadow-sm tracking-wider uppercase">
+                        נושא 4
+                    </div>
+                    <h2 class="text-4xl sm:text-5xl font-black text-slate-800 tracking-tight mb-4">
+                        שלושת מאגרי הבחינות וסינון השאלות
+                    </h2>
+                    <p class="text-lg text-slate-600">
+                        סקירת 148 הבחינות הזמינות באתר בשלושת המאגרים הייעודיים, כלי הסינון החכמים לסילבוס 20604, ומדוע חובה להתכונן ממבחני חישוביות וסיבוכיות (20585) ואוטומטים (20440) מהשנים האחרונות (2020–2026).
+                    </p>
+                </header>
+
+                <div class="space-y-10 text-slate-700 leading-relaxed text-lg">
+                    
+                    <!-- Lead Banner -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-blue-50 border border-indigo-200 shadow-xs">
+                        <div class="flex items-start gap-4">
+                            <span class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm mt-0.5">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-950 mb-1">מאגר מבחנים משולש ייחודי: 148 בחינות מלאות במקום אחד!</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    קורס "מודלים חישוביים" (20604) נולד מאיחוד של שני קורסי הדגל הוותיקים של האוניברסיטה הפתוחה. כדי להעניק לכם את המעטפת השלמה ביותר לקראת הבחינה, בנינו באתר <strong>3 מאגרי ענק אינטראקטיביים</strong> עם פתרונות רב-שכבתיים, דיאגרמות SVG מפורטות, כפתורי סינון חיים ומעקב סטטוס לימוד. להלן המיפוי המלא שלהם ואיך להשתמש בהם בצורה החכמה ביותר.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1. The 3 Repositories Cards -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-5 flex items-center gap-2">
+                            <span class="text-indigo-600">1.</span> סקירת שלושת המאגרים הייעודיים באתר
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            
+                            <!-- Card 1: 20604 -->
+                            <div class="bg-white rounded-2xl p-6 border-2 border-violet-200 shadow-sm hover:shadow-md hover:border-violet-400 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-11 h-11 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center font-bold text-lg">
+                                            <i class="fa-solid fa-file-invoice"></i>
+                                        </div>
+                                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
+                                            39 מבחנים • 161 שאלות
+                                        </span>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-slate-900 mb-2">מודלים חישוביים (20604)</h4>
+                                    <p class="text-xs text-slate-500 mb-3 font-semibold">מאגר הקורס המאוחד • שנים 2023–2026</p>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        מכיל את כל מועדי האמת הרשמיים שנערכו מאז איחוד הקורס (2023ב' עד 2026ב'), לצד בחינות לדוגמה ו-10 סימולציות מדורגות. כל מבחן כולל 4 שאלות במתכונת הבחינה המדויקת.
+                                    </p>
+                                    <div class="p-3 bg-violet-50/70 rounded-xl border border-violet-100 text-xs text-violet-900 space-y-1 mb-4">
+                                        <div><strong>הרכב השאלון:</strong> שאלות 1-2 באוטומטים, שאלות 3-4 בחישוביות וסיבוכיות.</div>
+                                    </div>
+                                </div>
+                                <a href="module_8_exams_database.html" class="w-full py-2.5 px-4 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs">
+                                    <span>כניסה למאגר 20604</span>
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                                </a>
+                            </div>
+
+                            <!-- Card 2: 20440 -->
+                            <div class="bg-white rounded-2xl p-6 border-2 border-rose-200 shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg">
+                                            <i class="fa-solid fa-robot"></i>
+                                        </div>
+                                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                                            72 מבחנים ענקיים
+                                        </span>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-slate-900 mb-2">אוטומטים ושפות פורמליות (20440)</h4>
+                                    <p class="text-xs text-slate-500 mb-3 font-semibold">מאגר העבר באוטומטים • שנים 2001–2023</p>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        מאגר עשיר להכנה מוחצת לחצי הראשון של הבחינה (שאלות 1 ו-2). מכיל אינספור תרגילי בניית אוטומטים, הוכחות אי-רגולריות בלמת הניפוח, משפט מייהיל-נרוד, דקדוקים חופשיי-הקשר (CFG) ואוטומטי מחסנית (PDA).
+                                    </p>
+                                    <div class="p-3 bg-rose-50/70 rounded-xl border border-rose-100 text-xs text-rose-900 space-y-1 mb-4">
+                                        <div><strong>התאמה לסילבוס:</strong> 100% רלוונטיות לשאלות 1 ו-2 במבחן.</div>
+                                    </div>
+                                </div>
+                                <a href="module_8_exams_automata.html" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs">
+                                    <span>כניסה למאגר 20440</span>
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                                </a>
+                            </div>
+
+                            <!-- Card 3: 20585 -->
+                            <div class="bg-white rounded-2xl p-6 border-2 border-orange-200 shadow-sm hover:shadow-md hover:border-orange-400 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-lg">
+                                            <i class="fa-solid fa-network-wired"></i>
+                                        </div>
+                                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+                                            37 מבחנים • 2012–2026
+                                        </span>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-slate-900 mb-2">חישוביות וסיבוכיות (20585)</h4>
+                                    <p class="text-xs text-slate-500 mb-3 font-semibold">מאגר העבר בחישוביות • שנים 2012–2026</p>
+                                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                        המאגר המרכזי והחיוני ביותר להכנה לשאלות 3 ו-4. מכונות טיורינג ומונים, כריעות וזיהוי-טיורינג, שיטת האלכסון, רדוקציות מיפוי ומשפט רייס, סיבוכיות זמן $P, NP$ והוכחות $NP$-שלמות.
+                                    </p>
+                                    <div class="p-3 bg-orange-50/70 rounded-xl border border-orange-100 text-xs text-orange-900 space-y-1 mb-4">
+                                        <div><strong>כולל סינון סילבוס:</strong> שאלות מחוץ לסילבוס מסומנות בדהוי.</div>
+                                    </div>
+                                </div>
+                                <a href="module_8_exams_complexity.html" class="w-full py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-xs">
+                                    <span>כניסה למאגר 20585</span>
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                                </a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- 2. The Core Insight: Why 20585 & 20440 and especially recent years -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">2.</span> מדוע חובה לתרגל ממבחני 20585 ו-20440, ובפרט מהשנים האחרונות (2020–2026)?
+                        </h3>
+
+                        <div class="space-y-5">
+                            
+                            <!-- The 2024-2025 Trap Warning -->
+                            <div class="p-5 bg-rose-50 border-r-4 border-rose-500 rounded-l-xl shadow-xs">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl mt-0.5">🚨</span>
+                                    <div>
+                                        <strong class="text-rose-950 font-black text-lg block mb-1">
+                                            המלכודת המסוכנת של מבחני 2024–2025 במודלים חישוביים (20604)!
+                                        </strong>
+                                        <p class="text-sm text-rose-900 leading-relaxed mb-2">
+                                            בסמסטרים 2024א, 2024ב, 2025א ו-2025ב – שנות ההשקה הראשונות של הקורס המאוחד – נכתבו בחינות ברמת קושי <strong>נמוכה באופן חריג</strong>. צוות ההוראה רצה לבחון את השטח ולהקל על הסטודנטים במעבר לסילבוס החדש.
+                                        </p>
+                                        <p class="text-sm text-rose-900 font-bold leading-relaxed">
+                                            ⚠️ הסכנה: סטודנט שפותר רק את מבחני 2024 ו-2025 מקבל תחושת ביטחון כוזבת, ומגיע למבחן האמיתי כיום כשהוא מופתע לחלוטין מרמת התחכום ומורכבות השאלות!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- The 2026 Shift -->
+                            <div class="p-5 bg-amber-50 border-r-4 border-amber-500 rounded-l-xl shadow-xs">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl mt-0.5">📈</span>
+                                    <div>
+                                        <strong class="text-amber-950 font-black text-lg block mb-1">
+                                            קפיצת המדרגה החל מ-2026: חזרה לסטנדרט האקדמי המלא
+                                        </strong>
+                                        <p class="text-sm text-amber-900 leading-relaxed">
+                                            החל משנת 2026 (מועדי 2026א – 88 ו-89, מועדי 2026ב וכו'), רמת הבחינות במודלים חישוביים <strong>קפצה מדרגה ויישרה קו</strong> עם הסטנדרט המאתגר והקפדני של הקורסים המקוריים (20440 ו-20585).
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Why Recent Years (2020-2026) in 20585 & 20440 are Crucial -->
+                            <div class="p-5 bg-emerald-50 border-r-4 border-emerald-500 rounded-l-xl shadow-xs">
+                                <div class="flex items-start gap-3">
+                                    <span class="text-2xl mt-0.5">💡</span>
+                                    <div>
+                                        <strong class="text-emerald-950 font-black text-lg block mb-1">
+                                            הסוד של מרצי הקורס: אותו צוות הוראה, אותן תבניות שאלה!
+                                        </strong>
+                                        <p class="text-sm text-emerald-900 leading-relaxed mb-2">
+                                            מי מחבר את בחינות מודלים חישוביים (20604)? <strong>אותם המרצים בדיוק</strong> שחיברו ומחברים את הבחינות בקורס "חישוביות וסיבוכיות" (20585) ו"אוטומטים ושפות פורמליות" (20440)!
+                                        </p>
+                                        <ul class="list-disc list-inside text-sm text-emerald-950 space-y-1.5 leading-relaxed">
+                                            <li>
+                                                <strong>תבניות השאלות בשנים האחרונות (2020–2026):</strong> מבחני השנים האחרונות ב-20585 מציגים בדיוק את סוגי השאלות שמופיעים עכשיו במבחני 20604. לדוגמה: שאלת מועד 88 (א1) של 2026 ב-20604 (מכונת טיורינג לא-דטרמיניסטית בעלת 3 מסלולי חישוב) היא העתק רעיוני של שאלות מועדי 2026א ו-2025 ב-20585!
+                                            </li>
+                                            <li>
+                                                <strong>חידוד ראיית מקרי הקצה באוטומטים (20440):</strong> מבחני 2020–2023 ב-20440 מכילים את השאלות המתוחכמות ביותר על שקילות מייהיל-נרוד, פירוקי למת הניפוח כנגד יריב, ובניית דקדוקים עם יחסים מורכבים (כמו $|n-m|$).
+                                            </li>
+                                            <li>
+                                                <strong>מסקנה אופרטיבית:</strong> כדי להבטיח ציון 90+ במודלים חישוביים, <strong>חובה לפתור את מבחני השנים האחרונות (2020–2026) ממאגר 20585 וממאגר 20440</strong>! זהו המפתח לזיהוי מהיר של מלכודות המבחן.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- 3. Smart Syllabus Filtering Guide -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">3.</span> מנגנון סינון השאלות החכם (Syllabus Filter) – מה בסילבוס ומה ירד?
+                        </h3>
+                        <p class="mb-4">
+                            כאשר מתרגלים ממאגרי העבר של חישוביות (20585), יש לזכור שחלק מהחומר שהיה בעבר הושמט בעת יצירת הקורס המאוחד. כדי שלא תבזבזו אף דקה על שאלות לא רלוונטיות, <strong>הטמענו בכל מאגר מנגנון סינון חכם</strong>:
+                        </p>
+
+                        <!-- Visual of the filter button in site -->
+                        <div class="p-4 bg-slate-100 rounded-2xl border border-slate-300 mb-6 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs font-bold">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </span>
+                                <div>
+                                    <div class="font-bold text-sm text-slate-800">כפתור סינון סילבוס מובנה באתר:</div>
+                                    <div class="text-xs text-slate-500">לחצו על "רק שאלות הנכללות בסילבוס 20604" לקבלת שאלות רלוונטיות בלבד</div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-400 text-emerald-800 text-xs font-bold shadow-2xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                <span>סינון סילבוס 20604 פעיל אוטומטית</span>
+                            </span>
+                        </div>
+
+                        <!-- Comparison: In Syllabus vs Out of Syllabus -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            
+                            <!-- In Syllabus -->
+                            <div class="bg-white p-5 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                                <div class="flex items-center gap-2 border-b border-emerald-100 pb-2">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">✓</span>
+                                    <h4 class="font-bold text-lg text-emerald-950">שאלות הנכללות בסילבוס (חובה לפתור!)</h4>
+                                </div>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>מכונות טיורינג ומונים (Enumerators):</strong> מודלים עם סרטים מרובים, סרט דו-כיווני, מונה שפות והגדרת זיהוי-טיורינג.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>כריעות וזיהוי (R, RE, co-RE):</strong> תכונות סגירה, שיטת האלכסון הקלאסית ואלכסון על מונים.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>רדוקציות מיפוי ($\le_m$):</strong> רדוקציות מ-$A_{\text{TM}}$, $HALT_{\text{TM}}$, $E_{\text{TM}}$, $ALL_{\text{TM}}$, ומשפט רייס.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>סיבוכיות זמן ומחלקות P ו-NP:</strong> מאמתים פולינומיים, הגדרה על ידי מכונה לא-דטרמיניסטית פולינומית, ו-Self-Reducibility.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>בעיות NP-שלמות (NPC) ורדוקציות פולינומיות:</strong> רדוקציות מ-3SAT, CLIQUE, VERTEX-COVER, SUBSET-SUM, HAMPATH, ו-UHAMPATH.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Out of Syllabus -->
+                            <div class="bg-white p-5 rounded-2xl border-2 border-rose-200 shadow-sm space-y-3">
+                                <div class="flex items-center gap-2 border-b border-rose-100 pb-2">
+                                    <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-bold flex items-center justify-center text-xs">✗</span>
+                                    <h4 class="font-bold text-lg text-rose-950">שאלות מחוץ לסילבוס (לדלג עליהן!)</h4>
+                                </div>
+                                <p class="text-xs text-rose-800 font-semibold">
+                                    במאגר 20585 באתר, שאלות אלו מסומנות בקו מקווקו ועיצוב דהוי (Out-of-Syllabus Card):
+                                </p>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-xmark text-rose-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>סיבוכיות מקום (Space Complexity):</strong> מחלקות $L, NL, \text{co-}NL, PSPACE$, רדוקציות מקום לוגריתמי ($\le_L$), ומשפט סביץ' (Savitch). הושמט לחלוטין!</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-xmark text-rose-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>אוטומטים תחומי לינארית (LBA) והיסטוריות חישוב מתקדמות:</strong> שאלות העוסקות באי-כריעות של שפות תלויות-הקשר דרך היסטוריות חישוב של LBA.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-xmark text-rose-600 mt-1 shrink-0 text-xs"></i>
+                                        <span><strong>סיבוכיות הסתברותית ואלגוריתמי קירוב:</strong> מחלקות $BPP, RP, ZPP$ ואלגוריתמי קירוב ל-Vertex Cover או TSP.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <hr class="border-slate-300">
+
+                    <!-- 4. The Action Plan for 90+ -->
+                    <section>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="text-indigo-600">4.</span> אסטרטגיית התכוננות מומלצת שלב-אחר-שלב
+                        </h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm shrink-0">1</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">שלב א': חימום וביטחון במבנה (מבחני 2024–2025 במאגר 20604)</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        פתרו 2–3 מבחנים מסמסטרי 2024–2025 כדי להכיר את הפורמט, לבנות אוטומטים ראשונים ולתרגל רדוקציה בסיסית. זכרו: זוהי רק נקודת ההתחלה, אל תעצרו כאן!
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm shrink-0">2</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">שלב ב': צלילת עומק למאגרי 20440 (אוטומטים) ו-20585 (חישוביות) מהשנים 2020–2026</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        זהו לב ליבה של ההכנה! תרגלו שאלות אוטומטים מאתגרות מ-20440 (בניית NFA, CFG ולמת הניפוח), ושאלות חישוביות ורדוקציות מ-20585 (מועדי 2020–2026). שלב זה יבנה לכם "אינטואיציה של כותב בחינה" וימנע נפילות במקרי קצה.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm shrink-0">3</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-base mb-1">שלב ג': סימולציות מלאות מתוזמנות (180 דקות) של מבחני 2026ב' וסימולציות האתר</h4>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        בצעו לפחות 3 סימולציות מלאות בתנאי מבחן אמיתיים עם סטופר: 4 שאלות, ללא הצצה בפתרונות, ועם 4 עמודי דף הנוסחאות בלבד. עברו לאחר מכן על הפתרונות המלאים באתר והשוו לניסוח הפורמלי המושלם.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Bottom Nav -->
+                    <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button onclick="showTab('tab-topic-3')" class="w-full sm:w-auto px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>חזרה לנושא 3: ההכנה למבחן בעצמה</span>
+                        </button>
+                        <a href="module_8_epilogue.html" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-base">
+                            <span>למרכז ההכנה והבחינות (מודול 8)</span>
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </a>
+                    </div>
+
                 </div>
             </div>
 
