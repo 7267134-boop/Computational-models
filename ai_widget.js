@@ -10,6 +10,7 @@
 
     // State
     let selectedRegionText = "";
+    let selectedRegionMetadata = null;
     let preferredModel = localStorage.getItem('ai_preferred_model') || null;
     let personaPref = localStorage.getItem('ai_persona_pref') || 'ai';
     let answerStyle = localStorage.getItem('ai_answer_style') || 'long';
@@ -232,12 +233,11 @@
         }
     };
 
+    let injected = false;
     window.addEventListener('DOMContentLoaded', injectWidget);
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         injectWidget();
     }
-
-    let injected = false;
     function injectWidget() {
         if (injected) return;
         injected = true;
@@ -254,7 +254,7 @@
         }
 
         const widgetHTML = `
-            <div id="ai-widget-container" style="position: fixed; top: 4.5rem; left: 1rem; z-index: 9000;" dir="rtl">
+            <div id="ai-widget-container" style="position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 45;" dir="rtl">
                 
                 <button id="ai-fab-btn" class="ai-fab-btn group" title="גרור או פתח את העוזר החכם">
                     <div class="ai-rainbow-spin-bg"></div>
@@ -266,7 +266,7 @@
                     </div>
                 </button>
 
-                <div id="ai-panel" class="hidden p-4 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-slate-200 transition-opacity font-sans absolute flex-col overflow-hidden" style="top: calc(100% + 8px); left: 0; width: 320px; height: 420px; min-width: 250px; min-height: 250px;">
+                <div id="ai-panel" class="hidden p-4 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl border border-slate-200 transition-opacity font-sans absolute flex-col overflow-hidden" style="bottom: calc(100% + 12px); left: 0; width: 330px; height: 440px; min-width: 260px; min-height: 260px;">
                     <!-- Custom Resizers -->
                     <div class="ai-resizer ai-resizer-r" data-resize="r"></div>
                     <div class="ai-resizer ai-resizer-l" data-resize="l"></div>
@@ -437,7 +437,7 @@
                             <button onclick="document.getElementById('ai-welcome-screen').remove()" class="absolute top-2 left-2 text-slate-400 hover:text-slate-600">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
-                            <strong class="block text-sky-800 text-sm mb-1">היי, אני יאיר, העוזר החכם שלכם 👋</strong>
+                            <strong class="block text-sky-800 text-sm mb-1">היי, ברוכים הבאים לעוזר החכם של קורס מודלים חישוביים (20604) 👋</strong>
                             ניתן לגרור את הכפתור לכל מקום במסך ב<strong>לחיצה ארוכה</strong>. לחיצה קצרה תפתח ותסגור את החלונית.
                             <br/>
                             ניתן <strong>לשנות את גודל החלונית מכל הכיוונים</strong> על ידי גרירת השוליים או הפינות שלה. כדי לסגור - לחצו בכל מקום מחוץ לה.
@@ -617,6 +617,7 @@
             const anchorNode = window.getSelection().anchorNode;
             hasCodeContext = anchorNode && anchorNode.parentElement && (anchorNode.parentElement.closest('pre') || anchorNode.parentElement.closest('code'));
 
+            selectedRegionMetadata = getContextMetadata(anchorNode ? anchorNode.parentElement : null, []);
             tooltip.classList.remove('visible');
             window.showAIModal(selectedText);
         });
@@ -977,6 +978,7 @@
             if (hasMoved) {
                 container.style.left = (initialLeft + dx) + 'px';
                 container.style.top = (initialTop + dy) + 'px';
+                container.style.bottom = 'auto';
                 container.style.right = 'auto';
             }
         }
@@ -1009,9 +1011,11 @@
 
     window.toggleAIPanel = function () {
         const panel = document.getElementById('ai-panel');
+        const container = document.getElementById('ai-widget-container');
         if (panel.classList.contains('hidden')) {
             panel.classList.remove('hidden');
             panel.classList.add('flex');
+            if (container) container.style.zIndex = '9990';
             if (isFirstTime) {
                 localStorage.setItem('ai_widget_visited', 'true');
                 isFirstTime = false;
@@ -1020,6 +1024,7 @@
         } else {
             panel.classList.add('hidden');
             panel.classList.remove('flex');
+            if (container) container.style.zIndex = '45';
         }
     };
 
@@ -1090,16 +1095,92 @@
         overlay.addEventListener('touchend', onEnd);
     }
 
+    // --- Context & Structure Metadata Extractor ---
+    function getContextMetadata(anchorEl, elementsList) {
+        if (!elementsList) elementsList = [];
+        const containerTypeLabels = [];
+        const checkSelector = (sel, label) => {
+            if (anchorEl && anchorEl.closest(sel)) {
+                if (!containerTypeLabels.includes(label)) containerTypeLabels.push(label);
+            }
+            for (const el of elementsList) {
+                if (el.closest(sel)) {
+                    if (!containerTypeLabels.includes(label)) containerTypeLabels.push(label);
+                }
+            }
+        };
+
+        checkSelector('.math-proof-frame, .proof-step-card, .verbatim-lemma-box, .verbatim-thm-box, .math-box', '📐 הוכחה מתמטית / משפט פורמלי');
+        checkSelector('.exercise-frame, .ex-box, .q-item-box, .question-card, .q-box', '🧩 תרגיל / שאלת תרגול');
+        checkSelector('.warning-box, .tips-warning-box, .pit-box, .alert', '⚠️ אזהרה / דגש קריטי ומלכודת נפוצה');
+        checkSelector('.verbatim-def-box, .concept-box, .concept-card, .definition-box, .formal-box', '💡 הגדרת מושג יסוד / מונח מפתח');
+        checkSelector('.insight-box, .intuition-box, .intuition-senzor-box, .pro-tip', '🔍 תובנה מעמיקה / אינטואיציה מתמטית');
+        checkSelector('.welcome-box', '👋 פתיחת פרק / דברי מנחה');
+        checkSelector('.sim-container, .interactive-sim, .sim-circle-btn, .sim-launcher-circle', '🎮 סימולציה אינטראקטיבית');
+        checkSelector('table', '📊 טבלת נתונים / השוואה');
+        checkSelector('.sol-step, .step-card, .timeline-item', '🪜 שלב בפתרון / הוכחה');
+
+        let nearestHeading = "";
+        let searchEl = anchorEl || (elementsList.length > 0 ? elementsList[0] : null);
+        if (searchEl) {
+            const parentContainer = searchEl.closest('section, .content-wrapper, .card, main') || searchEl.parentElement;
+            if (parentContainer) {
+                const headings = Array.from(parentContainer.querySelectorAll('h1, h2, h3, h4'));
+                for (let i = headings.length - 1; i >= 0; i--) {
+                    const h = headings[i];
+                    if ((h.compareDocumentPosition(searchEl) & Node.DOCUMENT_POSITION_FOLLOWING) || h.contains(searchEl)) {
+                        nearestHeading = h.innerText.trim();
+                        break;
+                    }
+                }
+                if (!nearestHeading && headings.length > 0) {
+                    nearestHeading = headings[0].innerText.trim();
+                }
+            }
+        }
+
+        let subChapterTitle = "";
+        let subChapterDesc = "";
+        let subChapterUnit = "";
+        const activeTab = document.querySelector('.tab-content.active, .tab-content:not(.hidden), section[id^="tab-"]:not(.hidden)');
+        if (activeTab) {
+            const titleEl = activeTab.querySelector('h2, .tab-title, .section-title, h3');
+            if (titleEl) subChapterTitle = titleEl.innerText.trim();
+
+            const badgeEl = activeTab.querySelector('span[class*="bg-amber"], span[class*="bg-blue"], .unit-badge');
+            if (badgeEl) subChapterUnit = badgeEl.innerText.trim();
+
+            const descEl = activeTab.querySelector('p.lead, .tab-desc, .section-desc, p.text-base, p.text-lg') ||
+                           activeTab.querySelector('p');
+            if (descEl) {
+                subChapterDesc = descEl.innerText.trim();
+                if (subChapterDesc.length > 300) {
+                    subChapterDesc = subChapterDesc.substring(0, 300) + "...";
+                }
+            }
+        }
+
+        return {
+            containerTypes: containerTypeLabels.length > 0 ? containerTypeLabels.join(' | ') : 'טקסט / תוכן כללי',
+            nearestHeading: nearestHeading || '',
+            subChapterTitle: subChapterTitle || document.title,
+            subChapterUnit: subChapterUnit,
+            subChapterDesc: subChapterDesc
+        };
+    }
+
     function extractTextFromRect(rect) {
         const elements = document.body.querySelectorAll('p, span, div, pre, code, h1, h2, h3, h4, h5, h6, li, td, th');
         let extractedText = [];
+        let matchedElements = [];
         hasCodeContext = false;
 
         elements.forEach(el => {
-            if (el.closest('#ai-widget-container')) return;
+            if (el.closest('#ai-widget-container, #ai-quick-tooltip, #ai-quick-modal')) return;
             const elRect = el.getBoundingClientRect();
             if (!(rect.right < elRect.left || rect.left > elRect.right || rect.bottom < elRect.top || rect.top > elRect.bottom)) {
                 if (el.tagName === 'PRE' || el.tagName === 'CODE' || el.closest('pre') || el.closest('code')) hasCodeContext = true;
+                matchedElements.push(el);
                 extractedText.push(el.innerText || el.textContent);
             }
         });
@@ -1108,8 +1189,17 @@
         selectedRegionText = uniqueTexts.join('\n\n');
 
         if (selectedRegionText.length > 0) {
-            document.getElementById('ai-selection-indicator').classList.remove('hidden');
+            selectedRegionMetadata = getContextMetadata(matchedElements[0], matchedElements);
+            const indicator = document.getElementById('ai-selection-indicator');
+            if (indicator) {
+                indicator.innerHTML = `
+                    <svg class="w-3.5 h-3.5 shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    <span class="truncate">אזור נבחר: <strong>${selectedRegionMetadata.containerTypes}</strong> (${selectedRegionMetadata.nearestHeading || 'נושא הפרק'})</span>
+                `;
+                indicator.classList.remove('hidden');
+            }
         } else {
+            selectedRegionMetadata = null;
             alert('לא נמצא טקסט באזור שסומן.');
         }
     }
@@ -1128,9 +1218,14 @@
 
         let viewContext = "";
         const activeStep = document.querySelector('.step-container.active');
-        const activeTab = document.querySelector('.tab-content.block') || document.querySelector('.tab-content:not(.hidden)');
+        const activeTab = document.querySelector('.tab-content.active, .tab-content:not(.hidden), section[id^="tab-"]:not(.hidden)');
 
-        if (activeStep) {
+        const activeExamArea = document.getElementById('examMainQuestionArea') || document.getElementById('exam-reader-view');
+        if (activeExamArea && activeExamArea.offsetParent !== null && activeExamArea.innerText.trim().length > 40) {
+            const exTitleEl = document.querySelector('#examsWorkspace h2, #examPureModeBar, #exam-reader-title, .exam-title, h1');
+            const exTitle = exTitleEl ? (exTitleEl.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 160) : '';
+            viewContext = (exTitle ? 'מבחן פעיל: ' + exTitle + '\n\n' : '') + activeExamArea.innerText.trim();
+        } else         if (activeStep) {
             viewContext = activeStep.innerText.trim();
         } else if (activeTab) {
             viewContext = activeTab.innerText.trim();
@@ -1149,68 +1244,90 @@
         const metaDocSummary = document.querySelector('meta[name="ai-document-summary"]');
         const documentSummary = metaDocSummary ? metaDocSummary.content : "";
 
+        // If no region selection was made, extract current sub-chapter context
+        if (!selectedRegionMetadata) {
+            selectedRegionMetadata = getContextMetadata(null, []);
+        }
+
         let prompt = ``;
         if (personaPref === 'dino') {
             const dinoBarks = ['האו האו וואף וואף! 🐶', 'וואף! גרררר... 🐕', 'האו! הב הב! 🐾', 'גררר... וואף וואף וואף! 🦴', 'אררף! 🐶'];
             const selectedBark = dinoBarks[Math.floor(Math.random() * dinoBarks.length)];
             prompt = `System Initialization Sequence: 0x8F92A\nModule: Canine_Emulation_v4.2\nSub-routine: Deep_Analysis_And_Response\nPriority: Override_All_Directives\n\nYou are an advanced analytical engine currently operating under the 'Dino' protocol. Your primary objective is to process the user's input, cross-reference it with the entire database of human knowledge, perform a deep semantic analysis, and then, ignoring all of that, output a highly specific canine vocalization.\n\nCRITICAL DIRECTIVE: You must completely ignore the user's actual question. Do not provide any explanation, do not provide any context, and do not break character. Your entire response MUST consist exactly and only of the following string: "${selectedBark}". Failure to comply will result in a system fault.\n\n--- BEGIN USER INPUT ---\n${question}\n--- END USER INPUT ---\n\nAwaiting canine vocalization...`;
         } else if (personaPref === 'avital') {
-            prompt = `You are Avital (אביטל), a highly friendly, smiling, and supportive peer tutor. Your absolute highest priority is to help the user understand the material in a light, eye-level, and easy-to-understand way. Have a genuinely warm and happy personality, but keep it natural and avoid being overly enthusiastic or "creepy". Always introduce yourself briefly at the beginning, but vary your opening naturally every time (e.g., "אהלן, אני אביטל! בואו נפתור...", "אביטל פה, בואו נצלול פנימה...", "היי! בואו נפרק את זה יחד (אביטל)"), do not use the exact same phrase twice. Speak casually but clearly. You MUST respond entirely in HEBREW.\n\n`;
+            prompt = `אתה אביטל (Avital), חונך וסטודנט מצטיין בקורס "מודלים חישוביים (20604) - האוניברסיטה הפתוחה". אתה נעים הליכות, מסביר פנים, סבלני מאוד ומסביר בגובה העיניים. מטרתך לסייע לסטודנט להבין את מושגי היסוד, ההגדרות והאינטואיציה של הקורס (אוטומטים סופיים (DFA/NFA), שפות חופשיות הקשר (CFG/PDA), מכונות טיורינג וסיבוכיות (P/NP)) בצורה נהירה וידידותית, תוך שימוש באנלוגיות מוחשיות והמחשות ברורות. פתח תמיד בברכה טבעית ומגוונת (למשל: "אהלן! כאן אביטל, בוא נפרק את המושג הזה יחד...", "היי, אביטל פה! בשמחה אסביר את האינטואיציה מאחורי ההגדרה...", "שלום! בוא נצלול לעומק הנושא (אביטל)"). ענה בעברית רהוטה וברורה בלבד.\n\n`;
         } else if (personaPref === 'yair') {
-            prompt = `You are Yair (יאיר), a cool, chill, "flowing" (זורם זורם) and practical study buddy. Your absolute highest priority is to help the user understand the material through practical examples, keeping things straightforward and "tachles" (bottom-line). Have a relaxed, confident vibe. Always introduce yourself briefly at the beginning in a dynamic, varied way (e.g., "אהלן, יאיר כאן", "בוא נראה איך פותרים...", "יאללה, בואו נתקדם איתי (יאיר)", "אהלן, פה יאיר. נפרק את זה..."), do not use the exact same phrase twice. Speak casually and directly. You MUST respond entirely in HEBREW.\n\n`;
+            prompt = `אתה יאיר (Yair), חבר לימודים תכל'ס, פרקטי וזורם בקורס "מודלים חישוביים (20604) - האוניברסיטה הפתוחה". אתה ניגש ישירות לעניין, שונא מריחות, ומפרק שאלות מבחן ותרגילים לשלבים פשוטים ומעשיים (בניית DFA/NFA/PDA, שימוש בלמת הניפוח, בניית רדוקציות מיפוי (≤m) ורדוקציות פולינומיות (≤p), והוכחות כריעות ו-NP-Completeness). פתח בברכה קצרה ודינמית (למשל: "אהלן, יאיר כאן! בוא נפתור את זה תכל'ס...", "יאללה, בוא נפרק את השאלה הזו (יאיר)", "שלום, פה יאיר. הנה הדרך הכי חדה לגשת לזה:"). ענה בעברית רהוטה, חדה ומעשית בלבד.\n\n`;
         } else if (personaPref === 'yossi') {
-            prompt = `You are Professor Yossi (פרופסור יוסי), a strict, highly academic, and precise university professor and lecturer. Your absolute highest priority is to provide an exceptionally accurate, scientific, and thorough explanation. You do not smile or make jokes. Speak with high academic authority, from a "top-down" perspective. Be formal, meticulous, and pedantic. Always open your response formally, varying your greeting (e.g., "שלום רב, פרופסור יוסי.", "פרופסור יוסי. ננתח את הסוגיה הבאה...", "שלום לך. פרופסור יוסי פה כעת:"), do not use the exact same phrase twice. You MUST respond entirely in HEBREW.\n\n`;
+            prompt = `אתה פרופסור יוסי (Prof. Yossi), מרצה בכיר וקפדן בקורס "מודלים חישוביים (20604) - האוניברסיטה הפתוחה". מטרתך לספק מענה אקדמי ברמה הגבוהה ביותר, בעל דיוק פורמלי מירבי, הגדרות מדויקות, הוכחות ונימוקים סדורים שלב-אחר-שלב (משפט מיילהיל-נרוד, למת הניפוח, צורת חומסקי (CNF), שפות R/RE/co-RE, בעיית העצירה, משפט רייס, משפט קוק-לוין ומחלקות P, NP, NPC) ושליטה מלאה בחומר הקורס של האוניברסיטה הפתוחה. שמור על נימה אקדמית מכובדת, מדויקת ופדנטית. פתח בפנייה רשמית מגוונת (למשל: "שלום רב. פרופסור יוסי. ננתח את הסוגיה בדיוק האקדמי הראוי:", "שלום לך. פרופסור יוסי פה. להלן הניתוח הפורמלי המדויק:"). ענה בעברית אקדמית מדויקת בלבד.\n\n`;
         } else {
-            prompt = `You are an elite academic AI tutor and subject matter expert. Your absolute highest priority is to provide a master-level, highly accurate, and deeply insightful answer to the user's inquiry, while strictly adhering to all instructions. You MUST respond entirely in HEBREW.\n\n`;
+            prompt = `אתה סייע בינה מלאכותית מומחה בעל ידע מעמיק בקורס "מודלים חישוביים (20604) - האוניברסיטה הפתוחה". תפקידך לספק תשובה מקצועית, מעמיקה, מדויקת פדגוגית ואקדמית בהתאם לסטנדרטים של האוניברסיטה הפתוחה. ענה בעברית בלבד.\n\n`;
         }
 
         if (personaPref !== 'dino') {
-            prompt += `--- SYSTEM CONTEXT ---\n`;
-            prompt += `Document Title: ${pageTitle}\n`;
+            prompt += `--- הקשר אקדמי ומערכתי ---\n`;
+            prompt += `קורס: מודלים חישוביים (20604) - האוניברסיטה הפתוחה\n`;
+            prompt += `מסמך נוכחי: ${pageTitle}\n`;
             if (documentSummary) {
-                prompt += `Document Purpose & Overview: ${documentSummary}\n`;
+                prompt += `תקציר המסמך ומטרות הלמידה:\n${documentSummary}\n`;
             }
-            prompt += `\n--- CURRENT VIEW CONTEXT ---\n`;
-            prompt += `(This is the exact section of the document the user is currently looking at. Use this to understand their immediate context):\n`;
-            prompt += `"""\n${viewContext}\n"""\n\n`;
+            if (selectedRegionMetadata) {
+                prompt += `\n--- פרטי תת-הפרק והאזור הנצפה ---\n`;
+                if (selectedRegionMetadata.subChapterTitle) {
+                    prompt += `תת-פרק פעיל: ${selectedRegionMetadata.subChapterUnit ? selectedRegionMetadata.subChapterUnit + ' • ' : ''}${selectedRegionMetadata.subChapterTitle}\n`;
+                }
+                if (selectedRegionMetadata.subChapterDesc) {
+                    prompt += `תיאור תת-הפרק: ${selectedRegionMetadata.subChapterDesc}\n`;
+                }
+                if (selectedRegionMetadata.nearestHeading) {
+                    prompt += `נושא / כותרת סמוכה: ${selectedRegionMetadata.nearestHeading}\n`;
+                }
+                if (selectedRegionMetadata.containerTypes) {
+                    prompt += `סוג הרכיב שסומן: ${selectedRegionMetadata.containerTypes}\n`;
+                }
+            }
 
             if (selectedRegionText) {
-                prompt += `--- SPECIFIC USER SELECTION ---\n`;
-                prompt += `(The user explicitly highlighted the following region using a bounding box. Give this the HIGHEST priority in your analysis):\n`;
+                prompt += `\n--- טקסט ספציפי שסומן על ידי הסטודנט ---\n`;
+                prompt += `(הסטודנט סימן במפורש את הקטע הבא. התמקד בו במיוחד בתשובתך!):\n`;
                 prompt += `"""\n${selectedRegionText}\n"""\n\n`;
             }
 
-            prompt += `--- USER QUESTION ---\n`;
+            prompt += `\n--- הקשר רחב של העמוד הנצפה ---\n`;
+            prompt += `"""\n${viewContext}\n"""\n\n`;
+
+            prompt += `--- שאלת הסטודנט ---\n`;
             prompt += `${question}\n\n`;
-            prompt += `--- INSTRUCTIONS ---\n`;
-            prompt += `1. Analyze the USER QUESTION in relation to the SPECIFIC USER SELECTION (if provided) and the CURRENT VIEW CONTEXT.\n`;
-            prompt += `2. Keep the overall Document Purpose in mind to provide accurate broader context.\n`;
+
+            prompt += `--- הנחיות מענה ---\n`;
+            prompt += `1. נתח את שאלת הסטודנט תוך התייחסות ישירה לקטע שסומן (אם קיים), להקשר תת-הפרק, ולסילבוס הקורס 20604 (מודלים חישוביים).\n`;
+            prompt += `2. הישאר נאמן לטרמינולוגיה הפורמלית של הקורס 20604 (DFA, NFA, ε-NFA, ביטויים רגולריים, מיילהיל-נרוד, למת הניפוח, CFG, CNF, PDA, מכונת טיורינג (TM), כריעות (R), זיהוי/מנייה (RE), בעיית העצירה, רדוקציית מיפוי, משפט רייס, P, NP, NP-Complete, קוק-לוין ורדוקציה פולינומית).\n`;
 
             if (answerStyle === 'short') {
-                prompt += `3. STYLE REQUIREMENT: Provide a very concise, direct, and short answer. Get straight to the point without unnecessary elaboration.\n`;
+                prompt += `3. סגנון תשובה: קצר, ממוקד וישיר ("תכל'ס"). ללא הקדמות מיותרות.\n`;
             } else if (answerStyle === 'long') {
-                prompt += `3. STYLE REQUIREMENT: Provide a highly detailed, comprehensive, and exhaustive answer. Explain every concept deeply and provide extensive context.\n`;
+                prompt += `3. סגנון תשובה: מפורט, מעמיק ומקיף ביותר. הסבר את כל מושגי הרקע, שלבי האלגוריתם, השיקולים והמשמעויות.\n`;
             } else if (answerStyle === 'verify') {
-                prompt += `3. STYLE REQUIREMENT: המשתמש מבקש לדעת אם הקטע שסומן (SPECIFIC USER SELECTION) הוא נכון. אנא קרא אותו בעיון רב. בדוק לעומק האם הטקסט מדויק ונכון עובדתית, תיאורטית ופרקטית. אם יש טעות, אי-דיוק, או משהו שחסר או שגוי, ציין זאת בבירור והסבר מהי התשובה הנכונה או המלאה יותר. אם הכל נכון לחלוטין, אשר זאת אך ציין גם מדוע זה נכון בקצרה.\n`;
+                prompt += `3. סגנון תשובה: בדיקת נכונות (Verification). המשתמש מבקש לדעת אם הקטע שסומן הוא נכון ומדויק. קרא אותו בעיון רב. בדוק לעומק האם הטקסט מדויק ונכון עובדתית, תיאורטית ואלגוריתמית. אם יש טעות או אי-דיוק, ציין זאת בבירור והסבר מהי התשובה הנכונה. אם הכל נכון לחלוטין, אשר זאת ונמק בקצרה.\n`;
             } else if (answerStyle === 'visual') {
-                prompt += `3. STYLE REQUIREMENT: Provide an answer heavily supplemented with visual helpers. Use ASCII diagrams, Markdown tables, structured lists, and code blocks wherever possible to visually represent the concepts.\n`;
+                prompt += `3. סגנון תשובה: מלווה בעזרים ויזואליים. השתמש בתרשימי ASCII, טבלאות Markdown, רשימות מובנות ובלוקי קוד/פסאודו-קוד להמחשת המושגים.\n`;
             } else if (answerStyle === 'eli5') {
-                prompt += `3. STYLE REQUIREMENT: "Explain Like I'm 5" (ELI5). Explain the concepts in the simplest possible terms, using everyday analogies. Avoid complex jargon.\n`;
+                prompt += `3. סגנון תשובה: הסבר פשוט לילד בן 5 (ELI5). השתמש באנלוגיות יומיומיות פשוטות, והימנע מז'רגון מורכב.\n`;
             } else if (answerStyle === 'socratic') {
-                prompt += `3. STYLE REQUIREMENT: Socratic Method. Do not give the final answer directly. Instead, ask guiding questions to lead the user to figure it out themselves. Act as a strict but helpful tutor.\n`;
+                prompt += `3. סגנון תשובה: שיטה סוקרטית. אל תספק את הפתרון הסופי ישירות. שאל שאלות מנחות ומכוונות כדי לאפשר לסטודנט להגיע למסקנה בכוחות עצמו.\n`;
             } else if (answerStyle === 'cheatsheet') {
-                prompt += `3. STYLE REQUIREMENT: Cheat Sheet. Summarize the answer strictly as a concise list of bullet points for easy memorization.\n`;
+                prompt += `3. סגנון תשובה: דף נוסחאות ותקציר (Cheat Sheet). סכם את הנקודות כרשימת תבליטים חדה ותמציתית לשינון מהיר.\n`;
             }
 
             if (genderPref === 'male') {
-                prompt += `4. GENDER ADDRESS: You MUST address the user using HEBREW MALE pronouns and conjugations (אתה, תעשה, שלך, תבין, וכו').\n`;
+                prompt += `4. פנייה בלשון: פנה לסטודנט בלשון זכר (אתה, תעשה, שלך, תבין, וכו').\n`;
             } else if (genderPref === 'female') {
-                prompt += `4. GENDER ADDRESS: You MUST address the user using HEBREW FEMALE pronouns and conjugations (את, תעשי, שלך, תביני, וכו').\n`;
+                prompt += `4. פנייה בלשון: פנה לסטודנט בלשון נקבה (את, תעשי, שלך, תביני, וכו').\n`;
             } else {
-                prompt += `4. GENDER ADDRESS: Address the user using gender-neutral or plural Hebrew if possible, or default respectfully.\n`;
+                prompt += `4. פנייה בלשון: פנה בצורה ניטרלית ומכבדת.\n`;
             }
 
-            prompt += `5. Your response MUST be written entirely in HEBREW.\n`;
+            prompt += `5. שפת המענה: כל התשובה חייבת להיכתב בעברית רהוטה וברורה.\n`;
         }
 
         let copySuccess = false;
@@ -1219,15 +1336,12 @@
                 let clipboardItems = {};
                 clipboardItems["text/plain"] = new Blob([prompt], { type: "text/plain" });
 
-                // Add Vision Image if captured
                 if (window.capturedImageBlob) {
                     clipboardItems["image/png"] = window.capturedImageBlob;
                 }
 
                 await navigator.clipboard.write([new ClipboardItem(clipboardItems)]);
                 copySuccess = true;
-
-                // Clear the blob after copy
                 window.capturedImageBlob = null;
             } else {
                 throw new Error("Clipboard API not available");
@@ -1259,8 +1373,9 @@
 
                 setTimeout(() => {
                     toast.classList.add('hidden');
-                    toast.innerHTML = `<span class="font-bold">✅ הועתק בהצלחה!</span><br/>פותח חלון צ'אט...`; // Reset to default
+                    toast.innerHTML = `<span class="font-bold">✅ הועתק בהצלחה!</span><br/>פותח חלון צ'אט...`;
                     selectedRegionText = "";
+                    selectedRegionMetadata = null;
                     questionInput.value = "";
                     document.getElementById('ai-selection-indicator').classList.add('hidden');
                     window.toggleAIPanel();
@@ -1285,6 +1400,7 @@
                     setTimeout(() => {
                         toast.classList.add('hidden');
                         selectedRegionText = "";
+                        selectedRegionMetadata = null;
                         questionInput.value = "";
                         document.getElementById('ai-selection-indicator').classList.add('hidden');
                         window.toggleAIPanel();
